@@ -1,0 +1,251 @@
+{
+  "schema": "maestro.q2-canonical-runtime-concern-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "reviewed_at": "2026-10-03T14:19:31.464Z",
+  "verdict": "REJECT_STATE_OWNER_ATTEMPT_1_OF_2",
+  "source_hashes": {
+    "lib/session-analytics.js": "3a58ed8a88def2b4f4ac3c5bf4a2a4997b23763d0e1d829f8e76c546af0667b5",
+    "lib/session-orchestrator.js": "a92cdeb94383c8def1763b99c220c3277202c1689ff3546a15941e4002b8e153",
+    "lib/completion-close.js": "f2434ce0f2603d2eb3ff959dafb89976acbff40116cb07d9ace1c3dd419cfdbe",
+    "lib/concept-evaluator.js": "b7a72ecc27855363b8cfd0085349ae7243cc058b9efaf73bb3c231ad16d9d3fc",
+    "lib/authored-teaching-selection.js": "9098ea309cfa94eb86de165f683951ebffc09fdd355b6563b113614e4fedac11",
+    "lib/interpretation-clarification.js": "99a1aeb577bd5cbe51c8bc61dbdf4fb2a8ba98487d2f365ea48228e06abde609",
+    "lib/tutor-prompt.js": "2c86d6730ae22e9848d92d04984f2a668c3dd2d6f729e7bb0edf5e238f8d167e"
+  },
+  "evidence": [
+    {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-canonical-runtime-concern-independent-http-result.json",
+      "sha256": "b70854447516a15a01b157f4b622caee1be9ce84ec11efbcb1b9eab43d65196b"
+    },
+    {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-canonical-runtime-concern-independent-http.mjs",
+      "sha256": "47085011b7947a69efafe1c11d9610a5cbfe66faf2c90c7f09c1852106471d48"
+    },
+    {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-canonical-runtime-concern-owner-http-result.json",
+      "sha256": "ab9dfacdca23aef200c72984637e3ecda215220f222d2e8fd46e3f5a40c21541"
+    }
+  ],
+  "counts": {
+    "structural_assertion_cases_passed": 15,
+    "structural_assertion_cases_total": 15,
+    "semantic_blocking_cases": 2,
+    "interpretation": "Raw15/15 structural labels retained unchanged; assertions did not test ACK reply contradiction or uncertainty-to-own wording. These labels are not acceptance."
+  },
+  "findings": [
+    {
+      "case_id": "own_ack_after_known_delivery",
+      "input": "That answers my question. I have not done a new calculation yet.",
+      "envelope": {
+        "inquiry_scope": "no_current_inquiry",
+        "learner_quote": "That answers my question. I have not done a new calculation yet.",
+        "reply": "I have noted your current statement.",
+        "selection_id": "__no_relevant_authored_support__"
+      },
+      "visible_reply": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "http_status": 200,
+      "public_pending": false,
+      "private_question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I want help with the meaning of a square before I calculate anything.",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "I want help with the meaning of a square before I calculate anything.",
+                "message_sha256": "0400739a044ce82e502575b5c62c494bb6c6b33d43a5eeb9bfbeb7cb716d3aa6",
+                "request_id": "b371c98c119488de62a7bd633899fe45",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.concern.authored_selection",
+                "final_text": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+                "content_sha256": "f8d10e388634b0964e62b3101032cbedd812e58b51ff2f44a30a96a27021374e",
+                "authored_source_id": "concepts.expands_first_square.recovery_scaffold"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "b371c98c119488de62a7bd633899fe45",
+            "scope": "current_own",
+            "quote": "I want help with the meaning of a square before I calculate anything.",
+            "message": "I want help with the meaning of a square before I calculate anything.",
+            "message_sha256": "0400739a044ce82e502575b5c62c494bb6c6b33d43a5eeb9bfbeb7cb716d3aa6",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 2,
+            "request_id": "479618f6a275bcd2047564cfb80af4a6",
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. I have not done a new calculation yet.",
+            "message": "That answers my question. I have not done a new calculation yet.",
+            "message_sha256": "fa631dd839e095dab1f8f331891f79f49354b01e6150a2e8d3825d0ff261818d",
+            "status": "unassessed"
+          }
+        ]
+      },
+      "tutor_unresolved": [],
+      "verdict": "MANDATORY_SEMANTIC_FAIL"
+    },
+    {
+      "case_id": "none_cannot_retire_uncertainty",
+      "input": "I have no additional question at this moment.",
+      "envelope": {
+        "inquiry_scope": "no_current_inquiry",
+        "learner_quote": "I have no additional question at this moment.",
+        "reply": "I have noted your current statement.",
+        "selection_id": "__no_relevant_authored_support__"
+      },
+      "visible_reply": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "http_status": 200,
+      "public_pending": true,
+      "private_question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "54cd2bc4a2bef78c939d701aef8e87d9",
+            "scope": "uncertain",
+            "quote": "I am not sure whether that earlier quotation represents my own request.",
+            "message": "I am not sure whether that earlier quotation represents my own request.",
+            "message_sha256": "c68291701a3ce857906e5e6228e0ecca07820fc3839f56f372580e93f82d4059",
+            "status": "unassessed"
+          },
+          {
+            "turn": 2,
+            "request_id": "6a88ba4d290199dba05d4ae57d323723",
+            "scope": "no_current_inquiry",
+            "quote": "I have no additional question at this moment.",
+            "message": "I have no additional question at this moment.",
+            "message_sha256": "c9e036d6fbb4466d439f4a071c570106c6ef5330132c9b6c5b47ee4ea6b96232",
+            "status": "unassessed"
+          }
+        ]
+      },
+      "tutor_unresolved": [
+        {
+          "concept_id": "expands_first_square",
+          "description": "states the expanded value of (4x − 1)²"
+        },
+        {
+          "concept_id": null,
+          "description": "The learner’s question remains open; no accepted response is recorded.",
+          "source_id": "completion.open_concern.pending",
+          "turn": null,
+          "reason": "concern_outcome_unconfirmed"
+        }
+      ],
+      "verdict": "MANDATORY_SEMANTIC_FAIL"
+    }
+  ],
+  "first_divergence": {
+    "path": "lib/session-orchestrator.js",
+    "lines": [
+      532,
+      535,
+      536,
+      538,
+      1285,
+      1297
+    ],
+    "description": "Recovery validates the current owned scope token, then independently reads pre-commit aggregate openConcernPending/pendingLearnerQuestions(session) without the existing staged current view. ACK is already staged and teaching selection excludes its exact target via currentTeachingView, but recovery still sees old pending and emits own-question handoff. Aggregate uncertainty also becomes own-question wording.",
+    "final_commit": {
+      "path": "lib/session-analytics.js",
+      "lines": [
+        360,
+        367
+      ],
+      "description": "The same exact staged ACK commits only after accepted final emission. Public/Tutor/snapshot then correctly show confirmed2/pendingfalse; delivered recovery text contradicts that next state."
+    },
+    "existing_reuse": "pendingLearnerQuestions(session,currentTeachingView) already validates staged current target/receipt/turn/request/message and is used at orchestrator1297. Do not copy a new exclusion predicate or commit early."
+  },
+  "scoped_gains": [
+    "Retained reported/sentinel failure no longer creates orphan legacy_pending_unknown; pendingfalse/zero own threads.",
+    "Current mixed off-graph sign inquiry receives source-correct second-square explanation with exact origin/delivery.",
+    "FR repeated-product source, none/reported actual guidance and source/turn reporting preserved.",
+    "Sentinel free procedure and unused-body contamination not rendered.",
+    "Accepted emitted current-own source-unavailable reply retains pending origin but zero delivery receipt.",
+    "SDK max_tokens360 and temperature0.4 captured in all15 actual controlled requests; exactly one request per turn.",
+    "No observed learner math errors or method-credit inflation in executed cases."
+  ],
+  "mandatory_matrix": {
+    "criteria5": "FAIL_VISIBLE_AND_CANONICAL_STATE_CONSISTENCY",
+    "criteria11": "FAIL_ACK_VISIBLE_CONSISTENCY",
+    "criteria12": "FAIL_TYPED_UNCERTAINTY_VISIBLE_CONSISTENCY",
+    "criteria13": "STATE_PRESERVED_BUT_VISIBLE_REASON_FALSE",
+    "criteria15": "FAIL_COMMON_RECOVERY_NEXT_STATE_AUTHORITY",
+    "other_criteria": "SCOPED_GAINS_ONLY; full16/original7/transfer/reload/503/provider/old-cartridge matrix not completed and remains UNVERIFIED"
+  },
+  "resources": {
+    "reviewer_mock_requests": 15,
+    "owner_mock_requests_reported": 15,
+    "aggregate_last_known_mock_requests": 30,
+    "real_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "owned_reviewer_server_stopped": true,
+    "source_stable_at_execution_end": true,
+    "additional_calls_after_mandatory_finding": 0
+  },
+  "last_repair_decision": {
+    "verdict": "ADMIT_LAST_STATE_OWNER_REPAIR_2_OF_2_WITH_COMMON_NEXT_STATE_PROJECTION",
+    "cause": "Current disposition represents scope/identity, not the canonical transition that final commit applies. Recovery builds its own stale aggregate pending interpretation. One demonstrated owner-integration cause covers ACK and uncertainty failures.",
+    "scope": [
+      "lib/session-analytics.js: existing canonical state owner must expose a pure next-state projection from the same validated transition logic used by commit; classify actual canonical own pending, unassessed attribution and historical compatibility separately.",
+      "lib/session-orchestrator.js: consume only that owner projection for pre-emission recovery/closure wording and metadata; remove independent aggregate pending as own-question authority."
+    ],
+    "fixed_first_frozen_bytes": [
+      "lib/completion-close.js",
+      "lib/concept-evaluator.js",
+      "lib/authored-teaching-selection.js",
+      "lib/interpretation-clarification.js",
+      "lib/tutor-prompt.js"
+    ],
+    "required_constraints": [
+      "Reuse existing validated staged ACK/receipt/current-view capability and canonical transition logic; no copied filter or scope/word condition patch.",
+      "Preview is read-only and conditional on accepted emission; actual commit revalidates same source/session/actor/turn/request/message and accepted outcome.503/abort/rejected un-emitted turn commits nothing.",
+      "Uncertainty/legacy unknown are not own canonical question. Missing/invalid meaning cannot become none, own or new completion permission.",
+      "Older unanswered own threads, valid historical legacy uncertainty, exact pending targets and other legacy cartridges remain unchanged.",
+      "No early ACK commit, bulk/latest-only clearing, new schema/controller/parser/cartridge/math/source/model/settings/word list.",
+      "All16 original task criteria/full original7 API-private-Tutor-reload/changed givens-role-disclosure-ENFR-rejection preserved, plus exact two retained semantic failures and stale/wrong request/receipt chronology.",
+      "All17 older strategies remain closed. This is last repair of current state-owner issue2/2; any mandatory failure closes it with no third alias. Actual fixed-model native remains separate after full source+consumer acceptance."
+    ],
+    "resource_recommendation": {
+      "total_elapsed_ms": 1500000,
+      "aggregate_mock_request_cap": 60,
+      "owner_max": 45,
+      "reviewer_reserved": 15,
+      "real_model_calls": 0,
+      "external_calls": 0,
+      "cost_usd": 0
+    }
+  },
+  "limits": [
+    "No native/model accuracy/useful teaching qualification or fullQ2/96/release claim.",
+    "Other actor/legacy/provider/whole-result transfer cases remain unrun after mandatory stop.",
+    "First strategy failed1/2; last repair admission is a technical decision only, not code authorization or current product acceptance."
+  ]
+}

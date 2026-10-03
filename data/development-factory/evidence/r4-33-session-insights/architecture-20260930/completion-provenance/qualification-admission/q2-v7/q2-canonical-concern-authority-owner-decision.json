@@ -1,0 +1,82 @@
+{
+  "schema": "maestro.q2-canonical-concern-authority-owner-decision.v1",
+  "requirement_id": "R4-Q2-CANONICAL-CONCERN-AUTHORITY-DECISION",
+  "attempt_id": "685ffcfd-2dac-40b1-81de-3af75e74184b",
+  "verdict": "PROPOSED_STATE_OWNER_BOUNDARY_FOR_REVIEW",
+  "scope": "Read-only source trace; no code, tests, provider, model, or external calls.",
+  "source_identity": {
+    "session_orchestrator": "098d54d570953f52342fb1b7f291e19fbd47085156fb8265a8854761261a7dee",
+    "session_analytics": "10fd2715a532953137f66e22385638d5db42cc23a12504449dea753368da3954",
+    "turn_bundle": "973d487bbbc9a2d93928df3ab1a8d70d025225be97eb669e56c72eb53bc19348",
+    "server": "111155e9f0a0a49c3706a328b98a2e16b1bbea97ff1f73eaf41763fe108e825a",
+    "completion_close": "928ad5f906433f735aad815a1d7c406ff889730304e6a4cd478e3daf0413e734",
+    "concept_evaluator": "52dc0e221f651476c522b63ab806d921a80f46c6f1b9a37d90e8cebed72c935a"
+  },
+  "observed_failure": {
+    "review": "q2-joint-turn-knowledge-authority-last-independent-review.json",
+    "review_sha256": "10cbe50be558ec5d4bd40c4dea453565b10daafcd4f861557f94f37dbf38e7c6",
+    "case": "reported_question_punctuation",
+    "turn": 1,
+    "input": "The classmate wrote, \"Why are there two cross-products?\" I am reporting that quotation rather than asking it now.",
+    "accepted_interpretation": "reported_noncurrent",
+    "selection": "__no_relevant_authored_support__",
+    "first_false_mutation": "lib/session-orchestrator.js:526-541 fallbackAfterRejection lexically reclassifies the raw message and calls markLegacyLearnerQuestionPending(true) before final canonical interpretation commit",
+    "result": "zero canonical threads; legacy_pending_unknown=true; public pending=true; Tutor says the learner question is open; valid reported_noncurrent interpretation is separately persisted."
+  },
+  "state_owner_map": {
+    "sole_runtime_boolean_assignment": "lib/session-analytics.js:184-187 markLegacyLearnerQuestionPending",
+    "projection": "lib/session-analytics.js:175-181 ORs legacy_pending_unknown, unconfirmed canonical threads, and unresolved uncertain interpretations into openConcernPending",
+    "runtime_boolean_callers": [
+      "lib/session-orchestrator.js:538 fallbackAfterRejection",
+      "lib/session-orchestrator.js:1133 clarification misconception",
+      "lib/session-orchestrator.js:1371 all-lit open concern",
+      "lib/completion-close.js:281 unsupported concern close",
+      "lib/concept-evaluator.js:651 misconception attempt"
+    ],
+    "initialization": "lib/session-analytics.js:115-124 seeds legacy flag from preexisting openConcernPending when canonical store is absent/invalid",
+    "restore": "server.js:963-978 imports snapshot open_concern_pending and private resume_state; lib/session-analytics.js:326-434 preserves valid canonical state, otherwise conservatively migrates V1 legacyPendingUnknown/public fallback/corrupt canonical candidate into legacy_pending_unknown",
+    "persistence": "server.js:1079-1083 writes private questionThreads into resume_state; public snapshot carries open_concern_pending at lib/session-analytics.js:998-1012",
+    "turn_commit": "lib/turn-bundle.js:144 commits current bound interpretation after final visible reply accepted; private history and snapshot follow at 161-197",
+    "tutor": "lib/session-analytics.js:805-832 derives unresolved_support from projected openConcernPending; false legacy flag therefore becomes Tutor open-question notice",
+    "public_turn": "lib/turn-bundle.js:58-103 sends visible response and analytics derived from session state."
+  },
+  "causal_hypothesis": "A bare boolean legacy-pending API is still callable by current-turn runtime paths with no canonical source/actor/turn authorization. The guard fallback can therefore create an orphan historical-style pending flag even after a valid reported_noncurrent interpretation exists; interpretation commit later does not clear this conservative compatibility flag.",
+  "proposed_boundary": {
+    "owner": "Existing canonical state owner in lib/session-analytics.js",
+    "design": "Replace runtime boolean concern writes with a single source/actor/turn-bound disposition/command issued from the exact validated inquiry interpretation. Compute the disposition before recovery text is selected, then pass the same immutable turn token to recovery rendering and final commit/projection so response wording, canonical origin, pending state, Tutor output, and persistence share one authorization decision.",
+    "current_own": "A bound current_own request becomes a canonical origin even if final provider/guard delivery is rejected; no delivery/support is recorded unless an accepted visible reply exists.",
+    "reported_or_none": "Creates no own origin and cannot mutate legacy restore state; report/no-question replies must not claim a current question remains open.",
+    "uncertain": "Preserve as unassessed uncertain meaning and pending state; do not treat it as none or current_own.",
+    "planned_or_quoted": "Use validated scope only; raw planned/quoted text cannot create or clear current own concern.",
+    "missing_invalid_or_provider_failed": "No authorized new none/current-own mutation; preserve prior canonical/legacy state, keep failure response factual and avoid claiming a new own concern.",
+    "historical_restore": "Keep legacy_pending_unknown as compatibility/import state only. Valid canonical restore remains authoritative; old V1, public fallback, and corrupt-state conservative uncertainty remain pending and are never cleared by a later reported/none turn.",
+    "accepted_help": "Only accepted final visible support is recorded as a delivery with existing source, turn and content hash; it does not itself resolve the concern."
+  },
+  "strategy_comparison": {
+    "closed": "R4-Q2-CHECK-QUESTION-OWNERSHIP (2/2) and R4-Q2-JOINT-TURN-KNOWLEDGE-AUTHORITY (2/2)",
+    "not_repeating": [
+      "lexical/fallback condition patch",
+      "turn-response/catalog-source indexing alone",
+      "source-core selector/assignment-order patch",
+      "another per-emission wrapper or no-inquiry shortcut"
+    ],
+    "material_difference": "Move authorization of all runtime question-state mutations to the existing canonical state owner and make the same typed disposition govern pre-emission wording and persisted projection, with historical legacy import separated."
+  },
+  "required_transfer_checks": [
+    "current_own + accepted help",
+    "current_own + rejected final/provider delivery leaves canonical origin pending without false support",
+    "reported_noncurrent and no_current with rejected help do not create orphan own concern",
+    "uncertain stays visible/unassessed; exact authorized later clarification rules remain",
+    "planned/quoted statements never gain ownership by raw text",
+    "missing/invalid interpretation does not become none or own",
+    "pre-existing real canonical pending and uncertainty survive unrelated/report/none turns",
+    "valid legacy V1 restore remains pending; valid canonical snapshot round-trip unchanged; corrupt snapshot remains conservatively unassessed",
+    "same bound disposition drives visible reply, public pending, Tutor unresolved_support, and private persistence/reopen"
+  ],
+  "limits": [
+    "Design hypothesis only; no implementation, test, provider, model, or external call was executed.",
+    "Reviewer/root must decide whether the existing schema/API can implement this without broader change.",
+    "Does not establish native lesson completion or user-learning proof."
+  ],
+  "created_at": "2026-10-03T13:49:09.3665158Z"
+}

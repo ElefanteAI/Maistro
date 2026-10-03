@@ -1,0 +1,39 @@
+{
+  "schema": "maestro.q2.exact-source-binding-owner-result.v1",
+  "task": "R4-Q2-EXACT-SOURCE-BINDING-VERIFICATION",
+  "attempt": "40e262c0-de37-43e3-a2be-8bdf138d41d5",
+  "status": "T5_SOURCE_DELIVERY_OBSERVED; LEGACY_T3_ASSERTION_ABORTED_REPORT",
+  "runner": "q2-exact-source-binding-seven-turn-http.mjs",
+  "runner_sha256": "3a067bf2f23c2ef2861cbd1782e90895f2a2dcab61aa0df2884640277e99f22a",
+  "result": "q2-exact-source-binding-seven-turn-http-result.json",
+  "result_sha256": "22c519654809585d3c16b79713a49e2eba8ae40ed76370362645d332c8accb6c",
+  "change_to_runner": "Single fixture correction: T5 selection ID changed from learner_questions.items.support_02.source_fact to problem_contract.learner_questions.items.support_02.source_fact; result filename changed. Assertions unchanged.",
+  "inputs": "Exact retained seven student turns from q2-source-permission-native-journey-result.json",
+  "observations": {
+    "actual_requests": 7,
+    "fake_provider_calls": 7,
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "t5_mock_id": "problem_contract.learner_questions.items.support_02.source_fact",
+    "t5_visible_source_fact": "The booklet shows the repeated-product meaning of each square, then distributes across the resulting trinomials before combining like terms. The booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This makes both the repeated-product meaning of squaring and the later distribution visible. Use only the work the learner has shown to choose the next booklet step; keep verified steps and do not ask for them again.",
+    "t5_private_origin_turn": 5,
+    "t5_private_delivery_turn": 5,
+    "t5_private_authored_source_id": "problem_contract.learner_questions.items.support_02.source_fact",
+    "t5_classification": "Exact permitted source delivered and bound to actual T5 origin; not a claim of native teaching qualification.",
+    "t3": "Retained runner aborts on t3_negative_cross_products because it requires literal −6x; tutor response states the relevant negative cross-products and gives correct −12x result. Preserve this evaluator assertion as adjudicated, not silently weakened.",
+    "t6": "Retained output shows confirmation turn 6 and public pending false, but visible text says support remains unresolved; this discrepancy is recorded, not diagnosed here.",
+    "t7": "Visible completion result/choice B; original runner did not reach assertion summary because T3 predicate aborted."
+  },
+  "source_hashes": {
+    "lib/session-analytics.js": "d1b63c7249afb75444d7e3f758e59cebaba28a9d3115aa5253f8bb6a443b0f16",
+    "lib/session-orchestrator.js": "b0fcbb416d88b30339d77b0569a8806cc0e30854d8d0e971fbc9ac62d4df1e4b",
+    "lib/completion-close.js": "f2434ce0f2603d2eb3ff959dafb89976acbff40116cb07d9ace1c3dd419cfdbe",
+    "lib/concept-evaluator.js": "b7a72ecc27855363b8cfd0085349ae7243cc058b9efaf73bb3c231ad16d9d3fc",
+    "lib/authored-teaching-selection.js": "9098ea309cfa94eb86de165f683951ebffc09fdd355b6563b113614e4fedac11",
+    "lib/interpretation-clarification.js": "99a1aeb577bd5cbe51c8bc61dbdf4fb2a8ba98487d2f365ea48228e06abde609",
+    "lib/tutor-prompt.js": "2c86d6730ae22e9848d92d04984f2a668c3dd2d6f729e7bb0edf5e238f8d167e"
+  },
+  "criteria": "This verifies the corrected T5 ID and actual emitted source/turn binding only. Full journey acceptance is not asserted.",
+  "execution": "One seven-turn fake-provider replay, performed once during the admitted exact-source-binding task; no product code edits or subsequent reruns."
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "maestro.q2.delivery-role-turn-commit-owner-diagnosis.v1",
+  "task_id": "R4-Q2-DELIVERY-ROLE-AND-TURN-COMMIT-ADMISSION",
+  "status": "READ_ONLY_DIAGNOSIS_COMPLETE",
+  "scope": "Exact T5/T7 source-role contract and immediate staged turn commit; no tests, edits, model/provider/network calls.",
+  "supplied_evidence": [
+    "sdd-q2-delivery-role-turn-commit-admission.json",
+    "q2-output-truth-and-source-boundary-t5-static-diagnosis.json"
+  ],
+  "findings": {
+    "t5": {
+      "source": "data/cartridges/sec3/s3q02_polynomial_expansion.json:1022-1039",
+      "typed_fields": "id=support_02; origin=added_general_math; question/context/source_fact/trigger_phrases are bilingual localized values.",
+      "role_problem": "source_fact combines student-facing math facts (repeat each squared bracket; distribute every term across every term before combining) with engine-facing selection rules (use only demonstrated work; preserve verified steps; do not ask again).",
+      "first_loss": "lib/cartridge-compiler.js:142-150 validates localized leaves and allowed origin/IDs but assigns no learner-copy versus engine-guidance role. At :196-199 the compatibility clarification response concatenates context + the entire source_fact. lib/authored-teaching-selection.js:383-388 likewise emits [contextText, fact] verbatim as declared_learner_question_source_fact.",
+      "source_integrity": "Keep the existing single connected booklet route and source relationship. Separating the student-copy fact from engine selection guidance must not relabel added_general_math as source_solution or weaken source bindings."
+    },
+    "t7": {
+      "source": "data/cartridges/sec3/s3q02_polynomial_expansion.json:35-52",
+      "fields": "The route has localized label, source_expression, variables, relationship and expanded-result evidence requirement/teaching_prompt, plus explicit localized completion_explanation. The explanation says the result/choice are verified and unshown steps remain unassessed.",
+      "compiler": "lib/cartridge-compiler.js:202-225 derives solution route evidence from the typed problem contract and sets completion_explanation by concatenating assessment.correct_solution + assessment.open_concerns; the contract requires those separate localized assessment fields. This is distinct from T5 source_fact, but its compiled student-facing field is still derived rather than a separately typed copy role.",
+      "restriction": "Use only the accepted exact current result/choice proof and authored route explanation; the route explicitly keeps unseen procedure unassessed. No method/mastery claim."
+    },
+    "delivery": {
+      "reply_validation": "lib/session-orchestrator.js:466 onward prepareVisibleReply is the shared final text/guard boundary. :835 onward prepareReplyWithRecovery rejects deliveryFailure before preparation; recovered output is run through prepareVisibleReply again with contract fallback disabled. createFinalizeReply begins at :918; it calls prepareReplyWithRecovery before recording accepted support/provenance and invoking emitTurnBundle. On deliveryFailure it removes inquiryInterpretation before commit.",
+      "accepted_support": "createFinalizeReply records authored-selection teaching_support only after visibleReply survives the guard, including actual source/route identity and source fact/display-reference metadata. Rejected/failed drafts do not reach this accepted-support write.",
+      "commit": "lib/turn-bundle.js:144 commits the question-thread turn; then records session turn, appends user/assistant history, persists snapshot at :182, builds Tutor/student bundle and sends response. The persisted snapshot callback is supplied by server as a no-op during staging.",
+      "server_atomicity": "server.js:2620 onward clones the committed session; :2640 stages exactly one serialized response; :2655 runs orchestration on the clone; :2682-2690 delays durable snapshot writes. Only after a serialized response exists and the committed-session identity is unchanged does server.js publish via sessions.set and perform best-effort snapshot persistence. A throw/503 returns an error from catch and discards the staged clone; no turn/support should be committed from a rejected draft."
+    },
+    "minimum_boundary": "Current contract structurally types bilingual text as localized leaves, but not who may see/execute it. Minimal reusable boundary: explicitly separate each authored learner-copy support fact from engine-only selection guidance in the existing typed learner_question item, validate both roles in the cartridge compiler, and let selection/rendering expose only the learner-copy field while retaining existing source ID/origin/route bindings for provenance. For result closure, retain a distinct typed learner-facing completion explanation (or declare the existing field as its copy-authorized role) separate from assessment policy fields; compile and emit only that authorized field. Preserve exact source/turn/request identity, and keep all support/provenance writes after final visible-reply acceptance inside the existing staged commit.",
+    "limitation": "This is a static diagnosis/proposal only. No implementation or acceptance test was performed; exact runtime seven-turn acceptance remains unresolved."
+  },
+  "checks": {
+    "check": "Read-only source locations and supplied evidence inspected; no tests or runtime calls.",
+    "source_snapshots": [
+      {
+        "sha256": "b0fcbb416d88b30339d77b0569a8806cc0e30854d8d0e971fbc9ac62d4df1e4b",
+        "path": "lib/session-orchestrator.js"
+      },
+      {
+        "sha256": "d1b63c7249afb75444d7e3f758e59cebaba28a9d3115aa5253f8bb6a443b0f16",
+        "path": "lib/session-analytics.js"
+      },
+      {
+        "sha256": "973d487bbbc9a2d93928df3ab1a8d70d025225be97eb669e56c72eb53bc19348",
+        "path": "lib/turn-bundle.js"
+      },
+      {
+        "sha256": "9098ea309cfa94eb86de165f683951ebffc09fdd355b6563b113614e4fedac11",
+        "path": "lib/authored-teaching-selection.js"
+      },
+      {
+        "sha256": "01029d922cb01364515e31c6d780d7779ca23edbc37e0772be1bf8c4b542cc0b",
+        "path": "lib/cartridge-compiler.js"
+      },
+      {
+        "sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8",
+        "path": "data/cartridges/sec3/s3q02_polynomial_expansion.json"
+      },
+      {
+        "sha256": "111155e9f0a0a49c3706a328b98a2e16b1bbea97ff1f73eaf41763fe108e825a",
+        "path": "server.js"
+      }
+    ]
+  }
+}

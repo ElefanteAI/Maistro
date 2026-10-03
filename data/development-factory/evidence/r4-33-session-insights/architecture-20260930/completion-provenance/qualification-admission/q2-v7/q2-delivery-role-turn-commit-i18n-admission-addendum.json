@@ -1,0 +1,19 @@
+{
+  "schema": "maestro.independent-admission-addendum.v1",
+  "verdict": "ADMIT_REQUIRED_I18N_INTEGRATION_ONLY",
+  "parent_receipt": "q2-delivery-role-turn-commit-independent-admission.json",
+  "parent_sha256": "b15786af5a02d956bd1699f352dab9371e255ae76a8af37361eefe6d2aa4b30f",
+  "reviewed_at": "2026-10-03T15:31:04.6361142Z",
+  "added_allowed_paths": [
+    "scripts/i18n/lib.js",
+    "scripts/i18n/audit.js"
+  ],
+  "registration": "Register problem_contract.learner_questions.items[].student_help in existing TRANSLATABLE_FIELDS; no new validator or module.",
+  "enforcement": "Use existing auditCartridge/checkPair and NON_TRANSLATABLE_CONTRACTS to require declared student_help to be a non-empty en/fr pair, including no null or English-only delivery escape. Restrict any audit.js edit to this field integration; reuse existing generic pair machinery. Knowledge-only entries without student_help remain non-deliverable under original mandatory permission contract; absence must never authorize fallback source_fact delivery.",
+  "validator_owner": "scripts/i18n/lib.js:8 imports problemContractV7Error from ../../lib/cartridge-compiler.js; lib/cartridge-compiler.js:55 defines/exports it; i18n/lib.js:27 binds it as existing problem_contract validator. Keep structural validation in this owner.",
+  "static_evidence": "i18n/lib.js:33-51 lists translated fields alongside source_fact; audit.js:16-25 imports registry and contract validators; audit.js:53-68 invokes shared contract validator and checkPair.",
+  "total_allowed_files": 10,
+  "resource_change": "None: same single owner, 25-minute inclusive cap, freeze15, at most40 mocks, zero actual-model/external calls/USD0. No broad locale audit repairs or unrelated policy changes.",
+  "acceptance": "All original b157 invariants, complete source/consumer/rollback/legacy/ENFR/transfer matrix, independent review and later actual Student/Tutor/save/restart/reopen requirements remain mandatory. Include a focused new-field shape check in already admitted validation budget.",
+  "preservation": "Parent immutable receipt independently rehashed unchanged. This addendum changes authorized integration scope only; no code edits, tests, provider or external calls in this review."
+}

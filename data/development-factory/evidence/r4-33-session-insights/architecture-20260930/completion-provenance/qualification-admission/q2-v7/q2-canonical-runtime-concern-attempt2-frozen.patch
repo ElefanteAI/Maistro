@@ -1,0 +1,439 @@
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index 0920d99..d33b1b6 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -82,6 +82,7 @@ export function nextSessionTurn(session) {
+ }
+ 
+ const QUESTION_THREADS_SCHEMA = 'maestro.question-threads.v1';
++const runtimeConcernDispositionOwner = new WeakMap();
+ const V1_QUESTION_LIFECYCLE = 'maestro.learner-question-lifecycle.v1';
+ 
+ function threadIdFor(origin) { return `learner.open_concern:${Number(origin.turn)}`; }
+@@ -181,7 +182,78 @@ export function projectLearnerQuestionPending(session) {
+   return session.openConcernPending;
+ }
+ 
+-export function markLegacyLearnerQuestionPending(session, pending = true) {
++/** Issue a transient, exact-turn authorization for current problem-contract concern state. */
++export function createRuntimeConcernDisposition(session, {
++  turn, requestId, message, interpretation = null, problemContract = false,
++} = {}) {
++  if (!problemContract) return null;
++  const n = Number(turn);
++  const text = String(message || '');
++  const digest = createHash('sha256').update(text).digest('hex');
++  const binding = interpretation?.binding;
++  const scope = ['current_own', 'reported_noncurrent', 'uncertain', 'no_current_inquiry']
++    .includes(interpretation?.inquiryScope)
++    && Number.isInteger(binding?.turn) && binding.turn === n
++    && binding.turnRequestId === requestId
++    && binding.messageSha256 === digest
++    && typeof interpretation.quote === 'string' && interpretation.quote.trim()
++    && text.includes(interpretation.quote)
++    ? interpretation.inquiryScope : 'unassessed';
++  const disposition = Object.freeze({ turn: n, requestId: String(requestId || ''),
++    messageSha256: digest, scope, quote: scope === 'unassessed' ? null : interpretation.quote,
++    uncertaintyTarget: interpretation?.uncertaintyTarget && typeof interpretation.uncertaintyTarget === 'object'
++      ? structuredClone(interpretation.uncertaintyTarget) : null,
++    bound: scope !== 'unassessed' });
++  runtimeConcernDispositionOwner.set(disposition, session);
++  return disposition;
++}
++
++export function runtimeConcernDispositionScope(session, disposition, { turn, requestId, message } = {}) {
++  if (!disposition || runtimeConcernDispositionOwner.get(disposition) !== session
++    || !Number.isInteger(Number(turn)) || disposition.turn !== Number(turn)
++    || disposition.requestId !== String(requestId || '')
++    || disposition.messageSha256 !== createHash('sha256').update(String(message || '')).digest('hex')) return null;
++  return disposition.scope;
++}
++
++export function ownsRuntimeConcernDisposition(session, disposition) {
++  return Boolean(disposition && runtimeConcernDispositionOwner.get(disposition) === session);
++}
++
++/** Read the canonical concern state that this exact accepted transition would commit. */
++export function projectRuntimeConcernPendingAfterTurn(session, disposition, { turn, requestId, message } = {}) {
++  const scope = runtimeConcernDispositionScope(session, disposition, { turn, requestId, message });
++  if (scope === null || scope === 'unassessed') return null;
++  const store = ensureQuestionThreads(session);
++  const stagedView = { stageResult: true, turn: Number(turn), message: String(message || ''), requestId: String(requestId || '') };
++  const remainingQuestions = pendingLearnerQuestions(session, stagedView);
++  const target = disposition.uncertaintyTarget;
++  const targetRecord = target && store.inquiry_interpretations.find(item => item.scope === 'uncertain'
++    && item.status === 'unassessed' && !item.resolved_by
++    && item.turn === target.turn && item.request_id === target.request_id
++    && item.message_sha256 === target.message_sha256);
++  const resolvesTarget = Boolean(targetRecord && Number(turn) > targetRecord.turn
++    && ['current_own', 'reported_noncurrent'].includes(scope));
++  return store.legacy_pending_unknown === true
++    || remainingQuestions.length > 0
++    || store.inquiry_interpretations.some(item => item.scope === 'uncertain'
++      && item.status === 'unassessed' && !item.resolved_by
++      && !(resolvesTarget && item === targetRecord))
++    || scope === 'uncertain'
++    || scope === 'current_own';
++}
++
++export function markLegacyLearnerQuestionPending(session, pending = true, disposition = null, binding = {}) {
++  // The boolean exists for old snapshot/cartridge compatibility. Current bound
++  // turns must use the canonical interpretation/origin commit below.
++  if (disposition !== null && disposition !== undefined) {
++    if (runtimeConcernDispositionScope(session, disposition, binding) === null) {
++      return session.openConcernPending === true;
++    }
++    // Invalid/stale owner tokens are fail-closed: do not fall through to the
++    // compatibility Boolean writer for a current problem-contract turn.
++    return projectLearnerQuestionPending(session);
++  }
+   const store = ensureQuestionThreads(session);
+   store.legacy_pending_unknown = Boolean(pending);
+   return projectLearnerQuestionPending(session);
+@@ -221,6 +293,11 @@ export function commitQuestionThreadTurn(session, { turn, message, turnRequestId
+     && options.deliveryFailure !== true
+     && ['validated_llm', 'authored_selection'].includes(options.pedagogy_source);
+   const interpretation = options.inquiryInterpretation;
++  const disposition = options.questionTurnDisposition;
++  const dispositionScope = disposition && runtimeConcernDispositionOwner.get(disposition) === session
++    && disposition.turn === n && disposition.requestId === String(turnRequestId || '')
++    && disposition.messageSha256 === createHash('sha256').update(String(message || '')).digest('hex')
++    ? disposition.scope : null;
+   const acceptedInterpretation = options.deliveryFailure !== true
+     && typeof visibleReply === 'string' && visibleReply.trim();
+   const boundInterpretation = acceptedInterpretation && interpretation
+@@ -229,6 +306,7 @@ export function commitQuestionThreadTurn(session, { turn, message, turnRequestId
+     && interpretation.binding.messageSha256 === createHash('sha256').update(String(message || '')).digest('hex')
+     && typeof interpretation.quote === 'string' && interpretation.quote && String(message || '').includes(interpretation.quote)
+     && ['current_own', 'reported_noncurrent', 'uncertain', 'no_current_inquiry'].includes(interpretation.inquiryScope)
++    && (disposition == null || dispositionScope === interpretation.inquiryScope)
+     ? interpretation : null;
+   const targetRef = boundInterpretation?.uncertaintyTarget;
+   const targetRecord = targetRef ? store.inquiry_interpretations.find(item => item.scope === 'uncertain'
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 0e348c3..8fe12af 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -6,7 +6,9 @@
+ import { emitTurnBundle } from './turn-bundle.js';
+ import { appendInsightEvent, nextSessionTurn,
+   pendingLearnerQuestions, projectLearnerQuestionPending,
+-  resolveLearnerQuestion, markLegacyLearnerQuestionPending } from './session-analytics.js';
++  resolveLearnerQuestion, markLegacyLearnerQuestionPending,
++  createRuntimeConcernDisposition, runtimeConcernDispositionScope,
++  ownsRuntimeConcernDisposition, projectRuntimeConcernPendingAfterTurn } from './session-analytics.js';
+ import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedAlgebraicResultFacts, acceptedSolutionCompletion, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
+ import { pick } from './i18n.js';
+ import { evaluateTutorReply, tutorReplyRequiresActiveQuestion } from './tutor-math-guard.js';
+@@ -527,6 +529,23 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+     appendGuardDiagnostics(emitOptions, stage, guard, rejectedReply);
+     invalidateReplacedAuthoredDelivery(lessonComplete ? 'contract_fallback' : 'contract_guard');
+     if (ctx.allowContractFallback === false) throw new TutorReplyRejectedError(guardActiveId, emitOptions);
++    const authorizedScope = runtimeConcernDispositionScope(session, emitOptions.questionTurnDisposition,
++      { turn: nextSessionTurn(session), requestId: ctx.turnRequestId, message });
++    if (authorizedScope !== null) {
++      const nextPending = projectRuntimeConcernPendingAfterTurn(session, emitOptions.questionTurnDisposition,
++        { turn: nextSessionTurn(session), requestId: ctx.turnRequestId, message });
++      if (nextPending === true) {
++        emitOptions.coachedStepId = null;
++        emitOptions.openConcernTurn = true;
++        emitOptions.kind = 'student_question_unresolved';
++        emitOptions.completeReply = true;
++        return buildOpenConcernRepeatHandoff(locale);
++      }
++      return safeFinalContractFallback(locale, lessonComplete, buildLocalTutorReply, cart, session, message, guardActiveId);
++    }
++    if (ownsRuntimeConcernDisposition(session, emitOptions.questionTurnDisposition)) {
++      return safeFinalContractFallback(locale, lessonComplete, buildLocalTutorReply, cart, session, message, guardActiveId);
++    }
+     const learnerIntent = classifyLearnerIntent(message, locale, classifyStudentMove(message, locale));
+     if (emitOptions.openConcernTurn || learnerIntent.unresolved_concern === true) {
+       // A rejected answer to an unresolved question must not send the learner
+@@ -535,11 +554,12 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+       // without attributing it to an unrelated concept. A verified solution
+       // does not make a rejected concern answered: keep the session open so
+       // the Student and Tutor views do not claim a clean finish.
+-      markLegacyLearnerQuestionPending(session, true);
+       const sourceId = emitOptions.openConcernTurn
+         ? 'recovery.open_concern.guard_rejected'
+         : 'recovery.student_question.guard_rejected';
+       const turn = nextSessionTurn(session);
++      markLegacyLearnerQuestionPending(session, true, emitOptions.questionTurnDisposition,
++        { turn, requestId: ctx.turnRequestId, message });
+       if (!(session.analytics?.events || []).some(event => event.turn === turn
+         && event.source_id === sourceId)) {
+         appendInsightEvent(session, {
+@@ -1042,7 +1062,88 @@ export async function runChatTurn(ctx) {
+     deps,
+   } = ctx;
+ 
+-  const finalizeReply = createFinalizeReply(ctx);
++  const finalizeVisibleReply = createFinalizeReply(ctx);
++  let jointTurnTransaction = null;
++  let jointTurnTransactionFailed = false;
++  let jointTurnUsage = null;
++  let questionTurnDisposition = null;
++  const jointUnavailableReply = pick({
++    en: 'I cannot verify a source-backed response to this message right now. Please try again.',
++    fr: 'Je ne peux pas vérifier une réponse fondée sur la source pour ce message pour le moment. Réessaie.',
++  }, locale).value;
++  const finalizeReply = (reply, mode, options = {}) => {
++    if (!cart?.problem_contract) return finalizeVisibleReply(reply, mode, options);
++    if (jointTurnTransactionFailed || !jointTurnTransaction) {
++      const safeOptions = { ...options };
++      delete safeOptions.inquiryInterpretation;
++      delete safeOptions.completionConcernSupport;
++      delete safeOptions.completionConcernRouteId;
++      delete safeOptions.openConcernTurn;
++      if (questionTurnDisposition) safeOptions.questionTurnDisposition = questionTurnDisposition;
++      delete safeOptions.authoredSourceId;
++      delete safeOptions.authoredSupportConceptId;
++      delete safeOptions.authoredExplanationSelected;
++      delete safeOptions.addressesClaimIds;
++      if (['solution_close', 'mastery_close', 'completion_concern'].includes(safeOptions.kind)) delete safeOptions.kind;
++      return finalizeVisibleReply(jointUnavailableReply, 'clarification', safeOptions);
++    }
++    const currentOwn = jointTurnTransaction.inquiryScope === 'current_own';
++    const selected = jointTurnTransaction.selectedSource || null;
++    const canonicalInterpretation = {
++      inquiryScope: jointTurnTransaction.inquiryScope,
++      quote: jointTurnTransaction.quote,
++      binding: jointTurnTransaction.binding,
++      reply: jointTurnTransaction.reply,
++      ...(jointTurnTransaction.uncertaintyTarget
++        ? { uncertaintyTarget: jointTurnTransaction.uncertaintyTarget } : {}),
++    };
++    const unresolvedState = session.questionThreads?.legacy_pending_unknown === true
++      || session.openConcernPending === true
++      || pendingLearnerQuestions(session).length > 0
++      || (session.questionThreads?.inquiry_interpretations || []).some(item => item.scope === 'uncertain'
++        && item.status === 'unassessed' && !item.resolved_by);
++    const exactVerifiedClose = jointTurnTransaction.inquiryScope === 'no_current_inquiry'
++      && options.kind === 'solution_close' && !unresolvedState
++      && Boolean(liveCurrentAlgebraicProofView(cart, session, message, nextSessionTurn(session), locale));
++    const safeOptions = { ...options, usage: options.usage || jointTurnUsage,
++      inquiryInterpretation: canonicalInterpretation,
++      ...(questionTurnDisposition ? { questionTurnDisposition } : {}) };
++    let visible = jointUnavailableReply;
++    let visibleMode = 'clarification';
++    if (selected) {
++      visible = selected.text;
++      safeOptions.pedagogy_source = 'authored_selection';
++      safeOptions.authoredSourceId = selected.id;
++      safeOptions.authoredSupportConceptId = selected.conceptId || null;
++      safeOptions.authoredExplanationSelected = true;
++      if (currentOwn) {
++        safeOptions.completionConcernSupport = true;
++        safeOptions.completionConcernRouteId = null;
++        safeOptions.openConcernTurn = true;
++      } else {
++        delete safeOptions.completionConcernSupport;
++        delete safeOptions.completionConcernRouteId;
++        delete safeOptions.openConcernTurn;
++      }
++      visibleMode = 'clarification';
++    } else if (exactVerifiedClose) {
++      visible = reply;
++      visibleMode = mode;
++    } else {
++      safeOptions.pedagogy_source = 'unassessed';
++      delete safeOptions.authoredSourceId;
++      delete safeOptions.authoredSupportConceptId;
++      delete safeOptions.authoredExplanationSelected;
++      delete safeOptions.completionConcernSupport;
++      delete safeOptions.completionConcernRouteId;
++      delete safeOptions.addressesClaimIds;
++      delete safeOptions.attemptLevel;
++      delete safeOptions.kind;
++      if (currentOwn) safeOptions.openConcernTurn = true;
++      else delete safeOptions.openConcernTurn;
++    }
++    return finalizeVisibleReply(visible, visibleMode, safeOptions);
++  };
+   const mathAssessment = assessSolutionRouteTurn(cart, message, session.history || [], locale, nextSessionTurn(session));
+   for (const claim of mathAssessment.claims.filter(item => mathAssessment.observed_errors.includes(item.id))) {
+     appendInsightEvent(session, { turn: mathAssessment.turn, type: 'observed_math_error',
+@@ -1069,7 +1170,68 @@ export async function runChatTurn(ctx) {
+   const uncertainTarget = (session.questionThreads?.inquiry_interpretations || [])
+     .filter(item => item.scope === 'uncertain' && item.status === 'unassessed' && !item.resolved_by)
+     .sort((a, b) => a.turn - b.turn)[0] || null;
+-  const boundInquiryOpportunity = ['confirm', 'open_concern'].includes(earlyCompletionKind) || Boolean(uncertainTarget);
++  const currentTurn = nextSessionTurn(session);
++  let jointCatalog = null;
++  let jointTutorClient = null;
++  if (cart?.problem_contract) {
++    try {
++      if (deps.isTutorLLMAvailable(req)) {
++        jointTutorClient = deps.getTutorClient(req);
++        const [jointActiveStepId] = deps.getNextBlockedConcept(cart, session);
++        jointCatalog = buildAuthoredTeachingCatalog({ cart, session, studentMessage: message,
++          activeStepId: jointActiveStepId, locale, focusConcern: true, mathAssessment,
++          declarationOwnedScope: true, maxCandidates: 48 });
++        const allowedSelectionIds = [...jointCatalog.map(item => item.id), NO_RELEVANT_AUTHORED_SUPPORT_ID];
++        const prompt = boundInquiryInterpretationPrompt(locale, uncertainTarget, jointCatalog);
++        const messages = [
++          { role: 'system', content: `You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\n${prompt}` },
++          ...(session.history || []).slice(-8).map(({ role, content }) => ({ role, content })),
++          { role: 'user', content: message },
++        ];
++        const completion = await jointTutorClient.client.chat.completions.create(
++          deps.buildCompletionOptions(jointTutorClient.provider, {
++            model: jointTutorClient.model, messages, temperature: 0.4, max_tokens: 360,
++            response_format: { type: 'json_object' },
++          }),
++          deps.llmRequestOptions(jointTutorClient.provider),
++        );
++        jointTurnUsage = deps.normalizeTokenUsage(completion.usage, {
++          provider: jointTutorClient.provider, model: jointTutorClient.model, source: 'maestro_tutor_chat',
++        });
++        deps.recordProviderSuccess(jointTutorClient.provider);
++        const raw = completion.choices?.[0]?.message?.content;
++        const validated = validateBoundInquiryInterpretation(raw, {
++          message, turn: currentTurn, turnRequestId, locale, uncertainTarget, allowedSelectionIds,
++        });
++        const safeReply = typeof validated.reply === 'string'
++          && !/[\d=×÷^\\]/u.test(validated.reply)
++          && !/\b(?:correct|incorrect|wrong|right answer|bonne réponse|faux|incorrecte?)\b/iu.test(validated.reply);
++        if (validated.allow && safeReply) {
++          const selectedSource = validated.selectionId === NO_RELEVANT_AUTHORED_SUPPORT_ID ? null
++            : jointCatalog.find(item => item.id === validated.selectionId) || null;
++          jointTurnTransaction = { ...validated, selectedSource };
++        } else {
++          jointTurnTransactionFailed = true;
++          deps.recordProviderFailure(jointTutorClient.provider);
++        }
++      } else {
++        jointTurnTransactionFailed = true;
++      }
++    } catch {
++      jointTurnTransactionFailed = true;
++      if (jointTutorClient?.provider) deps.recordProviderFailure(jointTutorClient.provider);
++    }
++  }
++  if (cart?.problem_contract) {
++    questionTurnDisposition = createRuntimeConcernDisposition(session, {
++      turn: currentTurn, requestId: turnRequestId, message,
++      interpretation: jointTurnTransaction || null, problemContract: true,
++    });
++  }
++  const boundInquiryOpportunity = cart?.problem_contract
++    ? jointTurnTransaction?.inquiryScope === 'current_own' || jointTurnTransaction?.inquiryScope === 'uncertain'
++      || Boolean(uncertainTarget)
++    : ['confirm', 'open_concern'].includes(earlyCompletionKind) || Boolean(uncertainTarget);
+   // A concern already left open by the prior delivered tutor turn is a
+   // continuation, not a fresh chance to rotate through the cartridge's broad
+   // misconception catalog. Preserve exact source-grounded corrections below;
+@@ -1100,7 +1262,6 @@ export async function runChatTurn(ctx) {
+   const relevantAttempt = findRelevantStepAttempt(cart, session, message, locale, blockedStepId);
+   const clarificationActiveId = relevantAttempt.conceptId || blockedStepId;
+   const clarificationAttempt = relevantAttempt.attempt;
+-  const currentTurn = nextSessionTurn(session);
+   const currentProofView = currentTurnSolutionVerified
+     ? liveCurrentAlgebraicProofView(cart, session, message, currentTurn, locale) : null;
+   const hasPendingQuestionOrUncertainty = session.questionThreads?.legacy_pending_unknown === true
+@@ -1130,7 +1291,10 @@ export async function runChatTurn(ctx) {
+   // evaluator also labels some submitted work as a misconception. Keep that
+   // math judgment for evidence/reporting, but do not let the step correction
+   // bypass the learner's separate question before the tutor can answer it.
+-  if (clarificationAttempt?.level === 'misconception' && !completionConcern) markLegacyLearnerQuestionPending(session, true);
++  if (clarificationAttempt?.level === 'misconception' && !completionConcern) {
++    markLegacyLearnerQuestionPending(session, true, questionTurnDisposition,
++      { turn: currentTurn, requestId: turnRequestId, message });
++  }
+   const pendingQuestions = pendingLearnerQuestions(session, currentTeachingView);
+   let teachingQuestion = boundInquiryOpportunity
+     ? { turn: currentTurn, source_id: 'learner.current_inquiry_candidate', question: message }
+@@ -1248,6 +1412,8 @@ export async function runChatTurn(ctx) {
+       studentMove,
+       flags: orchFlags,
+       activeStepId: activeId,
++      questionTurnDisposition,
++      turnRequestId,
+     });
+     if (result.solutionCompletion && !acceptedSolutionCompletion(cart, session)) {
+       session.solutionCompletion = result.solutionCompletion;
+@@ -1368,7 +1534,8 @@ export async function runChatTurn(ctx) {
+       if (solutionCompletion) session.solutionCompletion = solutionCompletion;
+     }
+     if (session.litCount === session.totalConcepts && completionTurnKind === 'open_concern') {
+-      markLegacyLearnerQuestionPending(session, true);
++      markLegacyLearnerQuestionPending(session, true, questionTurnDisposition,
++        { turn: currentTurn, requestId: turnRequestId, message });
+     }
+     deps.syncStuckCounters(session, studentMove, progressed, targetIdAtTurnStart);
+   if (isLessonComplete(cart, session) && !boundInquiryOpportunity) {
+@@ -1384,8 +1551,10 @@ export async function runChatTurn(ctx) {
+       completionConcern = { route, plainClose };
+     } else {
+       const closing = completionTurnKind === 'open_concern'
+-        ? buildCompletionClose({ kind: completionTurnKind, cart, session, message, locale, plainClose, studentMove })
+-        : route ? buildCompletionClose({ kind: completionTurnKind, cart, session, message, locale, plainClose, studentMove })
++        ? buildCompletionClose({ kind: completionTurnKind, cart, session, message, locale, plainClose, studentMove,
++          questionTurnDisposition, turnRequestId })
++        : route ? buildCompletionClose({ kind: completionTurnKind, cart, session, message, locale, plainClose, studentMove,
++          questionTurnDisposition, turnRequestId })
+           : plainClose;
+       return finalizeReply(closing, 'local-fallback', {
+         pedagogy_source: 'cartridge',
+@@ -1477,8 +1646,9 @@ export async function runChatTurn(ctx) {
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+         studentMessage: message, locale, focusConcern: true }) : null;
+     const contextualProblemContractConcern = Boolean(completionConcern && cart.problem_contract);
+-    const authoredSelectionDelivery = boundInquiryOpportunity ? false : contextualProblemContractConcern ? false
+-      : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
++    const authoredSelectionDelivery = cart?.problem_contract ? false
++      : boundInquiryOpportunity ? false : contextualProblemContractConcern ? false
++        : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
+     traceOpenConcernRoute('delivery', { routed: Boolean(completionConcern), authoredSelectionDelivery,
+       route: pedagogyRoute.route, reason: pedagogyRoute.reason || null });
+     const recoveryStepId = turnContext.activeStepId || targetIdAtTurnStart;
+@@ -1663,7 +1833,7 @@ export async function runChatTurn(ctx) {
+     if (completionTurnKind === 'open_concern') {
+       const unresolved = buildCompletionClose({
+         kind: 'open_concern', cart, session, message, locale,
+-        plainClose: completionConcern?.plainClose || '', studentMove,
++        plainClose: completionConcern?.plainClose || '', studentMove, questionTurnDisposition, turnRequestId,
+       });
+       return finalizeReply(unresolved, 'local-fallback', {
+         pedagogy_source: 'cartridge',
+@@ -1697,6 +1867,13 @@ export async function runChatTurn(ctx) {
+         getNextBlockedConcept: deps.getNextBlockedConcept,
+         graphDelta: turnGraphDelta,
+       });
++      if (cart?.problem_contract) {
++        return finalizeReply(jointTurnTransaction?.reply || jointUnavailableReply, 'clarification', {
++          moveClass: studentMove.class,
++          ...(jointTurnTransaction?.inquiryScope === 'current_own' ? { openConcernTurn: true } : {}),
++          attemptLevel: 'none',
++        });
++      }
+       if (authoredSelectionDelivery) {
+         const catalog = authoredConcernCatalog
+           || buildAuthoredTeachingCatalog({ cart, session, activeStepId, studentMessage: message,
+@@ -1735,7 +1912,7 @@ export async function runChatTurn(ctx) {
+         if (completionConcern && selected.id === NO_RELEVANT_AUTHORED_SUPPORT_ID) {
+           const unresolved = buildCompletionClose({
+             kind: 'open_concern', cart, session, message, locale,
+-            plainClose: completionConcern.plainClose, studentMove,
++            plainClose: completionConcern.plainClose, studentMove, questionTurnDisposition, turnRequestId,
+           });
+           return finalizeReply(unresolved, 'local-fallback', {
+             usage, coachedStepId: activeStepId, openConcernTurn: true,
+@@ -2021,7 +2198,7 @@ export async function runChatTurn(ctx) {
+         if (completionConcern) {
+           const unresolved = buildCompletionClose({
+             kind: 'open_concern', cart, session, message, locale,
+-            plainClose: completionConcern.plainClose, studentMove,
++            plainClose: completionConcern.plainClose, studentMove, questionTurnDisposition, turnRequestId,
+           });
+           return finalizeReply(unresolved, 'local-fallback', {
+             ...llmGuardDiagnostics, usage, coachedStepId,
+@@ -2078,7 +2255,7 @@ export async function runChatTurn(ctx) {
+       }
+       const unresolved = buildCompletionClose({
+         kind: 'open_concern', cart, session, message, locale,
+-        plainClose: completionConcern.plainClose, studentMove,
++        plainClose: completionConcern.plainClose, studentMove, questionTurnDisposition, turnRequestId,
+       });
+       return finalizeReply(unresolved, 'local-fallback', {
+         openConcernTurn: true,
