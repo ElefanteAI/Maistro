@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T01:05:15.692Z",
+  "updated_at": "2026-10-03T01:40:00.419Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -10,7 +10,7 @@
   },
   "candidate": {
     "source_commit": "4de3c31f101ea90f804527008db240bda40f0372",
-    "recovery_commit": "4de3c31f101ea90f804527008db240bda40f0372",
+    "recovery_commit": "caae431f30a67bc5577bdfbbd4d34a79019d465f",
     "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -21,8 +21,8 @@
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
     "state": "IN_DEVELOPMENT; confirmación/contexto/restauración revisados. Lección completa y entrega pendientes."
   },
-  "active_work": "Q2: fallo concreto de enseñanza T3. Conservar fuente/conversación; revisión causal del catálogo y registro antes de un solo cambio compartido.",
-  "next_task_id": "Q2-NORMAL",
+  "active_work": "CONTROL-SYNC: cerrar y reflejar el intento rechazado; fuente ya revertida. Ninguna nueva reparación activa.",
+  "next_task_id": "CONTROL-SYNC",
   "outcomes": [
     {
       "id": "R0",
@@ -125,7 +125,9 @@
           "check": "Normal/novice/competent Q2 needs receive relevant mathematically correct booklet teaching.",
           "status": "FAIL",
           "evidence": [
-            "persona-baseline"
+            "persona-baseline",
+            "normal-owned-state-current",
+            "normal-owned-state-review"
           ]
         },
         {
@@ -241,7 +243,9 @@
       "check": "Every critical planned need receives correct, relevant, usable booklet teaching; unresolved handoff fails.",
       "status": "FAIL",
       "evidence": [
-        "persona-baseline"
+        "persona-baseline",
+        "normal-owned-state-current",
+        "normal-owned-state-review"
       ]
     },
     {
@@ -341,7 +345,7 @@
         "tracking-handoff"
       ],
       "blocker": null,
-      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
+      "next_action": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
       "completion_basis": "22/22control checks; original CLI9/9andreport15/15; scoped independent review; private GitHub exact SHA and18committed evidence files verified. Process completion only.",
       "human": {
         "title": "Organizar y conservar el seguimiento",
@@ -352,7 +356,7 @@
         "cause": "Faltaba una vista reconciliada de tareas, dependencias y pruebas.",
         "change": "Conservar un solo registro activo vinculado a la evidencia original.",
         "check": "Cada tarea tiene criterio, dueño, dependencia y evidencia; no se inventan ejecuciones.",
-        "next": "Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL.",
+        "next": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
         "scope_note": "Esta tarea organiza el trabajo; no prueba enseñanza.",
         "owner": "Sol",
         "blocker": null
@@ -503,22 +507,22 @@
         "normal-owned-state-review",
         "normal-owned-state-provider"
       ],
-      "blocker": "T3: la duda del signo recibe una instrucción ya hecha; no se crea el origen de esa duda. No se forzó T4 ni finalización.",
-      "next_action": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.",
+      "blocker": "T3 real pide comprobar el signo; recibe una ayuda genérica. La nueva corrección de registro fue rechazada y revertida.",
+      "next_action": "Reanudar una nueva lección completa solo después de una corrección causal revisada; mantener modelo, configuración y necesidades previstas.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
         "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
         "area": "Producto completo",
-        "cause_status": "Fallo real revisado; causa de catálogo comprobada, registro de duda aún en reconciliación",
-        "symptom": "Todavía no existe una lección completa aceptada del candidato actual.",
-        "cause": "El catálogo excluye conocimiento ya explicado; la matemática desconocida no habilita otros apoyos. La pregunta sí llega al modelo, que elige una ayuda genérica.",
+        "cause_status": "Prueba real fallida en T3",
+        "symptom": "T1/T2 aportan ayuda y confirmación útiles; T3 no responde la duda actual.",
+        "cause": "La petición no conserva origen de pregunta; el selector recibe el texto, pero entrega una explicación genérica ya recorrida.",
         "change": "Ejecutar una lección normal con necesidades previstas y redacciones naturales; modelo y evaluación fijos.",
         "check": "Cada duda crítica recibe enseñanza correcta y útil; la conclusión es válida; Tutor no inventa aprendizaje.",
-        "next": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.",
+        "next": "Reanudar una nueva lección completa solo después de una corrección causal revisada; mantener modelo, configuración y necesidades previstas.",
         "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
         "owner": "Sol",
-        "blocker": "T3: la duda del signo recibe una instrucción ya hecha; no se crea el origen de esa duda. No se forzó T4 ni finalización."
+        "blocker": "T3 real pide comprobar el signo; recibe una ayuda genérica. La nueva corrección de registro fue rechazada y revertida."
       },
       "factory_task_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
       "packet": "data/development-factory/packets/sdd-q2-normal-native-owned-state.json",
@@ -649,7 +653,7 @@
         "normal-native-current"
       ],
       "blocker": null,
-      "next_action": "Conservar la corrección comprobada. Resolver confirmación de dudas y duplicación de ayuda.",
+      "next_action": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
       "completion_basis": "Exactsource independent13/13 andactualseededprivatefile/publicexportrestartchecks. Realpopulatedjourneyseparategate. Actualnative2turnratio1/counts2/2unchangedafterownedrestart.",
       "human": {
         "title": "Conservar el indicador de preguntas al reabrir",
@@ -660,7 +664,7 @@
         "cause": "La restauración no conserva la distinción entre cero observado y valor ausente.",
         "change": "Guardar/restaurar cuentas válidas y el dato observado. Rechazar cuentas imposibles o fraccionarias y proporciones fuera de rango.",
         "check": "El cero sigue siendo cero; un valor realmente desconocido sigue desconocido; comparación antes/después de reiniciar.",
-        "next": "Conservar la corrección comprobada. Resolver confirmación de dudas y duplicación de ayuda.",
+        "next": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
         "owner": "Luna",
         "blocker": null
       },
@@ -1532,7 +1536,7 @@
         "persona-baseline"
       ],
       "blocker": null,
-      "next_action": "Require identity, context and response instrumentation before admitting the normal run; close this evidence task only after inspecting actual normal/persona observations.",
+      "next_action": "Conservar las tres llamadas reales medidas y sus salidas; completar ausencia de truncación y fallos al verificar una lección completa y variaciones, sin cambiar configuración.",
       "completion_basis": null,
       "human": {
         "title": "Comprobar respuestas completas y rendimiento real",
@@ -1543,7 +1547,7 @@
         "cause": "La telemetría conservada no demuestra ausencia de truncación de entrada.",
         "change": "Medir las llamadas reales de las lecciones ya previstas, con configuración fija.",
         "check": "Sin recortes de entrada/salida; fallos de proveedor excluidos; latencia y consumo medidos con sus límites.",
-        "next": "Conservar las mediciones reales de dos llamadas; completar cobertura al retomar la lección y sus variaciones.",
+        "next": "Conservar las tres llamadas reales medidas y sus salidas; completar ausencia de truncación y fallos al verificar una lección completa y variaciones, sin cambiar configuración.",
         "scope_note": "Datos desconocidos no se convierten en cero. No se añade un objetivo de velocidad inventado.",
         "owner": "Sol",
         "blocker": null
@@ -1620,7 +1624,7 @@
         "story-binding-handoff"
       ],
       "blocker": null,
-      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
+      "next_action": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
       "completion_basis": "Eleven focused state/syntax checks, independent scoped review and exact GitHub recovery1b162bd. No product or browser-layout acceptance.",
       "human": {
         "title": "Vincular historias, criterios y tareas",
@@ -1631,7 +1635,7 @@
         "cause": "Faltaban vínculos completos entre necesidad, tarea, criterio y aceptación de etapa.",
         "change": "Conectar historias y criterios reales; derivar el estado de una sola regla.",
         "check": "Ninguna etapa pasa con una tarea o criterio requerido pendiente.",
-        "next": "Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL.",
+        "next": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
         "scope_note": "La apariencia visual anterior no estaba comprobada en navegador.",
         "owner": "Sol",
         "blocker": null
@@ -1705,7 +1709,7 @@
         "local-board-verification"
       ],
       "blocker": null,
-      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
+      "next_action": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
       "completion_basis": "Local API/isolated decision persistence and negative checks, actual browser review, independent exact-source review, and verified private GitHub recovery01861e8. Tracking capability only; product unchanged.",
       "human": {
         "title": "Abrir el proyecto en localhost y seguirlo en vivo",
@@ -1716,7 +1720,7 @@
         "cause": "Falta una vista local conectada al registro único del proyecto.",
         "change": "Vista local que lee el mismo registro y guarda decisiones separadas de la aceptación técnica.",
         "check": "Cambios visibles, decisiones persistentes, rechazo de datos antiguos y revisión en navegador.",
-        "next": "Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL.",
+        "next": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
         "owner": "Luna",
         "blocker": null,
         "scope_note": "No cambia el tutor ni califica Q2. Una autorización no ejecuta tareas automáticamente."
@@ -1869,18 +1873,18 @@
         "normal-native-decision"
       ],
       "blocker": null,
-      "next_action": "Diagnóstico terminado. El fallo pertenece al motor: mezcla confirmación y evaluación; luego reconstruye un estado canónico desde eventos.",
+      "next_action": "Diagnóstico anterior cerrado: sus dos fallos están corregidos en Q2-CONFIRM y Q2-RESTORE. Conservar evidencia; siguiente causa actual en Q2-INQUIRY.",
       "completion_basis": "Independent exact-source replayandnativebefore/aftercausalreview; notproductrepair.",
       "human": {
-        "title": "Localizar las dos pérdidas en el flujo real",
-        "outcome": "Diagnóstico terminado. El fallo pertenece al motor: mezcla confirmación y evaluación; luego reconstruye un estado canónico desde eventos.",
+        "title": "Diagnóstico conservado de confirmación y restauración",
+        "outcome": "Las causas anteriores quedaron identificadas; sus correcciones posteriores conservan pruebas acotadas.",
         "area": "Motor · evidencia y continuidad",
-        "cause_status": "Diagnóstico independiente terminado",
+        "cause_status": "Diagnóstico anterior verificado; no tarea de reparación activa",
         "symptom": "La duda reconocida queda pendiente y el informe añade ayuda al reabrir.",
         "cause": "Un veto matemático global bloquea la confirmación; la restauración reinterpreta eventos derivados como ayuda antigua.",
         "change": "Diagnóstico terminado. El fallo pertenece al motor: mezcla confirmación y evaluación; luego reconstruye un estado canónico desde eventos.",
         "check": "Identificar la primera pérdida real, separar producto/evaluador/proveedor y dejar una corrección reusable revisada sin alterar matemáticas ni modelo.",
-        "next": "Diagnóstico terminado. El fallo pertenece al motor: mezcla confirmación y evaluación; luego reconstruye un estado canónico desde eventos.",
+        "next": "Diagnóstico anterior cerrado: sus dos fallos están corregidos en Q2-CONFIRM y Q2-RESTORE. Conservar evidencia; siguiente causa actual en Q2-INQUIRY.",
         "owner": "Sol",
         "blocker": null
       }
@@ -1952,7 +1956,7 @@
         "confirm-attempt2-http"
       ],
       "blocker": null,
-      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
+      "next_action": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
       "completion_basis": "Fuente/estado aceptados independientemente33/33 y T1/T2exactos. No certifica respuesta visible ni lección completa.",
       "human": {
         "title": "Conservar la confirmación sin inventar aprendizaje",
@@ -1963,7 +1967,7 @@
         "cause": "La confirmación propia ya no se bloquea por matemática desconocida. Falta impedir que una cita o intención futura se tome como confirmación presente.",
         "change": "Cambio comprobado con33controles independientes y mensajes reales retenidos.",
         "check": "La confirmación pertenece a la duda correcta. El trabajo desconocido sigue sin evaluar; no aparece dominio ni finalización inventados.",
-        "next": "Conservar la corrección revisada. Q2-FLOW alinea la enseñanza; no necesita nuevas frases ni cambios matemáticos.",
+        "next": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
         "owner": "Luna",
         "blocker": null
       },
@@ -2038,7 +2042,7 @@
         "restore-native-current"
       ],
       "blocker": null,
-      "next_action": "Conservar la restauración revisada; realizar la lección normal completa en el candidato exacto.",
+      "next_action": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
       "completion_basis": "Independent actualrestore20/20, recoverednative14/14; support1→1, no semanticloss/retrospectiveACK. Existingpollutedrecordsnotheuristicallydeleted. Newnormal/completedjourney stillrequired.",
       "human": {
         "title": "Reabrir sin duplicar ayuda ya registrada",
@@ -2049,7 +2053,7 @@
         "cause": "La restauración añade eventos del informe a una sesión que ya tenía su evidencia conservada.",
         "change": "Usar la evidencia actual guardada; reconstruirla solo cuando sea una sesión antigua que no la tenía.",
         "check": "La ayuda se conserva1→1.20/20 controles; historial, turnos e informe original iguales tras reiniciar.",
-        "next": "Conservar la restauración revisada; realizar la lección normal completa en el candidato exacto.",
+        "next": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
         "owner": "Luna",
         "blocker": null
       },
@@ -2129,7 +2133,7 @@
         "view-final-states"
       ],
       "blocker": null,
-      "next_action": "Conservar la vista compartida revisada. Corregir únicamente la duplicación al reabrir; después, lección real.",
+      "next_action": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
       "completion_basis": "Final source/API owned rule independently accepted;33/33 actual view controls+2/2captured states. Compositional guard proof, prior37fbHTTP properly scoped. No native lesson or pedagogical qualification.",
       "repair_attempts": {
         "issue_id": "R4-Q2-CURRENT-TEACHING-OWNERSHIP",
@@ -2149,11 +2153,278 @@
         "cause": "La selección de enseñanza reconstruía una vista aparte de la API que conserva la identidad de las dudas.",
         "change": "La API existente proporciona también la vista temporal del turno. Tutor y reapertura conservan la vista canónica.",
         "check": "33/33 controles reales y2/2 estados capturados. Falta todavía el recorrido completo del alumno.",
-        "next": "Conservar la vista compartida revisada. Corregir únicamente la duplicación al reabrir; después, lección real.",
+        "next": "Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa.",
         "owner": "Luna",
         "blocker": null
       },
       "workspace": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic"
+    },
+    {
+      "id": "Q2-CHECK",
+      "title": "Conservar la petición de comprobar el trabajo",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-VIEW",
+        "Q2-RESTORE"
+      ],
+      "status": "FAILED",
+      "strategy_id": "current-check-question-consumer-ownership",
+      "factory_task_id": "R4-Q2-CURRENT-CONFIRMATION-QUESTION-OWNERSHIP",
+      "packet": "data/development-factory/packets/sdd-q2-current-confirmation-question-ownership.json",
+      "workspace": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
+      "resources": {
+        "required": [
+          "Conversación real T3 y decisión causal ce53",
+          "Una Luna implementa; Sol revisa",
+          "Usar la ruta contextual existente; sin nuevos componentes"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 2,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          "check-question-attempt1"
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "check-current-question",
+          "check": "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito.",
+          "status": "FAIL",
+          "evidence": [
+            "check-question-review",
+            "check-question-controls"
+          ]
+        },
+        {
+          "id": "check-current-teaching",
+          "check": "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "check-question-http",
+            "check-question-review"
+          ]
+        }
+      ],
+      "evidence": [
+        "normal-owned-causal",
+        "check-question-decision",
+        "check-question-review",
+        "check-question-controls",
+        "check-question-http",
+        "check-question-reversion",
+        "check-question-rejected-patch"
+      ],
+      "blocker": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora.",
+      "next_action": "Q2-INQUIRY: demostrar propiedad actual en la base sin modificar código; revisión independiente antes de admitir otro cambio.",
+      "completion_basis": null,
+      "repair_attempts": {
+        "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
+        "strategy_id": "current-check-question-consumer-ownership",
+        "failed": 1,
+        "maximum": 2,
+        "current_attempt": null,
+        "deadline": "2026-10-03T01:34:00Z",
+        "closed_predecessors": "Olddurable2fail/inlineverification2fail remainclosed; this observedcheckrequest consumer cause distinct.",
+        "last_attempt": "362fe9d8-d4de-41b6-8873-80b6da288784",
+        "last_decision": "REJECT_REVERT",
+        "strategy_admission": "No repetir el mismo indicador sin prueba previa de propiedad actual; ningún segundo parche admitido."
+      },
+      "human": {
+        "title": "Responder a la pregunta que el alumno realmente hizo",
+        "outcome": "Al pedir comprobar un paso, el alumno recibe ayuda pertinente y Tutor conserva esa pregunta.",
+        "area": "Motor · significado y enseñanza",
+        "cause_status": "Parche rechazado y revertido · intento 1",
+        "symptom": "El parche registra como dudas actuales tres preguntas citadas, futuras o hipotéticas.",
+        "cause": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora.",
+        "change": "Ningún cambio retenido. Base verificada restaurada; correcciones anteriores conservadas.",
+        "check": "12 de 15 controles pasan; 3 regresiones bastan para rechazar. El replay simulado solo prueba ruta.",
+        "next": "Q2-INQUIRY: demostrar propiedad actual en la base sin modificar código; revisión independiente antes de admitir otro cambio.",
+        "owner": "Luna",
+        "blocker": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora."
+      }
+    },
+    {
+      "id": "CONTROL-SYNC",
+      "title": "Reconciliar el tablero con el intento rechazado",
+      "outcomes": [
+        "R0",
+        "R1"
+      ],
+      "owner": "Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "TRACKING-STORIES",
+        "BOARD-LOCAL"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "project-gate-reconciliation",
+      "resources": {
+        "required": [
+          "Revisión independiente 81fb y fuente revertida",
+          "Tablero existente y checkpoint",
+          "GitHub privado; sin cambios de producto"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 900000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          "jira-gate-reconciliation"
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "sync-state",
+          "check": "Q2-CHECK refleja rechazo, tres regresiones, reversión y recursos; el ledger termina el intento. Q2 y release no aparecen completados.",
+          "status": "PASS",
+          "evidence": [
+            "check-question-review",
+            "check-question-reversion",
+            "jira-sync-checks"
+          ]
+        },
+        {
+          "id": "sync-priority",
+          "check": "Métricas, historias y prioridades muestran el T3 actual; próximo cambio requiere prueba semántica en baseline y revisión, sin tarea huérfana.",
+          "status": "PASS",
+          "evidence": [
+            "jira-sync-checks",
+            "jira-sync-visible"
+          ]
+        },
+        {
+          "id": "sync-review",
+          "check": "Revisión independiente compara tarjetas con evidencia y confirma conservación del trabajo válido y estrategias cerradas.",
+          "status": "PASS",
+          "evidence": [
+            "jira-sync-review"
+          ]
+        },
+        {
+          "id": "sync-handoff",
+          "check": "Tablero visible y checkpoint coinciden; el commit de recuperación se verifica en GitHub privado.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "check-question-review",
+        "check-question-reversion",
+        "jira-sync-review",
+        "jira-sync-checks",
+        "jira-sync-visible"
+      ],
+      "blocker": null,
+      "next_action": "Guardar la evidencia y verificar el commit de recuperación en GitHub; después cerrar esta tarjeta.",
+      "completion_basis": null,
+      "human": {
+        "title": "Mostrar el estado real, sin tareas fuera del tablero",
+        "outcome": "Cada trabajo conserva su resultado, evidencia y siguiente acción; ningún fallo figura como éxito.",
+        "area": "Seguimiento del proyecto",
+        "cause_status": "Reconciliación en curso",
+        "symptom": "El tablero mantiene un intento activo y métricas de una prueba anterior.",
+        "cause": "El rechazo y la prueba más reciente aún no se reflejan en todas las proyecciones.",
+        "change": "Actualizar el registro existente y sus vistas; conservar resultados históricos.",
+        "check": "Ledger, tarjetas, métricas, checkpoint y revisión independiente concuerdan.",
+        "next": "Guardar la evidencia y verificar el commit de recuperación en GitHub; después cerrar esta tarjeta.",
+        "owner": "Sol",
+        "blocker": null
+      },
+      "reconciliation_observations": [
+        {
+          "observed_at": "2026-10-03T01:40:00.419Z",
+          "failure": "Validación rechazó referencias de evidencia no serializadas en la tarjeta.",
+          "cause": "La actualización de referencias escribió otra instancia anterior del objeto; ninguna fuente de producto afectada.",
+          "correction": "Registrar las tres referencias en el mismo objeto que se guarda.",
+          "check": "Volver a validar el registro con el consumidor existente; sin cambiar criterios."
+        }
+      ]
+    },
+    {
+      "id": "Q2-INQUIRY",
+      "title": "Demostrar qué es una pregunta actual del alumno",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna evidence owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "CONTROL-SYNC",
+        "Q2-VIEW",
+        "Q2-RESTORE"
+      ],
+      "status": "WAITING",
+      "strategy_id": "pre-edit-present-question-semantics",
+      "resources": {
+        "required": [
+          "T3 real conservado y 15 controles de registro",
+          "Código actual sin modificaciones",
+          "Revisión independiente de variaciones no vistas"
+        ],
+        "budget": {
+          "admitted": false,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "inquiry-baseline",
+          "check": "Identificar significado real y consumidores de las señales existentes; registrar para cada control pregunta actual propia, cita/plan/hipótesis y conservación de ACK/orígenes. Sin editar producto ni convertir UNKNOWN matemático en error.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "inquiry-rule",
+          "check": "Proponer una regla reusable sustentada en representaciones existentes, con prueba discriminante para T3 y las tres regresiones; revisión independiente con variaciones nuevas antes de admitir una implementación.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "normal-owned-state-current",
+        "normal-owned-state-provider",
+        "check-question-controls",
+        "check-question-review",
+        "check-question-reversion"
+      ],
+      "blocker": "Esperar cierre verificado de CONTROL-SYNC; ningún parche autorizado por esta tarjeta.",
+      "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
+      "completion_basis": null,
+      "repair_context": {
+        "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
+        "failed_repairs": 1,
+        "max_failed_repairs": 2,
+        "scope": "Investigación previa sin edición; no reinicia el contador ni las estrategias cerradas."
+      },
+      "human": {
+        "title": "Comprobar el significado antes de tocar código",
+        "outcome": "Una siguiente corrección se basa en una regla demostrada, con riesgos conocidos antes de editar.",
+        "area": "Motor · interpretación",
+        "cause_status": "Prueba previa pendiente",
+        "symptom": "Una señal lingüística se tomó por autoridad del significado.",
+        "cause": "No se demostró si la pregunta pertenecía al alumno en el turno actual.",
+        "change": "Solo diagnóstico acotado; no hay edición de motor, cartucho, parser o modelo.",
+        "check": "T3 propio conservado; citas, planes e hipótesis no crean duda actual; ACK y matemática desconocida sin cambios.",
+        "next": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
+        "owner": "Luna",
+        "blocker": "Cierre de CONTROL-SYNC"
+      }
     }
   ],
   "history": [
@@ -6809,20 +7080,110 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Actual current product failure, source unchanged; use retained transcript for diagnosis, not green admission."
+    },
+    {
+      "id": "normal-owned-causal",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-owned-state-causal-review.json",
+      "sha256": "155f5c5a5881c76952f3d5a0e8202e68f68a2a94415917148806e6bcd56b99a9",
+      "scope": "Source-reconciled155f causal: confirmationrequest ignoredby universalquestionregistration; catalogknowledge separatelylimited. Broader two-boundary nextaction superseded by narrowerce53 oneguard.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Retained actualfailure +exactexisting sourcebridge; newactualusefulness mustbeverified."
+    },
+    {
+      "id": "check-question-decision",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-decision.json",
+      "sha256": "ce53c3f233671f6c3d4cf5383ad0d4921541d44524c39dc36a716364e81382e3",
+      "scope": "Independentce53 admits ONLY existingorchestrator questionownershipguard; actualpendingquestion activates existing contextualnaturalteaching, no catalog/classifier/parser/schema/modelchange. Nativeusefulnessnotproven.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "RETAINED_FAILURE",
+      "current_use_reason": "La admisión estática no certificó semántica. Ejecución12/15 rechazó el guard; estrategia no vuelve a ejecutarse sin nueva prueba causal."
+    },
+    {
+      "id": "check-question-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmation-question-independent-review-attempt1.json",
+      "sha256": "81fb0d66038b2491f5f73a89f928d3dd40d5ecaf04393712119b25fbdad28b33",
+      "scope": "REJECT: 12/15 controles de registro. Tres citas/planes/hipótesis crean preguntas propias actuales. No evalúa enseñanza completa.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "REJECT: 12/15 controles de registro. Tres citas/planes/hipótesis crean preguntas propias actuales. No evalúa enseñanza completa."
+    },
+    {
+      "id": "check-question-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmation-question-independent-controls-result.json",
+      "sha256": "a98643305b10019220bf1922b5707f1a2b75684b3af8b8b02a288ead5ea5f0b0",
+      "scope": "Controles de registro ejecutados sobre código real; termina antes de enseñanza/entrega. Tres regresiones conservadas.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Controles de registro ejecutados sobre código real; termina antes de enseñanza/entrega. Tres regresiones conservadas."
+    },
+    {
+      "id": "check-question-http",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-http-rerun-result.json",
+      "sha256": "0bcfea535638ab26166d1b7fd62c8bca7ae4ad76a436b727ed72deef02867380",
+      "scope": "3 llamadas con proveedor simulado: el T3 alcanza la ruta contextual. No prueba enseñanza nativa útil.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "3 llamadas con proveedor simulado: el T3 alcanza la ruta contextual. No prueba enseñanza nativa útil."
+    },
+    {
+      "id": "check-question-reversion",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-reversion.json",
+      "sha256": "e92c2ee32ad7c04959b301c6c07b3ed0493c34c4b59937ca4a1590e61b723296",
+      "scope": "Guard rechazado y revertido: orchestrator fb6, analytics fcf3; base y correcciones anteriores conservadas.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Guard rechazado y revertido: orchestrator fb6, analytics fcf3; base y correcciones anteriores conservadas."
+    },
+    {
+      "id": "check-question-rejected-patch",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-rejected.patch",
+      "sha256": "f04910aa5705e9caf08e003f4a6acb2362df39e52ca5b2bbed3c5aa2e75d9064",
+      "scope": "Parche descartado: una señal de pregunta se usó como prueba de pregunta actual propia. No repetir sin demostrar semántica.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "RETAINED_FAILURE",
+      "current_use_reason": "Parche descartado: una señal de pregunta se usó como prueba de pregunta actual propia. No repetir sin demostrar semántica."
+    },
+    {
+      "id": "jira-sync-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-independent-review.json",
+      "sha256": "5afb0f03f33bbb0d56723188d17d9b852f80577daaa54acb6c998e84113711cf",
+      "scope": "Revisión GPT-6.1 Sol acotada:29/29 historias/tareas y estado/fuente; no certifica Git ni enseñanza.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Revisión GPT-6.1 Sol acotada:29/29 historias/tareas y estado/fuente; no certifica Git ni enseñanza."
+    },
+    {
+      "id": "jira-sync-checks",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-checks.json",
+      "sha256": "2739fec63935c06324d53e4c668af3b06e354a687aef5c9591b0bda30e6b012e",
+      "scope": "Validador del registro original reconciliado, sin advertencias; source unchanged.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Validador del registro original reconciliado, sin advertencias; source unchanged."
+    },
+    {
+      "id": "jira-sync-visible",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-visible-check.json",
+      "sha256": "abb48df72e4aa3a11031a0fac3374e238d936821385d69fd033924d9be3d9176",
+      "scope": "9/9 observaciones reales visibles del tablero.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "9/9 observaciones reales visibles del tablero."
     }
   ],
   "ledger_anchor": {
-    "event_count": 432,
-    "last_event_sha256": "e4c8be378adad2c2c5f863972a53ad8bb4f72b06308f534148c7b89ee15361be",
-    "latest_occurred_at": "2026-10-03T01:02:38.918Z"
+    "event_count": 438,
+    "last_event_sha256": "5ed6174a61122003651aaf84f7769592e2366596b7ce7ef01a4c9a2fdb7539da",
+    "latest_occurred_at": "2026-10-03T01:30:56.924Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; GPT-6.1 Sol independent reviewer",
-      "problem": "Retained normal and novice teaching still fail; current competentT1–T4 passes only its scope.",
-      "next_action": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.",
-      "description": "T3 actual: la duda del signo no recibe enseñanza suficiente; el catálogo retira la referencia ya mostrada. Registro de la nueva duda por reconciliar."
+      "problem": "T3 real sigue sin respuesta pertinente; el guard posterior produjo tres falsas dudas actuales y se revirtió.",
+      "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
+      "description": "Motor: clasificación de cierre usada para registro universal de preguntas. Indicador de pregunta no demuestra autoría/tiempo actual. El catálogo permanece conservado; no se admitió ampliación."
     },
     {
       "id": "B-HUMAN",
@@ -6849,7 +7210,7 @@
       "reset_credits": 0,
       "attribution": "Sharedaccountallowance, notprojecttokens/spend. No renewal or additional credits."
     },
-    "measured": "Última prueba real:2llamadas Tutor,5.328tokens;0externas/reintentos. Respuestas51,35s y8,44s. Observación474,3s excedió el límite420s; no conforme ni calificada.",
+    "measured": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido.",
     "unknowns": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
   },
   "resource_runs": [
@@ -6969,6 +7330,25 @@
       "cost_usd": 0,
       "elapsed_ms": 506491,
       "scope": "3turnos reales;0externas/reintentos. Generaciónt0.4/max360; selectoresexistentes t0.2/max96. Salidasstop; truncacióninternadesconocida. No cierre/cualificación; ingeniería desconocida."
+    },
+    {
+      "id": "check-question-attempt1",
+      "evidence": "check-question-review",
+      "tutor_calls": 0,
+      "mock_provider_calls": 3,
+      "external_learner_calls": 0,
+      "total_tokens": 0,
+      "cost_usd": 0,
+      "scope": "3 llamadas simuladas;0 reales/externas/reintentos. Ingeniería desconocida. No lección nativa. El primer harness falló con0 llamadas."
+    },
+    {
+      "id": "jira-gate-reconciliation",
+      "evidence": "jira-sync-checks",
+      "tutor_calls": 0,
+      "external_learner_calls": 0,
+      "total_tokens": null,
+      "cost_usd": null,
+      "scope": "0llamadas de producto/externas/pago; coste y tokens de ingeniería desconocidos. Solo validación/revisión/tablero, no avance pedagógico."
     }
   ],
   "performance": [
@@ -6987,8 +7367,8 @@
     {
       "metric": "Actual Q2 lesson closure",
       "baseline": "Retained personas failed",
-      "current": "Nueva sesión normal detenidaT2:ACK reconocido vetado; ningún cierre real completo.",
-      "noise_and_limits": "Current partial teaching passes; no successful completed lesson."
+      "current": "Nueva lección normal detenida en T3; T1/T2 pasan en su alcance. No hay cierre real completo.",
+      "noise_and_limits": "T3 falla ayuda pertinente; el guard posterior se rechazó y revirtió. No resultado final ni reinicio de lección completada."
     },
     {
       "metric": "Grader validity/variance",
@@ -6999,13 +7379,13 @@
     {
       "metric": "Response speed",
       "baseline": "Historical b4/150 median1688ms,p955497ms",
-      "current": "Dos llamadas medidas:51,35s y8,44s; primera carga fría posible, no comprobada.",
-      "noise_and_limits": "n=2, candidato/corpus distintos; no mejora ni percentiles generalizables."
+      "current": "3 llamadas: 16,14s / 2,17s / 2,71s",
+      "noise_and_limits": "n=3; candidatos/corpus diferentes del histórico. No afirmar mejora, percentiles ni causa de latencia."
     },
     {
       "metric": "Cost",
       "baseline": "Historical free learner $0 reported; Tutor/Codex cost unknown",
-      "current": "5.328tokens en la prueba nueva, coste de proveedor local$0; desarrollo desconocido.",
+      "current": "4.141 tokens de la lección real; $0 de proveedor local. Nuevo intento: 3 llamadas simuladas/$0; ingeniería desconocida.",
       "noise_and_limits": "No paid learner calls or extra-credit purchase; tokens and dollars are separate."
     }
   ],
@@ -7087,21 +7467,23 @@
     "human_grader_calibration_required": true,
     "two_failed_repairs_close_strategy_across_task_names": true,
     "do_not_reopen_unrelated_architecture": true,
-    "root_cause_rule": "Beforeedit: requirement, retainedactualfailure, firstdivergentstage, owningcomponent/sharedrule, falsifiablehypothesis, boundededit, transfer/stoppingcheck andresourcecap. Product/evaluator/infrastructure failures separatelyattributed. No missingproof filled by a proxy."
+    "root_cause_rule": "Beforeedit: requirement, retainedactualfailure, firstdivergentstage, owningcomponent/sharedrule, falsifiablehypothesis, boundededit, transfer/stoppingcheck andresourcecap. Product/evaluator/infrastructure failures separatelyattributed. No missingproof filled by a proxy. Antes de editar, probar el significado de las señales en los consumidores reales; no inferir autoridad solo del nombre de un campo.",
+    "work_admission_rule": "Todo trabajo debe aparecer en una tarjeta vigente con criterio, dueño, dependencias, evidencia, límites y siguiente acción antes de ejecutarse. Trabajo no admitido no se ejecuta; este registro no afirma enforcement automático.",
+    "pre_edit_semantic_gate": "Antes de admitir un cambio, demostrar sobre la base exacta qué significa cada señal reutilizada y cómo reaccionan sus consumidores; incluir casos positivos, negativos y variaciones independientes. Una señal de superficie no prueba propiedad/tiempo/intención."
   },
   "reconciliation_limits": [
     "This imports retained evidence and classifies original records; it does not invent factory executions or authenticated reviews.",
     "The current parent Q2 factory packet and recent unregistered experiments remain preserved with their actual limits; new work uses the new bounded packet.",
-    "The original150/150 evidence remains b4-specific; current4b is not a qualified release."
+    "The original150/150 evidence remains b4-specific; prior baseline4b (current source4de3/runtimebf2e remains unqualified) is not a qualified release."
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Confirmación/contexto/restauración revisados. Nueva lección supera T1/T2; Tutor reconoce solo autorreporte de resolución.",
-    "problems": "T3 no responde la duda del signo y no conserva su origen como pregunta; se detuvo antes de T4. No hay Q2 completo.",
-    "resources": "3llamadas Tutor local/4141tokens/506491ms;0externas/reintentos/$0adicional. Ingeniería desconocida.",
-    "performance": "No fallo de truncación de salida. La enseñanza seleccionada carece de explicación pertinente; no es un resultado matemático verificado ni un aprendizaje demostrado.",
-    "decision": "Conservar lo que funciona. Corregir la regla que retira conocimiento fuente ya enseñado; origen de nueva duda requiere reconciliación exacta. Sin frases especiales ni error inventado.",
-    "next_action": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo."
+    "verified_progress": "Base revertida a fb6/fcf3; confirmación, vista, restauración y matemáticas anteriores conservadas. Ningún nuevo resultado pedagógico completo.",
+    "problems": "Q2-CHECK rechazado:12/15; citas, planes e hipótesis se convierten en dudas propias actuales. Lección real sigue fallidaT3.",
+    "resources": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido.",
+    "performance": "Ganancia positiva de ruta solo en replay simulado; tres regresiones invalidan el parche. No éxito de Q2 ni mejora de enseñanza demostrada.",
+    "decision": "REJECT_REVERT. No nueva reparación mientras la propiedad actual no esté demostrada en baseline y revisada. Todas las actividades quedan en tarjetas.",
+    "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche."
   },
   "user_stories": [
     {
@@ -7133,7 +7515,7 @@
         "persona-baseline",
         "actual-five-review"
       ],
-      "current_observation": "Las conversaciones normal y principiante conservadas fallaron. Los primeros cuatro turnos competentes recientes pasan en su alcance; todavía no existe una lección actual completa.",
+      "current_observation": "Última lección normal: T1/T2 útiles en su alcance; T3 no responde la pregunta del signo. Personas anteriores conservadas como diagnóstico. No existe una lección actual completa.",
       "title": "Recibir ayuda que permita avanzar"
     },
     {
@@ -7219,6 +7601,26 @@
           "task_id": "Q2-VIEW",
           "criterion_id": "flow-boundaries",
           "observable": "17controles ejecutan esa función real; integración HTTP conserva contexto/turno/fallo de emisión; revisión independiente pasa. No se cuentan pruebas de otra capa."
+        },
+        {
+          "task_id": "Q2-CHECK",
+          "criterion_id": "check-current-question",
+          "observable": "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito."
+        },
+        {
+          "task_id": "Q2-CHECK",
+          "criterion_id": "check-current-teaching",
+          "observable": "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado."
+        },
+        {
+          "task_id": "Q2-INQUIRY",
+          "criterion_id": "inquiry-baseline",
+          "observable": "Identificar significado real y consumidores de las señales existentes; registrar para cada control pregunta actual propia, cita/plan/hipótesis y conservación de ACK/orígenes. Sin editar producto ni convertir UNKNOWN matemático en error."
+        },
+        {
+          "task_id": "Q2-INQUIRY",
+          "criterion_id": "inquiry-rule",
+          "observable": "Proponer una regla reusable sustentada en representaciones existentes, con prueba discriminante para T3 y las tres regresiones; revisión independiente con variaciones nuevas antes de admitir una implementación."
         }
       ],
       "evidence_refs": [
@@ -7228,7 +7630,7 @@
         "normal-native-current",
         "normal-native-decision"
       ],
-      "current_observation": "Confirmación33/33 y vista real33/33+2/2capturados revisadas. No se mantiene una duda confirmada como prioridad antigua. Falta cerrar la lección real y comprobar reapertura.",
+      "current_observation": "T1/T2 reales pasan en su alcance. T3 no recibe ayuda pertinente. El guard probado después se rechazó: inventa dudas actuales en tres controles. Base revertida; prueba semántica antes de editar.",
       "title": "Resolver mi duda sin perder el hilo"
     },
     {
@@ -7252,7 +7654,7 @@
         "actual-reopen",
         "actual-five-review"
       ],
-      "current_observation": "Tutor real observado; duda respondida aparece pendiente. Al reabrir se duplican apoyos. Cuatro progresos de sesión completa todavía no comprobados.",
+      "current_observation": "T2 registra solo el autorreporte de resolución; T3 conserva una ayuda genérica pendiente, sin origen propio de pregunta. Restauración corregida en su alcance. Cuatro progresos de lección completa siguen sin comprobar.",
       "title": "Ver qué hizo y qué ayuda recibió el alumno"
     },
     {
@@ -7301,7 +7703,7 @@
         "normal-native-current",
         "normal-native-decision"
       ],
-      "current_observation": "Nueva sesión parcial conserva conversación y ratio/cuentas. Tutor añade apoyo1→3; sesión completa sigue pendiente.",
+      "current_observation": "Reinicio real de sesión parcial recuperada conserva apoyo1→1, conversación y ratio/cuentas. La antigua duplicación1→3 queda como fallo histórico. Reapertura de una lección nueva completada sigue pendiente.",
       "title": "Retomar la sesión sin perder evidencia"
     },
     {
@@ -7337,7 +7739,7 @@
       "evidence_refs": [
         "actual-usage"
       ],
-      "current_observation": "Dos llamadas reales medidas:5.328tokens,stopambas,51,35s/8,44s. Truncación de entrada desconocida; límite de tiempo excedido.",
+      "current_observation": "Última lección real:3llamadas,4141tokens,stop en las tres,16,14s/2,17s/2,71s. No prueba truncación interna de entrada ni fiabilidad completa. Antiguo exceso de límite conservado en su ejecución original.",
       "title": "Recibir respuestas completas y fiables"
     },
     {
@@ -7518,6 +7920,26 @@
           "task_id": "BOARD-LOCAL",
           "criterion_id": "local-visible",
           "observable": "El sitio local funciona de forma legible y conserva sus registros al reiniciar."
+        },
+        {
+          "task_id": "CONTROL-SYNC",
+          "criterion_id": "sync-state",
+          "observable": "Q2-CHECK refleja rechazo, tres regresiones, reversión y recursos; el ledger termina el intento. Q2 y release no aparecen completados."
+        },
+        {
+          "task_id": "CONTROL-SYNC",
+          "criterion_id": "sync-priority",
+          "observable": "Métricas, historias y prioridades muestran el T3 actual; próximo cambio requiere prueba semántica en baseline y revisión, sin tarea huérfana."
+        },
+        {
+          "task_id": "CONTROL-SYNC",
+          "criterion_id": "sync-review",
+          "observable": "Revisión independiente compara tarjetas con evidencia y confirma conservación del trabajo válido y estrategias cerradas."
+        },
+        {
+          "task_id": "CONTROL-SYNC",
+          "criterion_id": "sync-handoff",
+          "observable": "Tablero visible y checkpoint coinciden; el commit de recuperación se verifica en GitHub privado."
         }
       ],
       "title": "Conocer el estado y decidir con evidencia"
@@ -7557,7 +7979,9 @@
         "Q2-DECISION",
         "Q2-CONFIRM",
         "Q2-RESTORE",
-        "Q2-VIEW"
+        "Q2-VIEW",
+        "Q2-CHECK",
+        "Q2-INQUIRY"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [
@@ -7686,11 +8110,19 @@
         ]
       },
       {
-        "title": "Prioridad: comprobar la regla compartida real",
-        "detail": "La API dueña de las dudas proporcionará la vista de enseñanza. La estrategia de pruebas anterior quedó cerrada; no se reinicia.",
+        "title": "Contexto y restauración: correcciones conservadas",
+        "detail": "Vista compartida33/33; restauración20/20 y reinicio real14/14. Son pruebas de esos componentes, no una lección Q2 completa.",
         "evidence_ids": [
-          "view-ownership-decision",
-          "flow-verify2-review"
+          "view-final-review",
+          "restore-final-review"
+        ]
+      },
+      {
+        "title": "Último intento: rechazado y revertido",
+        "detail": "12/15 controles; tres falsas preguntas actuales. Fuente anterior restaurada. Ninguna enseñanza nueva certificada.",
+        "evidence_ids": [
+          "check-question-review",
+          "check-question-reversion"
         ]
       }
     ],
@@ -7741,7 +8173,7 @@
       },
       {
         "title": "3. Atribuir",
-        "detail": "Identificar la primera diferencia demostrada. Sin evidencia suficiente, la causa queda por confirmar."
+        "detail": "Identificar la primera diferencia demostrada y comprobar qué significa cada señal antes de reutilizarla. Citas y planes no prueban una pregunta propia actual; sin evidencia, no editar."
       },
       {
         "title": "4. Corregir",
@@ -7769,24 +8201,24 @@
         "title": "Lección Q2 completa",
         "baseline": "No comprobada",
         "current": "Aún incompleta",
-        "limit": "Nueva sesión real detenida en turno2; fallo del motor, no del proveedor."
+        "limit": "Nueva sesión real detenida en turno3; no completada. El intento posterior fue revertido."
       },
       {
         "title": "Velocidad actual",
         "baseline": "Otro candidato; no comparable",
-        "current": "51,35s /8,44s",
-        "limit": "Solo dos llamadas; sin afirmar mejora."
+        "current": "16,14s / 2,17s / 2,71s",
+        "limit": "Tres llamadas de la sesión actual; sin afirmar mejora."
       },
       {
         "title": "Coste total",
         "baseline": "Desconocido",
         "current": "Desconocido",
-        "limit": "Nueva prueba5.328tokens; coste de ingeniería desconocido."
+        "limit": "Última sesión4.141tokens; intento posterior simulado$0. Ingeniería desconocida."
       }
     ],
     "resources": {
       "budget": "Solo la suscripción restante. Sin créditos adicionales ni llamadas de pago autorizadas.",
-      "measured": "Última prueba real:2llamadas Tutor,5.328tokens;0externas/reintentos. Respuestas51,35s y8,44s. Observación474,3s excedió el límite420s; no conforme ni calificada.",
+      "measured": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido.",
       "unknown": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
     }
   }

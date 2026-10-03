@@ -1,0 +1,34 @@
+{
+  "schema": "maestro.independent-causal-review.v1",
+  "verdict": "ACTUAL_NORMAL_FAIL_WITH_TWO_DISTINCT_CONSUMER_BOUNDARIES",
+  "source_commit": "4de3c31f101ea90f804527008db240bda40f0372",
+  "runtime": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
+  "observation_sha256": "ca4f0a4e0c38f9d77a6e430ff07fb1dd0e36bd2ba5d5a2360c6132aef7022cec",
+  "actual_review_sha256": "2f0fea4b24663b02d923a9962f307fae14271d4cd3fbc6c761477bd787c07691",
+  "findings": [
+    {
+      "boundary": "completion classification reused for universal question registration",
+      "refs": ["lib/student-move-classifier.js:5", "lib/student-move-classifier.js:26", "lib/student-move-classifier.js:367", "lib/completion-close.js:200", "lib/session-orchestrator.js:1036"],
+      "evidence": "The actual T3 sign-check question includes right?. Existing confirmation classification recognizes it; classifyCompletionTurn returns confirm before its generic question-mark branch. runChatTurn records an origin only for open_concern. A request to confirm therefore remains outside the question ledger. This source explanation matches the actual absent T3 thread and public pending=false.",
+      "preserve": "Confirmation is a request for an answer, not a learner self-report that prior help resolved a concern. Preserve its classification and mathematical UNKNOWN; change the question consumer authority rather than adding sign-specific wording."
+    },
+    {
+      "boundary": "repeat-filtered reply candidates also remove useful source teaching knowledge",
+      "refs": ["lib/authored-teaching-selection.js:185", "lib/authored-teaching-selection.js:376", "lib/authored-teaching-selection.js:477", "lib/authored-teaching-selection.js:568", "lib/session-orchestrator.js:1650"],
+      "evidence": "Delivered source IDs and text are excluded before the selector sees the catalog; the correct second-square expansion was already delivered at T2. Source corrective route support requires independently supported contradiction, unavailable for this unbound UNKNOWN math. Actual T3 selected the remaining generic recovery scaffold, with no rejected generated reply. Source knowledge about negative cross-products is useful even though no learner-owned error can be asserted.",
+      "preserve": "Keep repetition and disclosure guards on emitted text; do not require assessed learner error to explain a source relation. No automatic misconception or mastery credit."
+    }
+  ],
+  "one_recommendation": "Correct existing question-help ownership at the orchestrator/catalog boundary: register current learner questions, including check/confirmation requests, independently of final-completion routing; retain guarded cartridge knowledge as teaching context independently of repeat-eligible emission candidates. Implement and measure the two demonstrated consumer changes separately. The original question, accepted delivered help, and later own confirmation must use the existing durable authority. No classifier vocabulary extension, parser, new schema or framework.",
+  "stopping_checks": [
+    "Actual T3 opens its exact question without falsely assessing its unknown math.",
+    "Known second-square sign relation remains available after T2 without permitting identical stale reply or unrelated correction.",
+    "Correct or alternative intermediate work may ask for checking without invented error or mastery.",
+    "Quoted/planned requests do not become present own resolved self-reports; unrelated pending origins remain unresolved.",
+    "Failed delivery cannot authorize confirmation; accepted support and canonical state survive actual restart/reopen.",
+    "A different supported question uses the same consumer rule with no question-specific patch.",
+    "Actual normal journey remains FAILED until a new authorized complete native Student/Tutor run passes."
+  ],
+  "limits": "Read-only source reconciliation and retained actual three-turn evidence, not a new executed classifier test or proof of future teaching. No new provider calls, source edits, whole-journey acceptance or human-learning inference.",
+  "resources": {"product_provider_calls": 0, "external_calls": 0, "product_source_edits": 0}
+}

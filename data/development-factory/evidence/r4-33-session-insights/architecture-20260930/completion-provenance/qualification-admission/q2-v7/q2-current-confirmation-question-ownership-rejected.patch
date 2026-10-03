@@ -1,0 +1,15 @@
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 86e02f5..9ad789d 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -1033,7 +1033,9 @@ export async function runChatTurn(ctx) {
+   // continuation, not a fresh chance to rotate through the cartridge's broad
+   // misconception catalog. Preserve exact source-grounded corrections below;
+   // otherwise let the guarded tutor respond naturally using the conversation.
+-  if (earlyCompletionKind === 'open_concern') {
++  const currentQuestionIntent = classifyLearnerIntent(message, locale, studentMove);
++  if (earlyCompletionKind === 'open_concern'
++    || (earlyCompletionKind === 'confirm' && currentQuestionIntent.student_asked_question)) {
+     recordLearnerQuestionOrigin(session, { turn: nextSessionTurn(session), question: message });
+   }
+   const openConcernTutorAvailable = deps.isTutorLLMAvailable(req);
