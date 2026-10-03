@@ -1,0 +1,832 @@
+{
+  "source_sha256": {
+    "lib/session-analytics.js": "a0485a7aa0e35f2a742682949351050f41e34b1bf5ed795d7a83dce59acb96e4",
+    "lib/session-orchestrator.js": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6"
+  },
+  "method": "Imports and invokes actual pendingLearnerQuestions; fixtures use actual origin/delivery/staging APIs. No copied filter or source extraction. Guard denial supplied as caller context is explicitly not execution of caller language/math guards.",
+  "tests": [
+    {
+      "id": "valid_current_target",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [],
+      "observed": [],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "two_origins_only_bound_second",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1,
+        2
+      ],
+      "canonical_after": [
+        1,
+        2
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 3,
+        "message": "That answers my question.",
+        "requestId": "independent-request-2"
+      }
+    },
+    {
+      "id": "recognized_ack_stage_failed",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": false,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "incorrect_request",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1-different"
+      }
+    },
+    {
+      "id": "incorrect_turn",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 3,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "incorrect_message",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question. ",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question. ",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "unbound_target",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "no_support",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "provider_failed_support",
+      "pass": true,
+      "scope": "production view + actual deliveryFailure receipt options, not transport",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": false,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "new_question",
+      "pass": true,
+      "scope": "production view with caller authorization denied; caller cue guard is unchanged historical33",
+      "expected": [
+        1,
+        2
+      ],
+      "observed": [
+        1,
+        2
+      ],
+      "canonical_before": [
+        1,
+        2
+      ],
+      "canonical_after": [
+        1,
+        2
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question. Why does the next step work?",
+      "context": {
+        "stageResult": false,
+        "turn": 3,
+        "message": "That answers my question. Why does the next step work?",
+        "requestId": "independent-request-2"
+      }
+    },
+    {
+      "id": "supported_contradiction",
+      "pass": true,
+      "scope": "production view with caller authorization denied; mathematics guard is unchanged historical33",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question. My final answer is 144x^4 + 264x^3 + 169x^2 - 44x + 4.",
+      "context": {
+        "stageResult": false,
+        "turn": 2,
+        "message": "That answers my question. My final answer is 144x^4 + 264x^3 + 169x^2 - 44x + 4.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "unknown_math_selfreport",
+      "pass": true,
+      "scope": "production view only; no mathematical assessment or mastery claim",
+      "expected": [],
+      "observed": [],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question; x^999999 = y^777777.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question; x^999999 = y^777777.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "different_given_fr",
+      "pass": true,
+      "scope": "production view with actual French text and y-givens origin, not language parsing",
+      "expected": [],
+      "observed": [],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "J’ai compris. Le carré donne 25y² + 20y + 4.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "J’ai compris. Le carré donne 25y² + 20y + 4.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "support_at_future_turn",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "already_confirmed_other_thread",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        2
+      ],
+      "observed": [
+        2
+      ],
+      "canonical_before": [
+        2
+      ],
+      "canonical_after": [
+        2
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 3,
+        "message": "That answers my question.",
+        "requestId": "independent-request-2"
+      }
+    },
+    {
+      "id": "confirmed_target_changed",
+      "pass": true,
+      "scope": "production current-view API",
+      "expected": [
+        1,
+        2
+      ],
+      "observed": [
+        1,
+        2
+      ],
+      "canonical_before": [
+        1,
+        2
+      ],
+      "canonical_after": [
+        1,
+        2
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 3,
+        "message": "That answers my question.",
+        "requestId": "independent-request-2"
+      }
+    },
+    {
+      "id": "failed_current_emission",
+      "pass": true,
+      "scope": "production view proves no early confirmation; rejected emitter is separate HTTP integration requirement",
+      "expected": [],
+      "observed": [],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "unknown_context_fields",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "turn_string_not_current_identity",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": "2",
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "multiline_message_identity",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.\n",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.\n",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "quoted_selfreport_caller_denied",
+      "pass": true,
+      "scope": "independent heldout; no new language inference",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "The worksheet says “Je comprends maintenant.”",
+      "context": {
+        "stageResult": false,
+        "turn": 2,
+        "message": "The worksheet says “Je comprends maintenant.”",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "planned_selfreport_caller_denied",
+      "pass": true,
+      "scope": "independent heldout; no new language inference",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "I will say that makes sense once I understand.",
+      "context": {
+        "stageResult": false,
+        "turn": 2,
+        "message": "I will say that makes sense once I understand.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "new_origin_supersedes_target",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1,
+        2
+      ],
+      "observed": [
+        1,
+        2
+      ],
+      "canonical_before": [
+        1,
+        2
+      ],
+      "canonical_after": [
+        1,
+        2
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "unrecognized_delivery_source",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "changed_delivery_text_hash",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "duplicate_receipt_turn",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "zero_origin_turn",
+      "pass": true,
+      "scope": "independent heldout valid origin chronology",
+      "expected": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "canonical_before": [
+        0
+      ],
+      "canonical_after": [
+        0
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "stage_current_turn_equals_delivery",
+      "pass": true,
+      "scope": "independent heldout",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 1,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "legacy_unknown_preserved",
+      "pass": true,
+      "scope": "independent heldout; legacy unknown flag and canonical pending preserved",
+      "expected": [],
+      "observed": [],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "no_options_preserves_canonical",
+      "pass": true,
+      "scope": "independent heldout canonical default",
+      "expected": [
+        1,
+        2
+      ],
+      "observed": [
+        1,
+        2
+      ],
+      "canonical_before": [
+        1,
+        2
+      ],
+      "canonical_after": [
+        1,
+        2
+      ],
+      "read_state_unchanged": true,
+      "context": null
+    },
+    {
+      "id": "forged_thread_identity",
+      "pass": true,
+      "scope": "new unseen identity control",
+      "expected": [
+        1
+      ],
+      "observed": [
+        1
+      ],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "That answers my question.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "That answers my question.",
+        "requestId": "independent-request-1"
+      }
+    },
+    {
+      "id": "empty_options_default_canonical",
+      "pass": true,
+      "scope": "new unseen default control",
+      "expected": [
+        1,
+        2
+      ],
+      "observed": [
+        1,
+        2
+      ],
+      "canonical_before": [
+        1,
+        2
+      ],
+      "canonical_after": [
+        1,
+        2
+      ],
+      "read_state_unchanged": true,
+      "context": {}
+    },
+    {
+      "id": "different_notation_fr_exact_identity",
+      "pass": true,
+      "scope": "new unseen notation identity; mathematical correctness not assessed by view",
+      "expected": [],
+      "observed": [],
+      "canonical_before": [
+        1
+      ],
+      "canonical_after": [
+        1
+      ],
+      "read_state_unchanged": true,
+      "message": "Je comprends maintenant. (6z − 5)² donne 36z² − 60z + 25.",
+      "context": {
+        "stageResult": true,
+        "turn": 2,
+        "message": "Je comprends maintenant. (6z − 5)² donne 36z² − 60z + 25.",
+        "requestId": "independent-request-1"
+      }
+    }
+  ],
+  "passed": 33,
+  "total": 33,
+  "reserved17_passed": 17,
+  "reserved17_total": 17,
+  "heldout_passed": 16,
+  "heldout_total": 16,
+  "provider_calls": 0,
+  "product_edits": 0,
+  "limitations": [
+    "No actual rejected-emission HTTP branch executed by this runner.",
+    "No language, method, learning or native journey qualification.",
+    "A denied caller authorization is an input to this API; historical33 and source review cover unchanged cue/math guard, actual HTTP separately covers caller wiring."
+  ]
+}

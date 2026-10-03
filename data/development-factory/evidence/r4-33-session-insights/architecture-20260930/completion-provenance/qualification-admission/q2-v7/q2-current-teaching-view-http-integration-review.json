@@ -1,0 +1,37 @@
+{
+  "requirement_id": "R4-Q2-CURRENT-TEACHING-VIEW-OWNERSHIP",
+  "source_sha256": {
+    "lib/session-analytics.js": "a0485a7aa0e35f2a742682949351050f41e34b1bf5ed795d7a83dce59acb96e4",
+    "lib/session-orchestrator.js": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6"
+  },
+  "http_runs": [
+    {
+      "file": "q2-current-teaching-view-exact-native-http-result.json",
+      "sha256": "0730B9A99FA2F3289D642E2C11CC6C5E20E93F5AAEBB4ACDEEFC159287C92811",
+      "mock_calls": 3,
+      "result": "1/1 actual mocked-HTTP consumer replay passed; retained exact T1/T2, one support receipt, T2 confirmation, unsupported math unknown, no completion."
+    },
+    {
+      "file": "q2-current-teaching-view-http-integration-result.json",
+      "sha256": "BE9B1B28F9C3237AD1084995EC2F88FE22AB5EB217B53560BA9EB019F50CA2FC",
+      "mock_calls": 8,
+      "result": "Two actual origins and accepted deliveries were produced. Turn-3 ACK confirmed only origin 2 using delivery turn 2; origin 1 remained pending; session remained incomplete."
+    }
+  ],
+  "emission_failure_control": {
+    "claimed_failure": true,
+    "actually_rejected": false,
+    "observed": "HTTP 200; authored fallback response emitted and the ACK committed for origin 1.",
+    "classification": "invalid negative precondition; do not count as rejected-emission proof"
+  },
+  "local_mock_calls_total": 11,
+  "local_mock_calls_limit": 12,
+  "product_provider_calls": 0,
+  "external_provider_calls": 0,
+  "remaining_limit": 1,
+  "accepted_emitter_api_control": {
+    "file": "q2-current-teaching-view-rejected-emitter-api-result.json",
+    "sha256": "0BEE4CB8F3EAFAA72278844019C7E6F1F98FE7391C70DC34B302DFE839B20F3C",
+    "scope": "direct exported production precommit guard; canonical staged state stayed unchanged after TutorReplyRejectedError. This is compositional API evidence, not whole HTTP integration."
+  }
+}

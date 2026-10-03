@@ -1,0 +1,70 @@
+{
+  "schema": "maestro-bounded-causal-escalation-v1",
+  "decision": "ADMIT_EXISTING_CURRENT_VIEW_OWNERSHIP",
+  "created_at": "2026-10-03T00:13:38.3297032Z",
+  "source_before": "2cc13debc5b45e1f3a2cce82ced25c1823d47123762b1cc6a427b2b1b7cd0bf3",
+  "runtime_before": "b855f92832a55af390db855c37b712a9326cbe880d221e08fa4477ecb9c3fd5f",
+  "closed_verification_review": {
+    "sha256": "879173e16410bb0d68813edfed08e607f583413aecd32543e909f996374fa027",
+    "file": "q2-confirmed-concern-teaching-state-independent-review-verify2.json"
+  },
+  "one_engineering_choice": "Own the current-turn pending teaching projection in the existing pendingLearnerQuestions API with an explicit optional scoped read context; orchestrator supplies the successful staging result and exact current turn/message/request. Default API continues returning canonical unresolved questions. Confirmation commits only after accepted emission.",
+  "causal_basis": [
+    "Working inline view is retained; no product defect was proved by the two incomplete verification rounds.",
+    "Current ownership is split: analytics stages and owns exact identity; orchestrator independently derives a temporary read projection at1075-1090. The new projection is observable only through the whole orchestration path.",
+    "Existing server HTTP fixture is working: candidate-http.mjs67-81 starts/chats/exports and seeds actual private snapshots; result361e proves native-string positive state/context. It remains mandatory integration proof.",
+    "Fresh staging is created synchronously by resolveLearnerQuestion with current message/request/turn. External HTTP alone cannot supply an arbitrary malformed fresh stage after that return; doing so needs invasive injection. Hence HTTP is insufficient for every reserved defensive read-context branch.",
+    "API-only17 runner exercised canonical stage/commit, not the actual new teaching read. Moving this existing read to its canonical owner lets all17 invoke the production rule directly; no duplicated test predicate or source extraction."
+  ],
+  "allowed_source": [
+    "lib/session-analytics.js",
+    "lib/session-orchestrator.js"
+  ],
+  "behavior": [
+    "Optional context must be explicit; no options means exact existing canonical pending projection, including every other unresolved origin.",
+    "Current view may omit only successfully staged exact same turn/message/request, still-pending canonical target with valid previously delivered support and preserved chronology. Missing, mismatched, stale, changed-target or unsupported context returns full canonical pending list.",
+    "Read projection must not stage, confirm, clear origins, change receipt identity, modify history or invent learning. Successful staging remains the existing resolver responsibility; accepted-emission commit remains unchanged.",
+    "Original own-ACK cue and mathematical contradiction/question veto stay in orchestrator unchanged. Unsupported math remains unknown; concern confirmation remains learner self-report.",
+    "Caller uses the production API current view only for teaching selection. Canonical pending reporting, persistence, Tutor status and completion use default view until actual accepted commit."
+  ],
+  "excluded": [
+    "New module, framework or schema",
+    "Intent or math parser, word catalogs or question-specific patches",
+    "Provider/model settings or cartridge/UI changes",
+    "Guard weakening, early confirmation, latest-only or bulk closure",
+    "Another extracted source predicate or API assertion relabeled whole-caller evidence"
+  ],
+  "required_proof": [
+    "All17 registered reserved controls exercise the actual production current-view API with authentic canonical support/stage state and exact expected read output. Canonical pending/receipts/confirmation remain byte-identical before emit.",
+    "Malformed request/message/turn, no/failed support, target mutation, already confirmed target, other origins, current question/contradiction and supported/unknown math conditions must preserve their distinct scopes. Caller guards are exercised in integration or covered explicitly by unchanged historical cue/math-veto evidence; the view API does not interpret language.",
+    "Different givens/variable and French current message must actually be supplied; no default English placeholder.",
+    "Retain fixed actual HTTP nativeT1/T2 replay: exact strings, real prior emitted receipt, all captured T2 outbound requests have truthful current context, visible reply/state agree, no invented mastery or whole completion. Inspect actual final transformed reply, not canned mock output.",
+    "Integrate two unresolved origins with only bound-target acknowledgement and an actual rejected current emission: observe surviving other origin and no early canonical confirmation.",
+    "After frozen source and independent proof, actual native Student→authenticatedTutor→save/restart/reopen journey remains mandatory; restore duplication remains separately open."
+  ],
+  "historical33": {
+    "reuse": "Only unchanged own-cue/math-veto contract",
+    "fresh_run_claim": false
+  },
+  "risks": [
+    "Optional current-view context accidentally used by canonical reporting or completion could hide unconfirmed state; default behavior and every existing no-options caller must be preserved.",
+    "A caller-supplied boolean alone is insufficient; current canonical staged identity and support/target chronology must authorize the read.",
+    "Unit current-view success is not evidence that model teaching or persistence works; HTTP and actual native gates remain separate."
+  ],
+  "resource_recommendation": {
+    "max_external_calls": 0,
+    "max_elapsed_ms": 1200000,
+    "source_freeze_before_execution": true,
+    "max_product_provider_calls": 0,
+    "stop_on_source_guard_regression_or_missing_coverage": true,
+    "max_attributable_failed_attempts_across_names": 2,
+    "max_cost_usd": 0,
+    "max_local_mock_calls": 12
+  },
+  "review_resources": {
+    "cost_usd": 0,
+    "source_edits": 0,
+    "new_tests": 0,
+    "provider_calls": 0
+  }
+}

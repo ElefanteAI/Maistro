@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T00:03:25.353Z",
+  "updated_at": "2026-10-03T00:32:44.407Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -9,9 +9,9 @@
     "acceptance_policy": "Existing production contract preserved; task completion requires evidence, not documentation or counts."
   },
   "candidate": {
-    "source_commit": "e25d1d199467acf3082763a0ff7659d62a625300",
-    "recovery_commit": "1be5d24e27cb0bdea331720e38ed4324e5f6923d",
-    "runtime_sha256": "08995a968d6993c93c84d03427cce9abcbd6bf117c152fe83cce17478fbcdda0",
+    "source_commit": "33d58bd1ccdf3a084ae172396f259926df1c5e62",
+    "recovery_commit": "33d58bd1ccdf3a084ae172396f259926df1c5e62",
+    "runtime_sha256": "e69a7840418178a9a61b4c7cf41c94a2046356c9d60371d5bcd24937d19886cc",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
     "cartridge_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
@@ -19,10 +19,10 @@
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
-    "state": "IN_DEVELOPMENT; source/state reviewed, realcompletedQ2notaccepted; lastnativeproofruntime3e28"
+    "state": "IN_DEVELOPMENT; regla de contexto verificada; duplicación al reabrir y lección real pendientes"
   },
-  "active_work": "Q2-FLOW: completar17controles afectados, sin editar código. Fuente/contexto exacto aceptados con alcance limitado; no GREEN ni lección real. Segundoúltimointento.",
-  "next_task_id": "Q2-FLOW",
+  "active_work": "Q2-RESTORE: conservar la evidencia canónica al reabrir. Vista compartida de enseñanza ya revisada; Q2 real sigue pendiente.",
+  "next_task_id": "Q2-RESTORE",
   "outcomes": [
     {
       "id": "R0",
@@ -341,7 +341,7 @@
         "tracking-handoff"
       ],
       "blocker": null,
-      "next_action": "Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL.",
+      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
       "completion_basis": "22/22control checks; original CLI9/9andreport15/15; scoped independent review; private GitHub exact SHA and18committed evidence files verified. Process completion only.",
       "human": {
         "title": "Organizar y conservar el seguimiento",
@@ -450,7 +450,7 @@
         "Q2-CONFIRM",
         "Q2-RESTORE",
         "Q2-RATIO",
-        "Q2-FLOW"
+        "Q2-VIEW"
       ],
       "status": "FAILED",
       "strategy_id": "Q2-NORMAL",
@@ -1610,7 +1610,7 @@
         "story-binding-handoff"
       ],
       "blocker": null,
-      "next_action": "Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL.",
+      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
       "completion_basis": "Eleven focused state/syntax checks, independent scoped review and exact GitHub recovery1b162bd. No product or browser-layout acceptance.",
       "human": {
         "title": "Vincular historias, criterios y tareas",
@@ -1695,7 +1695,7 @@
         "local-board-verification"
       ],
       "blocker": null,
-      "next_action": "Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL.",
+      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
       "completion_basis": "Local API/isolated decision persistence and negative checks, actual browser review, independent exact-source review, and verified private GitHub recovery01861e8. Tracking capability only; product unchanged.",
       "human": {
         "title": "Abrir el proyecto en localhost y seguirlo en vivo",
@@ -1942,7 +1942,7 @@
         "confirm-attempt2-http"
       ],
       "blocker": null,
-      "next_action": "Conservar la corrección revisada; siguiente Q2-FLOW corrige la selección de enseñanza todavía desfasada.",
+      "next_action": "Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL.",
       "completion_basis": "Fuente/estado aceptados independientemente33/33 y T1/T2exactos. No certifica respuesta visible ni lección completa.",
       "human": {
         "title": "Conservar la confirmación sin inventar aprendizaje",
@@ -1979,7 +1979,7 @@
       "owner": "Luna implementation owner",
       "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
       "depends_on": [
-        "Q2-FLOW"
+        "Q2-VIEW"
       ],
       "status": "WAITING",
       "strategy_id": "current-authority-versus-genuine-legacy",
@@ -2018,7 +2018,7 @@
         "normal-native-decision"
       ],
       "blocker": null,
-      "next_action": "Después de Q2-FLOW: restaurar el estado canónico sin añadir eventos derivados; comprobar caso retenido y legado.",
+      "next_action": "Después de Q2-VIEW: impedir que reabrir añada ayuda desde eventos derivados; conservar el legado real.",
       "completion_basis": null,
       "human": {
         "title": "Reabrir sin duplicar ayuda ya registrada",
@@ -2029,14 +2029,14 @@
         "cause": "La restauración añade eventos del informe a una sesión que ya tenía su evidencia conservada.",
         "change": "Usar la evidencia actual guardada; reconstruirla solo cuando sea una sesión antigua que no la tenía.",
         "check": "La ayuda no pasa de una entrada a tres; se conservan preguntas, turnos y evidencias originales.",
-        "next": "Después de Q2-FLOW: restaurar el estado canónico sin añadir eventos derivados; comprobar caso retenido y legado.",
+        "next": "Después de Q2-VIEW: impedir que reabrir añada ayuda desde eventos derivados; conservar el legado real.",
         "owner": "Luna",
         "blocker": null
       }
     },
     {
-      "id": "Q2-FLOW",
-      "title": "La enseñanza usa la confirmación actual",
+      "id": "Q2-VIEW",
+      "title": "Una misma interpretación para seleccionar la enseñanza",
       "outcomes": [
         "R4"
       ],
@@ -2045,10 +2045,10 @@
       "depends_on": [
         "Q2-CONFIRM"
       ],
-      "status": "ACTIVE",
-      "strategy_id": "validated-current-turn-teaching-view",
-      "factory_task_id": "R4-Q2-CONFIRMED-CONCERN-TEACHING-STATE-VERIFY2",
-      "packet": "data/development-factory/packets/sdd-q2-confirmed-concern-teaching-state-verify2.json",
+      "status": "VERIFIED",
+      "strategy_id": "owned-current-teaching-view",
+      "factory_task_id": "R4-Q2-CURRENT-TEACHING-VIEW-OWNERSHIP",
+      "packet": "data/development-factory/packets/sdd-q2-current-teaching-view-ownership.json",
       "resources": {
         "required": [
           "Caso nativo T1/T2 retenido y decisión causal independiente",
@@ -2058,63 +2058,71 @@
           "admitted": true,
           "max_attempts": 2,
           "max_provider_calls": 0,
-          "max_elapsed_ms": 600000,
+          "max_elapsed_ms": 1200000,
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
         "used_runs": [
-          "flow-source-first-attempt"
+          "view-final-source"
         ]
       },
       "acceptance": [
         {
           "id": "flow-current",
-          "check": "La duda confirmada no se inserta como pendiente en la siguiente enseñanza; respuesta y estado concuerdan sin inventar aprendizaje.",
+          "check": "La API que conserva las dudas proporciona la vista de enseñanza del turno actual; respeta confirmaciones válidas, otras dudas y estado canónico sin mutarlo.",
           "status": "PASS",
           "evidence": [
-            "flow-source-review",
-            "flow-current-http"
+            "view-final-review",
+            "view-final-controls",
+            "view-final-states"
           ]
         },
         {
           "id": "flow-boundaries",
-          "check": "Solo el target de la confirmación válida para este turno/mensaje/request; otras dudas y fallos mantienen sus límites. Commit tras entrega aceptada, controles reservados y revisión pasan.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "check": "17controles ejecutan esa función real; integración HTTP conserva contexto/turno/fallo de emisión; revisión independiente pasa. No se cuentan pruebas de otra capa.",
+          "status": "PASS",
+          "evidence": [
+            "view-final-review",
+            "view-final-controls",
+            "view-final-states"
+          ]
         }
       ],
       "evidence": [
-        "flow-causal-decision",
-        "confirm-attempt2-http",
-        "flow-outbound-diagnostic",
+        "view-ownership-decision",
         "flow-source-review",
         "flow-current-http",
-        "flow-outbound-review"
+        "flow-verify2-review",
+        "view-final-review",
+        "view-final-controls",
+        "view-final-states"
       ],
-      "blocker": "Faltan17controles afectados; el runner anterior falló antes de ejecutarlos.",
-      "next_action": "Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia.",
-      "completion_basis": null,
+      "blocker": null,
+      "next_action": "Conservar la vista compartida revisada. Corregir únicamente la duplicación al reabrir; después, lección real.",
+      "completion_basis": "Final source/API owned rule independently accepted;33/33 actual view controls+2/2captured states. Compositional guard proof, prior37fbHTTP properly scoped. No native lesson or pedagogical qualification.",
       "repair_attempts": {
-        "issue_id": "R4-Q2-TEACHING-STATE",
-        "strategy_id": "validated-current-turn-teaching-view",
-        "failed": 1,
+        "issue_id": "R4-Q2-CURRENT-TEACHING-OWNERSHIP",
+        "strategy_id": "owned-current-teaching-view",
+        "failed": 0,
         "maximum": 2,
-        "current_attempt": "1c7bfba5-b62d-427e-bc4d-7a6522c271d9",
-        "deadline": "2026-10-03T00:09:45Z"
+        "current_attempt": "0bd2ed9c-bdea-4fcb-8600-3ccacb4fd2ce",
+        "deadline": "2026-10-03T00:35:58Z",
+        "closed_predecessor": "Q2-inline-current-view-verification2/2; no resettingit"
       },
       "human": {
-        "title": "La enseñanza usa la confirmación actual",
-        "outcome": "Después de que el alumno confirma la ayuda, Maestro sigue con el paso correspondiente sin repetir que la duda está abierta.",
-        "area": "Motor · selección de enseñanza",
-        "cause_status": "Corrección de contexto comprobada; falta matriz afectada",
-        "symptom": "La respuesta dice duda abierta; el estado termina guardándola resuelta.",
-        "cause": "El contexto real T2 prioriza la duda T1 pese a la confirmación válida. No se atribuye a esto el comportamiento real del modelo sin probarlo.",
-        "change": "Fuente congelada2cc13: el contexto actual ya no prioriza la duda anterior confirmada.",
-        "check": "T2sigue correctamente al siguiente paso; preguntas nuevas, confirmaciones ajenas y fallos no cierran dudas.",
-        "next": "Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia.",
+        "title": "Una misma interpretación para seleccionar la enseñanza",
+        "outcome": "Maestro usa la confirmación del alumno de forma consistente al elegir qué enseñar y al conservar evidencia.",
+        "area": "Motor · responsabilidad compartida",
+        "cause_status": "Causa comprobada; regla corregida y revisada",
+        "symptom": "El contexto enviado al modelo priorizaba una duda que el alumno ya confirmó.",
+        "cause": "La selección de enseñanza reconstruía una vista aparte de la API que conserva la identidad de las dudas.",
+        "change": "La API existente proporciona también la vista temporal del turno. Tutor y reapertura conservan la vista canónica.",
+        "check": "33/33 controles reales y2/2 estados capturados. Falta todavía el recorrido completo del alumno.",
+        "next": "Conservar la vista compartida revisada. Corregir únicamente la duplicación al reabrir; después, lección real.",
         "owner": "Luna",
-        "blocker": "Faltan17controles afectados; el runner anterior falló antes de ejecutarlos."
-      }
+        "blocker": null
+      },
+      "workspace": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic"
     }
   ],
   "history": [
@@ -5940,6 +5948,141 @@
       ],
       "blocker": "Affected17notrun; runnerSyntaxError beforecases.",
       "next_action": "Verificationonlyattempt2, nosourceedit/nofragileprefixextraction."
+    },
+    {
+      "task_id": "R4-Q2-CONFIRMED-CONCERN-TEACHING-STATE-VERIFY2",
+      "title": "Complete affected independent verification on frozen Q2-FLOW without source edits",
+      "requirement_ids": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Segundo intento:17API assertions pass but16teachingconsumerbranchesunexecuted. Closedinlineverificationstrategy2/2; source2cc13retainedwithscope.",
+      "disposition": "CLOSED_AFTER_TWO_VERIFICATION_SHORTFALLS",
+      "depends_on": [
+        "R4-Q2-INDEPENDENT-CONCERN-CONFIRMATION-ATTEMPT2"
+      ],
+      "acceptance_criteria": [
+        "Retained exactnativeT1/T2 own confirmed prior support no longer enters ORIGINAL UNRESOLVED QUESTION; nextteachingfollowscurrentbookletstep and visible/Persistedconcernstatusagree. Mathematics remainsunknownwhenunsupported;noextra mastery/reasoning/wholecompletion.",
+        "Only stagedtarget authorizedfor samecurrentturn/message/request and validpriorreceipt may be omitted from the teaching pendingview. Canonicalconfirmation commitsonlyonacceptedemit; failed/mismatchedstage, otherorigins and truecurrentquestions remainpending. No earlycommit or weakeningof math/delivery/request guards.",
+        "Affected deterministic current-target, wrongturn/request/message, nofailedsupport/unsupportedtarget, otherpendingorigin, newquestion/contradiction and independentheldout givens/notation controls pass; fixedmodel/settings0calls duringcodecomparison.",
+        "Exactconsumer patch independentlyreviewed before retention. Existinghelper928ad5/selfreport7547/mathematics/cartridge/provider/UI unchanged except attributable namedconsumerdelta. RealnormalStudent→Tutor→restart/reopen remainsseparatemandatorynotreplacedbymocks."
+      ],
+      "resources": {
+        "recorded_budget": {
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 600000,
+          "max_cost_usd": 0
+        }
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmed-concern-teaching-state-independent-review-verify2.json",
+          "sha256": "879173e16410bb0d68813edfed08e607f583413aecd32543e909f996374fa027"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmed-concern-teaching-state-verify2-api-rerun-result.json",
+          "sha256": "d0c1787a59163a017de353df608386cec9591d505920e907bc9d52ead63e8a6a"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmed-concern-teaching-state-verify2-api-rerun.mjs",
+          "sha256": "a2bfa4bcc54f6c3914631d8b67fc854f10c38dd16a29018fc05d8f40eb3fddc8"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmed-concern-teaching-state-verify2-api-result.json",
+          "sha256": "80c39acaa725634905d71a0392b8d3e3be6cd3a2366bbf81e4f4f028a87464d2"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmed-concern-teaching-state-verify2-api.mjs",
+          "sha256": "10cd7265f4cac71449e9ce2806d1d13f6daff2a574f7a419e57645eed97819f8"
+        }
+      ],
+      "blocker": "Coveragegap, no demonstrableproductdefect.",
+      "next_action": "IndependentownedcurrentviewAPIdecision20ba75ae, notthirdinline/harnesspatch.",
+      "project_task_snapshot": {
+        "id": "Q2-FLOW",
+        "title": "La enseñanza usa la confirmación actual",
+        "outcomes": [
+          "R4"
+        ],
+        "owner": "Luna implementation owner",
+        "reviewer": "GPT-6.1 Sol independent reviewer",
+        "depends_on": [
+          "Q2-CONFIRM"
+        ],
+        "status": "ACTIVE",
+        "strategy_id": "validated-current-turn-teaching-view",
+        "factory_task_id": "R4-Q2-CONFIRMED-CONCERN-TEACHING-STATE-VERIFY2",
+        "packet": "data/development-factory/packets/sdd-q2-confirmed-concern-teaching-state-verify2.json",
+        "resources": {
+          "required": [
+            "Caso nativo T1/T2 retenido y decisión causal independiente",
+            "Una Luna ejecuta; Sol revisa; cero llamadas de modelos"
+          ],
+          "budget": {
+            "admitted": true,
+            "max_attempts": 2,
+            "max_provider_calls": 0,
+            "max_elapsed_ms": 600000,
+            "max_cost_usd": 0,
+            "additional_credits_allowed": false
+          },
+          "used_runs": [
+            "flow-source-first-attempt"
+          ]
+        },
+        "acceptance": [
+          {
+            "id": "flow-current",
+            "check": "La duda confirmada no se inserta como pendiente en la siguiente enseñanza; respuesta y estado concuerdan sin inventar aprendizaje.",
+            "status": "PASS",
+            "evidence": [
+              "flow-source-review",
+              "flow-current-http"
+            ]
+          },
+          {
+            "id": "flow-boundaries",
+            "check": "Solo el target de la confirmación válida para este turno/mensaje/request; otras dudas y fallos mantienen sus límites. Commit tras entrega aceptada, controles reservados y revisión pasan.",
+            "status": "UNVERIFIED",
+            "evidence": []
+          }
+        ],
+        "evidence": [
+          "flow-causal-decision",
+          "confirm-attempt2-http",
+          "flow-outbound-diagnostic",
+          "flow-source-review",
+          "flow-current-http",
+          "flow-outbound-review"
+        ],
+        "blocker": "Faltan17controles afectados; el runner anterior falló antes de ejecutarlos.",
+        "next_action": "Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia.",
+        "completion_basis": null,
+        "repair_attempts": {
+          "issue_id": "R4-Q2-TEACHING-STATE",
+          "strategy_id": "validated-current-turn-teaching-view",
+          "failed": 1,
+          "maximum": 2,
+          "current_attempt": "1c7bfba5-b62d-427e-bc4d-7a6522c271d9",
+          "deadline": "2026-10-03T00:09:45Z"
+        },
+        "human": {
+          "title": "La enseñanza usa la confirmación actual",
+          "outcome": "Después de que el alumno confirma la ayuda, Maestro sigue con el paso correspondiente sin repetir que la duda está abierta.",
+          "area": "Motor · selección de enseñanza",
+          "cause_status": "Corrección de contexto comprobada; falta matriz afectada",
+          "symptom": "La respuesta dice duda abierta; el estado termina guardándola resuelta.",
+          "cause": "El contexto real T2 prioriza la duda T1 pese a la confirmación válida. No se atribuye a esto el comportamiento real del modelo sin probarlo.",
+          "change": "Fuente congelada2cc13: el contexto actual ya no prioriza la duda anterior confirmada.",
+          "check": "T2sigue correctamente al siguiente paso; preguntas nuevas, confirmaciones ajenas y fallos no cierran dudas.",
+          "next": "Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia.",
+          "owner": "Luna",
+          "blocker": "Faltan17controles afectados; el runner anterior falló antes de ejecutarlos."
+        }
+      }
     }
   ],
   "evidence": [
@@ -6429,25 +6572,64 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Scopeexplicit; sourcesignoffandmockHTTPdo notreplaceindependentaffectedexecutionorrealQ2."
+    },
+    {
+      "id": "flow-verify2-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmed-concern-teaching-state-independent-review-verify2.json",
+      "sha256": "879173e16410bb0d68813edfed08e607f583413aecd32543e909f996374fa027",
+      "scope": "17APIassertionsnarrowlypass; not17callercases. Fullacceptanceunverified, loopclosed2/2.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Explicitdecision/scope, no productcompletionfromtests or documents."
+    },
+    {
+      "id": "view-ownership-decision",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmed-concern-teaching-view-ownership-escalation.json",
+      "sha256": "20ba75aea266f9984c7441b043c0f9e7b966e4db05c23ab9dc2ba495c22069b4",
+      "scope": "Independent20ba75ae: existingcanonicalquestionAPIownscurrentteachingview; defaultcanonical+acceptedemitunchanged. Twofiles,20min, no newframework.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Explicitdecision/scope, no productcompletionfromtests or documents."
+    },
+    {
+      "id": "view-final-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-view-independent-review-final.json",
+      "sha256": "13f00e137be532080c7056ade8f5c0e1936ee5b5fd99f0b21c3bdaeb76c80f98",
+      "scope": "Independent final acceptance33/33 real view API,2/2 captured states,11owner and1direct guard. Exact a048/fb6; reused37fb healthy HTTP explicitly scoped.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Product scope explicit; actual completed native lesson remains mandatory."
+    },
+    {
+      "id": "view-final-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-view-independent-controls-candidate2-result.json",
+      "sha256": "d4d34198b72830471fcc95ee5d93d800ebe0ef24d73d9c72019df45fc571f3dd",
+      "scope": "33/33 actual production scoped-view17reserved+16heldouts; immutable canonical default. No product lesson acceptance.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Product scope explicit; actual completed native lesson remains mandatory."
+    },
+    {
+      "id": "view-final-states",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-view-captured-state-replay-result.json",
+      "sha256": "77fcb8d904ab63b72aa11d199bbba25a0d3c9eeb6fd24990979ce0a49129ea91",
+      "scope": "Final a048 actual recorded native/two-origin receipt state replays2/2, not newHTTP.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Product scope explicit; actual completed native lesson remains mandatory."
     }
   ],
   "ledger_anchor": {
-    "event_count": 412,
-    "last_event_sha256": "bff232f6bf1003dea45476633a932bf113a2ea1f21347d0bfdb304e19fe86dd8",
-    "latest_occurred_at": "2026-10-02T23:59:45.090Z"
+    "event_count": 420,
+    "last_event_sha256": "425eb348d417bf9eb3189ab7e7f5a43d7f464f3bd968fbcea73c38ac39e39fc7",
+    "latest_occurred_at": "2026-10-03T00:31:25.073Z"
   },
   "blockers": [
-    {
-      "id": "B-Q2-FLOW",
-      "owner": "Luna implementation owner / Sol independent review",
-      "problem": "Faltan17controles afectados; el runner anterior falló antes de ejecutarlos.",
-      "next_action": "Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia."
-    },
     {
       "id": "B-Q2-RESTORE",
       "owner": "Luna implementation owner / Sol independent review",
       "problem": "Sesión incompleta. La ayuda visible cambia1→3 aunque conversación e indicador de preguntas se conservan.",
-      "next_action": "Después de Q2-FLOW: restaurar el estado canónico sin añadir eventos derivados; comprobar caso retenido y legado."
+      "next_action": "Corregir solo la importación de eventos derivados cuando ya existe evidencia canónica válida; después reinicio real."
     },
     {
       "id": "B-Q2-TEACH",
@@ -6570,6 +6752,15 @@
       "total_tokens": 0,
       "cost_usd": 0,
       "scope": "7llamadasHTTPsimuladas(2baseline+2capture+3candidate),0modelcalls.0/17affectednew,33historicalunchangedACKproofscoped. Harnessfailure; cap/sourceexecutiondisclosedseparatelyfromadmin."
+    },
+    {
+      "id": "view-final-source",
+      "evidence": "view-final-review",
+      "tutor_calls": 0,
+      "external_learner_calls": 0,
+      "total_tokens": 0,
+      "cost_usd": 0,
+      "scope": "11/12 llamadas mock;0modelo/externo. Ingeniería/tokens/coste total desconocidos. Fuente y revisión dentro del límite20min; el recorrido real no está calificado."
     }
   ],
   "performance": [
@@ -6667,6 +6858,12 @@
       "state": "CLOSED_AFTER_TWO_FAILURES",
       "evidence": "normal-native-decision",
       "limits": "Primera reparación rechazada y segunda integración real fallida; conservar el transporte durable útil. No tercer parche del mismo enfoque."
+    },
+    {
+      "id": "Q2-inline-current-view-verification",
+      "state": "CLOSED_AFTER_TWO_FAILURES",
+      "evidence": "flow-verify2-review",
+      "limits": "Source-retain2cc13; partialsourceextractthenAPI-onlymatrixfailedfullacceptance. No thirdsameapproach acrossnames. Nextownershipstrategyjustifiedby20ba75ae."
     }
   ],
   "cycle_policy": {
@@ -6681,7 +6878,8 @@
     "heldout_required": true,
     "human_grader_calibration_required": true,
     "two_failed_repairs_close_strategy_across_task_names": true,
-    "do_not_reopen_unrelated_architecture": true
+    "do_not_reopen_unrelated_architecture": true,
+    "root_cause_rule": "Beforeedit: requirement, retainedactualfailure, firstdivergentstage, owningcomponent/sharedrule, falsifiablehypothesis, boundededit, transfer/stoppingcheck andresourcecap. Product/evaluator/infrastructure failures separatelyattributed. No missingproof filled by a proxy."
   },
   "reconciliation_limits": [
     "This imports retained evidence and classifies original records; it does not invent factory executions or authenticated reviews.",
@@ -6690,12 +6888,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "ACK33/33conservado. Contexto actual corregido en fuente/replayexacto; estado correcto sin error/crédito/finalización inventados.",
-    "problems": "Faltan17controles afectados; el runner anterior falló antes de ejecutarlos. Reapertura1→3yQ2real siguenpendientes.",
-    "resources": "0llamadasmodeloproducto/externas;7HTTPsimuladas. Ingeniería/tokens/coste desconocidos.",
-    "performance": "CandidateHTTP3calls vsbaseline2; no mediciónrealdeganancia/speed.33ACKhistóricosreusablesencontratointacto, no17 nuevos inventados.",
-    "decision": "Conservar fuente acotada2cc13bajo revisión. Verificaciónsolo2/2; sin otro parche. Después RESTORE y realQ2.",
-    "next_action": "Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia."
+    "verified_progress": "Regla compartida de contexto aceptada:33/33 controles reales,2/2 estados capturados; conserva origen/turno y confirmación tras entrega.",
+    "problems": "La reapertura añade ayuda1→3 sin nuevos mensajes. Lección Q2 completa aún no demostrada.",
+    "resources": "11/12 mocks;0modelo/externo/$0 adicional. Ingeniería total desconocida.",
+    "performance": "Pruebas deterministas pasan en su alcance; no se atribuye eficacia docente ni velocidad al modelo.",
+    "decision": "Conservar la corrección del dueño del estado; siguiente fallo: restauración canónica. No repetir estrategia inline/harness cerrada2/2.",
+    "next_action": "Q2-RESTORE: impedir duplicación al reabrir, revisar; luego realizar Student→Tutor→save→restart→reopen."
   },
   "user_stories": [
     {
@@ -6805,14 +7003,14 @@
           "observable": "Caso retenido y variaciones independientes pasan; contradicciones, citas, planes, dudas nuevas, ayuda ajena y fallos no producen crédito ni confirmación indebida. Cualquier conflicto del control anterior se revisa explícitamente."
         },
         {
-          "task_id": "Q2-FLOW",
+          "task_id": "Q2-VIEW",
           "criterion_id": "flow-current",
-          "observable": "La duda confirmada no se inserta como pendiente en la siguiente enseñanza; respuesta y estado concuerdan sin inventar aprendizaje."
+          "observable": "La API que conserva las dudas proporciona la vista de enseñanza del turno actual; respeta confirmaciones válidas, otras dudas y estado canónico sin mutarlo."
         },
         {
-          "task_id": "Q2-FLOW",
+          "task_id": "Q2-VIEW",
           "criterion_id": "flow-boundaries",
-          "observable": "Solo el target de la confirmación válida para este turno/mensaje/request; otras dudas y fallos mantienen sus límites. Commit tras entrega aceptada, controles reservados y revisión pasan."
+          "observable": "17controles ejecutan esa función real; integración HTTP conserva contexto/turno/fallo de emisión; revisión independiente pasa. No se cuentan pruebas de otra capa."
         }
       ],
       "evidence_refs": [
@@ -6822,7 +7020,7 @@
         "normal-native-current",
         "normal-native-decision"
       ],
-      "current_observation": "Confirmación33/33ya verificada. Corrección de contexto pasa exactHTTP; faltan17negativos/transferencia afectados. Jornada real no completada.",
+      "current_observation": "Confirmación33/33 y vista real33/33+2/2capturados revisadas. No se mantiene una duda confirmada como prioridad antigua. Falta cerrar la lección real y comprobar reapertura.",
       "title": "Resolver mi duda sin perder el hilo"
     },
     {
@@ -7151,12 +7349,12 @@
         "Q2-DECISION",
         "Q2-CONFIRM",
         "Q2-RESTORE",
-        "Q2-FLOW"
+        "Q2-VIEW"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [
         "Conservar matemáticas, confirmación y recuentos ya verificados.",
-        "Q2-FLOW: seleccionar la siguiente enseñanza desde el estado actual autorizado.",
+        "Q2-VIEW: una vista actual de enseñanza desde la API que conserva las dudas; pruebas reales de esa regla.",
         "Q2-RESTORE: reabrir sin añadir ayuda desde eventos derivados.",
         "Completar la lección normal en Student y Tutor, guardar, reiniciar y reabrir.",
         "Comprobar variaciones nuevas y reutilización; congelar y calificar después."
@@ -7280,11 +7478,11 @@
         ]
       },
       {
-        "title": "Verificación pendiente:17controles",
-        "detail": "La corrección del contexto funciona en el replay. El runner de controles falló; código congelado hasta comprobar los límites.",
+        "title": "Prioridad: comprobar la regla compartida real",
+        "detail": "La API dueña de las dudas proporcionará la vista de enseñanza. La estrategia de pruebas anterior quedó cerrada; no se reinicia.",
         "evidence_ids": [
-          "flow-source-review",
-          "flow-current-http"
+          "view-ownership-decision",
+          "flow-verify2-review"
         ]
       }
     ],

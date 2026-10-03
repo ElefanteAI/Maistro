@@ -1,0 +1,29 @@
+{
+  "requirement_id": "R4-Q2-CURRENT-TEACHING-VIEW-OWNERSHIP",
+  "scope": "direct imported production precommit emitter guard; compositional check, not whole HTTP caller",
+  "staged": true,
+  "stage": {
+    "thread_id": "learner.open_concern:1",
+    "turn": 2,
+    "basis": "explicit_learner_confirmation",
+    "message": "That answers my question.",
+    "request_id": "ack-2"
+  },
+  "outcome": {
+    "rejected": true,
+    "name": "TutorReplyRejectedError",
+    "message": "No contract-safe tutor fallback for q2.step1"
+  },
+  "canonical_pending_after_rejection": [
+    1
+  ],
+  "confirmation_after_rejection": null,
+  "state_unchanged": true,
+  "accepted_emit_commit_called": false,
+  "provider_calls": 0,
+  "pass": true,
+  "source_sha256": {
+    "lib/session-analytics.js": "a0485a7aa0e35f2a742682949351050f41e34b1bf5ed795d7a83dce59acb96e4",
+    "lib/session-orchestrator.js": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6"
+  }
+}
