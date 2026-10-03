@@ -1,0 +1,25 @@
+{
+  "requirement_id": "R4-Q2-CANONICAL-RESTORE-AUTHORITY",
+  "scope": "one guard in lib/session-analytics.js; canonical-valid restore does not reimport derived teaching_support events; other migration behavior remains unchanged",
+  "source_identity": {
+    "accepted_prechange_analytics_sha256": "a0485a7aa0e35f2a742682949351050f41e34b1bf5ed795d7a83dce59acb96e4",
+    "final_analytics_sha256": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+    "unchanged_orchestrator_sha256": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6",
+    "runtime_sha256": "e69a7840418178a9a61b4c7cf41c94a2046356c9d60371d5bcd24937d19886cc"
+  },
+  "baseline": {
+    "file": "q2-canonical-restore-baseline-result.json",
+    "sha256": "1B816EC19982BCB57D3F72E79BE860DBC82086A3B2C938A43BC5774794D7D566",
+    "observation": "Production restoreQuestionThreads accepted the retained canonical native state and added two unbound rows from raw teaching events; retained public Tutor support was 1 before restart and 3 after."
+  },
+  "verification": {
+    "candidate_restore_api": { "file": "q2-canonical-restore-candidate-checks-result.json", "sha256": "3D04076AB7E8435717DE9FBE3D718622CEC1D989747AA3C66A8A4B28CF9A939C", "passed": 8, "failed": 0 },
+    "current_view_regression": { "file": "q2-canonical-restore-current-view-regression-result.json", "sha256": "A0FDA5AE586577ECA6A9E2FAA6BC4B55FC3514C1E564162FC97A4061A8ADF3FC", "passed": 11, "failed": 0 },
+    "independent_restore_controls": { "file": "q2-restore-independent-review-final.json", "sha256": "21CCD0518C88FAD2E65FB5A22AD98FCCCB76EA515E51D4D67956D3E2DFC3253D", "passed": 20, "failed": 0 },
+    "owned_native_recovery": { "file": "q2-canonical-restore-native-recovery-result.json", "sha256": "6BBB7E11AD9AE5E6F38B8D4F90C11F98E5ABE2E1365AA4B73B22C92C72935BBF", "public_support_before": 1, "public_support_after": 1, "same_history": true, "same_question_threads": true, "same_quality": true, "same_raw_events": true, "incomplete_preserved": true, "model_calls": 0, "external_calls": 0, "retries": 0, "cost_usd": 0 }
+  },
+  "limitations": [
+    "The retained recovery replay restored the saved native session; it is not a new teaching journey or qualification.",
+    "Q2 teaching effectiveness remains a separate gate."
+  ]
+}

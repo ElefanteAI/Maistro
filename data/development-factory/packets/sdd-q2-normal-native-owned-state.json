@@ -1,0 +1,83 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
+    "title": "Prove real Q2 lesson after owned teaching view and canonical restore corrections",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R4-Q2-CURRENT-TEACHING-VIEW-OWNERSHIP",
+      "R4-Q2-CANONICAL-RESTORE-AUTHORITY"
+    ],
+    "acceptance_criteria": [
+      "Criticalplannedneeds receive mathematicallycorrect,relevant,usefulbookletteaching; genuineacknowledgment only,not unresolvedhandoff.",
+      "Actual nativeStudent supportedcurrentanswer/concerns leadtruthfulcompletion; same-sessionauthenticatedTutor separates observedwork/help/result/openquestions,fourprogresslabels.",
+      "Saveactualprivatefile,restartownedserver,reopenactualnativeStudent/Tutor; completionoriginalturn/date/supportidentitiesandfullexportsemanticfidelity; unknownmethodstepsunassessed.",
+      "Raw fullrequest/output/configuration/usagemeasured; unknownbackendtruncation remainsunknown; independent teaching/reportingreview beforewholeQ2GREEN."
+    ],
+    "baseline_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/turn-bundle.js",
+      "server.js"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "sol-integration-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling",
+        "ollama"
+      ],
+      "data_scope": "Only controlled synthetic Student questions/work and actual local frozen-candidate Tutor; no realstudent data,externalprovider,paidmodel or developmentmodelhook",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 14,
+        "max_elapsed_ms": 1200000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Actual full native Student transcript and same-session authenticated Tutor/public/private exports",
+      "Raw sanitized provider request+output+fixedsettings+usage and runtime identity; no provider failure as help",
+      "Actual owned restart/reopen semantic comparison, original completion turn/date",
+      "Independent actual teaching/reporting/persistence review, retained failure if unmet"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-normal-native-final-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer",
+        "astra-read-only-fallback"
+      ]
+    },
+    "failure_action": "Retainexactfailednative turn/Tutor/rawprovider/sourceidentity; diagnoseonlydemonstratedboundary. No newarchitecture/fixture/modelchange orfalsecompletion.",
+    "resume_point": "ABSOLUTE C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic. Start only after ownedVIEW and canonicalRESTORE independent acceptance. Same7conditional normal stages as retained actual failure; nofreeexternallearner orlocaldevelopmenthook. Actual frozen product Gemma4fixedmodel/digest t0.4/max360/reasoningnone, sourcebf2e68fb/Q2hash5482ddd7. Workingserver20156/3036; existingnativeSDKcapture preserved privately.14provider/7student/20min/0external/retries/$0additional.20min observation allows existingmaximum2calls/turn, notcriterion orpolicyweakening. Stop onbadmath/irrelevant/unusablehelp,unresolvedhandoff,providererror/truncation,identity/cap. NoforcedACK/graph/mastery. CompleteactualStudent→authenticatedTutor→save→ownedrestart→reopen, independentreview. Not96/150/releaseacceptance."
+  }
+}

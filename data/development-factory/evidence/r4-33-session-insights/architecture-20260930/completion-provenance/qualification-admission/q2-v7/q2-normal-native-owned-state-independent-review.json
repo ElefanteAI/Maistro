@@ -1,0 +1,61 @@
+{
+  "schema": "maestro-independent-native-lesson-review-v1",
+  "task": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
+  "verdict": "FAIL_ACTUAL_TEACHING_AND_NEW_QUESTION_PRESERVATION_T3",
+  "session_id": "q2-normal-owned-state-1790988463372",
+  "candidate_commit": "4de3c31f101ea90f804527008db240bda40f0372",
+  "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
+  "evidence": [
+    {"file":"q2-normal-native-owned-state-result.json","sha256":"ca4f0a4e0c38f9d77a6e430ff07fb1dd0e36bd2ba5d5a2360c6132aef7022cec"},
+    {"file":"q2-normal-native-owned-state-provider-capture.json","sha256":"708b58579086f9a4c55bbfb751ca1c1f6f829c09bb605ff4ac89f08052ec7848","scope":"Sanitized actual local provider capture, headers omitted"}
+  ],
+  "source_sha256": {
+    "analytics":"fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+    "orchestrator":"fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6",
+    "completion_close":"928ad5f906433f735aad815a1d7c406ff889730304e6a4cd478e3daf0413e734"
+  },
+  "stages": [
+    {"turn":1,"verdict":"PASS_SCOPED_START_HELP","basis":"Actual generated reply correctly interprets the square as repeated multiplication, enumerates four products, obtains16x²−8x+1 and answers how to start without losing terms. Not a learner-understanding proof."},
+    {"turn":2,"verdict":"PASS_SCOPED_CONFIRMATION_AND_CONTINUITY","basis":"Natural own ACK confirms actually delivered T1 support at2; old concern becomes pendingfalse. Tutor truthfully labels learner-indicated resolution, not independently verified. Source-selected second-square9x²−12x+4 and negative cross-products are correct. No method mastery claimed."},
+    {
+      "turn":3,
+      "verdict":"FAIL_SIGN_CHECK_HELP_AND_NEW_QUESTION_IDENTITY",
+      "student":"For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "reply":"Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?",
+      "selected_source":"concepts.expands_second_square.recovery_scaffold",
+      "basis":"Learner already supplied repeated-product setup and explicitly requested a sign check. Reply repeats that setup without answering or correcting the middle sign. Both3x·(−2) cross-products are negative. Do not script acknowledgement as if this reply resolved the check.",
+      "observable_state":"Publicpendingfalse; only canonicalorigin1 confirmed2 remains. Current sign question has no own origin/delivery. Tutor has generic second-square unresolved-support row, which does not preserve this actual question identity."
+    }
+  ],
+  "causal_precision": [
+    "T3 model selected an authored recovery ID; emitted reply is authored text, not a freely generated mathematical answer.",
+    "This transcript proves inadequate checking response and absent current-question identity. First upstream cause requires its separate retained causal trace; no automatic LLM-only attribution.",
+    "Reply contains no false mathematical assertion, but fails the requested checking task.",
+    "Emptyobserved_math_errors is an existing coverage limitation, not proof of correctness or a new parser defect."
+  ],
+  "metrics": {
+    "student_chats":3,"planned_stages":7,"local_model_calls":3,"provider_cap":14,
+    "prompt_tokens":3912,"completion_tokens":229,"total_tokens":4141,
+    "finish_reasons":["stop","stop","stop"],"external_calls":0,"retries":0,
+    "local_API_cost_usd":0,"engineering_usage_cost":"unknown",
+    "observation_elapsed_ms":506491,"elapsed_cap_ms":1200000,"within_elapsed_cap":true,
+    "provider_response_elapsed_ms":[16140.315,2169.6075,2710.4459],
+    "main_generated_config":{"model":"gemma4:e2b-it-qat","temperature":0.4,"max_tokens":360},
+    "selector_config":{"model":"gemma4:e2b-it-qat","temperature":0.2,"max_tokens":96},
+    "backend_input_truncation":"not measurable; finishstop is output evidence only"
+  },
+  "acceptance": {
+    "start_help":"PASS_SCOPED","own_current_target_confirmation":"PASS_SCOPED",
+    "sign_question_answered":"FAIL","new_question_preserved":"FAIL",
+    "complete_lesson":"NOT_REACHED","completed_save_restart_reopen":"NOT_REACHED",
+    "source_unchanged":"PASS_RECORDED_IDENTITY","whole_Q2":"NOT_GREEN"
+  },
+  "limits": [
+    "Controlled planned learner, not human learning, mastery,96lesson qualification or release readiness.",
+    "T4–T7 not executed; no final-polynomial receipt or completed-session restart claim.",
+    "Stop before forcedT4 ACK follows the fixed unresolved-question stopping criterion.",
+    "Earlier accepted current-view/RESTORE scoped proofs remain retained; actualT1→T2 demonstrates the confirmation fix.",
+    "Recorded graph progress is not independently verified conceptual understanding."
+  ],
+  "review_resources":{"source_edits":0,"new_model_or_product_calls":0,"new_tests":0}
+}

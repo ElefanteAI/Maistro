@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T00:46:07.482Z; confirmación, contexto y restauración revisados; lección nueva completa pendiente.
+> **Updated:** 2026-10-03T01:05:15.692Z; nueva lección real falló T3; criterios y fuente conservados.
 
 ## Delivery contract
 
@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:94d6012e2c25c982e6b1bb2fed6cdf8ce9238241b56e1a9a9e4850a66c0df638 -->
+<!-- project-control-sha256:f5e92e2b3b21dd3c5846247708bba09054dbf567f5991b76939a6a153715f264 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** d128ff5a / runtime bf2e68fb; recovery d128ff5a.
-**Active work:** Q2-NORMAL: comprobar la lección completa. Las tres correcciones del motor están revisadas; falta demostrar enseñanza, cierre y Tutor/reapertura completos.
-**Next:** Q2-NORMAL (Sol lesson integration owner) — Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla.
+**Candidate:** 4de3c31f / runtime bf2e68fb; recovery 4de3c31f.
+**Active work:** Q2: fallo concreto de enseñanza T3. Conservar fuente/conversación; revisión causal del catálogo y registro antes de un solo cambio compartido.
+**Next:** Q2-NORMAL (Sol lesson integration owner) — Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.
 
 ## Release milestone map
 
@@ -54,7 +54,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna teaching evaluation / Sol integration:** Retained normal and novice teaching still fail; current competentT1–T4 passes only its scope. Next: Retomar la lección normal después de resolver confirmación y restauración; sin iniciar96lecciones.
+- **B-Q2-TEACH / Luna implementation owner; GPT-6.1 Sol independent reviewer:** Retained normal and novice teaching still fail; current competentT1–T4 passes only its scope. Next: Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T00:03:25.353Z: 6% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -79,7 +79,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 |---|---|---|---|---|---|
 | TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Conservar las correcciones verificadas. Prioridad: Q2-RESTORE → lección real Q2-NORMAL. |
 | Q2-MATH | R4 | Luna implementation owner | none | VERIFIED | Reuse accepted evidence unless its source or dependencies change. |
-| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW | READY | Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla. |
+| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW | FAILED | Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo. |
 | Q2-PERSONAS | R4 | Luna evaluation owner | Q2-NORMAL | WAITING | Use retained normal/novice failures for diagnosis and new independent variations for transfer. |
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar la corrección comprobada. Resolver confirmación de dudas y duplicación de ayuda. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | BLOCKED | Después del cierre real, comprobar cuatro progresos visibles y los mismos apoyos antes/después del reinicio. |
@@ -106,29 +106,30 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** Restauración revisada:20/20 controles y14/14 comparaciones reales de reapertura; ayuda1→1, evidencia original intacta.
-- **Problems:** Todavía falta una lección nueva completa con enseñanza útil, cierre y Tutor/reapertura; no se declara Q2 GREEN.
-- **Resources:** 0modelo/externo/mocks/$0 en restauración;63125ms observación real. Ingeniería total desconocida.
-- **Performance:** Desaparece la duplicación1→3 en el caso real recuperado; legado y controles nuevos conservados. No afirma mejora docente del modelo.
-- **Decision:** Conservar la regla de autoridad canónica. Iniciar únicamente la lección Q2 normal con el mismo modelo, configuración y criterio.
-- **Next action:** Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla.
+- **Verified progress:** Confirmación/contexto/restauración revisados. Nueva lección supera T1/T2; Tutor reconoce solo autorreporte de resolución.
+- **Problems:** T3 no responde la duda del signo y no conserva su origen como pregunta; se detuvo antes de T4. No hay Q2 completo.
+- **Resources:** 3llamadas Tutor local/4141tokens/506491ms;0externas/reintentos/$0adicional. Ingeniería desconocida.
+- **Performance:** No fallo de truncación de salida. La enseñanza seleccionada carece de explicación pertinente; no es un resultado matemático verificado ni un aprendizaje demostrado.
+- **Decision:** Conservar lo que funciona. Corregir la regla que retira conocimiento fuente ya enseñado; origen de nueva duda requiere reconciliación exacta. Sin frases especiales ni error inventado.
+- **Next action:** Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.
 
-**History:** 74 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 75 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-RESTORE VERIFIED. Finalreview21ccd051; analyticsfcf3/orchestratorfb6; runtimebf2e68fb. Independentrestore20/20+native14/14/support1→1. Q2-NORMAL next: same7stages, no model/config/criterion changes.
-- **Baseline:** Source33d58bd1/runtimeb855f928 retained privately; canonical2679dirty andinstalledsnapshot preserved. Lastactualnative d60562c6/runtime3e28e427 incompleteT2. Q2V7hash5482ddd7/Gemma4fixed.
-- **Evidence:** RealAPI33/33 (17reserved+16heldouts), finalcapturednative/twooriginstates2/2, owner11/11, exportedprecommitguard1/1. HealthyHTTP37fb reused only explicitvalidstates; no finala048HTTP orwhole503claim. Actualguard+actualawait-before-emit compositionalproof accepted. Prior29/30andacceptedfallback-mislabelednegative retained.
-- **Verified:** Mathematics scopedcontrols; ratio13/13 plusactualnative1/counts2/2; ownACK33/33 remainsunchanged. Currentteachingview now ownedbyexistingcanonicalquestionAPI, notcopiedinlinefilter. No actualcompletedQ2 or pedagogicalefficacy claim.
-- **Decisions:** Firstdivergence in actualoutbound09d5c38d: model received oldT1priority after validT2ACK. Stateowner nowprovidescurrentteachingview. Fullnative cause/teaching stillrequiresrealrun. Separatecanonicalrestore importsderivedsupport and help1→3; nextminimalguard preservesgenuinelegacy.
-- **Resources:** Currenttask11/12mock,0model/external/$0additional; source/reviewwith20minlimit. Engineeringtokens/costunknown. Lastactual2Tutorcalls5328tokens,51.349s/8.435s;474306ms>420000cap retainednonconforming. Sharedsubscriptionlastread6%used, noaddedcredits.
-- **Blockers:** Actualnormal/Tutor/completedreopen→personas/reuse→freeze→separate150/96→Windows. Humanlabels/signing/pristinenativeaccess later; do not block current lesson. No96campaignnow.
-- **Next action:** Luna fixes only canonicalrestore duplication; retained actualcase pluslegacy/rotation/idempotence andindependentSolreview. Then actual Student→Tutor→save→ownedrestart→reopen, with fullteaching/reportinspection.
-- **Invalidation:** Preserveacceptedsource/evidence andbothclosedinlineverificationfailuresacrosstasknames. Normalnative32a8ec7a/decision026412cd immutable. Historicalb4/150 appliesb4only; no rerunwithoutnamedcandidateinvalidation. PrivateGitHubrecovery updatedatthisgate.
+- **Task:** Q2-NORMAL FAILED, R4-Q2-NORMAL-NATIVE-OWNED-STATE attemptc6e35f4d. Actualfresh3turns stoppedT3 beforeforcedACK. Student/authTutor/private/export/rawprovider retained; independentreview2f0fea4b. No completedlesson or96claim.
+- **Baseline:** Exactsource4de3c31f/runtimebf2e68fb; analyticsfcf3/orchestratorfb6/helper928ad5; Q2V7hash5482ddd7. Source frozen throughactualrun. Canonical2679dirty/installedsnapshot untouched. GitHub4de3c31verified; latestactualevidencehandoff next.
+- **Evidence:** Actualresultca4f0a4e; sanitizedprovider708b5857; review2f0fea4b. T1usefulworkedfirstexample;T2explicitACKboundandteachingcontinuity pass scopes. T3 explicitmiddle-signquestion receivesgeneric repeatedproductalreadywritten; newquestionoriginabsent/publicpendingfalse, butgenericunresolved-supportrow exists. No all-Tutor-evidence-missing claim.
+- **Verified foundation:** Math scopedcontrols; ratio13/13+nativequalitypreserved; ownACK33/33; ownedteachingview33/33+2/2capturedstates reviewed13f00e13. RESTORE20/20+actualnative14/14review21ccd051/support1→1; genuinelegacy/rawfacts conserved. None certifiescompleteQ2teaching.
+- **First teaching divergence:** Existingclassifier calls explicitcheck endingright? a confirmrequest; completion-close returnsconfirmbeforegenericquestion; orchestrator registersorigins onlyopen_concern. This completion-orientedclassification isbeingusedas universalquestion ownership. T3requestthereforehasnoorigin; selectorreceivesfulltextbutonlygenericrecovery. Do not editclassifier/words/parser or treatmathunknownaserror. Boundedconsumerownershiphypothesis underindependentreview.
+- **Resources:** Actual3localTutorcalls/4141tokens (3912input229output),506491msobserved;0external/retry/$0additional. Primarygenerationt0.4max360; existingselectorsT2/T3t0.2max96, notidenticalpercallsettings. Allfinishstop; backendinputtruncationunknown; engineeringtotalunknown.20min14callcap notexhausted; stoppedbecausebadhelp.
+- **Decisions:** Keep working transport/math/source/cartridge/frozenhistories andtwoownership/persistencecorrections. ActualcurrentnormalFAIL preventsfalseGREEN. Nextone sharedsource-knowledge/teachingeligibilitycorrection aftercausalreview, preservesmathunknown andvalidwork; no broadarchitecture or general audit.
+- **Blockers:** UnansweredT3signneed/currentquestionidentity→actualnormal/Tutor/completedreopen→personas/reuse→freeze→separate150/96→signedpristineWindows. Humanlabels/accesslater; no96campaignnow.
+- **Next action:** Same learnercheckgets relevantcorrectbooklethelp, question/source/turnretained, unknownmathnotcredited/blamed. Independentunseen checksthenactualcompleteStudent→Tutor→save→restart→reopen.
+- **Invalidation:** Formeractual3e28failure32a8 retained; normalafterstatefix isdistinctobservedfailure notrenamedrepair. Priorinlineverificationstrategy2/2 remainsclosed. Historicalb4/150 appliesb4only. Recoveryofnamedoldsessionusedknownprestate withpollutedbackup, no retrospectivemastery/ACK.
 
 ## Evidence retention and conflict resolution
 

@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T00:46:07.482Z",
+  "updated_at": "2026-10-03T01:05:15.692Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -9,8 +9,8 @@
     "acceptance_policy": "Existing production contract preserved; task completion requires evidence, not documentation or counts."
   },
   "candidate": {
-    "source_commit": "d128ff5aca7fa1a3d81067a60243508cbf808dc1",
-    "recovery_commit": "d128ff5aca7fa1a3d81067a60243508cbf808dc1",
+    "source_commit": "4de3c31f101ea90f804527008db240bda40f0372",
+    "recovery_commit": "4de3c31f101ea90f804527008db240bda40f0372",
     "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -21,7 +21,7 @@
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
     "state": "IN_DEVELOPMENT; confirmación/contexto/restauración revisados. Lección completa y entrega pendientes."
   },
-  "active_work": "Q2-NORMAL: comprobar la lección completa. Las tres correcciones del motor están revisadas; falta demostrar enseñanza, cierre y Tutor/reapertura completos.",
+  "active_work": "Q2: fallo concreto de enseñanza T3. Conservar fuente/conversación; revisión causal del catálogo y registro antes de un solo cambio compartido.",
   "next_task_id": "Q2-NORMAL",
   "outcomes": [
     {
@@ -452,7 +452,7 @@
         "Q2-RATIO",
         "Q2-VIEW"
       ],
-      "status": "READY",
+      "status": "FAILED",
       "strategy_id": "Q2-NORMAL",
       "resources": {
         "required": [
@@ -462,24 +462,25 @@
         "budget": {
           "admitted": true,
           "max_attempts": 1,
-          "max_provider_calls": 9,
-          "max_elapsed_ms": 420000,
+          "max_provider_calls": 14,
+          "max_elapsed_ms": 1200000,
           "max_total_tokens": null,
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
         "used_runs": [
-          "normal-native-two-turn"
+          "normal-native-two-turn",
+          "normal-owned-state-three-turn"
         ]
       },
       "acceptance": [
         {
           "id": "normal-teaching",
           "check": "Structured normal learner needs receive correct, relevant, manageable booklet teaching; actual concerns are resolved.",
-          "status": "UNVERIFIED",
+          "status": "FAIL",
           "evidence": [
-            "normal-native-current",
-            "normal-native-decision"
+            "normal-owned-state-current",
+            "normal-owned-state-review"
           ]
         },
         {
@@ -487,8 +488,8 @@
           "check": "The current supported answer and acknowledged concerns produce truthful live completion; no unresolved handoff accepted.",
           "status": "FAIL",
           "evidence": [
-            "normal-native-current",
-            "normal-native-decision"
+            "normal-owned-state-current",
+            "normal-owned-state-review"
           ]
         }
       ],
@@ -497,27 +498,36 @@
         "actual-five-review",
         "persona-baseline",
         "normal-native-current",
-        "normal-native-decision"
+        "normal-native-decision",
+        "normal-owned-state-current",
+        "normal-owned-state-review",
+        "normal-owned-state-provider"
       ],
-      "blocker": null,
-      "next_action": "Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla.",
+      "blocker": "T3: la duda del signo recibe una instrucción ya hecha; no se crea el origen de esa duda. No se forzó T4 ni finalización.",
+      "next_action": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
         "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
         "area": "Producto completo",
-        "cause_status": "Correcciones del motor verificadas; nueva lección pendiente",
+        "cause_status": "Fallo real revisado; causa de catálogo comprobada, registro de duda aún en reconciliación",
         "symptom": "Todavía no existe una lección completa aceptada del candidato actual.",
-        "cause": "Confirmación, contexto compartido y restauración pasan sus controles. Su eficacia conjunta necesita la lección real.",
+        "cause": "El catálogo excluye conocimiento ya explicado; la matemática desconocida no habilita otros apoyos. La pregunta sí llega al modelo, que elige una ayuda genérica.",
         "change": "Ejecutar una lección normal con necesidades previstas y redacciones naturales; modelo y evaluación fijos.",
         "check": "Cada duda crítica recibe enseñanza correcta y útil; la conclusión es válida; Tutor no inventa aprendizaje.",
-        "next": "Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla.",
+        "next": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.",
         "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
         "owner": "Sol",
-        "blocker": null
+        "blocker": "T3: la duda del signo recibe una instrucción ya hecha; no se crea el origen de esa duda. No se forzó T4 ni finalización."
       },
-      "factory_task_id": "R4-Q2-NORMAL-NATIVE-FINAL",
-      "packet": "data/development-factory/packets/sdd-q2-normal-native-final.json"
+      "factory_task_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
+      "packet": "data/development-factory/packets/sdd-q2-normal-native-owned-state.json",
+      "repair_attempts": {
+        "issue_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
+        "current_attempt": "c6e35f4d-3efc-41a2-b767-e4e80dde3635",
+        "deadline": "2026-10-03T01:07:06Z",
+        "note": "New actual verification after accepted causes; no reset of closed repair strategies."
+      }
     },
     {
       "id": "Q2-PERSONAS",
@@ -6104,6 +6114,122 @@
           "blocker": "Faltan17controles afectados; el runner anterior falló antes de ejecutarlos."
         }
       }
+    },
+    {
+      "task_id": "R4-Q2-NORMAL-NATIVE-FINAL",
+      "title": "Prove one normal native Q2 Student Tutor save restart reopen lesson",
+      "requirement_ids": [
+        "R4"
+      ],
+      "owner": "Sol lesson integration owner",
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Retained actualnative3e28 failedT2 ACK andrestart1→3. Namedcauses now separatelyreviewed; newnormalexecutes same7needs, fixedmodel/criteria. Originalfailure/resources/capoverrun preserved.",
+      "disposition": "RETAINED_FAILURE_DIAGNOSIS_ONLY",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Criticalplannedneeds receive mathematicallycorrect,relevant,usefulbookletteaching; genuineacknowledgment only,not unresolvedhandoff.",
+        "Actual nativeStudent supportedcurrentanswer/concerns leadtruthfulcompletion; same-sessionauthenticatedTutor separates observedwork/help/result/openquestions,fourprogresslabels.",
+        "Saveactualprivatefile,restartownedserver,reopenactualnativeStudent/Tutor; completionoriginalturn/date/supportidentitiesandfullexportsemanticfidelity; unknownmethodstepsunassessed.",
+        "Raw fullrequest/output/configuration/usagemeasured; unknownbackendtruncation remainsunknown; independent teaching/reportingreview beforewholeQ2GREEN."
+      ],
+      "resources": {
+        "recorded_budget": {
+          "max_provider_calls": 9,
+          "max_elapsed_ms": 420000,
+          "max_cost_usd": 0
+        }
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-final-result.json",
+          "sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986"
+        }
+      ],
+      "blocker": "Original actualnormalfailed, notsupersededintoPASS.",
+      "next_action": "Use onlyfor retainedcausaldiagnosis; newnormalcurrentseparatetask.",
+      "project_task_snapshot": {
+        "id": "Q2-NORMAL",
+        "title": "Prove one normal Q2 lesson",
+        "outcomes": [
+          "R4"
+        ],
+        "owner": "Sol lesson integration owner",
+        "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
+        "depends_on": [
+          "Q2-CONFIRM",
+          "Q2-RESTORE",
+          "Q2-RATIO",
+          "Q2-VIEW"
+        ],
+        "status": "FAILED",
+        "strategy_id": "Q2-NORMAL",
+        "resources": {
+          "required": [
+            "Existing isolated candidate and retained evidence",
+            "Remaining subscription allowance; no renewal or extra credits"
+          ],
+          "budget": {
+            "admitted": true,
+            "max_attempts": 1,
+            "max_provider_calls": 9,
+            "max_elapsed_ms": 420000,
+            "max_total_tokens": null,
+            "max_cost_usd": 0,
+            "additional_credits_allowed": false
+          },
+          "used_runs": [
+            "normal-native-two-turn"
+          ]
+        },
+        "acceptance": [
+          {
+            "id": "normal-teaching",
+            "check": "Structured normal learner needs receive correct, relevant, manageable booklet teaching; actual concerns are resolved.",
+            "status": "UNVERIFIED",
+            "evidence": [
+              "normal-native-current",
+              "normal-native-decision"
+            ]
+          },
+          {
+            "id": "normal-resolution",
+            "check": "The current supported answer and acknowledged concerns produce truthful live completion; no unresolved handoff accepted.",
+            "status": "FAIL",
+            "evidence": [
+              "normal-native-current",
+              "normal-native-decision"
+            ]
+          }
+        ],
+        "evidence": [
+          "actual-five-turns",
+          "actual-five-review",
+          "persona-baseline",
+          "normal-native-current",
+          "normal-native-decision"
+        ],
+        "blocker": "La prueba real anterior fallóT2. Confirmación corregida en fuente; selección de enseñanza y restauración aún deben pasar antes de repetir.",
+        "next_action": "Reanudar solo después de corregir los dos fallos demostrados del motor; mantener modelo, ruta y criterios.",
+        "completion_basis": null,
+        "human": {
+          "title": "Completar una lección normal de Q2",
+          "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
+          "area": "Producto completo",
+          "cause_status": "Prueba real fallida",
+          "symptom": "Todavía no existe una lección completa aceptada del candidato actual.",
+          "cause": "Confirmación ya corregida. La enseñanza lee la duda anterior; la reapertura añade ayuda desde eventos derivados.",
+          "change": "Ejecutar una lección normal con necesidades previstas y redacciones naturales; modelo y evaluación fijos.",
+          "check": "Cada duda crítica recibe enseñanza correcta y útil; la conclusión es válida; Tutor no inventa aprendizaje.",
+          "next": "Reanudar solo después de corregir los dos fallos demostrados del motor; mantener modelo, ruta y criterios.",
+          "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
+          "owner": "Sol",
+          "blocker": "La prueba real anterior fallóT2. Confirmación corregida en fuente; selección de enseñanza y restauración aún deben pasar antes de repetir."
+        },
+        "factory_task_id": "R4-Q2-NORMAL-NATIVE-FINAL",
+        "packet": "data/development-factory/packets/sdd-q2-normal-native-final.json"
+      }
     }
   ],
   "evidence": [
@@ -6656,19 +6782,47 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Persistence recovery proof; no new teaching or completed lesson qualification."
+    },
+    {
+      "id": "normal-owned-state-current",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-owned-state-result.json",
+      "sha256": "ca4f0a4e0c38f9d77a6e430ff07fb1dd0e36bd2ba5d5a2360c6132aef7022cec",
+      "scope": "Actualfreshnormal source4de3/runtimebf2e: T1/T2scopepasses; T3signquestion insufficient, noT4ACK/completedlesson.3calls4141tokens.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Actual current product failure, source unchanged; use retained transcript for diagnosis, not green admission."
+    },
+    {
+      "id": "normal-owned-state-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-owned-state-independent-review.json",
+      "sha256": "2f0fea4b24663b02d923a9962f307fae14271d4cd3fbc6c761477bd787c07691",
+      "scope": "IndependentactualnormalFAIL. T3genericrecoverydoesnotaddresssign/newquestionoriginmissing; genericunresolvedsupportexists, no falseclaimallTutorhelpabsent.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Actual current product failure, source unchanged; use retained transcript for diagnosis, not green admission."
+    },
+    {
+      "id": "normal-owned-state-provider",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-owned-state-provider-capture.json",
+      "sha256": "708b58579086f9a4c55bbfb751ca1c1f6f829c09bb605ff4ac89f08052ec7848",
+      "scope": "Actualfullrequests/output sanitizedheaders. Primaryt0.4max360; built-inselectorsT0.2max96.3calls allstop,4141tokens; source/configrolesunchanged, no truncationoutput.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Actual current product failure, source unchanged; use retained transcript for diagnosis, not green admission."
     }
   ],
   "ledger_anchor": {
-    "event_count": 426,
-    "last_event_sha256": "f1f68f0896a92943c2e421dba6f00ccfd5b2700b3aef821ff70d6feb4a1831ee",
-    "latest_occurred_at": "2026-10-03T00:45:09.897Z"
+    "event_count": 432,
+    "last_event_sha256": "e4c8be378adad2c2c5f863972a53ad8bb4f72b06308f534148c7b89ee15361be",
+    "latest_occurred_at": "2026-10-03T01:02:38.918Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
-      "owner": "Luna teaching evaluation / Sol integration",
+      "owner": "Luna implementation owner; GPT-6.1 Sol independent reviewer",
       "problem": "Retained normal and novice teaching still fail; current competentT1–T4 passes only its scope.",
-      "next_action": "Retomar la lección normal después de resolver confirmación y restauración; sin iniciar96lecciones."
+      "next_action": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo.",
+      "description": "T3 actual: la duda del signo no recibe enseñanza suficiente; el catálogo retira la referencia ya mostrada. Registro de la nueva duda por reconciliar."
     },
     {
       "id": "B-HUMAN",
@@ -6803,6 +6957,18 @@
       "total_tokens": 0,
       "cost_usd": 0,
       "scope": "0modelo/externo/mock/reintentos. Reinicio real recuperado63125ms; ingeniería total desconocida. No nueva lección."
+    },
+    {
+      "id": "normal-owned-state-three-turn",
+      "evidence": "normal-owned-state-current",
+      "tutor_calls": 3,
+      "external_learner_calls": 0,
+      "total_tokens": 4141,
+      "prompt_tokens": 3912,
+      "completion_tokens": 229,
+      "cost_usd": 0,
+      "elapsed_ms": 506491,
+      "scope": "3turnos reales;0externas/reintentos. Generaciónt0.4/max360; selectoresexistentes t0.2/max96. Salidasstop; truncacióninternadesconocida. No cierre/cualificación; ingeniería desconocida."
     }
   ],
   "performance": [
@@ -6930,12 +7096,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Restauración revisada:20/20 controles y14/14 comparaciones reales de reapertura; ayuda1→1, evidencia original intacta.",
-    "problems": "Todavía falta una lección nueva completa con enseñanza útil, cierre y Tutor/reapertura; no se declara Q2 GREEN.",
-    "resources": "0modelo/externo/mocks/$0 en restauración;63125ms observación real. Ingeniería total desconocida.",
-    "performance": "Desaparece la duplicación1→3 en el caso real recuperado; legado y controles nuevos conservados. No afirma mejora docente del modelo.",
-    "decision": "Conservar la regla de autoridad canónica. Iniciar únicamente la lección Q2 normal con el mismo modelo, configuración y criterio.",
-    "next_action": "Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla."
+    "verified_progress": "Confirmación/contexto/restauración revisados. Nueva lección supera T1/T2; Tutor reconoce solo autorreporte de resolución.",
+    "problems": "T3 no responde la duda del signo y no conserva su origen como pregunta; se detuvo antes de T4. No hay Q2 completo.",
+    "resources": "3llamadas Tutor local/4141tokens/506491ms;0externas/reintentos/$0adicional. Ingeniería desconocida.",
+    "performance": "No fallo de truncación de salida. La enseñanza seleccionada carece de explicación pertinente; no es un resultado matemático verificado ni un aprendizaje demostrado.",
+    "decision": "Conservar lo que funciona. Corregir la regla que retira conocimiento fuente ya enseñado; origen de nueva duda requiere reconciliación exacta. Sin frases especiales ni error inventado.",
+    "next_action": "Corregir la disponibilidad del conocimiento fuente y reconciliar el registro de esta duda; verificar en variaciones, después repetir el recorrido completo."
   },
   "user_stories": [
     {
