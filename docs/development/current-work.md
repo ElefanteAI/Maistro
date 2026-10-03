@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T16:41:56.409Z; último intento2de2 de integración Q2. Estado y evidencia actualizados en tablero.
+> **Updated:** 2026-10-03T17:58:05.736Z; catálogo cerrado2/2; continuidad de enseñanza bajo revisión independiente.
 
 ## Delivery contract
 
@@ -17,7 +17,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:da4b99791ee31c4f53cf8283e775702d37754b404a79afef3532de6ff31e21a7 -->
+<!-- project-control-sha256:166b9e368017c51ceb460f55ea51ade30fe4a115cb0cf142921eb771dc9e63cb -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -25,8 +25,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** c53fe29d / runtime 7866e5d8; recovery c53fe29d.
-**Active work:** Q2: último intento de integración. Primer cambio rechazado; ningún avance de lección real declarado.
-**Next:** Q2-DELIVER-COPY (Luna implementation owner; Sol integration owner) — Completar integración mínima y controles; si pasan, lección realQ2→Tutor→guardar→reiniciar→reabrir.
+**Active work:** Q2: elegir enseñanza desde el contexto del trabajo y ayuda entregada, sin exigir crédito. Revisión técnica independiente en curso.
+**Next:** Q2-DELIVER-COPY (Luna sole implementation owner; Sol integration owner) — Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo.
 
 ## Release milestone map
 
@@ -54,10 +54,10 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Permiso de enseñanza para alumno todavía no implementado ni verificado en una lección real. Next: Luna corrige el contrato común; Astra revisa código y enseñanza; después Student→Tutor→guardar→reiniciar→reabrir.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** T6: el motor repite una pista al escoger el primer concepto bloqueado. Existe ayuda pertinente sin usar; las filas siguen sin evaluar. Next: Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T15:18:00Z: 31% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot undefined: 37% used; no extra/reset credits. This is shared account allowance, not project spend.
 - **Measured:** Contador del objetivo:11h17m20s y8.780.986tokens registrados; no coste facturado calculado.36intentos finalizados en ventana; duraciones pueden solaparse. Última implementación interrumpida sin editar código.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
@@ -142,31 +142,32 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-CONTRACT-ESCALATION | R4 | GPT-6.1 Sol independent reviewer; Luna static evidence owner; Sol integration owner | none | VERIFIED | Corregir solo ID simulado y comprobar ayuda real del catálogo; mantener fuente congelada. |
 | Q2-EXACT-BINDING | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-CONTRACT-ESCALATION | VERIFIED | Corregir roles de contenido y límite de entrega solo tras admisión técnica concreta. |
 | Q2-DELIVERY-CONTRACT | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-EXACT-BINDING | VERIFIED | Ejecutar Q2-DELIVER-COPY y verificar todos sus criterios antes de la lección real. |
-| Q2-DELIVER-COPY | R4 | Luna implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | ACTIVE | Completar integración mínima y controles; si pasan, lección realQ2→Tutor→guardar→reiniciar→reabrir. |
+| Q2-DELIVER-COPY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo. |
 
 **Latest cycle:**
-- **Goal:** MAESTRO-WIN-EN-RELEASE;Q2actualprimero
-- **Verified progress:** T1 yT5 muestran copia de ayuda; no lección completa. Fallo reproducido y revisión independiente conservados.
-- **Problems:** El primer cambio no conectó continuación, cierre y Tutor. Último intento corrige esas conexiones; Q2 aún no aprobado.
-- **Resources:** Primer intento1293353ms/7mocks/0modelos reales/externos; segundo≤25min/40mocks, sin gasto nuevo autorizado.
-- **Performance:** T2,T4,T6,T7 avisos faltafuente; T3 ayuda insuficiente. Sintaxis/i18n PASS no califican enseñanza.
-- **Decision:** Un último cambio de integración del mismo contrato; no nueva arquitectura ni prueba nativa antes de aceptación.
-- **Next action:** Completar integración mínima y controles; si pasan, lección realQ2→Tutor→guardar→reiniciar→reabrir.
+- **Goal:** MAESTRO-WIN-EN-RELEASE; Q2 completo primero
+- **Verified progress:** T1/T3/T5 entregan ayuda del catálogo; confirmación conservada. Ninguna lección real nueva aprobada.
+- **Problems:** T6: el motor repite una pista al escoger el primer concepto bloqueado. Existe ayuda pertinente sin usar; las filas siguen sin evaluar.
+- **Resources:** 7 respuestas simuladas, 0 modelos reales/externos, proveedor$0. Cierre administrativo119632ms sobre el límite; fuente congelada a tiempo.
+- **Performance:** T6 FAIL. Tres filas quedan sin evaluar; no son errores ni progreso demostrado.
+- **Decision:** Cerrar estrategia catálogo tras2fallos; continuar solo con decisión causal distinta revisada independientemente.
+- **Next action:** Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo.
 
-**History:** 80 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 82 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-DELIVER-COPY ACTIVE; R4-Q2-MANDATORY-STUDENT-DELIVERY-REPAIR2 / f3e0aa64-c343-4488-bf03-fa56e6ccdfb8. Start2026-10-03T16:38:20.262Z;freeze16:53:20;hard17:03:20 inclusive independent review/root. Luna soleowner; Astra director/reviewer; Sol integration/native/Git. Immediate productresult:actualQ2Student→Tutor→save→ownedrestart→reopen. T3isnotgoal.
-- **Baseline:** GitHubd177b4bd226e9c4d5d891efaf1ff9b5030cc65da verified; recoveryc53fe29d. Actual oldruntime7866 on3036 unchanged. Repair1 frozen source runtime716c3bb4 rejected; exactseven sourcecopies/patch retained underq2-student-delivery-attempt1-*; not qualifiedcandidate. Booklet/math/evaluator/primarydirty/frozencandidates preserved.
-- **Evidence:** Originaladmissionb157+i18n748e; AstraKEEPdfc938. Repair1 ownerc44e/raw7f97a andindependentREJECTbe5eff retained. Sevenmockcalls,0actual/external,1293353ms within1500000ms. Historical overwrittensharedresult restored exact73af8199 fromGit; currentfailedresult keptunique. Original userinterruptiond829 beforeedits isnotfailedrepair.
-- **Cause/correction:** Compileddelivery permission omittedcontinuation/earnedclose andcanonicalTutorconsumer; terminalreplacement followedlastguard. Repair2 connects these existingconsumers. T3must substantively explaincrossproductsigns frompermittedauthoredsource; literal−6x predicateinvalid, genericnegativehintdoesnotestablishteachingPASS. ACK closesexactconcernonly; nextbookletaction comesfromverifiedwork.
-- **Acceptance:** Unchanged8criteria/fullmatrix, ENFR/legacy/quotedunknown/differentgivensnotation/tamper503/rollback/sourceidentity/fourvisiblefacts/originalcompletionturn/date. Sourceunavailable inplannedteachableturnFAILS. Fullsourcecheck+independentacceptance BEFOREfreshnative original7. No forcedACK orselecteddemoasQ2GREEN.
-- **Stop/resources:** Same mandatory-compiled-student-delivery-permission strategy;1failed/currentrepair2maximum2. Firstcriticalfailureorcap closesstrategy; no renamedthirdpatch. Owner≤30+review≤10mocks,40total;0actualmodel/external/USD0 atsourcegate. Prior18closedstrategies remainclosed. Separatefreshnative≤14finalGemma4calls/20min fixedmax360/temp0.4/json/none, no retries. Engineeringcostunknown; pausedoldgoalcounternotcurrentusage.
-- **Next:** Luna minimalintegration+fullmatrix/freeze; Astra exactsourceaccept/reject; rootregisterandpreserveGit thenactualStudent/authTutor/save/ownedrestart/reopen. ReusequestionafterQ2;150/96andWindowsrequirementsremainseparate, notstartedhere.
+- **Task:** Q2-DELIVER-COPY FAILED; R4-Q2-SINGLE-CATALOG-FINAL-INTEGRATION / a77cecfd-7815-435e-ad8e-bf193ba5a686. Fuente congelada17:39:27; no nuevo modelo real ni ejecución nativa.
+- **Baseline:** GitHub7aa30ef verificado; recuperaciónc53fe29d. Servidor3036 mantiene runtime7866 anterior; fuente congelada es distinta y no está calificada. Otros cambios preservados.
+- **Evidence:** q2-single-catalog-final-owner-freeze; HTTP0fb4cca1; revisión independienteAstra a2553d49. Diez hashes coinciden. Catálogo23entradas; T1/T3/T5útiles controlados; T6FAIL. Filasunknown/noerrores; no calificarlas correctas.
+- **Blockers:** La confirmación está intacta. session-orchestrator1185–1199 selecciona primer conceptoBLOCKED/único scaffold, repiteT4; guard676–786rechaza;923–955aviso source_unavailable. Existe guía de fuente no usada. Predicado de harness resume_state.turns inválido, excluido.
+- **Decisions:** Estrategia single-compiled-student-copy-catalog-authority cerrada2/2;20estrategias cerradas conservadas. No tercer parche. Astra decide alcance distinto: continuidad desde trabajo/referencia/historial sin crédito ni inferencia de intención desde sintaxis.
+- **Invalidation:** El siguiente diseño debe demostrar guía pertinente nueva manteniendo filas sin evaluar, signos/cierre/fourfacts/proveniencia/rollback/ENFR y transferencia. Matriz completa/revisión antes de Studentreal→Tutor→guardar→reiniciar→reabrir.
+- **Resources:** Último intento7mocks/0modelosreales/externos/USD0;elapsed1619632ms,cap1500000,exceso administrativo119632ms. Implementación congelada dentro del límite. Tokens de ingeniería/coste proyecto desconocidos. Cuenta17:25UTC37%usado/63%restante,no gasto proyecto.
+- **Next action:** Revisión técnica independiente≤6min define una corrección reusable de continuidad. Luego una solaLuna, checks afectados y revisión, recorrido realQ2. No reiniciar descubrimiento ni factory.
 
 ## Evidence retention and conflict resolution
 

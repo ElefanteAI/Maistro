@@ -1,0 +1,74 @@
+{
+  "schema": "maestro.q2-single-catalog-owner-result.v1",
+  "requirement_id": "R4",
+  "task_id": "R4-Q2-SINGLE-COMPILED-STUDENT-CATALOG",
+  "verdict": "NOT_ACCEPTED_STOPPED_FIRST_CRITICAL_FAILURE",
+  "hypothesis": "One immutable compiler-owned student-copy catalog is used for offer, selection, and delivery.",
+  "first_discriminating_check": "PASS: source_fact/context-only support_02 is neither offered nor deliverable; formula_explanation offer and resolved text match; catalog is immutable.",
+  "actual_consumer": "Original seven-turn synthetic HTTP replay stopped at T2: T1 delivered repeated-bracket scaffold; T2 received HTTP 503 with tutor_turn_failed; error student_delivery_unverified at lib/session-orchestrator.js:947 after fallback receipt validation.",
+  "calls": {
+    "simulated_http_requests": 2,
+    "real_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  },
+  "immutable_evidence": {
+    "runner": {
+      "path": "q2-single-catalog-owner-seven-turn-http.mjs",
+      "sha256": "8161ed59bc110c4e33173e982da1af0728ac284e3ded592effbf9ca423804112"
+    },
+    "http_result": {
+      "path": "q2-single-catalog-owner-seven-turn-http-result.json",
+      "sha256": "c7a292bf632bd63855e8fe386e2b32d1936778edcdadd845bff461eaa20644a8"
+    }
+  },
+  "source_hashes": [
+    {
+      "path": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8"
+    },
+    {
+      "path": "lib/cartridge-compiler.js",
+      "sha256": "9272179bd34012af3362c20d37e708b35e5fadaee27a22260383bac06343676f"
+    },
+    {
+      "path": "lib/authored-teaching-selection.js",
+      "sha256": "dc3b323b224752cb95936a325b380fbc11859b061a5af281eebaacb2c76af52d"
+    },
+    {
+      "path": "lib/session-orchestrator.js",
+      "sha256": "a15ebdac8f17b4ef10f1b1c25a2e88de942e5a6800381aaf226bc9901712be83"
+    },
+    {
+      "path": "lib/turn-bundle.js",
+      "sha256": "433bf8a26d387020545fe1be836b060631c22541a18e8d39efc9737f406068c3"
+    },
+    {
+      "path": "lib/session-analytics.js",
+      "sha256": "d1b63c7249afb75444d7e3f758e59cebaba28a9d3115aa5253f8bb6a443b0f16"
+    },
+    {
+      "path": "server.js",
+      "sha256": "f88ecab9fedb222823c83cf2cfdfa694d5854e5e1b60b399d9703d6a2eae9a3b"
+    },
+    {
+      "path": "docs/technical/cartridges.md",
+      "sha256": "73e2f7929d6c9a430f6861a382c5a60f307cef412a4820b547813c6c32f4c5c2"
+    },
+    {
+      "path": "scripts/i18n/lib.js",
+      "sha256": "af7d03c78c674188702a7387c0fa2a792013df2e97ff6bb30512a8703df83de8"
+    },
+    {
+      "path": "scripts/i18n/audit.js",
+      "sha256": "e5e345df40597830c3f0941bcb1d903b931fbb136f240c70d430ad7ce0d4f0ec"
+    }
+  ],
+  "limitations": [
+    "Only T1/T2 ran; original seven-turn journey and complete stopping matrix remain unverified.",
+    "No source freeze/independent acceptance.",
+    "No native model, authenticated Tutor, save/restart/reopen proof.",
+    "Independent preflight found unresolved mandatory gaps in ACK continuation, canonical Tutor ownership, post-replacement guard, source identity/tamper handling, and empty student_help rejection."
+  ],
+  "stopped_at": "2026-10-03T17:17:00Z"
+}

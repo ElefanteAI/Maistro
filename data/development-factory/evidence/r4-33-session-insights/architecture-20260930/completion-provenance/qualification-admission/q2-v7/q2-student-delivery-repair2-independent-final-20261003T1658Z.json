@@ -1,0 +1,91 @@
+{
+  "schema": "maestro.independent-consequential-review.v1",
+  "task_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-REPAIR2",
+  "attempt_id": "f3e0aa64-c343-4488-bf03-fa56e6ccdfb8",
+  "reviewer": "/root/q2_delivery_director_astra",
+  "reviewed_at": "2026-10-03T16:58:00Z",
+  "verdict": "REJECT_REPAIR2_DEMONSTRATED_TEACHING_FAILURE",
+  "strategy_disposition": "Second failed repair of the same mandatory compiled Student delivery strategy; close it under the existing two-repair rule. No third patch, fixture relaxation or renamed counter reset.",
+  "product_status": "Q2 NOT DELIVERED; no native qualification admitted",
+  "evidence": {
+    "actual_controlled_http_artifact": "q2-student-delivery-attempt2-owner-seven-turn-http-result.json",
+    "sha256": "763c4c75c8276e94e846d80de0e1c139e845d1101f4312192f7889cfd0c1134b",
+    "runner": "q2-student-delivery-attempt2-owner-seven-turn-http.mjs",
+    "runner_sha256": "aa1cc93f1427ef08829cc90862883708d1cac50c8c18bef17db7a5ab0292088a",
+    "baseline_dispute_receipt": "q2-repair2-disputed-three-baseline-review-20261003T1654Z.json",
+    "baseline_dispute_sha256": "475a6cdf9a4770a421054f169075d85eb06b102c09ee7d9de65a7b567c45163d"
+  },
+  "source_sha256": {
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "28712854a95094ecba50932bc7e7434817bd6f954c63c0df9808175060855f2f",
+    "lib/authored-teaching-selection.js": "67d8c877112a989dbd5904233606b244a7f6a6e9b9b359576127f926abd4bf29",
+    "lib/cartridge-compiler.js": "3f8f12df6a07b6d5e514a35542cad71910a55fae3ad1efbfa6f9e8081b07b066",
+    "lib/session-analytics.js": "e47deeec71407c728424352f187b5e622087f05b026143b53e8074900acf79b5",
+    "lib/session-orchestrator.js": "66c20ab2f8dc69291b69c2b9f75fa21d0156b6f49b6de8e807db0e62efed8879",
+    "lib/turn-bundle.js": "e60dd270fdff1a2e54a6e7b688bd3cf3aa78e38ebaf3f284eac3b3e3ef887fb3",
+    "server.js": "c3315e59daaa8a61f7b41ad34b1c78c3f4c750889361736a94127a7d9dda011e",
+    "scripts/i18n/lib.js": "af7d03c78c674188702a7387c0fa2a792013df2e97ff6bb30512a8703df83de8"
+  },
+  "critical_finding": {
+    "id": "PERMITTED_CATALOG_AND_DELIVERY_PERMISSION_DISAGREE",
+    "trigger": "Original normal7 T3 asks whether the positive middle term in (3x - 2)^2 is correct.",
+    "observed_student": "I cannot verify a source-backed response to this message right now. Please try again.",
+    "cause": "The actual product prompt advertises concepts.expands_second_square.formula_explanation as a permitted source and promises verbatim rendering. The runner selects that exact advertised ID at line33. buildAuthoredTeachingCatalog still adds formula_explanation, while resolveStudentDeliveryCopy only authorizes recovery_scaffold within the concepts namespace. Thus a selection explicitly offered by the product is replaced with system-unavailable output.",
+    "private_evidence": "resume_state.questionThreads.threads[origin.turn=3] has deliveries=[] and confirmation=null, confirming no accepted explanation for this exact question.",
+    "grading": "Judgment is based on absent useful mathematical teaching in the actual response, not literal -6x or equality with a preferred sentence. The runner's exact-copy assertion is narrower than product acceptance but is unnecessary to establish the observed failure.",
+    "impact": "T1 and T2 improve, T5 gives a useful multiplication-organizing hint; T3 has no sign explanation and T4/T6/T7 also return unavailable. No complete seven-turn teaching or earned completion is delivered."
+  },
+  "criteria": [
+    {
+      "criterion": 1,
+      "status": "PARTIAL_NOT_ACCEPTED",
+      "evidence": "Explicit bilingual student_help and completion separation exist; not all offered source roles are deliverable."
+    },
+    {
+      "criterion": 2,
+      "status": "FAIL",
+      "evidence": "Advertised formula_explanation producer lacks compiled student delivery permission; controlled T3 demonstrates mismatch."
+    },
+    {
+      "criterion": 3,
+      "status": "PARTIAL_UNVERIFIED",
+      "evidence": "Final delivery now reruns math/disclosure guard. Canonical notice/uncertainty/ACK adversarial matrix incomplete."
+    },
+    {
+      "criterion": 4,
+      "status": "PARTIAL_UNVERIFIED",
+      "evidence": "Emit/private receipt and staged response/request checks present; complete remove/tamper/replacement prepublish matrix not supplied."
+    },
+    {
+      "criterion": 5,
+      "status": "PARTIAL_UNVERIFIED",
+      "evidence": "Owned-question prose now derives from pending canonical own threads and system help limits are separately recorded. Full uncertain/unknown/corrupt/V1/legacy restore and chronological export matrix not completed."
+    },
+    {
+      "criterion": 6,
+      "status": "STATIC_PRESERVED_RUNTIME_UNVERIFIED",
+      "evidence": "Existing cloned-draft transaction retained; complete provider503/serialization/abort rollback and Tutor concurrency evidence not supplied."
+    },
+    {
+      "criterion": 7,
+      "status": "FAIL_AND_INCOMPLETE",
+      "evidence": "Original controlled seven turns fail substantively at T3. Remaining matrix unexecuted; actual pinned-model Student/Tutor/save/restart/reopen not run."
+    },
+    {
+      "criterion": 8,
+      "status": "PARTIAL_UNVERIFIED",
+      "evidence": "Translation registry includes student_help and compiler validation persists. Existing three broad verifier failures reproduce identically on baseline and do not demonstrate new regressions; they cannot prove later assertions. Full transfer/legacy/unknown-version coverage and owner documentation completion not established."
+    }
+  ],
+  "baseline_ruling": "The three prior deterministic verifier failures are pre-existing, independently reproduced on exact repair1 source and committed prepermission baseline with unchanged fixtures. They did not increment this repair's failure count. The separate observed T3 delivery failure now does.",
+  "resources": {
+    "owner_controlled_mock_requests": 7,
+    "reviewer_mock_requests": 0,
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "production_source_edits_by_reviewer": 0,
+    "direct_paid_provider_spending_usd": 0,
+    "engineering_tokens_and_cost": "unknown",
+    "deterministic_baseline_comparisons": "Recorded separately in comparative receipt; not model requests."
+  },
+  "stop": "Preserve exact source, transcript, private state, receipt and incomplete-matrix status. No native run. Apply the existing closed-strategy rule; this review does not admit another implementation or invent a replacement architecture."
+}

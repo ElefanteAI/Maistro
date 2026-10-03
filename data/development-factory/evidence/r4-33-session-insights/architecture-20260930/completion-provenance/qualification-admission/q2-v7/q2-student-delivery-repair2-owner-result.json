@@ -1,0 +1,58 @@
+{
+  "requirement_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-REPAIR2",
+  "attempt_id": "f3e0aa64-c343-4488-bf03-fa56e6ccdfb8",
+  "status": "candidate_preserved_baseline_comparison_pending",
+  "source_snapshots": [
+    {
+      "path": "data\\cartridges\\sec3\\s3q02_polynomial_expansion.json",
+      "sha256": "28712854a95094ecba50932bc7e7434817bd6f954c63c0df9808175060855f2f"
+    },
+    {
+      "path": "lib\\authored-teaching-selection.js",
+      "sha256": "67d8c877112a989dbd5904233606b244a7f6a6e9b9b359576127f926abd4bf29"
+    },
+    {
+      "path": "lib\\cartridge-compiler.js",
+      "sha256": "3f8f12df6a07b6d5e514a35542cad71910a55fae3ad1efbfa6f9e8081b07b066"
+    },
+    {
+      "path": "lib\\session-analytics.js",
+      "sha256": "e47deeec71407c728424352f187b5e622087f05b026143b53e8074900acf79b5"
+    },
+    {
+      "path": "lib\\session-orchestrator.js",
+      "sha256": "66c20ab2f8dc69291b69c2b9f75fa21d0156b6f49b6de8e807db0e62efed8879"
+    },
+    {
+      "path": "lib\\turn-bundle.js",
+      "sha256": "e60dd270fdff1a2e54a6e7b688bd3cf3aa78e38ebaf3f284eac3b3e3ef887fb3"
+    },
+    {
+      "path": "scripts\\i18n\\lib.js",
+      "sha256": "af7d03c78c674188702a7387c0fa2a792013df2e97ff6bb30512a8703df83de8"
+    },
+    {
+      "path": "server.js",
+      "sha256": "c3315e59daaa8a61f7b41ad34b1c78c3f4c750889361736a94127a7d9dda011e"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node scripts/verify-cartridge-compiler.js",
+      "status": "failed",
+      "observed": "AssertionError at verifier line 33; expanded-expression fixture expected not to throw; actual: fixture:expanded-expression: legacy concepts.expands_first_square evidence conflicts with problem_contract relationship first_square (compiler.js:187)"
+    },
+    {
+      "command": "node scripts/verify-solution-completion.js",
+      "status": "failed",
+      "observed": "TypeError at verifier line 108 reading evidence_requirements[1] which is undefined"
+    },
+    {
+      "command": "node scripts/verify-tutor-debrief.js",
+      "status": "failed",
+      "observed": "AssertionError at verifier line 64: deeper scaffold replacement branch is exercised"
+    }
+  ],
+  "execution_note": "The checks were invoked in one PowerShell command separated by semicolons, so all three ran despite the first failure. These are observed outcomes from the command response, not a separately captured raw stdout file. No actual/model/provider/external calls and no HTTP mock calls were made in these checks.",
+  "next": "Lead compares these verifier failures with unchanged baseline before attribution. No source edits or further tests performed."
+}

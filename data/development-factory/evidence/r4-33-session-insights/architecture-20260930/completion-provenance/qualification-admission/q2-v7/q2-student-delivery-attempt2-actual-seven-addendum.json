@@ -1,0 +1,74 @@
+{
+  "schema": "maestro.q2-student-delivery-repair2-actual-seven-addendum.v1",
+  "requirement_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-REPAIR2",
+  "attempt_id": "f3e0aa64-c343-4488-bf03-fa56e6ccdfb8",
+  "baseline_attribution": "Astra reproduced the three earlier verifier failures on repair1 reconstruction and committed baseline; they are not shown to be introduced by repair2.",
+  "source_hashes": [
+    {
+      "path": "data\\cartridges\\sec3\\s3q02_polynomial_expansion.json",
+      "sha256": "28712854a95094ecba50932bc7e7434817bd6f954c63c0df9808175060855f2f"
+    },
+    {
+      "path": "lib\\cartridge-compiler.js",
+      "sha256": "3f8f12df6a07b6d5e514a35542cad71910a55fae3ad1efbfa6f9e8081b07b066"
+    },
+    {
+      "path": "lib\\authored-teaching-selection.js",
+      "sha256": "67d8c877112a989dbd5904233606b244a7f6a6e9b9b359576127f926abd4bf29"
+    },
+    {
+      "path": "lib\\session-orchestrator.js",
+      "sha256": "66c20ab2f8dc69291b69c2b9f75fa21d0156b6f49b6de8e807db0e62efed8879"
+    },
+    {
+      "path": "lib\\turn-bundle.js",
+      "sha256": "e60dd270fdff1a2e54a6e7b688bd3cf3aa78e38ebaf3f284eac3b3e3ef887fb3"
+    },
+    {
+      "path": "lib\\session-analytics.js",
+      "sha256": "e47deeec71407c728424352f187b5e622087f05b026143b53e8074900acf79b5"
+    },
+    {
+      "path": "server.js",
+      "sha256": "c3315e59daaa8a61f7b41ad34b1c78c3f4c750889361736a94127a7d9dda011e"
+    },
+    {
+      "path": "docs\\technical\\cartridges.md",
+      "sha256": "73e2f7929d6c9a430f6861a382c5a60f307cef412a4820b547813c6c32f4c5c2"
+    },
+    {
+      "path": "scripts\\i18n\\lib.js",
+      "sha256": "af7d03c78c674188702a7387c0fa2a792013df2e97ff6bb30512a8703df83de8"
+    },
+    {
+      "path": "scripts\\i18n\\audit.js",
+      "sha256": "e5e345df40597830c3f0941bcb1d903b931fbb136f240c70d430ad7ce0d4f0ec"
+    }
+  ],
+  "runner": {
+    "path": "q2-student-delivery-attempt2-owner-seven-turn-http.mjs",
+    "sha256": "aa1cc93f1427ef08829cc90862883708d1cac50c8c18bef17db7a5ab0292088a"
+  },
+  "actual_seven_turn": {
+    "path": "q2-student-delivery-attempt2-owner-seven-turn-http-result.json",
+    "sha256": "763c4c75c8276e94e846d80de0e1c139e845d1101f4312192f7889cfd0c1134b",
+    "mock_requests": 7,
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "status": "FAIL",
+    "critical_case": "Turn 3 current-own signed-square question selected compiled concepts.expands_second_square.formula_explanation, but final Tutor response was the source-unavailable notice. Persisted private thread origin turn 3 has deliveries=[] and confirmation=null.",
+    "other_observations": [
+      "Turn 1 delivered the repeated-product scaffold.",
+      "Turn 2 delivered the next source scaffold.",
+      "Turns 4, 6 and 7 also returned source-unavailable notices."
+    ],
+    "stop_rule": "Stopped further checks after the first critical actual-consumer failure."
+  },
+  "verifiers": {
+    "cartridge_compiler": "Baseline failure reproduced by Astra; not attributed to repair2.",
+    "solution_completion": "Baseline failure reproduced by Astra; not attributed to repair2.",
+    "tutor_debrief": "Baseline failure reproduced by Astra; not attributed to repair2."
+  },
+  "processes": "Runner exited and executed its finally cleanup; no further test process was started."
+}
