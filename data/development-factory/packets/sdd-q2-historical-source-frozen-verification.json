@@ -1,0 +1,75 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R1-Q2-HISTORICAL-SOURCE-FROZEN-VERIFICATION",
+    "title": "Adjudicate runner setup and verify unchanged source06aa; no third source repair",
+    "requirement_ids": [
+      "R1",
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R1-Q2-SOURCE-EVIDENCE-REFERENCE-RECOVERY-DECISION"
+    ],
+    "acceptance_criteria": [
+      "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified.",
+      "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict.",
+      "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved.",
+      "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending."
+    ],
+    "baseline_paths": [
+      "lib/development-factory-ledger.js"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "sol-integration-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "Read-only source06aa, NOthirdsourcepatch/counterreset. Isolated evaluationharness infrastructureadjudication: identityclaims mustuse declared expected_runtime_sha256 key, current runtime value mustmatch positiveandmismatchnegative; retain originalerror. Original source-ref association check mustuse an actuallyreferenced logicalpath; independentlyreview anycorrectedcase, unchangedcorruption/current-source criteria. Execute productionledgerisolatedcopies,0activeledger/testpolicy/source/model/externalchanges.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 300000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "7866e5d81ed58086312f258e768d1db1ec69135af945c0817879e4fe77aaa427",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Exact proposal/actual native/source/closed failure identities and definitive independent technical scope decision"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-historical-source-evidence-recovery-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Stopifsourcechangesneeded or testweakeningrequired. Actualproductfailure closes source-recoverystrategy2/2; harnesssetupfailure remains infrastructurewith exactmissingproof. No admissionofteacherpatchuntilfullhistoricalsource/current-source/evidenceintegrityverificationaccepted.",
+    "resume_point": "06aa lastmechanicalsourceguard unchanged; 21eff source-retain/scoped, fullpacketUNVERIFIED due wrong identitykey in syntheticpositiveclaim atdriverline40. Original9criteriaunchanged; root identified expected_runtime_sha256 vs observed_runtime_sha256 mismatch. Copiedcase43 referencesunregisteredlib/tutor-prompt.js; reviewer mustchoose honest referenced-sourceassociation control, not assertunregisteredfilecorruption affectsledger."
+  }
+}

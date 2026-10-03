@@ -1,0 +1,60 @@
+{
+  "schema": "maestro.q2-historical-source-evidence-recovery-owner-result.v1",
+  "task_id": "R1-Q2-HISTORICAL-SOURCE-EVIDENCE-RECOVERY",
+  "attempt_id": "4c670bae-9ce0-4581-a898-2fc031f51428",
+  "requirement_ids": [
+    "R1",
+    "R4"
+  ],
+  "verdict": "REJECTED_BY_INDEPENDENT_NON_SOURCE_CONTROL",
+  "source_file": {
+    "path": "lib/development-factory-ledger.js",
+    "sha256": "f91fb640c22b4ddd87b559d8ee8df5067747a32de4bfeb4028df7b04a80c3ad7",
+    "only_source_file_changed": true
+  },
+  "recovery_manifest": {
+    "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/historical-source-evidence-recovery-manifest.json",
+    "sha256": "2d898f6a219c16293a2bf03b49c9f2b6839a6ac8fd21a3b2d7322932588e645f",
+    "snapshot_path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-historical-source-0963e092-lib-session-orchestrator.js",
+    "snapshot_sha256": "098d54d570953f52342fb1b7f291e19fbd47085156fb8265a8854761261a7dee",
+    "snapshot_bytes": 106587,
+    "snapshot_origin": "git show 875aea20:lib/session-orchestrator.js; exact byte SHA verified"
+  },
+  "causal_rule": "A historical source reference may resolve only through a generic recovery manifest already referenced by a completed attempt event. The manifest must bind an earlier exact event ID/type/task/attempt/outcome and exact logical source path/expected SHA; its snapshot must also be referenced by that completed event and match the expected SHA. Realpath/root confinement and regular-file checks remain enforced. For an event being appended, no historical fallback is allowed; the active source hash is required.",
+  "checks": {
+    "node_check": "PASS",
+    "existing_ledger_verifier": "PASS: DEVELOPMENT FACTORY LEDGER GREEN (79 checks; local fixtures only)",
+    "isolated_production_api_controls": "PASS: 7/7",
+    "isolated_controls": {
+      "manifest_must_be_referenced_by_completed_event": true,
+      "historical_ref_resolves_exact_snapshot": true,
+      "original_event_bytes_and_hash_unchanged": true,
+      "new_stale_sha_rejected_despite_snapshot": true,
+      "new_active_sha_accepted": true,
+      "corrupt_snapshot_rejected": true,
+      "missing_snapshot_rejected": true
+    },
+    "real_ledger_write": 0,
+    "provider_calls": 0,
+    "external_calls": 0,
+    "paid_usd": 0,
+    "independent_review": "FAIL: generic manifest resolver accepted corrupted non-source evidence original.json; historicalSourceSnapshot lines 316-334 lacks source-reference eligibility restriction.",
+    "independent_witness": {
+      "path": "q2-historical-source-evidence-recovery-independent-nonsource-result.json",
+      "sha256": "113b89778c401d99f285d3db849f1147a763a51db84bbe3ca75038aeb1b64c3d"
+    }
+  },
+  "resources": {
+    "admitted_deadline_utc": "2026-10-03T11:35:32.285Z",
+    "observed_completion_utc": "2026-10-03T11:36:16Z",
+    "elapsed_ms": null,
+    "elapsed_ms_status": "unknown",
+    "hard_cap_overrun_ms_at_completion": 44,
+    "overrun_disposition": "disclose; no source work continued after frozen acceptance checks"
+  },
+  "limits": [
+    "Independent controls are still required for wrong-event association, outside-root/symlink snapshots, non-source evidence corruption, quarantine preservation, and current-runtime/candidate mismatch.",
+    "The actual project ledger has not been appended to or rewritten by this owner.",
+    "This preserves historical evidence only; it does not qualify current source/runtime or change product status."
+  ]
+}

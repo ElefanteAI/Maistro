@@ -1,0 +1,55 @@
+{
+  "schema": "maestro.q2-source-evidence-reference-recovery-decision.v1",
+  "reviewer": "GPT-6.1 Sol independent consequential reviewer",
+  "verdict": "ADMIT_ONE_BOUNDED_HISTORICAL_SOURCE_RESOLUTION_CORRECTION",
+  "demonstrated_blocker": {
+    "event_id": "0963e092-2746-435d-b297-eef52d44b116",
+    "type": "attempt.finished",
+    "task_id": "R4-Q2-LIVE-FACT-LOCALE-PROPAGATION",
+    "reference_path": "lib/session-orchestrator.js",
+    "expected_sha256": "098d54d570953f52342fb1b7f291e19fbd47085156fb8265a8854761261a7dee",
+    "failed_new_source_sha256": "3f40accb5cddb75ed02f18bbff0b7f1419db725fd5b57cc85afd7fef72ac90e3",
+    "current_behavior": "inspectEvidenceFiles rehashes every historical source path against the active file, then rejects append/read when any changed revision differs. Historical code evidence cannot coexist at one mutable filename."
+  },
+  "source_refs": [
+    "lib/development-factory-ledger.js:286",
+    "lib/development-factory-ledger.js:301",
+    "lib/development-factory-ledger.js:329",
+    "lib/development-factory-ledger.js:393"
+  ],
+  "minimum_scope": [
+    "lib/development-factory-ledger.js",
+    "Existing q2-v7 evidence: exact immutable historical source snapshots and recovery receipt"
+  ],
+  "admitted_rule": "For a pre-existing historical completed/failed attempt source reference limited to relative lib/*.js, verify the active file normally first; if its bytes differ, resolve the expected original bytes through an explicit retained snapshot bound to the original event ID, original source path and expected SHA256. Validate root confinement, regular-file status and exact expected hash. This proves only the original historical source evidence. Preserve original events, hash chain, statuses, counters, expected hashes and existing quarantine semantics.",
+  "mandatory_safety": [
+    "No fallback for a source reference newly submitted by append: new current candidate/qualification evidence must match active source bytes. The resolver must know historical existing events versus the new event; do not infer this merely because type is attempt.finished.",
+    "No fallback for non-source evidence, malformed/absolute/outside-root/symlink-outside-root references or unexpected historical event/path binding.",
+    "Missing or corrupt retained snapshot is FAIL. Do not search arbitrary matching bytes or waive a mismatch. Retained historical source must be exact bytes, recovered from verified Git875 for098d; record recovery provenance separately.",
+    "An old accepted source snapshot cannot qualify current working source/runtime/model. Candidate qualification continues to compare actual current source/runtime independently; stale-current qualification is FAIL.",
+    "Old evidence path and expectedSHA remain unchanged in immutable ledger. Recovery receipt explicitly identifies logical source path versus physical immutable snapshot; audit/report must not silently describe snapshot as active current bytes.",
+    "Existing single exact quarantine remains untouched, not replaced by a new generic exception; changed non-source or quarantined-target errors retain their current rejection.",
+    "If exact historical/current distinction cannot be implemented within this one ledger file and receipt, STOP rather than broadly relaxing inspectEvidenceFiles."
+  ],
+  "alternative_rejected": "Changing evidenceRoot to a frozen baseline would redirect all current packet/evidence/source validation to the old tree and hide the working candidate; a single evidenceRoot cannot represent two revisions of the same path. Existing quarantine is intentionally one exact unrelated incident, not a source-version migration mechanism.",
+  "mandatory_checks": [
+    "Original098d event remains hash-chain/event-byte identical while active source advances to a second revision; historical source resolves only to verified098d snapshot.",
+    "Two revisions retain distinct source proof bytes; new current-source reference validates only its actual working revision, never old snapshot.",
+    "New event claiming098d against changed active source rejects even if historical098d snapshot exists.",
+    "Corrupt/missing source snapshot, wrong event/source association and outside-root snapshot reject.",
+    "Non-source evidence corruption remains rejected.",
+    "Current runtime/source candidate mismatch remains rejected by existing qualification; historical source recovery grants no product GREEN.",
+    "Existing quarantine/read/append behavior remains unchanged beyond named historical source resolution."
+  ],
+  "resources": {
+    "one_attempt": true,
+    "max_elapsed_ms": 600000,
+    "provider_calls": 0,
+    "mock_calls": 0,
+    "external_calls": 0,
+    "paid_usd": 0
+  },
+  "limits": "Design admission only; no new implementation, tests, source edits or source qualification by reviewer. Existing failed source-core attempt remains1/2, resource overrun1401495ms vs1200000ms retained, and later mechanical repair cannot begin until machine evidence correction independently accepted.",
+  "risk": "This is a provenance resolver, not a tolerant hash check. If it accepts arbitrary snapshot fallback for current/new source evidence it fabricates qualification; that is a mandatory reject.",
+  "recorded_utc": "2026-10-03T11:23:36.6008583Z"
+}

@@ -1,0 +1,19 @@
+{
+ "schema":"maestro.historical-source-independent-reserved-controls.v1",
+ "state":"PREPARED_NOT_EXECUTED",
+ "reviewer":"GPT-6.1 Sol",
+ "production_entries":["openDevelopmentFactoryLedger.read","openDevelopmentFactoryLedger.append","openDevelopmentFactoryLedger.snapshot"],
+ "controls":[
+  {"id":"two_source_revisions","expect":"Historical source event resolves only to original exact SHA snapshot when current lib bytes change; historical events/hash/status remain identical."},
+  {"id":"new_append_must_be_live","expect":"New source evidence claiming historical SHA rejects even with valid retained historical snapshot; valid current source SHA appends."},
+  {"id":"tampered_snapshot","expect":"Changed snapshot bytes reject historical resolution; old accepted state not silently waived."},
+  {"id":"missing_snapshot","expect":"Missing immutable copy rejects; live source missing also fails if current resolver requires active source path."},
+  {"id":"wrong_event_or_path","expect":"Recovery mapping for another event/source cannot resolve this historical ref."},
+  {"id":"outside_root","expect":"Absolute/parent or symlink escape snapshot remains rejected."},
+  {"id":"non_source_corruption","expect":"Changed historical non-source JSON evidence still fails; snapshot fallback does not apply."},
+  {"id":"stale_current_runtime","expect":"New current task claim with wrong expected runtime/source cannot qualify from historical accepted code copy."},
+  {"id":"existing_quarantine","expect":"Existing exact one-time quarantine and immutable chain/status logic preserved; no new tolerance or unrelated acceptance."}
+ ],
+ "resources":{"mock_calls":0,"provider_calls":0,"external_calls":0,"source_edits":0},
+ "limits":"Only frozen ledger implementation may be executed. Current source qualification is separate from historical proof existence; no product acceptance from ledger recovery."
+}

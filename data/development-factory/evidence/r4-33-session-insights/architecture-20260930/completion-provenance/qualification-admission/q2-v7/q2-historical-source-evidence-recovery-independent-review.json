@@ -1,0 +1,48 @@
+{
+  "schema": "maestro.historical-source-recovery-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "task_id": "R1-Q2-HISTORICAL-SOURCE-EVIDENCE-RECOVERY",
+  "attempt_id": "4c670bae-9ce0-4581-a898-2fc031f51428",
+  "verdict": "FAIL_FROZEN_IMPLEMENTATION_NON_SOURCE_CORRUPTION_WAIVED",
+  "source_sha256": "f91fb640c22b4ddd87b559d8ee8df5067747a32de4bfeb4028df7b04a80c3ad7",
+  "admission_sha256": "23106867856d99bc3c7eac10153485cb6857687b9be46339869976bfa3630dd0",
+  "executed_witness": {
+    "entry": "Actual openDevelopmentFactoryLedger.append/read in isolated temp root",
+    "calls": 0,
+    "observed": "ledger.read() accepted corrupted evidence/original.json via generic registered manifest and exact old copy",
+    "sha256": "113b89778c401d99f285d3db849f1147a763a51db84bbe3ca75038aeb1b64c3d",
+    "status": "FAIL",
+    "active_ledger_writes": 0,
+    "path": "q2-historical-source-evidence-recovery-independent-nonsource-result.json",
+    "expected": "Historical non-source corruption remains rejected"
+  },
+  "finding": {
+    "cause": "Generic origin.reference_path never restricted to historical relative lib/*.js source. Exact manifest+snapshot hashes allow a corrupted historical non-source artifact to be resolved, contrary to explicit admission and mandatory non-source FAIL.",
+    "impact": "Historical result evidence can be corrupted without ledger rejection; source-only provenance guard expanded into generic evidence substitution.",
+    "file": "lib/development-factory-ledger.js",
+    "lines": "316-334"
+  },
+  "prepared_driver": {
+    "cause": "Full actual copied ledger had not registered recovery manifest; first synthetic current-source change left historical mismatch unresolved. Setup/precondition failure, not proof of source recovery failure; remaining matrix not certified.",
+    "path": "q2-historical-source-evidence-recovery-independent-controls.mjs",
+    "status": "ABORTED_UNREGISTERED_MANIFEST_FIXTURE_PRECONDITION"
+  },
+  "matrix": {
+    "corrupt_missing_outside_snapshot": "UNVERIFIED",
+    "quarantine_preservation": "Source inspected unchanged; not new execution certification",
+    "non_source_corruption": "FAIL actual production API",
+    "new_append_active": "UNVERIFIED",
+    "two_revisions": "UNVERIFIED final generic registered resolver",
+    "stale_runtime": "UNVERIFIED"
+  },
+  "resources": {
+    "provider_calls": 0,
+    "reviewer_source_edits": 0,
+    "engineering_tokens_cost": "unknown",
+    "mock_calls": 0,
+    "external_calls": 0
+  },
+  "scope": "No current qualification, source teaching or ledger recovery acceptance. First source-core failure counters/resources remain unchanged; no mechanical teaching retry until machine correction independently accepted.",
+  "stop": "Mandatory failure observed on frozen source: preserve/revert sole ledger file and receipts; no after-freeze patch or broader waiver.",
+  "recorded_utc": "2026-10-03T11:36:31.8050268Z"
+}

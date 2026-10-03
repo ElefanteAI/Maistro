@@ -1,0 +1,76 @@
+{
+  "schema": "maestro.historical-source-frozen-verification-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "task_id": "R1-Q2-HISTORICAL-SOURCE-FROZEN-VERIFICATION",
+  "attempt_id": "b52b3785-b657-4e81-9909-d057888e55dd",
+  "verdict": "ACCEPT_FROZEN_HISTORICAL_SOURCE_RECOVERY_SCOPE",
+  "source_sha256": "06aaacea3fbefbb373b68d01642c5ae46904aeb9a5b23e9e2fa84b1b4499833d",
+  "actual_production_controls": {
+    "status": "PASS",
+    "total": 10,
+    "fresh_process": true,
+    "path": "q2-historical-source-frozen-verification-independent-controls-result.json",
+    "driver_sha256": "02329db873aa3794ea7eb7f8222e65d39a14663705b2fc236fd610d397555fab",
+    "sha256": "6ec8326d5d4de42c3efb855755867632d794e32d48f16dd74adddbd61396e068",
+    "entry": "openDevelopmentFactoryLedger read/append/snapshot, full actual event-chain copy and isolated evidence root",
+    "passed": 10,
+    "source_stable": true
+  },
+  "source_identity": {
+    "sole_changed_line_verified": true,
+    "sha256": "a58d08379913b3ae52951cc0f63c43744bab1aefaa1258a24bf113da26adbd13",
+    "snapshot_sha256": "098d54d570953f52342fb1b7f291e19fbd47085156fb8265a8854761261a7dee",
+    "path": "q2-historical-source-frozen-verification-independent-source-identity.json",
+    "reconstructed_f91_sha256": "f91fb640c22b4ddd87b559d8ee8df5067747a32de4bfeb4028df7b04a80c3ad7",
+    "snapshot_exact_git875_bytes": true
+  },
+  "matrix": {
+    "non_source_corruption": "PASS actual referenced non-source file rejects",
+    "new_append_actual_source": "PASS: oldSHA newclaim rejects despite snapshot, new currentSHA accepted and remains review state",
+    "historical_exact_source": "PASS: copied actual0963 event and current source change resolve exact snapshot; chain bytes and original task states preserved",
+    "quarantine": "PASS scoped full original ledger read including existing exact quarantine; unchanged source paths verified, no new quarantine transition",
+    "current_runtime": "PASS: wrong required runtime rejects; correct same required key allows positive claim",
+    "wrong_event_association": "PASS: after new current source event is accepted, changing same logical source again rejects; old original manifest cannot authorize that different event/current SHA",
+    "corrupt_missing_snapshot": "PASS",
+    "outside_root_snapshot": "PASS actual symlink escape rejected"
+  },
+  "runner_adjudication": {
+    "registration": "Copied immutable original active chain; registered exact actual manifest and snapshot in a completed isolated recovery event before changing current source. Original active ledger untouched. Earlier unregistered fixture failure remains evidence, not a product rejection.",
+    "case43_corrected": "Changed the actually referenced livePath AFTER accepting its current source event, then asserted ledger.read hash mismatch. This proves exact event/currentSHA binding, not mere existence of an old copy.",
+    "case43_original": "Unreferenced lib/tutor-prompt.js corruption would not test ledger integrity; old case retained.",
+    "original_driver": "q2-historical-source-eligibility-attempt2-independent-controls.mjs retained unchanged",
+    "original_error": "identity_requirement_mismatch positiveclaim40: spec expected_runtime_sha256 vs supplied observed_runtime_sha256",
+    "correction": "Both negative/positive synthetic identity objects now use required expected_runtime_sha256; negative retains mismatching cSHA and positive matching bSHA. Same production identity validation exercised, no policy weakened."
+  },
+  "prior_non_source_witness": {
+    "reuse": "Not rerun in this task; identical frozen source and original registered adversarial non-source manifest witness retained",
+    "source_sha256": "06aaacea3fbefbb373b68d01642c5ae46904aeb9a5b23e9e2fa84b1b4499833d",
+    "sha256": "dbd3db57d20f8c3542d3a4e662ce39763535c14d39c97a2c93a96d6f282ce6ca",
+    "status": "PASS_REJECTED",
+    "path": "q2-historical-source-eligibility-attempt2-independent-nonsource-result.json"
+  },
+  "owner_reuse": {
+    "scope": "79/79 existing verifier and7/7 owner API controls recorded on same06aa; not independently rerun here",
+    "sha256": "b9441d7eb4026636c6d14ff7b2498f29f9169e698f12ac1689f27a21d6369cbf",
+    "path": "q2-historical-source-eligibility-attempt2-owner-result.json"
+  },
+  "resources": {
+    "engineering_tokens_cost": "unknown",
+    "paid_usd": 0,
+    "source_edits": 0,
+    "provider_calls": 0,
+    "external_calls": 0,
+    "product_inference": 0,
+    "driver_execution_elapsed_ms": "not independently instrumented; completed observation11:50:39UTC, sourceidentity read verified subsequently",
+    "active_ledger_writes": 0,
+    "mock_calls": 0
+  },
+  "limits": [
+    "Only flat relative lib/*.js historical recovery eligible, intentionally conservative; no subdirectory/schema expansion.",
+    "Current candidate source/runtime still require actual proof; historical copy proves original bytes only.",
+    "All original failed attempts, runner setup errors and source counters remain; this verification introduced no third source patch.",
+    "Jira/factory machine acceptance only: no Q2GREEN, learner teaching, actual Student/Tutor/native/restart or96 qualification from ledger controls.",
+    "Isolated fixture retained for audit; no unrelated work removed."
+  ],
+  "recorded_utc": "2026-10-03T11:53:47.4411145Z"
+}

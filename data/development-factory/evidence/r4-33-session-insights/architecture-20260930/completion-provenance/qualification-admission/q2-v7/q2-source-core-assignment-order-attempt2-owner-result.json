@@ -1,0 +1,58 @@
+{
+  "schema": "maestro.q2-source-core-assignment-order-attempt2-owner-result.v1",
+  "task_id": "R4-Q2-SOURCE-CORE-ASSIGNMENT-ORDER-ATTEMPT2",
+  "attempt_id": "79c9e34f-ff22-469f-a478-1271cedb7bb9",
+  "requirement_id": "R4",
+  "hypothesis": "The retained first-call failure is caused by assigning selected reply text through null boundInterpretation before the existing initialization from validated; assigning to the already validated local fixes this without changing policy or selection.",
+  "allowed_source_paths": ["lib/session-orchestrator.js", "lib/authored-teaching-selection.js"],
+  "source_hashes_frozen": {
+    "lib/session-orchestrator.js": "bedb9a8a26fa90bc9fef4ac435ee49815300c5775cbe64a463a9df6122f6f1c8",
+    "lib/authored-teaching-selection.js": "c502b260ac8f503a27551f7cc2221e86ec8cd42bac76109d8415be6d3eb49336"
+  },
+  "change": "Restored exact rejected snapshots; changed only selected-branch assignment from boundInterpretation.reply = selected.text to validated.reply = selected.text. Existing boundInterpretation = validated remains in place.",
+  "syntax": "Both source files pass node --check.",
+  "actual_T1_consumer": {
+    "student_message": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+    "mock_selection": "concepts.expands_first_square.recovery_scaffold",
+    "delivered_response": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+    "one_transaction": true,
+    "persisted_delivery": true,
+    "authored_source_id": "concepts.expands_first_square.recovery_scaffold",
+    "current_question_quote_and_origin": "Persisted as current_own at turn 1, bound to exact question and message hash.",
+    "tutor_export": "teaching_support at turn 1 from completion.concern.authored_selection with matching authored_source_id; original concern remains unresolved.",
+    "graph_or_mastery_credit": "none; graph progress 0/5; no observed math errors; mastery remains incomplete.",
+    "passed": true
+  },
+  "harness_observations": [
+    {
+      "artifact": "q2-source-core-assignment-order-attempt2-owner-t1-http-result.json",
+      "status": "harness assertion failed",
+      "reason": "The retained assertion searched public response JSON for authored_selection, although delivery provenance is represented in canonical private state and Tutor export. It did not assert missing support."
+    },
+    {
+      "artifact": "q2-source-core-assignment-order-attempt2-owner-t1-http-diagnostic-result.json",
+      "status": "diagnostic capture",
+      "provider_calls": 1,
+      "finding": "Private delivery and Tutor export contain the expected source/turn/text attribution."
+    },
+    {
+      "artifact": "q2-source-core-assignment-order-attempt2-owner-t1-http-verified-result.json",
+      "status": "PASS",
+      "provider_calls": 1,
+      "checks": ["one response transaction", "source id in prompt", "source-owned repeated-square text delivered", "unsquared cross-bracket draft not delivered", "persisted exact support delivery"]
+    }
+  ],
+  "resource_accounting": {"owner_local_fake_provider_calls": 3, "actual_model_calls": 0, "external_calls": 0, "cost_usd": 0, "elapsed_ms": "not independently measured"},
+  "mandatory_matrix": {
+    "retained_actual_T1": "PASS",
+    "earlier_later_stale_graph": "UNVERIFIED",
+    "proof_and_route_support": "UNVERIFIED",
+    "alternative_planned_quoted_unsupported_work": "UNVERIFIED",
+    "none_ACK_uncertainty_lifecycle": "UNVERIFIED",
+    "selection_source_role_locale_negatives": "UNVERIFIED",
+    "T2_prior_help_T3_fresh_failure_atomicity": "UNVERIFIED",
+    "different_givens": "UNVERIFIED",
+    "original7_final_consumers_and_persistence": "UNVERIFIED"
+  },
+  "verdict": "PARTIAL; the exact retained T1 final consumer passes after correcting a mistaken harness assertion. Full mandatory matrix and independent review are still required; no native or Q2 completion claim."
+}

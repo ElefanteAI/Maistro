@@ -1,0 +1,20 @@
+{
+  "schema": "maestro.q2-historical-source-eligibility-attempt2-owner-result.v1",
+  "attempt_id": "100f2795-586e-4253-8583-41cc28c42ffb",
+  "requirement_id": "R1-Q2-HISTORICAL-SOURCE-ELIGIBILITY-ATTEMPT2",
+  "hypothesis": "Historical snapshot fallback is safe only for source-code references; requiring a normalized lib/*.js origin prevents non-source evidence from receiving source recovery authority.",
+  "scope": ["lib/development-factory-ledger.js"],
+  "source_sha256": "06aaacea3fbefbb373b68d01642c5ae46904aeb9a5b23e9e2fa84b1b4499833d",
+  "baseline_sha256": "f91fb640c22b4ddd87b559d8ee8df5067747a32de4bfeb4028df7b04a80c3ad7",
+  "change": "Added origin.reference_path validation /^lib\\/[^/]+\\.js$/u in historicalSourceSnapshot manifest validation. No other source changes.",
+  "acceptance": {
+    "node_check": "PASS",
+    "verify_development_factory_ledger": {"status":"PASS","checks":79,"provider_calls":0},
+    "retained_owner_controls": {"status":"PASS","controls":7,"provider_calls":0,"active_ledger_writes":0},
+    "corrupted_non_source_witness": {"status":"PASS_REJECTED","path":"evidence/original.json","error":"factory_ledger:evidence_hash_mismatch","provider_calls":0,"active_ledger_writes":0},
+    "attempt2_independent_control_runner": {"status":"HARNESS_BLOCKED","error":"factory_ledger:identity_requirement_mismatch","location":"q2-historical-source-eligibility-attempt2-independent-controls.mjs:40","product_result":"not_observed"}
+  },
+  "resources": {"provider_calls":0,"mock_calls":0,"external_calls":0,"cost_usd":0,"elapsed_ms":"not independently measured"},
+  "stop_condition": "Stop on any frozen product-control failure; no further edit in this attempt.",
+  "verdict": "PARTIAL: mandatory 79 + 7 retained controls and the exact non-source rejection witness pass; attempt2 independent runner is blocked by fixture identity_requirement_mismatch, so complete acceptance is not claimed."
+}

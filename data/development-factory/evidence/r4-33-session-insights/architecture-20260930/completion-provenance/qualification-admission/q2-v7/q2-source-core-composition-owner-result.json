@@ -1,0 +1,69 @@
+{
+  "schema": "maestro.q2-source-core-composition-owner-result.v1",
+  "task_id": "R4-Q2-SOURCE-CORE-COMPOSITION",
+  "attempt_id": "40446e20-9095-4894-9c4b-6181db5576c5",
+  "verdict": "FAILED_STOPPED_ON_FROZEN_SOURCE_FAILURE",
+  "requirement_id": "R4",
+  "hypothesis": "The current bound inquiry response can carry an exact scope/quote and strict selection in one existing transaction; the engine validates the selector and renders the selected source text as the visible core.",
+  "allowed_source_paths": [
+    "lib/session-orchestrator.js",
+    "lib/authored-teaching-selection.js"
+  ],
+  "source_hashes_at_failure": {
+    "lib/session-orchestrator.js": "3f40accb5cddb75ed02f18bb0f7b1419db725fd5b57cc85afd7fef72ac90e3",
+    "lib/authored-teaching-selection.js": "c502b260ac8f503a27551f7cc2221e86ec8cd42bac76109d8415be6d3eb49336"
+  },
+  "falsifying_failure": {
+    "path": "lib/session-orchestrator.js",
+    "first_failure_line": 1817,
+    "source": "boundInterpretation.reply = selected.text",
+    "later_initialization_line": 1821,
+    "source_later": "boundInterpretation = validated",
+    "observed_error": "Cannot set properties of null (setting 'reply')",
+    "consequence": "The selected source candidate never reaches final validation/emission; fallback reports the current concern unresolved."
+  },
+  "acceptance_check": {
+    "runner": "q2-source-core-composition-owner-t1-http.mjs",
+    "runner_sha256": "a7fdac7dd048f38948213f32350cde3212e6bdb05e401a0bbc722d72e4db2f76",
+    "result": "q2-source-core-composition-owner-t1-http-result.json",
+    "result_sha256": "f37b387cb8362c796ecf4aaa0e5d5581baad1a1f4abd570ceac764101c0c06e2",
+    "actual_retained_input": "Exact native T1 current-own request from q2-source-permission-native-journey-result.json.",
+    "observed_response": "Your question is still open: \"How can I start expanding them without losing any terms?\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.",
+    "provider_calls": 1,
+    "provider_calls_are_local_fake_transport": true,
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "additional_cost_usd": 0,
+    "verdict": "FAIL"
+  },
+  "harness_history": [
+    {
+      "attempt": 1,
+      "status": "HARNESS_SETUP_FAILURE",
+      "cause": "Harness catch referenced block-scoped response before initialization; provider-call count was not captured and remains unknown."
+    },
+    {
+      "attempt": 2,
+      "status": "PRODUCT_FAILURE_REPRODUCED",
+      "provider_calls": 1,
+      "error": "Cannot set properties of null (setting 'reply')"
+    }
+  ],
+  "source_syntax": {
+    "session_orchestrator": "PASS",
+    "authored_teaching_selection": "PASS"
+  },
+  "source_snapshots": {
+    "orchestrator": "q2-source-core-composition-attempt1-rejected-session-orchestrator.js.txt",
+    "selector": "q2-source-core-composition-attempt1-rejected-authored-teaching-selection.js.txt",
+    "patch": "q2-source-core-composition-attempt1.patch",
+    "patch_sha256": "e1059946052684967c26ad1ee87106dd9c61f83f7a70dd49f0b25ea467bfeb41"
+  },
+  "unresolved": [
+    "Do not accept source; no original-seven final-consumer matrix or independent acceptance was achieved.",
+    "No product-source edits are authorized after the frozen mandatory failure in this attempt.",
+    "Learner-question support candidate coverage was implemented but not behaviorally verified.",
+    "The first runner attempt's fake-call count is unknown; the corrected reproduction made one local fake provider call."
+  ],
+  "stop_condition": "A mandatory frozen-source final-consumer failure was observed. Preserve evidence and stop; do not repair within this attempt."
+}

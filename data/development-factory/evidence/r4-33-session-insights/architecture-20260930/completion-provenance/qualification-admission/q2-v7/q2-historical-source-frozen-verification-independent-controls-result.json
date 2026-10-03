@@ -1,0 +1,59 @@
+{
+  "schema": "maestro.q2-independent-historical-source-controls.v1",
+  "source_sha256": "06aaacea3fbefbb373b68d01642c5ae46904aeb9a5b23e9e2fa84b1b4499833d",
+  "fixture": "C:\\Users\\PC-02\\AppData\\Local\\Temp\\q2-independent-history-3IEQJ0",
+  "original_ledger_sha256": "8119028893c3b98b5916e8cbb13d9cbff0cae95cab1498d05775763613d2fcde",
+  "checks": [
+    {
+      "name": "original_ledger_read",
+      "status": "PASS"
+    },
+    {
+      "name": "historical_snapshot_resolves_changed_source_without_rewriting_history",
+      "status": "PASS"
+    },
+    {
+      "name": "corrupt_snapshot_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_snapshot_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "outside_root_snapshot_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "non_source_corruption_still_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "stale_new_current_runtime_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "new_source_reference_cannot_use_historical_snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "new_actual_source_revision_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "old_manifest_cannot_authorize_different_current_accepted_event",
+      "status": "PASS"
+    }
+  ],
+  "provider_calls": 0,
+  "mock_calls": 0,
+  "status": "PASS",
+  "passed": 10,
+  "total": 10,
+  "source_stable": true,
+  "limits": [
+    "Actual production ledger API exercised only in copied isolated root; active ledger untouched.",
+    "Original full ledger including existing quarantine read; chain/status preservation measured, no new quarantine transition invented.",
+    "Fixture retained for audit; no recursive deletion."
+  ]
+}

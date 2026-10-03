@@ -1,0 +1,76 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R1-Q2-HISTORICAL-SOURCE-ELIGIBILITY-ATTEMPT2",
+    "title": "Last recovery repair2of2: source eligibility before historical snapshot lookup",
+    "requirement_ids": [
+      "R1",
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R1-Q2-SOURCE-EVIDENCE-REFERENCE-RECOVERY-DECISION"
+    ],
+    "acceptance_criteria": [
+      "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified.",
+      "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict.",
+      "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved.",
+      "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending."
+    ],
+    "baseline_paths": [
+      "lib/development-factory-ledger.js"
+    ],
+    "allowed_paths": [
+      "lib/development-factory-ledger.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-implementation-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "LAST repair2of2 SAME historical-source-snapshot strategy. Minimum missing SOURCEeligibility guard atentry historicalSourceSnapshot. Require normalizedlib/*.js logicalsourcepath withouttraversal; retain frozenf91 mechanismotherwiseunchanged. No otherresolver/schema/controller/caller/framework changes. Sameoriginalcompletecontrols plus exactindependentcorruptednon-source witness nowmustreject.0model/provider/mocks/externalUSD0.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 300000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "7866e5d81ed58086312f258e768d1db1ec69135af945c0817879e4fe77aaa427",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Exact proposal/actual native/source/closed failure identities and definitive independent technical scope decision"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-historical-source-evidence-recovery-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Stopsecondfailure, closesamehistoricalsource recoverystrategy2/2. Ownerfreeze<=1min then existingcontrols+independent9cases; hard5min inclfinalization. No postfreeze changes. Keeporiginalsource/runtime/non-sourcechecksstrict.",
+    "resume_point": "Firstf91 implementationFAILED0449: non-sourceJSON historicalproof erroneouslyresolved. SOURCEeligibility missing; no othermechanismchange justified. Sourceengine875restored; onlyledger currentlyf91failedsnapshotpreserved."
+  }
+}

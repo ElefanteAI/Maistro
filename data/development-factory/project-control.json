@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T09:54:15.509Z",
+  "updated_at": "2026-10-03T12:23:57.090Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -9,9 +9,9 @@
     "acceptance_policy": "Existing production contract preserved; task completion requires evidence, not documentation or counts."
   },
   "candidate": {
-    "source_commit": "1426e26",
-    "recovery_commit": "1426e26",
-    "runtime_sha256": "0a2cd6e32ba7cc2b0c82b93c05aa3fb14bf5c363fc6f7d402901926e617f3903",
+    "source_commit": "875aea20b7c17e39a76cfd7f1472d30c82de9cf9",
+    "recovery_commit": "875aea20b7c17e39a76cfd7f1472d30c82de9cf9",
+    "runtime_sha256": "7866e5d81ed58086312f258e768d1db1ec69135af945c0817879e4fe77aaa427",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
     "cartridge_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
@@ -19,12 +19,12 @@
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
-    "state": "IN_DEVELOPMENT. T3/Tutor4hechos/etiquetas/reinicio verificadas; T4consumercontroladoPASS; Q2nuevo completo pendiente.",
-    "working_tree_state": "Runtime0a2cd6e3 probado; nueva fuente de permiso en edición, no cargada ni aceptada.",
-    "working_tree": "Runtime0a2cd6e3 probado; nueva fuente de permiso en edición, no cargada ni aceptada."
+    "state": "IN_DEVELOPMENT: fuente revisada; nueva lección real FAILED_T1. Sin Q2GREEN ni release.",
+    "working_tree_state": "Motor875restaurado; única fuente modificada ledger06aa verificada10/10. Parches2rechazados guardados. Runtime activo7866; no nueva lección nativa.",
+    "working_tree": "Motor875restaurado; única fuente modificada ledger06aa verificada10/10. Parches2rechazados guardados. Runtime activo7866; no nueva lección nativa."
   },
-  "active_work": "La locale quedó aceptada en alcance acotado (11/11 owner, 11/11 independiente; sobrecarrera declarada). La nueva lección nativa se detuvo en T1: Gemma4 produjo una explicación de binomios distintos aunque la fuente de los cuadrados estaba presente. Sin ACK/T2/Tutor/reapertura. Próximo paso: diagnóstico read-only del límite final; no hay reparación admitida. Q2 no está verde.",
-  "next_task_id": "Q2-HELP-PERMISSION",
+  "active_work": "Q2: ubicar autoridad común de la duda antes de todas las respuestas. Segundo parche retirado; fuente/base/evidencia preservadas.",
+  "next_task_id": "Q2-TURN-AUTHORITY",
   "outcomes": [
     {
       "id": "R0",
@@ -4282,6 +4282,1095 @@
         "owner": "Sol integration owner; GPT-6.1 Sol reviewer",
         "blocker": "T1 falló: la respuesta real del modelo sustituyó los cuadrados por el producto no cuadrado de dos binomios distintos, aunque la expresión y la ruta correcta del cartucho estaban en la solicitud. Tutor y reapertura no se ejecutaron."
       }
+    },
+    {
+      "id": "Q2-PROCEDURE-DIAG",
+      "title": "Comprobar por qué pasó una explicación que cambia el procedimiento",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna bounded evidence owner; Sol engineering decision owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-LIVE-LOCALE"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R4-Q2-TEACHING-PROCEDURE-ACCEPTANCE-DIAGNOSIS",
+      "packet": "data/development-factory/packets/sdd-q2-teaching-procedure-acceptance-diagnosis.json",
+      "strategy_id": "teaching-procedure-boundary-diagnosis-read-only",
+      "resources": {
+        "required": [
+          "Conversación real T1 y controles existentes, sin otra generación",
+          "Revisión independiente del límite demostrado"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 600000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 647971,
+            "max_elapsed_ms": 600000,
+            "resource_limit_exceeded_ms": 47971,
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "external_calls": 0,
+            "pure_guard_calls": 1,
+            "cost_usd": 0,
+            "scope": "Diagnóstico parcial aceptado, paquete completo no verificado; registro excedió límite."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "procedure-boundary-1",
+          "check": "Trace exact raw native T1 reply through existing teaching selection and final preparation/claim guard on the frozen source. Identify the first checked versus unchecked obligation; evidence must name callable and observed verdict, not infer semantic correctness from absence of an exception.",
+          "status": "PASS",
+          "evidence": [
+            "q2-procedure-diagnosis-owner",
+            "q2-procedure-diagnosis-review"
+          ]
+        },
+        {
+          "id": "procedure-boundary-2",
+          "check": "Contrast the retained unsquared cross-bracket procedural instruction against the source repeated-product instruction, genuinely supplied valid alternative learner work, harmless quoted or hypothetical mentions and unsupported syntax. Preserve legitimate alternative mathematics and UNKNOWN; do not classify learner error by source-route membership.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "procedure-boundary-3",
+          "check": "Check relevant closed strategies and their retained failures. Identify a materially distinct reusable authority or conclude none established. No prompt reordering/additional-instruction retry, phrase/example/ID matching, method catalogue, source expansion, version change or inferred learner intent.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "procedure-boundary-4",
+          "check": "One falsifiable causal hypothesis and lowest-risk bounded correction proposal must specify cartridge-owned source facts, engine-owned teaching permission, LLM adaptation, transfer check and stopping rule. Do not implement until independent review admits actual evidence-supported scope.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "procedure-boundary-5",
+          "check": "Produce exact evidence/known limits/resource receipt. Native T3, fourfacts/oldreopen and acceptedsource remain retained. No Q2GREEN, Student/Tutor/restart or source correction acceptance from this diagnosis.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-procedure-diagnosis-owner",
+        "q2-procedure-diagnosis-review"
+      ],
+      "blocker": "Paquete incompleto: contrastes y comparación de estrategias sin verificar; no admitió código.",
+      "next_action": "Conservar diagnóstico parcial y límite; decisión independiente posterior8e522 admite una corrección distinta en Q2-CORE.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 de la nueva lección: referencia correcta recibida por el modelo, explicación ajena al procedimiento entregada intacta.",
+        "hypothesis": "El control final comprueba afirmaciones matemáticas, pero puede no comprobar la operación que la ayuda propone para el objetivo actual.",
+        "owning_code_path": "authored-teaching-selection / session-orchestrator final preparation / tutor-claim-guard",
+        "bounded_scope": "Diagnóstico de los consumidores existentes con el turno real retenido; cero cambios de código, modelo, pruebas o cartucho.",
+        "stopping_check": "Identificar el primer límite sin comprobar, respetar estrategias cerradas y conseguir revisión independiente de una corrección mínima distinta; no inventar autoridad si falta.",
+        "resource_limit": "10mininclreview;0model/mocks/externalcalls/USD0"
+      },
+      "human": {
+        "title": "Impedir que la explicación cambie la operación",
+        "outcome": "El alumno debe recibir ayuda sobre los cuadrados del problema, siguiendo el cuadernillo.",
+        "area": "Motor · permiso de enseñanza",
+        "cause_status": "Diagnóstico parcial aceptado; paquete incompleto",
+        "symptom": "La explicación enseña un producto de brackets distintos, sin conservar sus cuadrados.",
+        "cause": "La respuesta cambió entre el prompt correcto y la salida generada; el control final la dejó pasar. El porqué exacto de ese permiso se está comprobando.",
+        "change": "No se implementó esta propuesta. Nueva admisión8e522 exige núcleo de fuente en una transacción.",
+        "check": "Turno real T1 y controles existentes; revisión independiente antes de una reparación.",
+        "next": "Conservar diagnóstico parcial y límite; decisión independiente posterior8e522 admite una corrección distinta en Q2-CORE.",
+        "owner": "Luna; decisión técnicaSol; revisiónGPT-6.1Sol",
+        "blocker": "Paquete incompleto: contrastes y comparación de estrategias sin verificar; no admitió código."
+      },
+      "attempt_id": "033a1326-b25d-40d8-9dc2-f8601582dfcc",
+      "started_at": "2026-10-03T09:59:40.780Z",
+      "deadline": "2026-10-03T10:09:40.780Z"
+    },
+    {
+      "id": "Q2-CORE-DECISION",
+      "title": "Admitir una corrección que conserva la duda y la explicación fuente",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Sol engineering owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-LIVE-LOCALE"
+      ],
+      "status": "VERIFIED",
+      "factory_task_id": "R4-Q2-SOURCE-CORE-COMPOSITION-DECISION",
+      "packet": "data/development-factory/packets/sdd-q2-source-core-composition-decision.json",
+      "strategy_id": "source-core-single-current-transaction-admission",
+      "resources": {
+        "required": [
+          "Revisión independiente fuerte"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_elapsed_ms": 300000,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 706711,
+            "limit_ms": 300000,
+            "resource_limit_exceeded_ms": 406711,
+            "provider_calls": 0,
+            "cost_usd": 0,
+            "scope": "Review terminó10:47:07; registro total tardío. Admisión técnica, no cumplimiento de plazo."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "bounded-source-core-admission",
+          "check": "Decisión definitiva independiente sobre material mecanismo distinto, dos archivos y controles obligatorios.",
+          "status": "PASS",
+          "evidence": [
+            "q2-source-core-decision"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-source-core-proposal",
+        "q2-source-core-decision"
+      ],
+      "blocker": null,
+      "next_action": "Implementar solo la corrección admitida en Q2-CORE; no equivale a Q2 completado.",
+      "completion_basis": "Decisión independiente8e522 admite diseño acotado, no fuente ni producto.",
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 de la nueva lección: referencia correcta recibida por el modelo, explicación ajena al procedimiento entregada intacta.",
+        "hypothesis": "El control final comprueba afirmaciones matemáticas, pero puede no comprobar la operación que la ayuda propone para el objetivo actual.",
+        "owning_code_path": "authored-teaching-selection / session-orchestrator final preparation / tutor-claim-guard",
+        "bounded_scope": "Diagnóstico de los consumidores existentes con el turno real retenido; cero cambios de código, modelo, pruebas o cartucho.",
+        "stopping_check": "Identificar el primer límite sin comprobar, respetar estrategias cerradas y conseguir revisión independiente de una corrección mínima distinta; no inventar autoridad si falta.",
+        "resource_limit": "10mininclreview;0model/mocks/externalcalls/USD0"
+      },
+      "human": {
+        "title": "Admitir una corrección que conserva la duda y la explicación fuente",
+        "outcome": "Una corrección concreta y acotada admitida",
+        "area": "Motor · duda actual y ayuda fuente",
+        "cause_status": "Admitida por revisión independiente",
+        "symptom": "El modelo recibió la fuente correcta y aun así propuso otra operación.",
+        "cause": "La explicación libre puede reemplazar el contenido de la fuente.",
+        "change": "Duda y selección comparten respuesta; motor entrega el núcleo de la fuente.",
+        "check": "Dos archivos; negativos, transferencia, consumidor final y después lección real.",
+        "next": "Implementar solo la corrección admitida en Q2-CORE; no equivale a Q2 completado.",
+        "owner": "Sol engineering owner",
+        "blocker": null
+      },
+      "attempt_id": "8c06a5aa-7f54-41b5-ae85-58ebbb6f3262",
+      "started_at": "2026-10-03T09:59:40.780Z",
+      "deadline": "2026-10-03T10:09:40.780Z"
+    },
+    {
+      "id": "Q2-CORE",
+      "title": "Entregar ayuda pertinente desde el cartucho, conservando la duda actual",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-CORE-DECISION",
+        "Q2-LIVE-LOCALE"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R4-Q2-SOURCE-CORE-COMPOSITION",
+      "packet": "data/development-factory/packets/sdd-q2-source-core-composition.json",
+      "strategy_id": "source-core-single-current-transaction",
+      "resources": {
+        "required": [
+          "Luna único dueño de implementación",
+          "GPT-6.1 Sol revisión independiente de hashes congelados",
+          "Consumidor existente con proveedor simulado; modelo real después"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_elapsed_ms": 1200000,
+          "max_provider_calls": 60,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 1401495,
+            "limit_ms": 1200000,
+            "resource_limit_exceeded_ms": 201495,
+            "verified_mock_calls": 1,
+            "first_harness_mock_calls": "unknown",
+            "actual_model_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "scope": "Fallo1/2. Fuente rechazada guardada y restaurada875; registro excedió plazo por refmutable y fallos de herramientas de coordinación."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "source-core-1",
+          "check": "Exact actual T1 current-own request selects useful repeated whole-bracket start; retained unsquared free draft cannot be the delivered source core.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-source-core-first-owner",
+            "q2-source-core-first-consumer",
+            "q2-source-core-first-review"
+          ]
+        },
+        {
+          "id": "source-core-2",
+          "check": "Current earlier-step request while graph is later and current later-step request while graph is earlier select relevant source knowledge; no stale active-step authority.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-core-3",
+          "check": "Source-supported proof and route-connection questions use learner_questions knowledge support without prescribing an unused alternative method.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-core-4",
+          "check": "Valid alternative/intermediate work remains independently assessed; cited/hypothetical/planned/unsupported mathematics stays UNKNOWN when appropriate, without learner-error/mastery inference.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-core-5",
+          "check": "None/ACK guidance preserves actual delivery evidence; current-own registers exact question only after accepted emission; reported/uncertain and old uncertainty preserve current lifecycle semantics.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-core-6",
+          "check": "Unknown/fabricated/multiple selection, stale request/source, source_result/choice_match at zero progress, full uncombined result, malformed/unknown source math and EN/FR missing content fail conservatively.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-core-7",
+          "check": "T2 already delivered source assistance then fresh T3 creates distinct current origin/support, no dedup removal of knowledge authority; failed provider/final guard creates no receipt or canonical mutation.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-core-8",
+          "check": "Heldout changed polynomial givens and notation use the same engine code with unique source identities; no Q2/example branches.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-core-9",
+          "check": "Existing canonical completion/provenance, strict disclosure, result/choice permissions, graph/method separation and restart serialization remain unchanged. Independent final consumer evidence required; source/helper proof alone insufficient.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-source-core-first-owner",
+        "q2-source-core-first-consumer",
+        "q2-source-core-first-review"
+      ],
+      "blocker": "T1 del consumidor: asigna selected.text a boundInterpretation todavía nulo; se entrega limitación sin enseñanza.",
+      "next_action": "Conservar fallo1/2. Resolver la referencia histórica bloqueante; luego último arreglo mecánico admitido, misma matriz completa.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza Q2 útil, fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 real produjo instrucción distinta pese a fuente correcta.",
+        "hypothesis": "Unir interpretación y selección en una respuesta y entregar núcleo fuente impide el reemplazo del procedimiento, conservando evidencia.",
+        "owning_code_path": "lib/session-orchestrator.js / lib/authored-teaching-selection.js",
+        "bounded_scope": "Dos archivos; fuente/cartucho/evaluador/canonical/modelo intactos. Sin otra llamada de selección.",
+        "stopping_check": "T1 y original7 consumidor; dudas explicativas, alternativas/planes/UNKNOWN, final resultado, locale, fallos, transferencia; review fuerte.",
+        "resource_limit": "Un intento20min; owner freeze14min; máximo60mocks total,0real/external USD0."
+      },
+      "human": {
+        "title": "Entregar ayuda pertinente desde el cartucho, conservando la duda actual",
+        "outcome": "Ayuda para la duda correcta, con contenido de la fuente y evidencia conservada",
+        "area": "Motor · duda actual y ayuda fuente",
+        "cause_status": "Rechazada: ayuda no emitida",
+        "symptom": "Una selección válida termina como duda pendiente.",
+        "cause": "Se escribe en el objeto antes de inicializarlo.",
+        "change": "Parche rechazado y base restaurada; próximo intento corrige únicamente esa asignación.",
+        "check": "T1falló; resto de matriz sin verificar.",
+        "next": "Conservar fallo1/2. Resolver la referencia histórica bloqueante; luego último arreglo mecánico admitido, misma matriz completa.",
+        "owner": "Luna implementa; Sol integra; GPT-6.1 Sol revisa",
+        "blocker": "T1 del consumidor: asigna selected.text a boundInterpretation todavía nulo; se entrega limitación sin enseñanza."
+      },
+      "attempt_id": "40446e20-9095-4894-9c4b-6181db5576c5",
+      "started_at": "2026-10-03T10:55:50.068Z",
+      "deadline": "2026-10-03T11:15:50.068Z",
+      "repair_context": {
+        "strategy_id": "source-core-single-current-transaction",
+        "failed_repairs": 1,
+        "maximum_repairs": 2,
+        "no_counter_reset": true,
+        "second_last_repair_admitted_by": "q2-source-core-first-review"
+      }
+    },
+    {
+      "id": "Q2-EVIDENCE-DECISION",
+      "title": "Conservar la prueba histórica al cambiar el código",
+      "outcomes": [
+        "R1",
+        "R4"
+      ],
+      "owner": "Sol engineering owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-LIVE-LOCALE"
+      ],
+      "status": "VERIFIED",
+      "factory_task_id": "R1-Q2-SOURCE-EVIDENCE-REFERENCE-RECOVERY-DECISION",
+      "packet": "data/development-factory/packets/sdd-q2-source-evidence-reference-recovery-decision.json",
+      "strategy_id": "source-core-single-current-transaction-admission",
+      "resources": {
+        "required": [
+          "Reviewer independiente"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_elapsed_ms": 180000,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 109775,
+            "provider_calls": 0,
+            "cost_usd": 0
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "historical-source-recovery-admission",
+          "check": "Decisión independiente conserva prueba exacta histórica y exige bytes actuales para evidencia nueva.",
+          "status": "PASS",
+          "evidence": [
+            "q2-source-evidence-recovery-decision"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-source-evidence-recovery-decision"
+      ],
+      "blocker": null,
+      "next_action": "Implementar mínimo en Q2-EVIDENCE-RECOVERY.",
+      "completion_basis": "Decisión231068 admite resolución histórica, no implementación.",
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 de la nueva lección: referencia correcta recibida por el modelo, explicación ajena al procedimiento entregada intacta.",
+        "hypothesis": "El control final comprueba afirmaciones matemáticas, pero puede no comprobar la operación que la ayuda propone para el objetivo actual.",
+        "owning_code_path": "authored-teaching-selection / session-orchestrator final preparation / tutor-claim-guard",
+        "bounded_scope": "Diagnóstico de los consumidores existentes con el turno real retenido; cero cambios de código, modelo, pruebas o cartucho.",
+        "stopping_check": "Identificar el primer límite sin comprobar, respetar estrategias cerradas y conseguir revisión independiente de una corrección mínima distinta; no inventar autoridad si falta.",
+        "resource_limit": "10mininclreview;0model/mocks/externalcalls/USD0"
+      },
+      "human": {
+        "title": "Conservar la prueba histórica al cambiar el código",
+        "outcome": "Evidencia anterior íntegra y prueba actual estricta",
+        "area": "Control del proyecto · conservación de evidencia",
+        "cause_status": "Admitida por reviewer",
+        "symptom": "Modificar código bloquea guardar resultados.",
+        "cause": "Una prueba antigua enlazó un archivo mutable.",
+        "change": "Conservar copia exacta antigua; las pruebas nuevas siguen leyendo el código actual.",
+        "check": "Corrupción, referencia incorrecta o prueba actual obsoleta deben rechazarse.",
+        "next": "Implementar mínimo en Q2-EVIDENCE-RECOVERY.",
+        "owner": "Sol decide; GPT-6.1 Sol revisa",
+        "blocker": null
+      },
+      "attempt_id": "28fc5138-2e43-4e86-b7be-0f7b48526638",
+      "started_at": "2026-10-03T09:59:40.780Z",
+      "deadline": "2026-10-03T10:09:40.780Z"
+    },
+    {
+      "id": "Q2-EVIDENCE-RECOVERY",
+      "title": "Guardar resultados sin perder ni falsificar pruebas anteriores",
+      "outcomes": [
+        "R1",
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-EVIDENCE-DECISION"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R1-Q2-HISTORICAL-SOURCE-EVIDENCE-RECOVERY",
+      "packet": "data/development-factory/packets/sdd-q2-historical-source-evidence-recovery.json",
+      "strategy_id": "historical-source-proof-immutable-snapshot",
+      "resources": {
+        "required": [
+          "Luna único dueño del lector",
+          "Reviewer independiente",
+          "Copia Git875 exacta y pruebas de integridad"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_elapsed_ms": 600000,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 822564,
+            "limit_ms": 600000,
+            "resource_limit_exceeded_ms": 222564,
+            "existing_checks_passed": 79,
+            "owner_controls_passed": 7,
+            "independent_critical_negative": "FAIL",
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "scope": "Primer intento rechazado. Revisor conserva pruebaspositivas con alcance limitado; registro total excede10min."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "historical-source-1",
+          "check": "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "historical-source-2",
+          "check": "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "historical-source-3",
+          "check": "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-source-recovery-first-review",
+            "q2-source-recovery-first-negative"
+          ]
+        },
+        {
+          "id": "historical-source-4",
+          "check": "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-source-recovery-first-review",
+        "q2-source-recovery-first-negative"
+      ],
+      "blocker": "El lector recupera también informesJSON corruptos; debía admitir únicamente código fuente histórico.",
+      "next_action": "Último arreglo2/2: añadir solo filtro de fuente; repetir criterio completo e independiente.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 de la nueva lección: referencia correcta recibida por el modelo, explicación ajena al procedimiento entregada intacta.",
+        "hypothesis": "El control final comprueba afirmaciones matemáticas, pero puede no comprobar la operación que la ayuda propone para el objetivo actual.",
+        "owning_code_path": "authored-teaching-selection / session-orchestrator final preparation / tutor-claim-guard",
+        "bounded_scope": "Diagnóstico de los consumidores existentes con el turno real retenido; cero cambios de código, modelo, pruebas o cartucho.",
+        "stopping_check": "Identificar el primer límite sin comprobar, respetar estrategias cerradas y conseguir revisión independiente de una corrección mínima distinta; no inventar autoridad si falta.",
+        "resource_limit": "10mininclreview;0model/mocks/externalcalls/USD0"
+      },
+      "human": {
+        "title": "Guardar resultados sin perder ni falsificar pruebas anteriores",
+        "outcome": "Evidencia anterior íntegra y prueba actual estricta",
+        "area": "Control del proyecto · conservación de evidencia",
+        "cause_status": "Rechazado por comprobación independiente",
+        "symptom": "Modificar código bloquea guardar resultados.",
+        "cause": "Falta distinguir código fuente de informes en la recuperación.",
+        "change": "Conservar copia exacta antigua; las pruebas nuevas siguen leyendo el código actual.",
+        "check": "79+7pasaron; caso nuevoJSONcorruptofalló.",
+        "next": "Último arreglo2/2: añadir solo filtro de fuente; repetir criterio completo e independiente.",
+        "owner": "Luna implementation owner; Sol integration owner",
+        "blocker": "El lector recupera también informesJSON corruptos; debía admitir únicamente código fuente histórico."
+      },
+      "attempt_id": "4c670bae-9ce0-4581-a898-2fc031f51428",
+      "started_at": "2026-10-03T11:25:32.285Z",
+      "deadline": "2026-10-03T11:35:32.285Z",
+      "repair_context": {
+        "strategy_id": "historical-source-proof-immutable-snapshot",
+        "failed_repairs": 1,
+        "maximum_repairs": 2,
+        "no_counter_reset": true
+      }
+    },
+    {
+      "id": "Q2-EVIDENCE-LAST",
+      "title": "Restringir la recuperación al código fuente histórico",
+      "outcomes": [
+        "R1",
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-EVIDENCE-DECISION"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R1-Q2-HISTORICAL-SOURCE-ELIGIBILITY-ATTEMPT2",
+      "packet": "data/development-factory/packets/sdd-q2-historical-source-eligibility-attempt2.json",
+      "strategy_id": "historical-source-proof-immutable-snapshot",
+      "resources": {
+        "required": [
+          "Luna: único filtro faltante",
+          "Reviewer: negativos de integridad y historial"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_elapsed_ms": 300000,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 558696,
+            "limit_ms": 300000,
+            "resource_limit_exceeded_ms": 258696,
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "scope": "Fuente retenida con alcance: mismoJSONcorrupto rechazado. Resto sinverificar por runner; fallo infraestructura, no segunda falsificación del producto."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "source-eligibility-1",
+          "check": "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-eligibility-2",
+          "check": "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-eligibility-3",
+          "check": "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-eligibility-4",
+          "check": "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-source-recovery-first-review",
+        "q2-source-recovery-first-negative"
+      ],
+      "blocker": "Paquete sin verificar: runner independiente usó clave de identidad incorrecta; código fuente no refutado por ese error.",
+      "next_action": "Verificar06aa congelado sin otra edición de código; corregir solo configuración del runner y conservar criterios.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 de la nueva lección: referencia correcta recibida por el modelo, explicación ajena al procedimiento entregada intacta.",
+        "hypothesis": "El control final comprueba afirmaciones matemáticas, pero puede no comprobar la operación que la ayuda propone para el objetivo actual.",
+        "owning_code_path": "authored-teaching-selection / session-orchestrator final preparation / tutor-claim-guard",
+        "bounded_scope": "Diagnóstico de los consumidores existentes con el turno real retenido; cero cambios de código, modelo, pruebas o cartucho.",
+        "stopping_check": "Identificar el primer límite sin comprobar, respetar estrategias cerradas y conseguir revisión independiente de una corrección mínima distinta; no inventar autoridad si falta.",
+        "resource_limit": "10mininclreview;0model/mocks/externalcalls/USD0"
+      },
+      "human": {
+        "title": "Restringir la recuperación al código fuente histórico",
+        "outcome": "Evidencia anterior íntegra y prueba actual estricta",
+        "area": "Control del proyecto · conservación de evidencia",
+        "cause_status": "Fuente retenida con alcance; verificación incompleta",
+        "symptom": "Modificar código bloquea guardar resultados.",
+        "cause": "Runner declara una clave de identidad y envía otra.",
+        "change": "Código congelado06aa; ningún tercer parche.",
+        "check": "Caso corrupto rechazado; faltan controles de identidad/historial.",
+        "next": "Verificar06aa congelado sin otra edición de código; corregir solo configuración del runner y conservar criterios.",
+        "owner": "Luna implementation owner; Sol integration owner",
+        "blocker": "Paquete sin verificar: runner independiente usó clave de identidad incorrecta; código fuente no refutado por ese error."
+      },
+      "attempt_id": "100f2795-586e-4253-8583-41cc28c42ffb",
+      "started_at": "2026-10-03T11:39:24.482Z",
+      "deadline": "2026-10-03T11:44:24.482Z",
+      "repair_context": {
+        "strategy_id": "historical-source-proof-immutable-snapshot",
+        "failed_repairs": 1,
+        "maximum_repairs": 2,
+        "no_counter_reset": true
+      }
+    },
+    {
+      "id": "Q2-EVIDENCE-VERIFY",
+      "title": "Completar la verificación con identidad de prueba correcta",
+      "outcomes": [
+        "R1",
+        "R4"
+      ],
+      "owner": "Sol integration owner; GPT-6.1 Sol independent evaluation",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-EVIDENCE-DECISION"
+      ],
+      "status": "VERIFIED",
+      "factory_task_id": "R1-Q2-HISTORICAL-SOURCE-FROZEN-VERIFICATION",
+      "packet": "data/development-factory/packets/sdd-q2-historical-source-frozen-verification.json",
+      "strategy_id": "historical-source-proof-immutable-snapshot",
+      "resources": {
+        "required": [
+          "Fuente06aa congelada",
+          "Corregir claves del caso sintético, conservando negativa de identidad obsoleta",
+          "Reviewer independiente verifica APIreal aislada"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_elapsed_ms": 300000,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 383625,
+            "limit_ms": 300000,
+            "resource_limit_exceeded_ms": 83625,
+            "independent_controls_passed": 10,
+            "independent_controls_required": 10,
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "scope": "Review terminó dentro de cap; registro de root excedió83.625s. APIreal aislada, no aceptación docente."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "source-proof-1",
+          "check": "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified.",
+          "status": "PASS",
+          "evidence": [
+            "q2-source-evidence-proof",
+            "q2-source-evidence-controls"
+          ]
+        },
+        {
+          "id": "source-proof-2",
+          "check": "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict.",
+          "status": "PASS",
+          "evidence": [
+            "q2-source-evidence-proof",
+            "q2-source-evidence-controls"
+          ]
+        },
+        {
+          "id": "source-proof-3",
+          "check": "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved.",
+          "status": "PASS",
+          "evidence": [
+            "q2-source-evidence-proof",
+            "q2-source-evidence-controls"
+          ]
+        },
+        {
+          "id": "source-proof-4",
+          "check": "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending.",
+          "status": "PASS",
+          "evidence": [
+            "q2-source-evidence-proof",
+            "q2-source-evidence-controls"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-source-evidence-proof",
+        "q2-source-evidence-controls"
+      ],
+      "blocker": null,
+      "next_action": "Conservar06aa; ejecutar último arreglo mecánico del emisorQ2 con toda su matriz.",
+      "completion_basis": "Independent30b20 ACCEPT06aa10/10, snapshotGit875exacto y ledgeractivo intacto.",
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 de la nueva lección: referencia correcta recibida por el modelo, explicación ajena al procedimiento entregada intacta.",
+        "hypothesis": "El control final comprueba afirmaciones matemáticas, pero puede no comprobar la operación que la ayuda propone para el objetivo actual.",
+        "owning_code_path": "authored-teaching-selection / session-orchestrator final preparation / tutor-claim-guard",
+        "bounded_scope": "Diagnóstico de los consumidores existentes con el turno real retenido; cero cambios de código, modelo, pruebas o cartucho.",
+        "stopping_check": "Identificar el primer límite sin comprobar, respetar estrategias cerradas y conseguir revisión independiente de una corrección mínima distinta; no inventar autoridad si falta.",
+        "resource_limit": "10mininclreview;0model/mocks/externalcalls/USD0"
+      },
+      "human": {
+        "title": "Completar la verificación con identidad de prueba correcta",
+        "outcome": "Evidencia anterior íntegra y prueba actual estricta",
+        "area": "Control del proyecto · conservación de evidencia",
+        "cause_status": "Verificado, alcance de integridad",
+        "symptom": "Modificar código bloquea guardar resultados.",
+        "cause": "Runner declara una clave de identidad y envía otra.",
+        "change": "Código congelado06aa; ningún tercer parche.",
+        "check": "10/10 independientes; copias, JSON, rutas y runtime obsoletos rechazados.",
+        "next": "Conservar06aa; ejecutar último arreglo mecánico del emisorQ2 con toda su matriz.",
+        "owner": "Luna implementation owner; Sol integration owner",
+        "blocker": null
+      },
+      "attempt_id": "b52b3785-b657-4e81-9909-d057888e55dd",
+      "started_at": "2026-10-03T11:48:52.937Z",
+      "deadline": "2026-10-03T11:53:52.937Z",
+      "repair_context": {
+        "strategy_id": "historical-source-proof-immutable-snapshot",
+        "failed_repairs": 1,
+        "maximum_repairs": 2,
+        "no_counter_reset": true
+      }
+    },
+    {
+      "id": "Q2-CORE-LAST",
+      "title": "Entregar ayuda del cartucho con interpretación validada",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-EVIDENCE-VERIFY",
+        "Q2-CORE-DECISION"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R4-Q2-SOURCE-CORE-ASSIGNMENT-ORDER-ATTEMPT2",
+      "packet": "data/development-factory/packets/sdd-q2-source-core-assignment-order-attempt2.json",
+      "strategy_id": "source-core-single-current-transaction",
+      "resources": {
+        "required": [
+          "Luna: asignación mecánica, resto del parche idéntico",
+          "Reviewer: matriz completa y casos inéditos",
+          "Consumidor original7turnos antes de modelo real"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_elapsed_ms": 1200000,
+          "max_provider_calls": 60,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 939167,
+            "limit_ms": 1200000,
+            "owner_mock_http_requests": 19,
+            "independent_http_requests": 14,
+            "independent_mock_envelopes": 8,
+            "independent_fake_transport_500s": 6,
+            "total_http_requests": 33,
+            "actual_model_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "scope": "Fallo observado; counters separados. El total de respuestasválidas del owner no consta; no inferir calidad ni aprendizaje."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "final-source-core-1",
+          "check": "Exact actual T1 current-own request selects useful repeated whole-bracket start; retained unsquared free draft cannot be the delivered source core.",
+          "status": "PASS",
+          "evidence": [
+            "q2-source-core-second-review",
+            "q2-source-core-second-owner",
+            "q2-source-core-second-actual"
+          ]
+        },
+        {
+          "id": "final-source-core-2",
+          "check": "Current earlier-step request while graph is later and current later-step request while graph is earlier select relevant source knowledge; no stale active-step authority.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-source-core-second-review",
+            "q2-source-core-second-owner",
+            "q2-source-core-second-actual"
+          ]
+        },
+        {
+          "id": "final-source-core-3",
+          "check": "Source-supported proof and route-connection questions use learner_questions knowledge support without prescribing an unused alternative method.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "final-source-core-4",
+          "check": "Valid alternative/intermediate work remains independently assessed; cited/hypothetical/planned/unsupported mathematics stays UNKNOWN when appropriate, without learner-error/mastery inference.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "final-source-core-5",
+          "check": "None/ACK guidance preserves actual delivery evidence; current-own registers exact question only after accepted emission; reported/uncertain and old uncertainty preserve current lifecycle semantics.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-source-core-second-review",
+            "q2-source-core-second-owner",
+            "q2-source-core-second-actual"
+          ]
+        },
+        {
+          "id": "final-source-core-6",
+          "check": "Unknown/fabricated/multiple selection, stale request/source, source_result/choice_match at zero progress, full uncombined result, malformed/unknown source math and EN/FR missing content fail conservatively.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "final-source-core-7",
+          "check": "T2 already delivered source assistance then fresh T3 creates distinct current origin/support, no dedup removal of knowledge authority; failed provider/final guard creates no receipt or canonical mutation.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "final-source-core-8",
+          "check": "Heldout changed polynomial givens and notation use the same engine code with unique source identities; no Q2/example branches.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "final-source-core-9",
+          "check": "Existing canonical completion/provenance, strict disclosure, result/choice permissions, graph/method separation and restart serialization remain unchanged. Independent final consumer evidence required; source/helper proof alone insufficient.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-source-core-second-review",
+        "q2-source-core-second-owner",
+        "q2-source-core-second-actual"
+      ],
+      "blocker": "La duda actual no llega al intérprete: el selector ofrece ayuda del primer cuadrado para una pregunta del segundo.",
+      "next_action": "Estrategia cerrada2/2 y código retirado. Decisión independiente sobre el despacho del significado actual, sin otro parche equivalente.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza Q2 útil, fiel al cuadernillo y evidencia veraz",
+        "observed_failure": "T1 real produjo instrucción distinta pese a fuente correcta.",
+        "hypothesis": "Unir interpretación y selección en una respuesta y entregar núcleo fuente impide el reemplazo del procedimiento, conservando evidencia.",
+        "owning_code_path": "lib/session-orchestrator.js / lib/authored-teaching-selection.js",
+        "bounded_scope": "Dos archivos; fuente/cartucho/evaluador/canonical/modelo intactos. Sin otra llamada de selección.",
+        "stopping_check": "T1 y original7 consumidor; dudas explicativas, alternativas/planes/UNKNOWN, final resultado, locale, fallos, transferencia; review fuerte.",
+        "resource_limit": "Un intento20min; owner freeze14min; máximo60mocks total,0real/external USD0."
+      },
+      "human": {
+        "title": "Entregar ayuda del cartucho con interpretación validada",
+        "outcome": "Ayuda para la duda correcta, con contenido de la fuente y evidencia conservada",
+        "area": "Motor · duda actual y ayuda fuente",
+        "cause_status": "Rechazado; estrategia cerrada2/2",
+        "symptom": "Ayuda del primer cuadrado ante duda del segundo.",
+        "cause": "Un detector previo decide que no hay pregunta y evita la interpretación del turno.",
+        "change": "Parche retirado; base875 recuperada. Maquinaria06aa conservada.",
+        "check": "T1acotado pasa; consulta mixta actual falla; cierre completo sin comprobar.",
+        "next": "Estrategia cerrada2/2 y código retirado. Decisión independiente sobre el despacho del significado actual, sin otro parche equivalente.",
+        "owner": "Luna implementa; Sol integra; GPT-6.1 Sol revisa",
+        "blocker": "La duda actual no llega al intérprete: el selector ofrece ayuda del primer cuadrado para una pregunta del segundo."
+      },
+      "attempt_id": "79c9e34f-ff22-469f-a478-1271cedb7bb9",
+      "started_at": "2026-10-03T11:58:12.423Z",
+      "deadline": "2026-10-03T12:18:12.423Z",
+      "repair_context": {
+        "strategy_id": "source-core-single-current-transaction",
+        "failed_repairs": 2,
+        "current_repair": 2,
+        "maximum_repairs": 2,
+        "no_counter_reset": true,
+        "second_failure_action": "STOP_AND_CLOSE_SAME_STRATEGY_2_OF_2",
+        "state": "CLOSED_AFTER_TWO_FAILURES"
+      }
+    },
+    {
+      "id": "Q2-MEANING-DECISION",
+      "title": "Hacer que la duda real llegue a la explicación correcta",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Sol engineering owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [],
+      "status": "VERIFIED",
+      "factory_task_id": "R4-Q2-CURRENT-MEANING-REACHABILITY-DECISION",
+      "packet": "data/development-factory/packets/sdd-q2-current-meaning-reachability-decision.json",
+      "strategy_id": "current-meaning-reachability-read-only-decision",
+      "resources": {
+        "required": [
+          "Reviewer fuerte independiente",
+          "Fallo retenido/protocolo real",
+          "Comparación con estrategias cerradas"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_elapsed_ms": 300000,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 287440,
+            "limit_ms": 300000,
+            "recording_review_elapsed_ms": 349352,
+            "recording_overrun_ms": 49352,
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "scope": "Decisiónread-only, registroreviewcorregido por formato de findings/attemptya cerrado; no repetir ejecución."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "meaning-decision-1",
+          "check": "From retained exact mixed-current failure, identify first semantic dispatch loss and establish cartridge necessary support is present; distinguish preexisting coverage failure from assignment regression.",
+          "status": "PASS",
+          "evidence": [
+            "q2-current-meaning-decision"
+          ]
+        },
+        {
+          "id": "meaning-decision-2",
+          "check": "Compare the exact owning path with closed single-response-bound-current-inquiry and source-core-single-current-transaction strategies. Reject renamed third repairs; admit a materially different minimal reusable correction only if repository evidence proves the distinction.",
+          "status": "PASS",
+          "evidence": [
+            "q2-current-meaning-decision"
+          ]
+        },
+        {
+          "id": "meaning-decision-3",
+          "check": "If correction is admitted, specify one hypothesis/scope/mandatory stopping matrix/no unsupported intent or learner error, with actual source/turn/Tutor/completion/restart consumer verification. No code edits or new inference in this decision.",
+          "status": "PASS",
+          "evidence": [
+            "q2-current-meaning-decision"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-current-meaning-decision"
+      ],
+      "blocker": null,
+      "next_action": "Resolver solo la autoridad común en respuestas y salidas reales, en Q2-TURN-AUTHORITY; ningún parche admitido aún.",
+      "completion_basis": "Decisión independiente79b792: rechaza reparación equivalente y especifica dependencia técnica concreta. No producto ni admisión de código.",
+      "causal_task_record": {
+        "release_requirement": "R4: responder la duda real y conservar su evidencia",
+        "observed_failure": "La duda actual no llega al intérprete: el selector ofrece ayuda del primer cuadrado para una pregunta del segundo.",
+        "hypothesis": "La autoridad del significado actual debe ser alcanzable antes de seleccionar la ayuda; el detector lexical previo la evita.",
+        "owning_code_path": "lib/session-orchestrator.js1072→selección/interpretación actual",
+        "bounded_scope": "Decisiónread-only; no código/modelo/cartucho/pruebas nuevas. Comparar estrategias cerradas con evidencia exacta.",
+        "stopping_check": "Admisión distinta justificada o dependencia causal precisa; no tercer arreglo equivalente.",
+        "resource_limit": "5min inclusive registro,0calls/model/mocks/externalUSD0"
+      },
+      "human": {
+        "title": "Hacer que la duda real llegue a la explicación correcta",
+        "outcome": "La duda del alumno conserva tema, turno y fuente hastaTutor",
+        "area": "Motor · interpretación antes de selección",
+        "cause_status": "Decisión concluida; ningún parche admitido",
+        "symptom": "Una pregunta real recibe ayuda de otro paso.",
+        "cause": "El detector previo omite la pregunta antes de interpretar su significado.",
+        "change": "No repetir cambio del gate. Localizar la autoridad de significado en los contratos reales de respuesta.",
+        "check": "Debe admitir una solución distinta sin perder ACK/citas/planes/desconocidos ni filtrar preguntas reales.",
+        "next": "Resolver solo la autoridad común en respuestas y salidas reales, en Q2-TURN-AUTHORITY; ningún parche admitido aún.",
+        "owner": "Sol decide; GPT-6.1 Sol revisa",
+        "blocker": null
+      },
+      "attempt_id": "d961a77a-1260-4477-bf43-dc616c99d1a5",
+      "started_at": "2026-10-03T12:15:20.542Z",
+      "deadline": "2026-10-03T12:20:20.542Z"
+    },
+    {
+      "id": "Q2-TURN-AUTHORITY",
+      "title": "Conservar la pregunta antes de producir cualquier respuesta",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna bounded evidence owner; Sol engineering owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-MEANING-DECISION"
+      ],
+      "status": "ACTIVE",
+      "factory_task_id": "R4-Q2-TURN-RESPONSE-AUTHORITY-INVENTORY",
+      "packet": "data/development-factory/packets/sdd-q2-turn-response-authority-inventory.json",
+      "strategy_id": "current-turn-response-authority-diagnosis",
+      "resources": {
+        "required": [
+          "Inventario de productores/salidas reales por Luna",
+          "Revisión fuerte de alcance mínimo"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_elapsed_ms": 600000,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "turn-authority-1",
+          "check": "Inventory only actual current Q2 production reply producers and early exits: inputs, response schema, reachable current interpretation, finalizer commit and source support. Bind exact source paths/lines.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "turn-authority-2",
+          "check": "Using retained mixed-current failure and original7, identify the narrowest existing boundary that can preserve current meaning before source choice and every emission, including none/ACK/reported/uncertain and final result. No new inference/code/schema in inventory.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "turn-authority-3",
+          "check": "Supply one materially different minimal correction hypothesis/scope and required transfer/negative/actual consumer proof, or reject it with exact missing causal evidence. Explicit comparison with closed16strategies; no disguised third source-core repair.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-current-meaning-decision",
+        "q2-source-core-second-review"
+      ],
+      "blocker": "El contrato selection_id no puede conservar la duda; otras salidas pueden omitir interpretación.",
+      "next_action": "Identificar una autoridad común alcanzable antes de todas las respuestas; revisar una corrección mínima distinta. Sin editar ni llamar modelos.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: ayuda relevante y evidencia persistente del turno actual",
+        "observed_failure": "Consulta propia del segundo cuadrado omitida; respuesta del primer cuadrado, sin recibo de pregunta.",
+        "hypothesis": "Los productores de respuestas deben consumir la misma interpretación actual antes de elegir contenido o cerrar; sus protocolos actuales no la pueden transportar.",
+        "owning_code_path": "session-orchestrator current actual producers/early exits; authored-selection response contract; existing interpretation finalizer",
+        "bounded_scope": "Inventario específicoQ2 de productor→protocolo→interpretación→fuente→finalizer. Ningún código nuevo/mocks/modelo.",
+        "stopping_check": "Decisión independiente sobre una corrección distinta viable o dependencia causal exacta. No repetirgate/closedsourcecore.",
+        "resource_limit": "10min inclusive revisión/registro,0calls/model/mocks/externalUSD0"
+      },
+      "human": {
+        "title": "Conservar la pregunta antes de producir cualquier respuesta",
+        "outcome": "La duda del turno se conserva al escoger ayuda, informarTutor y cerrar",
+        "area": "Motor · contrato de respuesta y evidencia",
+        "cause_status": "Dependencia demostrada; alcance de reparación en revisión",
+        "symptom": "Respuesta correcta para otro tema; la duda desaparece.",
+        "cause": "Algunos protocolos permiten escoger ayuda sin transportar la duda actual.",
+        "change": "Localizar y revisar una única autoridad reutilizable; no nuevo framework ni parche de palabras.",
+        "check": "Dudaactual, citas/planes/ACK, cierre correcto, ayudas permitidas ypersistencia comparten significado.",
+        "next": "Identificar una autoridad común alcanzable antes de todas las respuestas; revisar una corrección mínima distinta. Sin editar ni llamar modelos.",
+        "owner": "Luna bounded evidence owner; Sol engineering owner",
+        "blocker": "El contrato selection_id no puede conservar la duda; otras salidas pueden omitir interpretación."
+      },
+      "attempt_id": "0c1287db-4036-4c8a-9959-3aed05a16783",
+      "started_at": "2026-10-03T12:21:54.796Z",
+      "deadline": "2026-10-03T12:31:54.796Z"
     }
   ],
   "history": [
@@ -10302,20 +11391,133 @@
       "sha256": "0a48d13eba54503af789723b80c189f154790851d1c33f6b45ab71045edd6f71",
       "classification": "admitted_native_task_packet",
       "use": "Especificación de la lección nativa; no es evidencia de ejecución exitosa."
+    },
+    {
+      "id": "q2-procedure-diagnosis-owner",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-teaching-procedure-acceptance-diagnosis-owner-result.json",
+      "sha256": "c0c9b0bb0c177ffba74ece707bb49c58d4d1f691fa6e01d2a74c2f95fb2124c9",
+      "classification": "limited_diagnosis_observation",
+      "use": "Primer límite sin control de procedimiento; replay puro sobre cartucho bruto, no prueba exacta de guard normalizado."
+    },
+    {
+      "id": "q2-procedure-diagnosis-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-teaching-procedure-acceptance-diagnosis-independent-review.json",
+      "sha256": "fc92c69081dc9902e7f2605a745f8b2feb9f9fdb9b378219cedbabe466b8d03c",
+      "classification": "independent_partial_diagnosis_review",
+      "use": "Admite diagnóstico limitado; paquete completo no verificado por contrastes/comparación incompletos. Event556 conserva evidencia nativa, no estos dos recibos: se enlazan aquí sin reescribir el ledger."
+    },
+    {
+      "id": "q2-source-core-proposal",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-composition-proposal.json",
+      "sha256": "bf52968e730227a548618eccb81c33887631ec1f92630331dc198cd75385be69",
+      "classification": "bounded_correction_proposal",
+      "use": "Una transacción para duda y elección; núcleo fuente. No demuestra producto."
+    },
+    {
+      "id": "q2-source-core-decision",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-composition-independent-decision.json",
+      "sha256": "8e522cea13e36d6171b33967e6512967b95730d180664b64cb01f2df8691b325",
+      "classification": "independent_bounded_admission",
+      "use": "Admite exactamente dos archivos, preguntas explicativas y límites; lección real sigue obligatoria."
+    },
+    {
+      "id": "q2-source-core-first-owner",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-composition-owner-result.json",
+      "sha256": "02be28ec6cd823c3c23a8f45d606eb1272f2ada48c459859b0691777796cccd5",
+      "classification": "rejected_source_attempt_owner",
+      "use": "Fallo nulo reproducido; su hash de fuente transcrito está equivocado. La revisión independiente y las copias dan la identidad exacta."
+    },
+    {
+      "id": "q2-source-core-first-consumer",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-composition-owner-t1-http-result.json",
+      "sha256": "f37b387cb8362c796ecf4aaa0e5d5581baad1a1f4abd570ceac764101c0c06e2",
+      "classification": "rejected_source_attempt_consumer",
+      "use": "Una respuesta simulada verificada; no ayuda entregada por fallo de asignación. Primer harness sin contador recuperado."
+    },
+    {
+      "id": "q2-source-core-first-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-composition-independent-review.json",
+      "sha256": "43b8ba18ed2fa4472b527d9ccee4cbcee50f3c59561f7d0d169808369b2a5d63",
+      "classification": "independent_rejection_and_last_repair_admission",
+      "use": "FAILexacto; admite solo segundo y último arreglo mecánico con toda la misma matriz. No cambia contador."
+    },
+    {
+      "id": "q2-source-evidence-recovery-decision",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-evidence-reference-recovery-decision.json",
+      "sha256": "23106867856d99bc3c7eac10153485cb6857687b9be46339869976bfa3630dd0",
+      "classification": "independent_checkpoint_recovery_admission",
+      "use": "Referencia histórica puede resolver copia exacta; prueba nueva siempre bytes actuales. Un archivo de maquinaria, no producto."
+    },
+    {
+      "id": "q2-source-recovery-first-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-historical-source-evidence-recovery-independent-review.json",
+      "sha256": "0449aae54b3b02c67e675616bff93c5bc3e4f6c1c53df3a9a1c944fd1f4c5612",
+      "classification": "independent_rejected_recovery",
+      "use": "Falta filtro de archivo fuente: corrupciónJSON indebidamente aceptada. Controlespositivos no bastan."
+    },
+    {
+      "id": "q2-source-recovery-first-negative",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-historical-source-evidence-recovery-independent-nonsource-result.json",
+      "sha256": "113b89778c401d99f285d3db849f1147a763a51db84bbe3ca75038aeb1b64c3d",
+      "classification": "actual_integrity_failure",
+      "use": "APIreal ledger aislado reprodujo aceptación de informeJSON corrupto,0calls."
+    },
+    {
+      "id": "q2-source-evidence-proof",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-historical-source-frozen-verification-independent-review.json",
+      "sha256": "30b20cb7efbade38d506e668d765b7bbec5c0a5e3cff7ab8756127511339948c",
+      "classification": "independent_historical_source_recovery_acceptance",
+      "use": "10/10 APIreales: historia exacta, prueba actual estricta, copias/identidades corruptas rechazadas. Maquinaria, no enseñanza."
+    },
+    {
+      "id": "q2-source-evidence-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-historical-source-frozen-verification-independent-controls-result.json",
+      "sha256": "6ec8326d5d4de42c3efb855755867632d794e32d48f16dd74adddbd61396e068",
+      "classification": "independent_integrity_controls",
+      "use": "10controles aislados sobre código06aa sin nuevo parche; runner corregido y fallos originales retenidos."
+    },
+    {
+      "id": "q2-source-core-second-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-assignment-order-attempt2-independent-review.json",
+      "sha256": "75c428efa816256dd2806c7e2f73e3dcb21ad23030d73e94347444e714a704f5",
+      "classification": "independent_causal_failure",
+      "use": "Rechazo independiente: consulta actual omitida por preflight; ayuda del primer cuadrado para pregunta del segundo. Estrategia2/2cerrada."
+    },
+    {
+      "id": "q2-source-core-second-owner",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-assignment-order-attempt2-owner-addendum.json",
+      "sha256": "8c4e4b6060195ed7c75245976a516d4b2807f40a397e5947eaee84370895f816",
+      "classification": "stopped_owner_evidence",
+      "use": "T1mejora acotada; siete turnos detenidos503 tras seis entradas y16requests. No aceptación ni prueba nativa."
+    },
+    {
+      "id": "q2-source-core-second-actual",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-core-assignment-order-attempt2-independent-quoted-protocol-result.json",
+      "sha256": "1a75103ae1783dac95a325e23c63d0530e052fa9f52cf27c68d9fe0940589e1e",
+      "classification": "actual_mock_consumer_failure",
+      "use": "ConsumidorHTTP real con respuesta simulada/protocolo correcto;0origen y ayuda ajena a la duda. No precisión del modelo."
+    },
+    {
+      "id": "q2-current-meaning-decision",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-meaning-reachability-independent-decision.json",
+      "sha256": "79b79271a419293c72be6f9afeace310e2cf0eb61e5ab1cd1f43ca7e1a76ce77",
+      "classification": "independent_repair_admission_rejected",
+      "use": "Pasar otra vez por el gate repetiría estrategias cerradas. Contrato real de respuesta y salidas sininterpretación requieren ubicación exacta antesdeeditar."
     }
   ],
   "ledger_anchor": {
-    "event_count": 551,
-    "last_event_sha256": "6b5cf976763346e4241f25920435d1267ccf0e01829bc203ce5a69b6b98463ce",
-    "last_event_at": "2026-10-03T09:47:48.551Z"
+    "event_count": 604,
+    "last_event_sha256": "77d5dfa0561a258cf239e6251a3c48676c8a375c16d0b2038483a390d8fcd2ac",
+    "last_event_at": "2026-10-03T12:21:54.796Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; Sol integration owner",
-      "problem": "La lección nativa falló en T1: el borrador real del modelo cambió los dos cuadrados por el producto de binomios distintos. Tutor/reapertura no se ejecutaron; la atribución a un guard específico sigue sin demostrarse.",
-      "next_action": "Diagnóstico read-only del límite de aceptación final con el borrador exacto; no editar fuente hasta una nueva admisión.",
-      "description": "T3, cuatro hechos Tutor y reapertura de la sesión anterior se conservan. Esta nueva lección no avanzó más allá de T1 y no da evidencia de la calidad de T6/Tutor/reinicio."
+      "problem": "El contrato selection_id no puede conservar la duda; otras salidas pueden omitir interpretación.",
+      "next_action": "Identificar una autoridad común alcanzable antes de todas las respuestas; revisar una corrección mínima distinta. Sin editar ni llamar modelos.",
+      "description": "Primera pérdida del significado actual demostrada; ningún cambio todavía admitido.",
+      "detail": "Fuente matemática presente. La selección y salidas tempranas pueden carecer de la pregunta actual."
     },
     {
       "id": "B-HUMAN",
@@ -10716,6 +11918,15 @@
       "state": "CLOSED_AFTER_TWO_FAILURES",
       "evidence": "q2-no-current-inquiry-output-authority-escalation",
       "reason": "Same T7 certified-result consumers failed twice across task names; source/choice provenance requires a technically distinct reviewed approach."
+    },
+    {
+      "id": "source-core-single-current-transaction",
+      "strategy_id": "source-core-single-current-transaction",
+      "state": "CLOSED_AFTER_TWO_FAILURES",
+      "failed_repairs": 2,
+      "maximum": 2,
+      "evidence": "q2-source-core-second-review",
+      "reason": "La asignación corregida arreglóT1 pero la transacción no es alcanzable para una duda actual. No tercerparche bajo otro nombre."
     }
   ],
   "cycle_policy": {
@@ -10743,12 +11954,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Transferencia de locale aceptada en alcance: owner11/11 e independiente11/11. T3, cuatro hechos Tutor y reapertura previa siguen conservados.",
-    "problems": "La nueva lección nativa falló críticamente en T1: la respuesta del modelo cambió los cuadrados por el producto de dos binomios distintos con la fuente correcta presente. Sin ACK/T2/Tutor/reapertura; T6 no alcanzado.",
-    "resources": "Locale:831335ms frente al límite300000ms,0 llamadas/costo cero. Native:1 llamada Gemma4,2333+134=2467tokens,23.803s, costo cero,0 externas/reintentos; truncación de entrada desconocida.",
-    "performance": "Native stopped at T1; una respuesta no estima variabilidad. Fuente/revisión/gates siguen en alcance acotado.",
-    "decision": "Conservar el fallo y evitar atribuirlo a un guard concreto sin evidencia. No iniciar reparación de código.",
-    "next_action": "Diagnóstico read-only del límite final de aceptación con la respuesta exacta T1; una nueva edición requiere otra admisión."
+    "verified_progress": "T3/fourfacts/reopenpreviosconservados. T1mockacotadopasa; no nueva mejora completa. Maquinaria06aa10/10conservada.",
+    "problems": "La duda actual no llega al intérprete: el selector ofrece ayuda del primer cuadrado para una pregunta del segundo.",
+    "resources": "19ownerrequests+14reviewHTTP=33requests,6fake500separados,0modelo/externas/USD0; elapsed939167/1200000ms.",
+    "performance": "No nueva lección/modelo ni estimación de aprendizaje; T1realanterior2467tokens/23.803s.",
+    "decision": "Estrategia2/2cerrada. Revisión79b792 rechazaotro gatepatch; dependencia concreta de contrato de respuesta, diagnóstico específico sin código/modelos.",
+    "next_action": "Identificar una autoridad común alcanzable antes de todas las respuestas; revisar una corrección mínima distinta. Sin editar ni llamar modelos."
   },
   "user_stories": [
     {
@@ -10816,6 +12027,156 @@
           "task_id": "Q2-SOURCE-NATIVE",
           "criterion_id": "native-seven-stage-and-reopen",
           "observable": "La lección real completa enseña los siete pasos; Tutor, guardado y reapertura conservan el mismo resultado y la cronología."
+        },
+        {
+          "task_id": "Q2-PROCEDURE-DIAG",
+          "criterion_id": "procedure-boundary-1",
+          "observable": "Trace exact raw native T1 reply through existing teaching selection and final preparation/claim guard on the frozen source. Identify the first checked versus unchecked obligation; evidence must name callable and observed verdict, not infer semantic correctness from absence of an exception."
+        },
+        {
+          "task_id": "Q2-PROCEDURE-DIAG",
+          "criterion_id": "procedure-boundary-2",
+          "observable": "Contrast the retained unsquared cross-bracket procedural instruction against the source repeated-product instruction, genuinely supplied valid alternative learner work, harmless quoted or hypothetical mentions and unsupported syntax. Preserve legitimate alternative mathematics and UNKNOWN; do not classify learner error by source-route membership."
+        },
+        {
+          "task_id": "Q2-PROCEDURE-DIAG",
+          "criterion_id": "procedure-boundary-3",
+          "observable": "Check relevant closed strategies and their retained failures. Identify a materially distinct reusable authority or conclude none established. No prompt reordering/additional-instruction retry, phrase/example/ID matching, method catalogue, source expansion, version change or inferred learner intent."
+        },
+        {
+          "task_id": "Q2-PROCEDURE-DIAG",
+          "criterion_id": "procedure-boundary-4",
+          "observable": "One falsifiable causal hypothesis and lowest-risk bounded correction proposal must specify cartridge-owned source facts, engine-owned teaching permission, LLM adaptation, transfer check and stopping rule. Do not implement until independent review admits actual evidence-supported scope."
+        },
+        {
+          "task_id": "Q2-PROCEDURE-DIAG",
+          "criterion_id": "procedure-boundary-5",
+          "observable": "Produce exact evidence/known limits/resource receipt. Native T3, fourfacts/oldreopen and acceptedsource remain retained. No Q2GREEN, Student/Tutor/restart or source correction acceptance from this diagnosis."
+        },
+        {
+          "task_id": "Q2-CORE-DECISION",
+          "criterion_id": "bounded-source-core-admission",
+          "observable": "Decisión definitiva independiente sobre material mecanismo distinto, dos archivos y controles obligatorios."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-1",
+          "observable": "Exact actual T1 current-own request selects useful repeated whole-bracket start; retained unsquared free draft cannot be the delivered source core."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-2",
+          "observable": "Current earlier-step request while graph is later and current later-step request while graph is earlier select relevant source knowledge; no stale active-step authority."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-3",
+          "observable": "Source-supported proof and route-connection questions use learner_questions knowledge support without prescribing an unused alternative method."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-4",
+          "observable": "Valid alternative/intermediate work remains independently assessed; cited/hypothetical/planned/unsupported mathematics stays UNKNOWN when appropriate, without learner-error/mastery inference."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-5",
+          "observable": "None/ACK guidance preserves actual delivery evidence; current-own registers exact question only after accepted emission; reported/uncertain and old uncertainty preserve current lifecycle semantics."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-6",
+          "observable": "Unknown/fabricated/multiple selection, stale request/source, source_result/choice_match at zero progress, full uncombined result, malformed/unknown source math and EN/FR missing content fail conservatively."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-7",
+          "observable": "T2 already delivered source assistance then fresh T3 creates distinct current origin/support, no dedup removal of knowledge authority; failed provider/final guard creates no receipt or canonical mutation."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-8",
+          "observable": "Heldout changed polynomial givens and notation use the same engine code with unique source identities; no Q2/example branches."
+        },
+        {
+          "task_id": "Q2-CORE",
+          "criterion_id": "source-core-9",
+          "observable": "Existing canonical completion/provenance, strict disclosure, result/choice permissions, graph/method separation and restart serialization remain unchanged. Independent final consumer evidence required; source/helper proof alone insufficient."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-1",
+          "observable": "Exact actual T1 current-own request selects useful repeated whole-bracket start; retained unsquared free draft cannot be the delivered source core."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-2",
+          "observable": "Current earlier-step request while graph is later and current later-step request while graph is earlier select relevant source knowledge; no stale active-step authority."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-3",
+          "observable": "Source-supported proof and route-connection questions use learner_questions knowledge support without prescribing an unused alternative method."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-4",
+          "observable": "Valid alternative/intermediate work remains independently assessed; cited/hypothetical/planned/unsupported mathematics stays UNKNOWN when appropriate, without learner-error/mastery inference."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-5",
+          "observable": "None/ACK guidance preserves actual delivery evidence; current-own registers exact question only after accepted emission; reported/uncertain and old uncertainty preserve current lifecycle semantics."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-6",
+          "observable": "Unknown/fabricated/multiple selection, stale request/source, source_result/choice_match at zero progress, full uncombined result, malformed/unknown source math and EN/FR missing content fail conservatively."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-7",
+          "observable": "T2 already delivered source assistance then fresh T3 creates distinct current origin/support, no dedup removal of knowledge authority; failed provider/final guard creates no receipt or canonical mutation."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-8",
+          "observable": "Heldout changed polynomial givens and notation use the same engine code with unique source identities; no Q2/example branches."
+        },
+        {
+          "task_id": "Q2-CORE-LAST",
+          "criterion_id": "final-source-core-9",
+          "observable": "Existing canonical completion/provenance, strict disclosure, result/choice permissions, graph/method separation and restart serialization remain unchanged. Independent final consumer evidence required; source/helper proof alone insufficient."
+        },
+        {
+          "task_id": "Q2-MEANING-DECISION",
+          "criterion_id": "meaning-decision-1",
+          "observable": "From retained exact mixed-current failure, identify first semantic dispatch loss and establish cartridge necessary support is present; distinguish preexisting coverage failure from assignment regression."
+        },
+        {
+          "task_id": "Q2-MEANING-DECISION",
+          "criterion_id": "meaning-decision-2",
+          "observable": "Compare the exact owning path with closed single-response-bound-current-inquiry and source-core-single-current-transaction strategies. Reject renamed third repairs; admit a materially different minimal reusable correction only if repository evidence proves the distinction."
+        },
+        {
+          "task_id": "Q2-MEANING-DECISION",
+          "criterion_id": "meaning-decision-3",
+          "observable": "If correction is admitted, specify one hypothesis/scope/mandatory stopping matrix/no unsupported intent or learner error, with actual source/turn/Tutor/completion/restart consumer verification. No code edits or new inference in this decision."
+        },
+        {
+          "task_id": "Q2-TURN-AUTHORITY",
+          "criterion_id": "turn-authority-1",
+          "observable": "Inventory only actual current Q2 production reply producers and early exits: inputs, response schema, reachable current interpretation, finalizer commit and source support. Bind exact source paths/lines."
+        },
+        {
+          "task_id": "Q2-TURN-AUTHORITY",
+          "criterion_id": "turn-authority-2",
+          "observable": "Using retained mixed-current failure and original7, identify the narrowest existing boundary that can preserve current meaning before source choice and every emission, including none/ACK/reported/uncertain and final result. No new inference/code/schema in inventory."
+        },
+        {
+          "task_id": "Q2-TURN-AUTHORITY",
+          "criterion_id": "turn-authority-3",
+          "observable": "Supply one materially different minimal correction hypothesis/scope and required transfer/negative/actual consumer proof, or reject it with exact missing causal evidence. Explicit comparison with closed16strategies; no disguised third source-core repair."
         }
       ],
       "q2_gates": [
@@ -10825,7 +12186,7 @@
         "persona-baseline",
         "actual-five-review"
       ],
-      "current_observation": "T1/T3/T5 útiles en la lección real; T3 correcto. T4 corregido y revisado en consumidor controlado. T7 pendiente; falta nueva lección completa real.",
+      "current_observation": "Histórico runtime0a: T3 correcto y cuatro hechos/reapertura conservados; lección completa fallóT4/T7. Nueva candidata7866/875aea20: el primer turno real falló el procedimiento; no se enviaronT2–T7 ni se verificóTutor/reinicio.",
       "title": "Recibir ayuda que permita avanzar"
     },
     {
@@ -11070,7 +12431,7 @@
         "inquiry-semantic-baseline-controls",
         "inquiry-semantic-baseline-result"
       ],
-      "current_observation": "Las tres dudas originales conservaron su pregunta y apoyo; el alumno indicó resolución en turnos 2, 4 y 6. T3 corrigió el signo en el producto real. Esto no certifica dominio.",
+      "current_observation": "En nueva sesión7866, la pregunta propia actual quedó conservada; apoyo entregado, pendiente verdadero y ninguna confirmación/crédito/compleción. La ayuda fallóT1. No inferir resolución de una futuraACK del guion.",
       "title": "Resolver mi duda sin perder el hilo"
     },
     {
@@ -11417,6 +12778,71 @@
           "task_id": "CONTROL-SYNC",
           "criterion_id": "sync-handoff",
           "observable": "Tablero visible y checkpoint coinciden; el commit de recuperación se verifica en GitHub privado."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-DECISION",
+          "criterion_id": "historical-source-recovery-admission",
+          "observable": "Decisión independiente conserva prueba exacta histórica y exige bytes actuales para evidencia nueva."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-RECOVERY",
+          "criterion_id": "historical-source-1",
+          "observable": "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-RECOVERY",
+          "criterion_id": "historical-source-2",
+          "observable": "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-RECOVERY",
+          "criterion_id": "historical-source-3",
+          "observable": "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-RECOVERY",
+          "criterion_id": "historical-source-4",
+          "observable": "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-LAST",
+          "criterion_id": "source-eligibility-1",
+          "observable": "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-LAST",
+          "criterion_id": "source-eligibility-2",
+          "observable": "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-LAST",
+          "criterion_id": "source-eligibility-3",
+          "observable": "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-LAST",
+          "criterion_id": "source-eligibility-4",
+          "observable": "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-VERIFY",
+          "criterion_id": "source-proof-1",
+          "observable": "Historicalexactsourceevent0963e092/pathlib/session-orchestrator.js/expected098d resolves onlyexplicitimmutableGit875snapshot verifiedbyteSHA; current editedsource not treatedas oldcandidateverified."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-VERIFY",
+          "criterion_id": "source-proof-2",
+          "observable": "NEWappendedsourceevidence alwaysreadsactualsourcebytes: stale expectedSHA rejects even if historicalsnapshotexists. Runtime/currentcandidate identity remainsstrict."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-VERIFY",
+          "criterion_id": "source-proof-3",
+          "observable": "Corrupt/missing/outside-root/non-source/mismatched-event snapshots allreject; oldledger/events/status/counter/quarantine remainexactlypreserved."
+        },
+        {
+          "task_id": "Q2-EVIDENCE-VERIFY",
+          "criterion_id": "source-proof-4",
+          "observable": "Affectedexistingledger checks and independent minimumcontrols pass on exactfrozenonefile. SourceandnativeQ2remainpending."
         }
       ],
       "title": "Conocer el estado y decidir con evidencia"
@@ -11576,11 +13002,11 @@
   "human": {
     "title": "MAESTRO · Proyecto de entrega",
     "goal": "Un alumno y un tutor pueden instalar Maestro en Windows, aprender con él y recuperar sus sesiones.",
-    "focus": "Q2 de principio a fin. Una ruta de enseñanza: la del cuadernillo.",
+    "focus": "La pregunta real debe llegar a todos los caminos que producen respuestas. Luna localiza ese límite; Sol decide una corrección mínima y el reviewer la comprueba.",
     "progress": [
       {
-        "title": "T3: explicación del signo verificada en el producto",
-        "detail": "La lección real corrigió el término a −12x y conservó pregunta, turno y apoyo. El fallo +12x pertenece a una candidata anterior.",
+        "title": "T3: explicación anterior conservada",
+        "detail": "En la candidata anterior0a2cd6e3, T3corrigió−12x y conservó pregunta/turno/fuente. No certifica la próxima candidata ni el recorrido completo.",
         "evidence_ids": [
           "t3-frozen-native-journey",
           "t3-frozen-native-review"
@@ -11723,7 +13149,7 @@
     ],
     "resources": {
       "budget": "Solo la suscripción restante. Sin créditos adicionales ni llamadas de pago autorizadas.",
-      "measured": "Lección retenida previa:7 llamadas/15.780 tokens locales; T3 correcto, Tutor cuatro hechos y reapertura sin diferencias. Locale:11/11+11/11,831335ms (límite300000; sobrecarrera531335),0 llamadas. Nuevo recorrido:1 llamada Gemma4,2467 tokens,23.803s; costo cero,0 externas; falló T1 y se detuvo. Ingeniería total desconocida.",
+      "measured": "Última llamada real:2467tokens/23.803s, falloT1. Nuevo parche rechazado:19mockrequestsowner+14HTTPreview=33requests,6fake500separados,0modelosreales/externas/USD0. Fuente875restaurada; ledger06aa10/10conservado. Ingeniería total desconocida.",
       "unknown": "Consumo total de ingeniería y truncación real de entrada: desconocidos. Este intento no evaluó Tutor/reinicio ni T6."
     }
   }

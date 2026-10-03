@@ -1,0 +1,148 @@
+diff --git a/lib/authored-teaching-selection.js b/lib/authored-teaching-selection.js
+index af6d983..8780f79 100644
+--- a/lib/authored-teaching-selection.js
++++ b/lib/authored-teaching-selection.js
+@@ -204,7 +204,8 @@ function addCandidate(out, seen, candidate, context) {
+   out.push({ id: candidate.id, text, conceptId: candidate.conceptId || null, kind: candidate.kind,
+     ...(candidate.mathAssessment ? { mathAssessment: candidate.mathAssessment } : {}),
+     ...(candidate.assessmentClaimId ? { assessmentClaimId: candidate.assessmentClaimId } : {}),
+-    conceptDescription: [misconceptionFocus ? `misconception: ${misconceptionFocus}` : '', conceptDescription]
++  conceptDescription: [misconceptionFocus ? `misconception: ${misconceptionFocus}` : '',
++    candidate.conceptDescription || conceptDescription]
+       .filter(Boolean).join('; ') || null });
+ }
+ 
+@@ -587,6 +588,21 @@ export function buildAuthoredTeachingCatalog({
+     }
+   }
+   candidates.push(...workQuestionSupport);
++  // Added learner-question facts are a distinct authored support class. Keep
++  // their question as selection context and their source_fact as the only
++  // learner-facing payload; selection never credits or evaluates learner work.
++  for (const item of cart?.problem_contract?.learner_questions?.items || []) {
++    const text = localized(item?.source_fact, locale);
++    const question = localized(item?.question, locale);
++    if (!text || !question) continue;
++    addCandidate(candidates, seen, {
++      id: `problem_contract.learner_questions.items.${item.id}.source_fact`,
++      text,
++      conceptId: null,
++      kind: 'learner_question_support',
++      conceptDescription: question,
++    }, context);
++  }
+   const focusText = focusConcern ? questionFocusText(studentMessage) : studentMessage;
+   candidates.sort((a, b) => relevance(b, activeStepId, focusText, cart,
+     { prioritizeActiveStep: !focusConcern })
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 0e348c3..bd8230e 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -48,7 +48,7 @@ import { classifyStepAttempt } from './step-attempt.js';
+ import { expertPilotEnabled, clarificationMessages, validateBoundInquiryInterpretation, validateInterpretationClarification } from './interpretation-clarification.js';
+ import { verifiedMathEnabled, buildMathReference, verifiedMathPrompt, validateNaturalMath } from './verified-math.js';
+ import { createRectangleWorkspace, workspaceSelectionPrompt, workspaceResponseFormat, renderWorkspaceResponse } from './rectangle-math-workspace.js';
+-import { buildAuthoredTeachingCatalog, hasAuthoredOpenConcernSupport, authoredTeachingSelectionPrompt, NO_RELEVANT_AUTHORED_SUPPORT_ID, renderAuthoredTeachingSelection, previouslyDeliveredDirectConcern, sourceGroundedConcernCandidate, usesAuthoredTeachingSelection } from './authored-teaching-selection.js';
++import { buildAuthoredTeachingCatalog, hasAuthoredOpenConcernSupport, authoredTeachingSelectionPrompt, NO_RELEVANT_AUTHORED_SUPPORT_ID, renderAuthoredTeachingSelection, selectAuthoredTeachingCandidate, previouslyDeliveredDirectConcern, sourceGroundedConcernCandidate, usesAuthoredTeachingSelection } from './authored-teaching-selection.js';
+ import { numericResultAssertionStatus } from './numeric-result-evidence.js';
+ import {
+   buildCompletionClose,
+@@ -1475,7 +1475,17 @@ export async function runChatTurn(ctx) {
+     // (for example, an authored follow-up after the first explanation).
+     const authoredConcernCatalog = completionConcern
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+-        studentMessage: message, locale, focusConcern: true }) : null;
++        studentMessage: message, locale, focusConcern: true, mathAssessment }) : null;
++    const boundInquirySelectionCatalog = boundInquiryOpportunity
++      ? [...(authoredConcernCatalog || buildAuthoredTeachingCatalog({
++        cart, session, activeStepId: turnContext.activeStepId, studentMessage: message,
++        locale, focusConcern: true, mathAssessment,
++      })), {
++        id: NO_RELEVANT_AUTHORED_SUPPORT_ID,
++        text: 'No authored response directly addresses the latest learner concern.',
++        conceptId: null, kind: 'no_relevant_support', conceptDescription: null,
++      }]
++      : null;
+     const contextualProblemContractConcern = Boolean(completionConcern && cart.problem_contract);
+     const authoredSelectionDelivery = boundInquiryOpportunity ? false : contextualProblemContractConcern ? false
+       : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
+@@ -1768,10 +1778,12 @@ export async function runChatTurn(ctx) {
+       let mathEnvelopeFailure = null;
+       let rejectedMathDraft = '';
+       let boundInterpretation = null;
++      let boundInquirySupport = null;
+       let semanticFactAssistance = null;
+       const cleanGeneratedReply = (content) => {
+         mathEnvelopeFailure = null;
+         rejectedMathDraft = '';
++        boundInquirySupport = null;
+         semanticFactAssistance = null;
+         if (boundInquiryOpportunity) {
+           const validated = validateBoundInquiryInterpretation(content, {
+@@ -1781,8 +1793,32 @@ export async function runChatTurn(ctx) {
+             boundInterpretation = null;
+             return '';
+           }
++          const resultCloseOnly = validated.inquiryScope === 'no_current_inquiry'
++            && noCurrentResultCloseEligible;
++          const selected = resultCloseOnly ? null : selectAuthoredTeachingCandidate({
++            output: validated.reply,
++            catalog: boundInquirySelectionCatalog,
++            cart,
++            activeStepId,
++            session,
++            studentMessage: message,
++            locale,
++          });
++          const selectedCandidate = selected?.selected || selected?.candidate;
++          if (!resultCloseOnly) {
++            if (!selected?.allowed || !selectedCandidate
++              || selectedCandidate.id === NO_RELEVANT_AUTHORED_SUPPORT_ID) {
++              boundInterpretation = null;
++              mathEnvelopeFailure = selected?.reason || 'no_relevant_authored_support';
++              rejectedMathDraft = String(content || '');
++              return '';
++            }
++            boundInquirySupport = selectedCandidate;
++            boundInterpretation.reply = selected.text;
++            content = selected.text;
++            ctx.authoredExplanationSelected = true;
++          }
+           boundInterpretation = validated;
+-          content = validated.reply;
+         }
+         if (boundInterpretation?.inquiryScope === 'no_current_inquiry' && noCurrentResultCloseEligible) {
+           content = currentResultCloseText;
+@@ -1805,7 +1841,7 @@ export async function runChatTurn(ctx) {
+         session.litCount === session.totalConcepts,
+         ['partial', 'complete'].includes(promptTurnContext.attempt?.level),
+         );
+-        if (boundInquiryOpportunity && boundInterpretation
++        if (boundInquiryOpportunity && boundInterpretation && !boundInquirySupport
+           && boundInterpretation.resultCloseAuthorized !== true) {
+           semanticFactAssistance = boundSemanticFactAssistance(cart, boundInterpretation, {
+             message, turn: currentTurn, turnRequestId, contextualMathCandidates: mathAssessment.claims, locale,
+@@ -1849,7 +1885,7 @@ export async function runChatTurn(ctx) {
+         teachingQuestion,
+         mathAssessment,
+       }) + (mathReference ? verifiedMathPrompt(mathReference) : '');
+-      const boundPrompt = boundInquiryOpportunity ? `\n\n${boundInquiryInterpretationPrompt(locale, uncertainTarget)}` : '';
++      const boundPrompt = boundInquiryOpportunity ? `\n\n${authoredTeachingSelectionPrompt(boundInquirySelectionCatalog, locale)}\n\n${boundInquiryInterpretationPrompt(locale, uncertainTarget)}\n\nFor this single response, keep the outer inquiry JSON keys and exact-quote rules. Put the strict selection JSON object as an escaped JSON string in the outer "reply" field. Do not put learner-facing prose or mathematical content in that field; the engine renders the selected authored entry unchanged after both existing validators accept it.` : '';
+       const finalSystemPrompt = `${systemPrompt}${boundPrompt}`;
+       const modelHistory = session.history.map(({ role, content }) => ({ role, content }));
+       const messages = [
+@@ -2041,8 +2077,14 @@ export async function runChatTurn(ctx) {
+         ...llmGuardDiagnostics,
+         usage,
+         pedagogy_source: boundInterpretation?.resultCloseAuthorized === true ? 'cartridge'
++          : boundInquirySupport && mode !== 'guardrail' ? 'authored_selection'
+           : mode === 'guardrail' ? 'contract_guard'
+           : semanticFactAssistance ? 'authored_selection' : workspace ? 'math_workspace' : 'validated_llm',
++        ...(boundInquirySupport && mode !== 'guardrail' ? {
++          authoredSourceId: boundInquirySupport.id,
++          authoredSupportConceptId: boundInquirySupport.conceptId || null,
++          authoredExplanationSelected: true,
++        } : {}),
+         ...(semanticFactAssistance && mode !== 'guardrail' ? {
+           authoredSourceId: `problem_contract.transformations.${semanticFactAssistance.transformationId}`,
+           authoredSupportConceptId: activeStepId || null,

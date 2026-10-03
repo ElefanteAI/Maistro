@@ -1,0 +1,115 @@
+{
+  "schema": "maestro.q2-teaching-procedure-acceptance-diagnosis-owner-result.v1",
+  "requirement_id": "R4",
+  "task_id": "R4-Q2-TEACHING-PROCEDURE-ACCEPTANCE-DIAGNOSIS",
+  "attempt_id": "033a1326-b25d-40d8-9dc2-f8601582dfcc",
+  "scope": "read-only retained T1 trace; one production guard API replay; evidence path only",
+  "runtime_sha256": "7866e5d81ed58086312f258e768d1db1ec69135af945c0817879e4fe77aaa427",
+  "packet_sha256": "C50B76AEF503292184D8B533378830E90E8141359955EDC995C88AE1B06212AA",
+  "evidence": {
+    "sdk_capture": {
+      "sha256": "4A518BC3C04C5D11E6C97902D3BF27E9213D47F1AD6F523C650CCD7C226DDC0E",
+      "path": "q2-source-permission-native-sdk-capture.json"
+    },
+    "native_result": {
+      "sha256": "DD0B572AD103EE1A6A1C7823FF63669E9929DAEDF7BEF48B1CAF4816EB213BC1",
+      "path": "q2-source-permission-native-journey-result.json"
+    },
+    "independent_native_review": {
+      "sha256": "247AD31C1B01AB3FBBDFC769C9CD753EA647C09B164EB3E12F4013A23E4F36EB",
+      "path": "q2-source-permission-native-independent-review.json"
+    }
+  },
+  "stages": [
+    {
+      "references": [
+        "lib/tutor-prompt.js:432",
+        "lib/tutor-prompt.js:563",
+        "lib/tutor-prompt.js:587"
+      ],
+      "stage": "source-to-prompt",
+      "observation": "Raw SDK request contains the original problem, source-bound route rule, exact first-square source transformation and scaffold, and rule to teach authored source steps in order. Missing source is not supported."
+    },
+    {
+      "references": [
+        "lib/session-orchestrator.js:1477-1481",
+        "lib/session-orchestrator.js:1819",
+        "lib/session-orchestrator.js:1853-1855"
+      ],
+      "stage": "selection-and-generation",
+      "observation": "Only one model request was captured. In this bound inquiry path, authoredSelectionDelivery is false (session-orchestrator.js:1480); system prompt is then built at :1819 and submitted at :1855. No separate authored-candidate selector call occurred. First observed semantic divergence is the raw model draft, as independent review concluded."
+    },
+    {
+      "references": [
+        "lib/session-orchestrator.js:1934",
+        "lib/tutor-math-guard.js:57",
+        "lib/tutor-math-guard.js:121",
+        "lib/tutor-claim-guard.js:2558",
+        "lib/tutor-math-guard.js:133-134"
+      ],
+      "stage": "final-guard",
+      "observation": "The actual reply reached the Student DOM unchanged. Production caller invokes evaluateTutorReply at session-orchestrator.js:1934; direct pure replay on the retained reply/current cartridge JSON returned allow=true, failures=[]. evaluateTutorReply at tutor-math-guard.js:57 calls evaluateTutorClaims at :121 and returns allow when failure list is empty at :133-134. No checked obligation binds a teacher procedural step to the selected source transformation."
+    }
+  ],
+  "hypothesis": {
+    "status": "supported as a bounded boundary diagnosis; native review locates first semantic divergence at model draft and confirms no per-branch telemetry was retained.",
+    "statement": "A truthful generic multiplication explanation can pass because current final validation checks reply policy/arithmetic/claims but does not establish that the tutoring procedure answers this source-bound request.",
+    "falsifier": "If the production guard on the exact emitted draft rejects it for a source-step/procedure mismatch, or if source facts were absent from the actual prompt, this boundary hypothesis is false."
+  },
+  "contrast": {
+    "student_work": "T1 structured assessment has claims=[] and observed_errors=[]. The student supplied no calculation. This diagnosis does not mark the student wrong or reject alternative learner work by source-route membership.",
+    "alternative": "The cross-bracket product can be valid in another context. The native review explicitly cautions against treating this as learner error or inferring that source-route membership alone establishes correctness.",
+    "quote_hypothetical": "No quoted or hypothetical mathematical claim occurs in the actual T1 learner message. Their acceptance/rejection was not newly exercised; status remains unknown.",
+    "source_instruction": "(4x−1)² is expanded as (4x−1)(4x−1); the student is told to write the whole bracket twice and distribute.",
+    "emitted_reply": "Uses (4x−1)(3x−2), a cross-bracket product, and describes four multiplications; it omits the repeated same-bracket product required for the requested first-square step."
+  },
+  "earlier_strategies": [
+    {
+      "finding": "Exact learner-equality/source correction was aimed at false current learner assertions; T1 has no learner claim. Attempt 2 rejected because expression extraction certified contaminated prefixes. Not a teacher-procedure permission solution.",
+      "sha256": "40D184FF63DD2C01474248875909BF4785E1284247037AE93BBE1BA71024F037",
+      "receipt": "q2-tutor-check-truth-attempt1-summary.json"
+    },
+    {
+      "finding": "Source mathematical facts were verified, but whole task rejected at metadata persistence/consumer transport; this did not enforce which authored teaching step could be delivered.",
+      "sha256": "C89A13F4569B679791BEB4E6BF315574CE70FA23C211D900D2C8AF4AB4F3BDE7",
+      "receipt": "q2-semantic-fact-independent-review.json"
+    },
+    {
+      "finding": "Accepted final-result disclosure guard and bounded T4 consumer; its authority governs whole-result disclosure, not this initial procedure-selection gap.",
+      "sha256": "C36D04D2A85CE771CDF9262493B2090FBADF736846DA9E070C4662D6187BFD46",
+      "receipt": "q2-help-permission-independent-review.json"
+    }
+  ],
+  "correction_proposal": {
+    "transfer": "If admitted separately: use retained T1 plus held-out square/product and later-step source cases; include a legitimate learner alternate, quoted/hypothetical and unsupported syntax. Assert correct source-step help, no learner error/mastery/credit, and no disclosure leak.",
+    "hypothesis": "Keep current route facts cartridge-owned; have the engine bind one existing source-step identity to the current teaching request, then require final teacher output to remain within that step authority. This permission is separate from learner-math assessment: preserve any independently valid learner alternative, and keep unknown/quoted/hypothetical work unassessed.",
+    "llm": "Adapt natural wording only after the engine chooses the existing supported step; do not rely on another prompt-order/instruction retry. If the output cannot be verified as a permitted source step, use the existing source-backed fallback or stop delivery without changing learner evidence.",
+    "migration": "Zero new cartridge fields if existing solution_path/solution-route identities and source transformations suffice. Any need for new schema/fields is out of this diagnosis and requires a separate admission.",
+    "stop": "Stop if current request cannot bind unambiguously to one existing source step, if checking teacher language requires phrase/ID/example rules or a new parser, if a valid learner alternative becomes error, or if any complete result leaks.",
+    "status": "proposal only; no implementation authority granted by this task."
+  },
+  "checks": {
+    "source_edits": 0,
+    "pure_guard": "evaluateTutorReply retained reply/current cartridge JSON: allow=true; failures=[]",
+    "student_assessment": "retained T1: claims=0, observed_errors=0",
+    "actual_pipeline": "native evidence: raw reply equals final delivery and appears in Student DOM",
+    "tests_added": 0
+  },
+  "resources": {
+    "elapsed_wall_clock_approx_ms": 433000,
+    "pure_guard_calls": 1,
+    "new_model_calls": 0,
+    "external_calls": 0,
+    "new_provider_calls": 0,
+    "mock_calls": 0,
+    "elapsed_measurement": "approximate from task start/current UTC second; no engineering token telemetry",
+    "cost_usd": 0
+  },
+  "limits": [
+    "Direct pure replay used the current raw cartridge JSON; its raw-file SHA differs from native evidence cartridge behavior SHA, so it is not claimed as identical normalized runtime state. The native Student result independently proves delivery.",
+    "Native review had no captured per-branch guard telemetry; observed 200 delivery and this pure replay show admission but not an exact hidden branch or causal effect of prompt wording/order.",
+    "One model call is not a variance estimate.",
+    "No valid alternative learner work or quoted/hypothetical cases were tested in this retained T1; no Q2/Tutor/restart qualification."
+  ],
+  "verdict": "DIAGNOSIS_SUPPORTED_WITH_LIMITS; PROPOSAL_UNREVIEWED; NO_SOURCE_CHANGE"
+}
