@@ -1,0 +1,68 @@
+{
+  "requirement_id": "R4-Q2-SOURCE-FACT-PERSISTENCE",
+  "source_sha256": {
+    "lib/session-analytics.js": "706454be8f034eecbf2f035ec6703731b5bfe5f97d38d11afbe56ce577a937c3",
+    "lib/tutor-claim-guard.js": "d27e43b1dd1cf2be921614ec2cf6406bf12550626a3c3db655fadbec858af87e",
+    "lib/session-orchestrator.js": "31dbc26c25029326d21e8462451eac5d288939254910c34facd7aec12882bd32"
+  },
+  "mock_calls": 0,
+  "real_provider_calls": 0,
+  "external_calls": 0,
+  "cost_usd": 0,
+  "controls": [
+    {
+      "name": "accepted_support_copies_exact_fields_to_canonical_and_event",
+      "pass": true
+    },
+    {
+      "name": "snapshot_sanitizer_preserves_reference_status_and_value",
+      "pass": true
+    },
+    {
+      "name": "restore_and_tutor_projection_preserve_exact_source_fact",
+      "pass": true
+    },
+    {
+      "name": "legacy_absent_fields_stay_absent_through_snapshot_restore",
+      "pass": true
+    },
+    {
+      "name": "rejected_emission_does_not_commit_fact_fields_or_delivery",
+      "pass": true
+    }
+  ],
+  "final_observation": {
+    "fields": {
+      "source_relationship_id": "second_square",
+      "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_display_reference_status": "rejected_unassessed",
+      "source_display_reference": "corrupt display retained for review"
+    },
+    "snapshot_support": {
+      "turn": 3,
+      "type": "teaching_support",
+      "source_id": "completion.concern.authored_selection",
+      "authored_source_id": "problem_contract.transformations.second_square",
+      "source_relationship_id": "second_square",
+      "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_display_reference_status": "rejected_unassessed",
+      "source_display_reference": "corrupt display retained for review"
+    },
+    "tutor_support": {
+      "description": "Tutor response delivered; understanding not confirmed",
+      "source_id": "completion.concern.authored_selection",
+      "authored_source_id": "problem_contract.transformations.second_square",
+      "source_relationship_id": "second_square",
+      "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_display_reference_status": "rejected_unassessed",
+      "source_display_reference": "corrupt display retained for review",
+      "turn": 3,
+      "type": "teaching_support",
+      "scaffold_level": null,
+      "subsequent_evidence_turn": null,
+      "subsequent_evidence_application_turn": null
+    },
+    "rejected_delivery_count": 0,
+    "legacy_fields": {}
+  }
+}

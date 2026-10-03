@@ -1,0 +1,186 @@
+{
+  "requirement_id": "R4-Q2-SEMANTIC-FACT-ASSISTANCE",
+  "attempt": 1,
+  "source_hashes": {
+    "lib/tutor-claim-guard.js": "d27e43b1dd1cf2be921614ec2cf6406bf12550626a3c3db655fadbec858af87e",
+    "lib/session-orchestrator.js": "31dbc26c25029326d21e8462451eac5d288939254910c34facd7aec12882bd32"
+  },
+  "counts": {
+    "executed": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "records": [
+    {
+      "id": "whole-natural-quote-selects-unassessed-help-topic",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "mathematicalFact": "(3*x-2)^2 = 9*x^2-12*x+4",
+        "mathematicalFactSha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+        "correction": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "displayReference": "(3x − 2)(3x − 2) = 9x² − 12x + 4",
+        "displayStatus": "verified_reference"
+      }
+    },
+    {
+      "id": "typed-source-math-only-is-rendered",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": "(3*x-2)^2 = 9*x^2-12*x+4"
+    },
+    {
+      "id": "wrong-source-display-is-rejected-not-emitted",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "mathematicalFact": "(3*x-2)^2 = 9*x^2-12*x+4",
+        "mathematicalFactSha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+        "correction": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "displayReference": "(3x − 2)(3x − 2) = 9x² + 12x + 4",
+        "displayStatus": "rejected_unassessed"
+      }
+    },
+    {
+      "id": "final-tutor-guard-allows-canonical-source-fact",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "no-learner-verdict-fields",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "mathematicalFact": "(3*x-2)^2 = 9*x^2-12*x+4",
+        "mathematicalFactSha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+        "correction": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "displayReference": "(3x − 2)(3x − 2) = 9x² − 12x + 4",
+        "displayStatus": "verified_reference"
+      }
+    },
+    {
+      "id": "complete-learner-quote-remains-unassessed",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "mathematicalFact": "(3*x-2)^2 = 9*x^2-12*x+4",
+        "mathematicalFactSha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+        "correction": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "displayReference": "(3x − 2)(3x − 2) = 9x² − 12x + 4",
+        "displayStatus": "verified_reference"
+      }
+    },
+    {
+      "id": "unsupported-mixed-display-is-rejected-and-not-rendered",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "mathematicalFact": "(3*x-2)^2 = 9*x^2-12*x+4",
+        "mathematicalFactSha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+        "correction": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "displayReference": "cos(0) + (3x − 2)(3x − 2) = 9x² − 12x + 4",
+        "displayStatus": "rejected_unassessed"
+      }
+    },
+    {
+      "id": "unsupported-complete-source-input-abstains",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "id": "false-source-pair-abstains",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "id": "duplicate-topic-authority-abstains",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "id": "noncurrent-scope-does-not-select-help",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "id": "stale-turn-binding-does-not-select-help",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "id": "whole-problem-topic-does-not-disclose-local-answer",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "id": "multiple-current-math-topics-abstain",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "id": "heldout-different-variable-source-pair",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "mathematicalFact": "(5*y-3)^2 = 25*y^2-30*y+9",
+        "mathematicalFactSha256": "15b4ac07b7b06621b156deab7e968ac0d2a452d69d8504a1850af4d6e6545254",
+        "correction": "(5*y-3)^2 = 25*y^2-30*y+9. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "displayReference": "(5y − 3)(5y − 3) = 25y² − 30y + 9",
+        "displayStatus": "verified_reference"
+      }
+    },
+    {
+      "id": "learner-claim-assessment-remains-unknown",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "detail": [
+        {
+          "assessment": "unknown",
+          "ownership": "unbound",
+          "raw_span": "9x² + 12x + 4"
+        },
+        {
+          "assessment": "unknown",
+          "ownership": "unbound",
+          "raw_span": "got (3x − 2)(3x − 2)"
+        }
+      ]
+    }
+  ],
+  "fake_provider_calls": 0,
+  "real_provider_calls": 0,
+  "external_calls": 0,
+  "cost_usd": 0
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "maestro.q2-semantic-fact-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "verdict": "PARTIAL_SOURCE_MATH_RETAIN_WHOLE_TASK_REJECT",
+  "sources": {
+    "lib/tutor-claim-guard.js": "d27e43b1dd1cf2be921614ec2cf6406bf12550626a3c3db655fadbec858af87e",
+    "lib/session-orchestrator.js": "31dbc26c25029326d21e8462451eac5d288939254910c34facd7aec12882bd32",
+    "lib/tutor-math-guard.js": "bc7a41d9882a35c9ca7f88fdc1d42a5d2edcae6dcf350cd9758c5d8dde3ed314"
+  },
+  "independent_execution": {
+    "source_authority_checks": 16,
+    "source_authority_pass": 16,
+    "source_authority_fail": 0,
+    "additional_actual_consumer_check": 1,
+    "consumer_pass": 0,
+    "consumer_fail": 1,
+    "aggregate": "17 executed;16PASS;1FAIL",
+    "unrun_reserved_full_consumer_cases": 2,
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "engineering_usage": "unknown"
+  },
+  "passed_criteria": [
+    "Complete typed source fields and false/unsupported source pairs fail closed; valid independent rational/givens render typed source fact.",
+    "Mixed false/cos/unknown reference is marked rejected_unassessed and not copied into delivered math.",
+    "Original whole natural-language T3 quote remains learner UNKNOWN while locating a help topic.",
+    "Current first-square request resolves first-square topic while active step is second, and vice versa in actual production assessment/helper APIs.",
+    "Distinct relationship/help IDs, source_result exclusion, ambiguous help and reported/future/stale controls retain bounds.",
+    "Direct rejected-emitter boundary throws before commit; not full HTTP failure proof."
+  ],
+  "blocking_finding": {
+    "id": "semantic-fact-identity-lost-in-canonical-and-persisted-consumers",
+    "classification": "Product reporting/serialization defect; not evaluator or math-source validation failure.",
+    "producer": "session-orchestrator.js:911–920 emits source_relationship_id, source_fact_sha256, source_display_reference_status and rejected source_display_reference after accepted authored fact.",
+    "in_memory": "appendInsightEvent session-analytics.js:72–76 retains all new fields; independent actual API confirms this.",
+    "canonical_first_loss": "session-analytics.js:260–264 commitQuestionThreadTurn delivery keeps authored_source_id only. New fact/reference identity omitted from durable delivery.",
+    "event_serialization_loss": "session-analytics.js:890–916 sanitizeInsightEvent whitelist omits all four fields. buildSessionInsightSnapshot therefore drops them in saved/exported events.",
+    "projection_loss": "session-analytics.js:437–445 canonical delivery event projection and 666–668 Tutor help projection omit these fields too.",
+    "actual_evidence": "Owner real HTTP mocked T3 delivers correct canonical math but persisted teaching_support contains transformation ID only. Independent production append→commit→buildSessionInsightSnapshot reproduces in-memory fields present, canonical delivery and persisted events fields absent.",
+    "consequence": "Separate mathematical fact identity and display discrepancy cannot be inspected or reliably retained in Tutor/persistence. Required distinct identity/reference status across accepted help consumers FAIL.",
+    "learner_risk": "No observed learner error/mastery was created in retained HTTP evidence. No claim that field loss makes the delivered T3 math false; the reporting and persistence acceptance is independently unmet."
+  },
+  "owned_HTTP": {
+    "file": "q2-semantic-fact-http-result.json",
+    "observed_calls_in_read_artifact": 4,
+    "cumulative_owner_mock_calls_reported": 8,
+    "source_hashes_match": true,
+    "scope": "Actual T1/T2/T3 HTTP and saved private-state check using manufactured model scope. Correct T3 fact reached visible output; persistent metadata assertion failed. Five-concept mock candidate, not native qualification.",
+    "unmet": "No whole-task PASS, actual normal fixed-model semantic accuracy, Tutor/restart/reopen or exact T2-prior-identical-help precondition."
+  },
+  "test_integrity": {
+    "synthetic_source_context": "Source-field cases supply explicit unverified topic context to production helper; these prove source authority, not model/topic semantic accuracy. Original T3 and crossed active-step cases use actual production assessSolutionRouteTurn.",
+    "retained_harness_errors": "Previous missing-dependency prepareVisible TypeErrors are preserved and not counted as product failures or successful emission. New direct precommit rejection does not rely on those injected dependencies.",
+    "administrative": "All executed results are actual APIs; final receipt creation may complete after cap. No source edits or provider calls by reviewer."
+  },
+  "single_next_engineering_decision": {
+    "choice": "Transport the already produced checked-fact/reference metadata through the existing canonical help, serialization and Tutor consumers.",
+    "owner": "Luna sole owner under a new explicit transport scope; source math/selection remains frozen.",
+    "minimal_product_scope": [
+      "lib/session-analytics.js"
+    ],
+    "edits_boundary": "Carry the four existing produced values into canonical delivered help, conservative restore and projection, sanitized persisted events and Tutor help projection. Preserve absence for legacy records. Do not recalculate learner math, infer reference verified status, grant learner credit or edit the frozen source-fact guard.",
+    "stopping_cases": [
+      "Accepted source fact/help distinct IDs and current-origin receipt retain values after snapshot, restore and Tutor projection.",
+      "rejected_unassessed display reference survives as rejected/unassessed, never mathematical certificate.",
+      "Legacy missing values remain missing/unknown, not reconstructed from order or current source.",
+      "Rejected/failed emission stores no new metadata/help; existing chronology unchanged.",
+      "Multiple origins, previous T2 help/new T3, source hash and rendered fact identity remain distinct.",
+      "Unknown request/learner assessment and no mastery/completion inflation.",
+      "Actual same-session native Student/Tutor/save/restart/reopen after source+transport review remains mandatory."
+    ],
+    "resources": "Root must admit bounded one-owner transport work. Zero real/external providers during component proof; reuse existing fixture/API consumers, no source-math retry or new framework."
+  },
+  "disposition": "Retain frozen math authority only as a verified component, not finished product. Whole single-attempt task rejected due demonstrated first-divergence consumer loss. Do not repair source math or reset closed source-extraction strategies. Parent owns Jira/factory/source retention and any separately admitted consumer transport.",
+  "evidence": [
+    "q2-semantic-fact-independent-controls-result.json",
+    "q2-semantic-fact-independent-consumer-result.json",
+    "q2-semantic-fact-http-result.json"
+  ]
+}

@@ -1,0 +1,17 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {createSessionAnalytics,appendInsightEvent,buildSessionInsightSnapshot,commitQuestionThreadTurn} from '../../../../../../../../lib/session-analytics.js';
+const root=fileURLToPath(new URL('../../../../../../../../',import.meta.url));
+const cart=JSON.parse(await readFile(root+'data/cartridges/sec3/s3q02_polynomial_expansion.json'));
+const message='Is the second square sign right?';
+const reply='(3*x-2)^2 = 9*x^2-12*x+4. Keep signs attached.';
+const facts={source_relationship_id:'second_square',source_fact_sha256:createHash('sha256').update('(3*x-2)^2 = 9*x^2-12*x+4').digest('hex'),source_display_reference_status:'rejected_unassessed',source_display_reference:'cos(0)+(3*x-2)^2=9*x^2-12*x+4'};
+const session={analytics:createSessionAnalytics(),history:[],conceptStates:{},litCount:0,totalConcepts:5};
+appendInsightEvent(session,{turn:3,type:'teaching_support',concept_id:'expands_second_square',source_id:'completion.concern.authored_selection',authored_source_id:'problem_contract.transformations.second_square',...facts});
+const interpretation={inquiryScope:'current_own',quote:message,binding:{turn:3,turnRequestId:'consumer-3',messageSha256:createHash('sha256').update(message).digest('hex')},reply};
+commitQuestionThreadTurn(session,{turn:3,message,turnRequestId:'consumer-3',visibleReply:reply,options:{inquiryInterpretation:interpretation,completionConcernSupport:true,pedagogy_source:'authored_selection',authoredSourceId:'problem_contract.transformations.second_square',sourceRelationshipId:facts.source_relationship_id,sourceFactSha256:facts.source_fact_sha256,sourceDisplayReferenceStatus:facts.source_display_reference_status,sourceDisplayReference:facts.source_display_reference}});
+const snapshot=buildSessionInsightSnapshot(session,{cart,sessionId:'independent-consumer',cartridgeId:'s3q02'});
+const result={in_memory:session.analytics.events.find(e=>e.type==='teaching_support'),canonical:session.questionThreads.threads[0],snapshot_events:snapshot.events,required_fields:Object.keys(facts),persisted_fact_identity:!!snapshot.events?.find(e=>e.source_relationship_id==='second_square'),canonical_fact_identity:!!session.questionThreads.threads[0].deliveries[0].source_relationship_id,provider_calls:0};
+await writeFile(new URL('./q2-semantic-fact-independent-consumer-result.json',import.meta.url),JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));

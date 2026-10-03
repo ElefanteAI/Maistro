@@ -1,0 +1,217 @@
+{
+  "sources": {
+    "lib/session-analytics.js": "706454be8f034eecbf2f035ec6703731b5bfe5f97d38d11afbe56ce577a937c3",
+    "lib/tutor-claim-guard.js": "d27e43b1dd1cf2be921614ec2cf6406bf12550626a3c3db655fadbec858af87e",
+    "lib/session-orchestrator.js": "31dbc26c25029326d21e8462451eac5d288939254910c34facd7aec12882bd32"
+  },
+  "records": [
+    {
+      "id": "accepted-distinct-identities",
+      "pass": true,
+      "scope": "Actual commit→snapshot→restore→Tutor",
+      "expected": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_display_reference_status": "verified_reference"
+      },
+      "canonical": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_display_reference_status": "verified_reference"
+      },
+      "tutor": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_display_reference_status": "verified_reference"
+      },
+      "snapshot": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_display_reference_status": "verified_reference"
+      }
+    },
+    {
+      "id": "rejected-display-explicit",
+      "pass": true,
+      "scope": "Actual commit→snapshot→restore→Tutor",
+      "expected": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_display_reference_status": "rejected_unassessed",
+        "source_display_reference": "cos(0)+(7t-3)^2=49t^2-42t+9"
+      },
+      "canonical": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_display_reference_status": "rejected_unassessed",
+        "source_display_reference": "cos(0)+(7t-3)^2=49t^2-42t+9"
+      },
+      "tutor": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_display_reference_status": "rejected_unassessed",
+        "source_display_reference": "cos(0)+(7t-3)^2=49t^2-42t+9"
+      },
+      "snapshot": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_display_reference_status": "rejected_unassessed",
+        "source_display_reference": "cos(0)+(7t-3)^2=49t^2-42t+9"
+      }
+    },
+    {
+      "id": "legacy-no-fields",
+      "pass": true,
+      "scope": "Actual commit→snapshot→restore→Tutor",
+      "expected": {},
+      "canonical": {},
+      "tutor": {},
+      "snapshot": {}
+    },
+    {
+      "id": "unbound-source-field-null",
+      "pass": true,
+      "scope": "Actual commit→snapshot→restore→Tutor",
+      "expected": {
+        "source_relationship_id": null,
+        "source_fact_sha256": null,
+        "source_display_reference_status": null
+      },
+      "canonical": {
+        "source_relationship_id": null,
+        "source_fact_sha256": null,
+        "source_display_reference_status": null
+      },
+      "tutor": {
+        "source_relationship_id": null,
+        "source_fact_sha256": null,
+        "source_display_reference_status": null
+      },
+      "snapshot": {
+        "source_relationship_id": null,
+        "source_fact_sha256": null,
+        "source_display_reference_status": null
+      }
+    },
+    {
+      "id": "malformed-hash",
+      "pass": true,
+      "scope": "Opaque metadata transport only; no inference/replacement or mathematical/learner authority added. This does not validate arbitrary corrupt-input authenticity.",
+      "expected": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "not-a-sha256",
+        "source_display_reference_status": "verified_reference"
+      },
+      "canonical": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "not-a-sha256",
+        "source_display_reference_status": "verified_reference"
+      },
+      "tutor": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "not-a-sha256",
+        "source_display_reference_status": "verified_reference"
+      },
+      "snapshot": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "not-a-sha256",
+        "source_display_reference_status": "verified_reference"
+      }
+    },
+    {
+      "id": "unsupported-status",
+      "pass": true,
+      "scope": "Opaque metadata transport only; no inference/replacement or mathematical/learner authority added. This does not validate arbitrary corrupt-input authenticity.",
+      "expected": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "source_display_reference_status": "correct_learner_work"
+      },
+      "canonical": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "source_display_reference_status": "correct_learner_work"
+      },
+      "tutor": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "source_display_reference_status": "correct_learner_work"
+      },
+      "snapshot": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "source_display_reference_status": "correct_learner_work"
+      }
+    },
+    {
+      "id": "old-T2-new-T3",
+      "pass": true,
+      "scope": "Production accepted-help commit; full actual HTTP prerequisite separately executed."
+    },
+    {
+      "id": "rejected-emission",
+      "pass": true,
+      "scope": "Actual precommit emitter exception before finalization. Not simulated provider failure."
+    },
+    {
+      "id": "two-question-origins",
+      "pass": true
+    },
+    {
+      "id": "idempotent-delivery",
+      "pass": true
+    },
+    {
+      "id": "api-restore-exact",
+      "pass": true
+    },
+    {
+      "id": "rotated-buffer-source-authority",
+      "pass": true,
+      "events": 120,
+      "history": 40
+    },
+    {
+      "id": "inconsistent-reference-and-fact",
+      "pass": true
+    },
+    {
+      "id": "current-topic-different-active",
+      "pass": true,
+      "scope": "Topic/source metadata transport; full current-topic production helper proof reused from unchanged16/16."
+    },
+    {
+      "id": "old-completion-quality-unchanged",
+      "pass": true,
+      "quality_before": {
+        "concepts_per_turn": 0,
+        "tutor_question_ratio": 0.333,
+        "tutor_questions": 1,
+        "tutor_turns": 3,
+        "tutor_question_ratio_basis": "computed_from_counts",
+        "desync_events": 0,
+        "leakage_redactions": 0,
+        "idle_ratio_status": "pass",
+        "max_idle_streak_status": "pass"
+      },
+      "quality_after": {
+        "concepts_per_turn": 0,
+        "tutor_question_ratio": 0.333,
+        "tutor_questions": 1,
+        "tutor_turns": 3,
+        "tutor_question_ratio_basis": "computed_from_counts",
+        "desync_events": 0,
+        "leakage_redactions": 0,
+        "idle_ratio_status": "pass",
+        "max_idle_streak_status": "pass"
+      },
+      "scope": "Actual analytics projection with preserved existing analytics state; not server native recovery proof."
+    }
+  ],
+  "counts": {
+    "executed": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "provider_calls": 0
+}

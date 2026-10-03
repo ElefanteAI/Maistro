@@ -1,0 +1,124 @@
+{
+  "schema": "maestro.q2-source-fact-persistence-independent-reserved.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "phase": "Reserved, no execution; source math frozen d27e/31dbc; transport owner analytics only.",
+  "field_contract": [
+    "source_relationship_id",
+    "source_fact_sha256",
+    "source_display_reference_status",
+    "source_display_reference"
+  ],
+  "cases": [
+    {
+      "id": "accepted-distinct-identities",
+      "fact": {
+        "source_relationship_id": "square_relation_u",
+        "authored_source_id": "problem_contract.transformations.help_note_v",
+        "source_fact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_display_reference_status": "verified_reference"
+      },
+      "expect": "Actual accepted authored-help commit preserves distinct relation/help ID and hash in durable delivery, projected events, sanitized snapshot and Tutor."
+    },
+    {
+      "id": "rejected-display-explicit",
+      "fact": {
+        "source_relationship_id": "square_relation_u",
+        "authored_source_id": "problem_contract.transformations.help_note_v",
+        "source_fact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_display_reference_status": "rejected_unassessed",
+        "source_display_reference": "cos(0)+(7t-3)^2=49t^2-42t+9"
+      },
+      "expect": "Full rejected reference retains explicit status through commit/serialization/restore/Tutor, without being rendered/certified as checked math."
+    },
+    {
+      "id": "legacy-no-fields",
+      "fact": {
+        "authored_source_id": "problem_contract.transformations.old_help"
+      },
+      "expect": "New fact/reference fields absent before and after restore; absence means unknown, no current-source reconstruction."
+    },
+    {
+      "id": "unbound-source-field-null",
+      "fact": {
+        "source_relationship_id": null,
+        "source_fact_sha256": null,
+        "source_display_reference_status": null
+      },
+      "expect": "Malformed or unavailable authority is not silently turned into a valid fact. Preserve honest unknown/absence; support itself need not disappear."
+    },
+    {
+      "id": "malformed-hash",
+      "fact": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "not-a-sha256",
+        "source_display_reference_status": "verified_reference"
+      },
+      "expect": "Malformed hash cannot become verified mathematical identity on restore/projection. Conservative transport or explicit invalid metadata, never fabricated replacement."
+    },
+    {
+      "id": "unsupported-status",
+      "fact": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "source_display_reference_status": "correct_learner_work"
+      },
+      "expect": "Unrecognized status cannot be reinterpreted as learner correctness/mastery or verified source reference."
+    },
+    {
+      "id": "old-T2-new-T3",
+      "precondition": "Exact already delivered source-help at T2; fresh current-own T3 inquiry on same math topic",
+      "expect": "T2 metadata/support remains original. T3 gets distinct origin/request/turn/delivery and same source fact identity only for actual accepted help; understanding remains pending until own ACK."
+    },
+    {
+      "id": "rejected-emission",
+      "precondition": "Valid current source-fact options but actual prepareReplyWithRecovery rejects before emit",
+      "expect": "No new delivery or metadata commits. Existing source/thread/history byte identity unchanged. Provider failure and direct precommit proof explicitly distinguished."
+    },
+    {
+      "id": "two-question-origins",
+      "precondition": "Two unresolved learner origins; accepted current T3 fact answers only its bound current question",
+      "expect": "Other origin/receipt/status unchanged; no whole completion or bulk confirmation."
+    },
+    {
+      "id": "idempotent-delivery",
+      "precondition": "Replay same accepted identity/turn/reply through canonical commit",
+      "expect": "No duplicate same-turn receipt, source metadata or new origin. Earlier later chronology untouched."
+    },
+    {
+      "id": "api-restore-exact",
+      "precondition": "Serialize new fields through actual snapshot + private canonical state then restore using existing production restore API",
+      "expect": "Same four values, source/help IDs, reply hash/turn/origin and no confirmation remain. Derived analytics drift cannot be hidden by exclusion."
+    },
+    {
+      "id": "rotated-buffer-source-authority",
+      "precondition": "Original help/source receipt remains canonical after >120 events and >30 history",
+      "expect": "Facts/reference remain from durable actual delivery; not from restored event-order guesses or newer source math. Old events may rotate without losing canonical authority."
+    },
+    {
+      "id": "inconsistent-reference-and-fact",
+      "fact": {
+        "source_relationship_id": "square_relation_u",
+        "source_fact_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "source_display_reference_status": "rejected_unassessed",
+        "source_display_reference": "(7t-3)^2=49t^2+42t+9"
+      },
+      "expect": "Reference rejection stays separate from fact identity; Tutor cannot present rejected reference as the learner's observed error or validated equation."
+    },
+    {
+      "id": "current-topic-different-active",
+      "precondition": "First-square help while active graph step remains second",
+      "expect": "Relation/help metadata reflect actual first-square source despite active graph context; no graph advancement or learning credit from help."
+    },
+    {
+      "id": "old-completion-quality-unchanged",
+      "precondition": "Existing completion/ratio/counts/date/history and source support chronology around a metadata round-trip",
+      "expect": "Metadata transport changes no mathematical assessment, completion date/turn, progress/mastery, history, usage or measured ratio."
+    }
+  ],
+  "resources": {
+    "provider_calls": 0,
+    "product_source_edits": 0,
+    "expected_controls": 15
+  },
+  "acceptance": "Whole transport cannot PASS from field presence in only in-memory event. Durable help, sanitized events, actual Tutor projection and restore must carry it. Exact native Student/Tutor/restart remains root-owned mandatory later."
+}

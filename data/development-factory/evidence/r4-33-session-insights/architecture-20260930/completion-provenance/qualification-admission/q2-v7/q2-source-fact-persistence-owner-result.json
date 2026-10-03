@@ -1,0 +1,70 @@
+{
+  "requirement_id": "R4-Q2-SOURCE-FACT-PERSISTENCE",
+  "verdict": "pending_independent_review",
+  "hypothesis": "Four already-produced source-fact/reference fields were lost at analytics canonical delivery, snapshot sanitizer, and Tutor projections; copying supplied values at those boundaries preserves provenance without inference.",
+  "allowed_source": "lib/session-analytics.js",
+  "source_hashes": {
+    "lib/session-analytics.js": "706454be8f034eecbf2f035ec6703731b5bfe5f97d38d11afbe56ce577a937c3",
+    "lib/tutor-claim-guard.js": "d27e43b1dd1cf2be921614ec2cf6406bf12550626a3c3db655fadbec858af87e",
+    "lib/session-orchestrator.js": "31dbc26c25029326d21e8462451eac5d288939254910c34facd7aec12882bd32"
+  },
+  "baseline": {
+    "artifact": "q2-semantic-fact-http-rerun1-result.json",
+    "sha256": "35a5681e0c56e8f311281cac68cf5fcc483eb9394fdfbfe0b397dea1154b1fc1",
+    "observed_failure": "T1/T2/T3 HTTP response correct, but event and delivery omit source_relationship_id/source_fact_sha256/source_display_reference_status/source_display_reference",
+    "fake_local_provider_calls": 4
+  },
+  "api_controls": {
+    "artifact": "q2-source-fact-persistence-api-result.json",
+    "sha256": "e255267b02a587c064628a4b6fb6d035024211504aa21b21e2071b7999194690",
+    "passed": 5,
+    "failed": 0,
+    "mock_calls": 0,
+    "covers": [
+      "exact field copy into canonical delivery and support event",
+      "rejected_unassessed value survives snapshot sanitizer",
+      "restore and Tutor projection preserve fields",
+      "legacy missing fields remain absent",
+      "rejected delivery commits no metadata"
+    ]
+  },
+  "http": {
+    "artifact": "q2-source-fact-persistence-http-result.json",
+    "sha256": "2e39991552ece6768b814a32c1e48a5d63a571baaf0a88efde9673cef93ca471",
+    "passed": 1,
+    "failed": 0,
+    "mock_calls": 4,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "visible_t3": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+    "support_event": {
+      "turn": 3,
+      "type": "teaching_support",
+      "concept_id": "expands_second_square",
+      "source_id": "completion.concern.authored_selection",
+      "authored_source_id": "problem_contract.transformations.second_square",
+      "source_relationship_id": "second_square",
+      "source_fact_sha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+      "source_display_reference_status": "verified_reference",
+      "source_display_reference": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+    },
+    "canonical_delivery": {
+      "turn": 3,
+      "source_id": "completion.concern.authored_selection",
+      "final_text": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+      "content_sha256": "3ecfbeb5d50d9d8e483605cca5ce28c266d922c84fb7304885f9ed3ce0556662",
+      "authored_source_id": "problem_contract.transformations.second_square",
+      "source_relationship_id": "second_square",
+      "source_fact_sha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+      "source_display_reference_status": "verified_reference",
+      "source_display_reference": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+    }
+  },
+  "baseline_first_artifact_sha256": "366b24ea0cae218f389783e628ea6a0497f08326b5f86e95f10672617793c619",
+  "reviewer": "pending",
+  "limitations": [
+    "Mock HTTP demonstrates transport, not native lesson quality or release qualification.",
+    "No native save/restart/reopen proof in this package; root owns the subsequent native journey."
+  ]
+}

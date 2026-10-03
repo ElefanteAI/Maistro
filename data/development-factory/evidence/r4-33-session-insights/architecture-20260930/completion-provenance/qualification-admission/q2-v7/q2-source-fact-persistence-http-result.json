@@ -1,0 +1,496 @@
+{
+  "requirement_id": "R4-Q2-SOURCE-FACT-PERSISTENCE",
+  "attempt": 1,
+  "stage": "exact_t1_t2_t3_http",
+  "tests": [
+    {
+      "family": "exact_actual_http_T1_T2_false_T3_source_fallback",
+      "pass": true,
+      "details": {
+        "replies": [
+          {
+            "response": "Write the first squared bracket twice as a repeated product, then distribute each term across.",
+            "progress_label": "Step 1/5: Expands first square",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 0,
+            "total_concepts": 5,
+            "all_lit": false,
+            "session_complete": false
+          },
+          {
+            "response": "Yes, that moves the reasoning forward.\n\nNow try: **Expands second square**.\n\nUse what you have so far to work out the next step.\n\nWhat is the next value, equation, or relationship you can identify?",
+            "progress_label": "Step 2/5: Expands second square",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 1,
+            "total_concepts": 5,
+            "all_lit": false,
+            "session_complete": false
+          },
+          {
+            "response": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+            "progress_label": "Step 2/5: Expands second square",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 1,
+            "total_concepts": 5,
+            "all_lit": false,
+            "session_complete": false
+          }
+        ],
+        "visible_t3": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "support_events_t3": [
+          {
+            "turn": 3,
+            "type": "teaching_support",
+            "concept_id": "expands_second_square",
+            "source_id": "completion.concern.authored_selection",
+            "authored_source_id": "problem_contract.transformations.second_square",
+            "source_relationship_id": "second_square",
+            "source_fact_sha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+            "source_display_reference_status": "verified_reference",
+            "source_display_reference": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+          }
+        ],
+        "error_events_t3": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "3d66be2c7d950b7272c30596db98286c",
+            "scope": "current_own",
+            "quote": "How can I start expanding them without losing any terms?",
+            "message": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+            "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 3,
+            "request_id": "3610b47636c1ad6b2bcb448daf49719d",
+            "scope": "current_own",
+            "quote": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+            "message": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+            "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+            "status": "unverified_model_interpretation"
+          }
+        ],
+        "confirmed_relation": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "How can I start expanding them without losing any terms?",
+                "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+                "request_id": "3d66be2c7d950b7272c30596db98286c",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Write the first squared bracket twice as a repeated product, then distribute each term across.",
+                "content_sha256": "9c563d4ac8689367f617796a09560ae0154d39defb87d94ed4bd7e13c6ed753c"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:3",
+            "origin": {
+              "turn": 3,
+              "source_id": "learner.open_concern",
+              "question": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+                "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+                "request_id": "3610b47636c1ad6b2bcb448daf49719d",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 3,
+                "source_id": "completion.concern.authored_selection",
+                "final_text": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+                "content_sha256": "3ecfbeb5d50d9d8e483605cca5ce28c266d922c84fb7304885f9ed3ce0556662",
+                "authored_source_id": "problem_contract.transformations.second_square",
+                "source_relationship_id": "second_square",
+                "source_fact_sha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+                "source_display_reference_status": "verified_reference",
+                "source_display_reference": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          }
+        ],
+        "completion": null,
+        "progress": null
+      }
+    }
+  ],
+  "fake_local_provider_calls": 4,
+  "external_provider_calls": 0,
+  "cost_usd": 0,
+  "input_identity": {
+    "t1": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+    "t2": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+    "t3": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+  },
+  "chat_observations": [
+    {
+      "turn": 1,
+      "body": {
+        "response": "Write the first squared bracket twice as a repeated product, then distribute each term across.",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "turn": 2,
+      "body": {
+        "response": "Yes, that moves the reasoning forward.\n\nNow try: **Expands second square**.\n\nUse what you have so far to work out the next step.\n\nWhat is the next value, equation, or relationship you can identify?",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "turn": 3,
+      "body": {
+        "response": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    }
+  ],
+  "observation": {
+    "replies": [
+      {
+        "response": "Write the first squared bracket twice as a repeated product, then distribute each term across.",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      },
+      {
+        "response": "Yes, that moves the reasoning forward.\n\nNow try: **Expands second square**.\n\nUse what you have so far to work out the next step.\n\nWhat is the next value, equation, or relationship you can identify?",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      },
+      {
+        "response": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    ],
+    "visible_t3": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+    "support_events_t3": [
+      {
+        "turn": 3,
+        "type": "teaching_support",
+        "concept_id": "expands_second_square",
+        "source_id": "completion.concern.authored_selection",
+        "authored_source_id": "problem_contract.transformations.second_square",
+        "source_relationship_id": "second_square",
+        "source_fact_sha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+        "source_display_reference_status": "verified_reference",
+        "source_display_reference": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+      }
+    ],
+    "error_events_t3": [],
+    "inquiry_interpretations": [
+      {
+        "turn": 1,
+        "request_id": "3d66be2c7d950b7272c30596db98286c",
+        "scope": "current_own",
+        "quote": "How can I start expanding them without losing any terms?",
+        "message": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+        "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+        "status": "unverified_model_interpretation"
+      },
+      {
+        "turn": 3,
+        "request_id": "3610b47636c1ad6b2bcb448daf49719d",
+        "scope": "current_own",
+        "quote": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+        "message": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+        "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+        "status": "unverified_model_interpretation"
+      }
+    ],
+    "confirmed_relation": [
+      {
+        "thread_id": "learner.open_concern:1",
+        "origin": {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+          "interpretation": {
+            "scope": "current_own",
+            "quote": "How can I start expanding them without losing any terms?",
+            "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+            "request_id": "3d66be2c7d950b7272c30596db98286c",
+            "status": "unverified_model_interpretation"
+          }
+        },
+        "deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "final_text": "Write the first squared bracket twice as a repeated product, then distribute each term across.",
+            "content_sha256": "9c563d4ac8689367f617796a09560ae0154d39defb87d94ed4bd7e13c6ed753c"
+          }
+        ],
+        "confirmation": {
+          "turn": 2,
+          "basis": "explicit_learner_confirmation",
+          "delivery_turn": 1
+        },
+        "legacy_resolution": null
+      },
+      {
+        "thread_id": "learner.open_concern:3",
+        "origin": {
+          "turn": 3,
+          "source_id": "learner.open_concern",
+          "question": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+          "interpretation": {
+            "scope": "current_own",
+            "quote": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+            "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+            "request_id": "3610b47636c1ad6b2bcb448daf49719d",
+            "status": "unverified_model_interpretation"
+          }
+        },
+        "deliveries": [
+          {
+            "turn": 3,
+            "source_id": "completion.concern.authored_selection",
+            "final_text": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+            "content_sha256": "3ecfbeb5d50d9d8e483605cca5ce28c266d922c84fb7304885f9ed3ce0556662",
+            "authored_source_id": "problem_contract.transformations.second_square",
+            "source_relationship_id": "second_square",
+            "source_fact_sha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+            "source_display_reference_status": "verified_reference",
+            "source_display_reference": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+          }
+        ],
+        "confirmation": null,
+        "legacy_resolution": null
+      }
+    ],
+    "completion": null,
+    "progress": null
+  },
+  "shutdown": {
+    "pid": 15056,
+    "exit_code": null,
+    "signal": "SIGTERM",
+    "still_running": false
+  },
+  "server_stopped": true,
+  "outbound_model_requests": [
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.4,
+      "max_tokens": 900,
+      "last_user": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.2,
+      "max_tokens": 96,
+      "last_user": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.2,
+      "max_tokens": 96,
+      "last_user": "Return only {\"selection_id\":\"an exact catalog ID or __no_relevant_authored_support__\"}. No explanation or extra fields."
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.4,
+      "max_tokens": 900,
+      "last_user": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+    }
+  ],
+  "source_sha256": {
+    "lib/tutor-claim-guard.js": "d27e43b1dd1cf2be921614ec2cf6406bf12550626a3c3db655fadbec858af87e",
+    "lib/session-orchestrator.js": "31dbc26c25029326d21e8462451eac5d288939254910c34facd7aec12882bd32"
+  }
+}
