@@ -1,0 +1,74 @@
+{
+  "schema": "maestro.q2-reporting-event-role-final-repair-admission.v1",
+  "created_at_utc": "2026-10-03T19:08:00Z",
+  "decision": "ADMIT_FINAL_REPORTING_REPAIR2_ONLY",
+  "failed_evidence": {
+    "path": "q2-evaluator-feedback-final-step3-failure.json",
+    "sha256": "61062b9a2d79bfde32ae4edd1dc88fac5a05c203e8d9241bd2d247df1f20b6ea",
+    "analytics_sha256": "1c400e9135387bacc92c79e62be75858e6e74b23832ec6af76361331bec93a96",
+    "new_mock_requests": 0
+  },
+  "group_disposition": "Close verified-evaluator-proof-feedback-authority after its two executions. Preserve working correction/ACK receipts as bounded evidence. This is not a third execution or repair of that closed group.",
+  "issue_repair_count": {
+    "issue": "False T2 no-earlier-help reporting despite canonical T1 authored help",
+    "first_known_identification": "Independent normal7 review at18:12",
+    "earlier_attempt": "q2-evaluator-feedback-attempt1-independent-disposition-20261003T1853Z explicitly records phase3 NOT_IMPLEMENTED/NOT_RUN",
+    "actual_repair1": "03b11ca4: first source implementation of canonicalAuthoredDeliveryConcept and first failed product comparison",
+    "verdict": "One final issue-level reporting repair2 remains justified. Known prior reviews do not show a previous actual repair of this exact issue. Preserve this cross-name issue count; no further rename or reset."
+  },
+  "causal_evidence": {
+    "existing_validity": "session-analytics.js128-137 validates delivery.turn >= originTurn",
+    "new_fault": "canonicalAuthoredDeliveryConcept at562 rejects delivery.turn <= origin.turn",
+    "actual": "Question origin1, authored help delivery1, learner evidence2. The same-turn question/response is valid; support precedes the evidence.",
+    "correct_invariant": "origin_turn <= delivery_turn < evidence_source_turn",
+    "meaning": "First inequality validates question/reply lifecycle. Second determines temporal prior support. Neither establishes that help caused learning."
+  },
+  "scope": {
+    "owner": "One Luna",
+    "only_product_file": "lib/session-analytics.js",
+    "immutable": {
+      "selector": "05c4fd1efedad6675bb039528d8b6f2114f84ea700a2ee9387d112a03a541125",
+      "orchestrator": "1d3658b6f7bd854f44f267bd6a69830bcda49c41c7b7272f01633c77d4caa551"
+    },
+    "minimal_changes": [
+      "Change the origin/delivery rejection from <= to <, matching the existing canonical delivery validator. Preserve strict delivery < evidence in prior-support chronology.",
+      "Remove or correct the redundant local role restriction at566 so an exact validated compiled entry with a valid concept_id retains that binding. Current whitelist names concept_explanation while compiler emits formula_explanation; do not silently discard valid formula/misconception help. Use existing compiler identity/concept binding, not a new role authority. Transformation-only inference remains restricted to its existing unambiguous authored mapping."
+    ],
+    "preserve": [
+      "Canonical source/text/hash and thread identity",
+      "Unknown/legacy/disconnected mappings stay unknown",
+      "No active-concept default or intent inference",
+      "No graph/mastery/completion/evaluator or final-permission changes",
+      "Current delivery and evidence turns; original completion turn/date"
+    ]
+  },
+  "required_focused_controls": [
+    "Actual origin1=delivery1<evidence2 maps T1 help and yields T2 progress_after_logged_support.",
+    "Origin before delivery before evidence passes.",
+    "Pre-origin delivery fails canonical mapping.",
+    "Delivery equal to or later than evidence never counts as earlier help.",
+    "Valid concept-bound formula_explanation and misconception_support deliveries retain their compiler-owned concept mapping; no duplicate role whitelist omits them.",
+    "Missing source, changed source/text/hash, ambiguous transformation mapping and unbound legacy help never fabricate a concept binding.",
+    "No help leaves prior-support absence; earlier help does not imply causation or mastery."
+  ],
+  "whole_gate": "Same complete twelve-criterion source matrix and substantive original7 remain mandatory, including evaluator receipt negative controls, ACK/noACK, locale, source ownership/policy, continuation, persistence, rollback and truthful Tutor projections. No PASS inferred from a single positive example. Exclude only the three documented stale baseline fixtures under475a6cdf9a4770a421054f169075d85eb06b102c09ee7d9de65a7b567c45163d.",
+  "resource_recommendation": {
+    "wall_minutes": 45,
+    "analytics_fix_and_freeze": 5,
+    "full_matrix": 30,
+    "independent_review": 10,
+    "mock_max": 60,
+    "reviewer_reserved_within_total": 10,
+    "real_calls": 0,
+    "external_calls": 0,
+    "spend_usd": 0,
+    "note": "Reuse existing authoritative runners/fixtures and previous immutable proof where exact dependencies are unchanged. New whole-composition checks remain required. Prior attempts retain their resource charges; no retrospective reset."
+  },
+  "stop": "First critical product failure stops final reporting repair2. No further source repair under another label. Incomplete coverage prevents native admission. Escalate a concrete demonstrated dependency only; do not request a human engineering choice.",
+  "status": "Current source rejected/unqualified; native Student→Tutor→save→restart→reopen remains the goal after full source acceptance.",
+  "review_resources": {
+    "source_edits": 0,
+    "mocks": 0,
+    "real_or_external": 0
+  }
+}

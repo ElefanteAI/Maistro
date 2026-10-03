@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T17:58:05.736Z; catálogo cerrado2/2; continuidad de enseñanza bajo revisión independiente.
+> **Updated:** 2026-10-03T19:15:13.954Z; feedback/ACK parcialmente verificados; informe falló; último ajuste específico de atribución y prueba real pendientes.
 
 ## Delivery contract
 
@@ -16,7 +16,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:41925b5749d2ae9160b46b4026f95220135094177152e15e2c1f7dafadd743f0 -->
+<!-- project-control-sha256:79f3395b981e3d84bd4feff58001bdb3239bb4b057c2271b9d78c143bc55746f -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -24,8 +24,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** c53fe29d / runtime 7866e5d8; recovery c53fe29d.
-**Active work:** Q2: feedback desde prueba matemática verificada; conservar duda/ayuda separadas. Una Luna, tres comparaciones.
-**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.
+**Active work:** Q2: último ajuste de informe. Enseñanza, corrección matemática y confirmación congeladas; prueba real pendiente.
+**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — Corregir solo la atribución de ayuda; completar controles y revisión; ejecutar Q2 real con Tutor y reinicio/reapertura.
 
 ## Release milestone map
 
@@ -53,7 +53,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación. Next: Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Tutor descarta ayuda válida del mismo turno que la pregunta y algunos tipos de ayuda del cartucho. Q2 real completo aún sin verificar. Next: Corregir solo la atribución de ayuda; completar controles y revisión; ejecutar Q2 real con Tutor y reinicio/reapertura.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot undefined: 39% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -143,29 +143,29 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-DELIVERY-CONTRACT | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-EXACT-BINDING | VERIFIED | Ejecutar Q2-DELIVER-COPY y verificar todos sus criterios antes de la lección real. |
 | Q2-DELIVER-COPY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo. |
 | Q2-CONTINUITY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar continuidad parcial; corregir permiso de feedback verificado y sus dos proyecciones probadas en Q2-FEEDBACK. |
-| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | ACTIVE | Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir. |
+| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | ACTIVE | Corregir solo la atribución de ayuda; completar controles y revisión; ejecutar Q2 real con Tutor y reinicio/reapertura. |
 
 **Latest cycle:**
-- **Goal:** MAESTRO-WIN-EN-RELEASE; Q2 real completo primero
-- **Verified progress:** Ensayo7enseña bien ypreserva cierre7;T6trescálculosUNKNOWN/delta0. La contradicción independiente falla y muestra permisos/evidencia mal conectados.
-- **Problems:** El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación.
-- **Resources:** Último13owner+6reviewmocks/0real/external/$0; fuentecongelada. Cuenta18:06UTC61%restante,no gasto proyecto.
-- **Performance:** Normal7PASScontrolado;contradicciónconstant5vs4FAIL;sin prueba real nueva.
-- **Decision:** ADMITfd95100: pruebas matemáticas autorizan feedback exacto; ACK y ayudas separados. Trescomparaciones,sin tocar catálogo/evaluador/modelo.
-- **Next action:** Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.
+- **Goal:** MAESTRO-WIN-EN-RELEASE; Q2 end-to-end first
+- **Verified progress:** Continuidad y corrección matemática/ACK demostradas en pruebas controladas; ninguna lección real completa nueva.
+- **Problems:** Tutor descarta ayuda válida del mismo turno que la pregunta y algunos tipos de ayuda del cartucho. Q2 real completo aún sin verificar.
+- **Resources:** Grupo previo30mocks + último fallido0; ingeniería/tokens/coste facturado desconocidos. Intento actual≤45min/60mocks;0externo.
+- **Performance:** Controles parciales PASS; informeFAIL;Q2real UNVERIFIED.
+- **Decision:** Cerrar grupo anterior; admisión independiente1393 permite último intento2deldefecto real de informe.
+- **Next action:** Corregir solo la atribución de ayuda; completar controles y revisión; ejecutar Q2 real con Tutor y reinicio/reapertura.
 
-**History:** 82 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 84 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-CONTINUITY ACTIVE / R4-Q2-INSTRUCTIONAL-CONTINUITY /6a896b2f-0da3-46f6-8c6c-8d4f21a1bcc1. Start18:01:42;freeze18:16:42;hard18:26:42inclreview. UnaLuna,dosarchivos;Astra independiente.
-- **Baseline:** GitHub7aa30ef verificado; recuperaciónc53fe29d. Servidor3036 mantiene runtime7866 anterior; fuente congelada es distinta y no está calificada. Otros cambios preservados.
+- **Task:** Q2-FEEDBACK ACTIVEfinal2 /R4-Q2-EVALUATOR-FEEDBACK-FINAL-VERIFICATION /03b11ca4-331f-4cfa-b170-af723fd3e6b5. Start18:57:47;sourcefreeze19:07:47;hard19:42:47inclreview. SoleLunaONLYanalytics.
+- **Baseline:** GitHub75e0234 verificado (checkpoint/E, no fuente aprobada); recuperaciónc53fe29d. Fuente previa60020b9e; servidor3036runtime7866anterior. Cambios sucios ajenos preservados.
 - **Evidence:** q2-single-catalog-final-owner-freeze; HTTP0fb4cca1; revisión independienteAstra a2553d49. Diez hashes coinciden. Catálogo23entradas; T1/T3/T5útiles controlados; T6FAIL. Filasunknown/noerrores; no calificarlas correctas.
 - **Blockers:** La confirmación está intacta. session-orchestrator1185–1199 selecciona primer conceptoBLOCKED/único scaffold, repiteT4; guard676–786rechaza;923–955aviso source_unavailable. Existe guía de fuente no usada. Predicado de harness resume_state.turns inválido, excluido.
-- **Decisions:** Estrategia single-compiled-student-copy-catalog-authority cerrada2/2;20estrategias cerradas conservadas. No tercer parche. Astra decide alcance distinto: continuidad desde trabajo/referencia/historial sin crédito ni inferencia de intención desde sintaxis.
+- **Decisions:** ADMITfd95100:1prueba verificada del evaluador autoriza corrección exacta;2ACKde duda separado de matemática;3identidad de ayuda conserva Tutor. Catálogo/matemáticas/modelo sin cambio.20estrategias cerradas yfallo1continuidad conservados.
 - **Invalidation:** El siguiente diseño debe demostrar guía pertinente nueva manteniendo filas sin evaluar, signos/cierre/fourfacts/proveniencia/rollback/ENFR y transferencia. Matriz completa/revisión antes de Studentreal→Tutor→guardar→reiniciar→reabrir.
 - **Resources:** Último intento7mocks/0modelosreales/externos/USD0;elapsed1619632ms,cap1500000,exceso administrativo119632ms. Implementación congelada dentro del límite. Tokens de ingeniería/coste proyecto desconocidos. Cuenta17:25UTC37%usado/63%restante,no gasto proyecto.
 - **Next action:** Revisión técnica independiente≤6min define una corrección reusable de continuidad. Luego una solaLuna, checks afectados y revisión, recorrido realQ2. No reiniciar descubrimiento ni factory.

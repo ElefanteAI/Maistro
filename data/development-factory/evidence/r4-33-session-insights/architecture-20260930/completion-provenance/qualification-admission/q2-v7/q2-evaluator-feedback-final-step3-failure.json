@@ -1,0 +1,55 @@
+{
+  "schema": "maestro.q2-evaluator-feedback-final-step3-failure.v1",
+  "attempt_id": "03b11ca4-331f-4cfa-b170-af723fd3e6b5",
+  "created_at_utc": "2026-10-03T19:03:17.4950798Z",
+  "status": "STOPPED_FIRST_CRITICAL_PRODUCT_FAILURE",
+  "criterion": "Canonical authored T1 support must make T2 report progress_after_logged_support.",
+  "baseline_result": "q2-instructional-continuity-owner-seven-turn-http-result.json",
+  "baseline_t1_support": {
+    "content_sha256": "f8d10e388634b0964e62b3101032cbedd812e58b51ff2f44a30a96a27021374e",
+    "final_text": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+    "turn": 1,
+    "authored_source_id": "concepts.expands_first_square.recovery_scaffold",
+    "concept_id": "expands_first_square"
+  },
+  "baseline_t2_status": "progress_without_prior_logged_support",
+  "observed_failure": "Current buildTutorDebrief still reports progress_without_prior_logged_support for expands_first_square after analytics projection change.",
+  "suspected_source_cause": "canonicalAuthoredDeliveryConcept rejects delivery.turn equal to origin.turn; actual T1 own-question support is delivered on the same turn as its origin. This is evidence-based diagnosis; no patch applied.",
+  "failure_kind": "PRODUCT_CRITERION_FAIL_NOT_HARNESS_SETUP",
+  "source_hashes": [
+    {
+      "path": "C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-evaluator-feedback-final-frozen-lib-authored-teaching-selection.js",
+      "sha256": "05C4FD1EFEDAD6675BB039528D8B6F2114F84EA700A2EE9387D112A03A541125"
+    },
+    {
+      "path": "C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-evaluator-feedback-final-frozen-lib-session-orchestrator.js",
+      "sha256": "1D3658B6F7BD854F44F267BD6A69830BCDA49C41C7B7272F01633C77D4CAA551"
+    },
+    {
+      "path": "C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-evaluator-feedback-final-frozen-lib-session-analytics.js",
+      "sha256": "1C400E9135387BACC92C79E62BE75858E6E74B23832EC6AF76361331BEC93A96"
+    }
+  ],
+  "immutable_peer_hashes": {
+    "orchestrator": "1D3658B6F7BD854F44F267BD6A69830BCDA49C41C7B7272F01633C77D4CAA551",
+    "selector": "05C4FD1EFEDAD6675BB039528D8B6F2114F84EA700A2EE9387D112A03A541125"
+  },
+  "runner": "q2-evaluator-feedback-final-step3-failure-runner.mjs",
+  "runner_sha256": "9D55B957D30B1B7EF77043A46B019E3C0D389FABBB572C00B433E82347D85933",
+  "resources": {
+    "actual_model_calls": 0,
+    "cost_usd": 0,
+    "external_calls": 0,
+    "new_provider_calls": 0
+  },
+  "coverage": {
+    "full_12_criteria_matrix": "UNRUN",
+    "transfer_and_transactions": "UNRUN",
+    "native": "NOT_ADMITTED",
+    "step3_causal_check": "FAIL",
+    "original7_current_composition": "UNRUN",
+    "step1_verified_in_previous_attempt": null,
+    "step2_paired_ack_verified_in_previous_attempt": null
+  },
+  "next_actions": "None in this attempt; stop after first critical product failure."
+}

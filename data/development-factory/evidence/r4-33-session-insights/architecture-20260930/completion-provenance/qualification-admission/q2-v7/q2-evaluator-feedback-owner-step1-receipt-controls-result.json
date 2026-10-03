@@ -1,0 +1,52 @@
+{
+  "schema": "maestro.q2-evaluator-feedback-step1-controls.v1",
+  "status": "PASS",
+  "claim_id": "da2636a72a43aea215e79f4945d8b45a3eaa8dc21f7c26f4e70262e5f85dd49a",
+  "correction": "At x = 0, the reference expression is 4 and the claimed result is 5. These values differ, so this equality is not true. Check the relationship between the two expressions.",
+  "proof": {
+    "claim_id": "da2636a72a43aea215e79f4945d8b45a3eaa8dc21f7c26f4e70262e5f85dd49a",
+    "source_id": "solution_routes.verified_result.source_expression",
+    "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+    "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+    "witness": {
+      "variable_values": {
+        "x": 0
+      },
+      "claimed_value": 5,
+      "source_value": 4
+    },
+    "role": "adopted",
+    "provenance": "independent",
+    "ownership": "whole_result",
+    "assessment": "contradicted",
+    "syntax": "supported",
+    "payload_sha256": "e5724e40de763bc2c154f29d55f18599991a501883118607d19c3433db603176",
+    "prehistory_count": 0,
+    "prehistory_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "checks": {
+    "observed_adopted_contradiction": true,
+    "guarded_candidate": true,
+    "current_precommit_receipt": true,
+    "current_published_receipt": true,
+    "forged_claim_rejected": true,
+    "stale_request_rejected": true,
+    "changed_message_rejected": true,
+    "changed_render_rejected": true,
+    "changed_prehistory_rejected": true,
+    "changed_source_rejected": true,
+    "tutor_supplied_not_observed": true,
+    "unsupported_not_observed": true
+  },
+  "source_hashes": {
+    "selector": "b6fbffdb188ce329eff44f0fd1454217683a4f95f7213704e35230c4b47327fe",
+    "orchestrator": "437deed7cc9178e2f22761ab0353eac4da45af9a5b358e9c0edeef1efd2e3e4d",
+    "analytics": "1b0f4d56cc76999ddd4453eb5f9d046da8030fc74bc4e1b03e1203fed82abb87"
+  },
+  "resources": {
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "provider_calls": 0,
+    "cost_usd": 0
+  }
+}
