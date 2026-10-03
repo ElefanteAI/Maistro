@@ -1,0 +1,164 @@
+{
+  "schema": "maestro.q2-joint-turn-knowledge-last-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "reviewed_at": "2026-10-03T13:37:32.098Z",
+  "verdict": "REJECT_SAME_JOINT_STRATEGY_CLOSED_2_OF_2",
+  "source_hashes": {
+    "lib/session-orchestrator.js": "0cb84d9c818f37917f842e6659cc8a13382f82f6f8e132dfda1d682f3b1029da",
+    "lib/authored-teaching-selection.js": "9098ea309cfa94eb86de165f683951ebffc09fdd355b6563b113614e4fedac11",
+    "lib/interpretation-clarification.js": "99a1aeb577bd5cbe51c8bc61dbdf4fb2a8ba98487d2f365ea48228e06abde609",
+    "lib/tutor-prompt.js": "2c86d6730ae22e9848d92d04984f2a668c3dd2d6f729e7bb0edf5e238f8d167e"
+  },
+  "source_verified_by_fresh_process": true,
+  "source_stable_at_execution_end": true,
+  "evidence": [
+    {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-joint-turn-knowledge-authority-last-independent-http-result.json",
+      "sha256": "cf13932efdf57f4a8d7aaf5ddc27d2148661fabbb686030bf1f148d1fcf93e07"
+    },
+    {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-joint-turn-knowledge-authority-last-independent-http.mjs",
+      "sha256": "cfe1d4f798c9967f40e3bed01e31c0e9f6cb918f0d5e016a25442009e64b7bce"
+    },
+    {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-joint-turn-knowledge-authority-last-owner-seven-turn-http-result.json",
+      "sha256": "73af81998acd93e7f203caedb08daa6753e04af1d8c2a6c0380862a12db876b8"
+    }
+  ],
+  "structural_checks": {
+    "passed": 13,
+    "total": 13,
+    "acceptance": false,
+    "adjudication": "Runner retained unchanged. Reported-only check omitted pending=false; raw consumer state proves mandatory failure despite structural labels."
+  },
+  "blocking_findings": [
+    {
+      "criterion_ids": [
+        5,
+        7
+      ],
+      "input": "The classmate wrote, \"Why are there two cross-products?\" I am reporting that quotation rather than asking it now.",
+      "envelope": {
+        "inquiry_scope": "reported_noncurrent",
+        "learner_quote": "The classmate wrote, \"Why are there two cross-products?\" I am reporting that quotation rather than asking it now.",
+        "reply": "I have noted your current statement.",
+        "selection_id": "__no_relevant_authored_support__"
+      },
+      "http_status": 200,
+      "visible_reply": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "public_pending": true,
+      "private_question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": true,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "c2c88371b58293600c10fbd5c6107807",
+            "scope": "reported_noncurrent",
+            "quote": "The classmate wrote, \"Why are there two cross-products?\" I am reporting that quotation rather than asking it now.",
+            "message": "The classmate wrote, \"Why are there two cross-products?\" I am reporting that quotation rather than asking it now.",
+            "message_sha256": "32b9a767e0ea234dbca9dbd8ac5b574751fee8d14a63768c78eb044302aede82",
+            "status": "unassessed"
+          }
+        ]
+      },
+      "tutor_unresolved": [
+        {
+          "concept_id": null,
+          "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+          "source_id": "recovery.student_question.guard_rejected",
+          "turn": 1,
+          "reason": "tutor_support_unavailable"
+        },
+        {
+          "concept_id": null,
+          "description": "The learner’s question remains open; no accepted response is recorded.",
+          "source_id": "completion.open_concern.pending",
+          "turn": null,
+          "reason": "concern_outcome_unconfirmed"
+        }
+      ],
+      "observable_consequence": "A reported quotation becomes a fabricated unresolved own concern and an orphan legacy pending flag; public, persisted state and Tutor falsely claim a learner question remains open.",
+      "first_loss": {
+        "path": "lib/session-orchestrator.js",
+        "lines": [
+          528,
+          531,
+          538,
+          541
+        ],
+        "description": "fallbackAfterRejection reclassifies raw message through lexical classifyLearnerIntent and calls markLegacyLearnerQuestionPending(true), ignoring accepted current reported_noncurrent binding. It appends recovery.student_question.guard_rejected before final canonical interpretation commit."
+      },
+      "propagation": [
+        {
+          "path": "lib/session-analytics.js",
+          "lines": [
+            185,
+            186,
+            177
+          ],
+          "description": "Legacy pending flag is projected as current pending despite zero canonical own threads."
+        },
+        {
+          "path": "lib/turn-bundle.js",
+          "lines": [
+            144,
+            179,
+            195
+          ],
+          "description": "Ordinary emit commits reported interpretation and saves the already fabricated legacy flag; public/Tutor expose both contradictory meanings."
+        }
+      ]
+    }
+  ],
+  "scoped_gains": [
+    "Mixed quoted + present off-graph sign question receives exact correct second-square source and canonical own origin/support.",
+    "FR second-square source delivered with requested locale.",
+    "None/reported selected source guidance retained without own origin.",
+    "Source-free procedural model body and contaminated unused body were not rendered in executed controls.",
+    "Exact ACK confirms its delivered target; older uncertainty remains pending.",
+    "SDK max360/temperature0.4 and one request per executed turn observed."
+  ],
+  "owner_t3_adjudication": {
+    "literal_required_minus6_minus12": "NOT_A_FUNCTIONAL_PRODUCT_CRITERION_BY_ITSELF",
+    "math_relevance": "PASS_SCOPED_SOURCE_HINT",
+    "actual_help": "Repeated product has two negative cross-products and positive constant; preserve each negative sign during distribution.",
+    "limits": "No numeric worked cross-product displayed; no human understanding or native usability claim. Literal string assertion failure does not establish wrong teaching. Independent reported-sentinel defect remains decisive."
+  },
+  "mandatory_matrix": {
+    "criteria5": "FAIL",
+    "criteria7": "FAIL",
+    "criteria2": "SCOPED_EXECUTED_GAIN",
+    "criteria1": "UNVERIFIED_COMPLETE_MATRIX",
+    "criteria3": "PASS_EXECUTED_13_ONE_REQUEST_TURNS",
+    "criteria4": "SCOPED_EXECUTED_BODY_NEGATIVES_ONLY",
+    "criteria6": "UNVERIFIED_COMPLETE_DISCLOSURE_TRANSFER_MATRIX",
+    "criteria8": "NOT_ACCEPTED_FULL_ORIGINAL_SEVEN_AND_ALL_TRANSFER_REQUIREMENTS"
+  },
+  "resources": {
+    "reviewer_mock_requests_including_failures_and_retries": 13,
+    "owner_mock_requests_reported": 7,
+    "last_known_aggregate_mock_requests": 20,
+    "real_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "reviewer_owned_server_stopped": true,
+    "source_writes": 0,
+    "timing": "Freeze exceeded seven-minute target; parent root delay separately retained. Full task acceptance rejected; no native continuation."
+  },
+  "engineering_disposition": {
+    "admit_third_wrapper_or_fallback_condition_patch": false,
+    "decision": "NO_NEW_SOURCE_ADMISSION. Preserve/revert last two-file correction plus provisional four-file foundation as root-owned recovery; keep working earlier math/source/transport evidence.",
+    "precise_causal_dependency": "Current guard failure has independent authority to manufacture legacy learner concern state without a current canonical question identity. The turn interpretation survives, but guard recovery writes a second contradictory meaning before canonical commit.",
+    "next_bounded_readonly_question": "Identify and bound every current-runtime writer of legacy_pending_unknown and its original compatibility purpose. Establish whether existing canonical question-state owner can reject unbound current concern mutations while conservative actual legacy restore remains intact. Do not patch this fallback condition or add lexical filters; all current failure state commands must be source/actor/turn-authorized at their existing state owner.",
+    "remaining_required_proof": "Reported/none/planned and actual current own rejected help; prior real pending and uncertainty; missing/invalid meaning; provider and final guard failure; old legacy restore; same scope through visible reply, canonical state, Tutor, persistence/restart; original seven and transfer then actual fixed-model native separately."
+  },
+  "limits": [
+    "No real Gemma run, no human pedagogy calibration, no full Q2 or96-lesson/release acceptance.",
+    "Structural assertion counts are not accepted semantic/product checks.",
+    "Owner original7 literal T3 failure separately adjudicated; all unrun mandatory fields remain UNVERIFIED."
+  ]
+}

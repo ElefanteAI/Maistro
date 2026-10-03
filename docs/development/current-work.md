@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T13:27:37.009Z; último arreglo conjunto2/2 en ejecución, nueva lección real pendiente.
+> **Updated:** 2026-10-03T13:46:41.589Z; estrategia conjunta cerrada2/2, diagnóstico acotado del dueño de preguntas en curso.
 
 ## Delivery contract
 
@@ -17,7 +17,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:89b6f7ba4375007080e4e8eef3e807b2c19252359b65dcdee1a668860ec28935 -->
+<!-- project-control-sha256:95d8bfe1587a3ef512478dec2c69b301051d1a6a9055657a7232b46f38d97429 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -25,8 +25,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** c53fe29d / runtime 7866e5d8; recovery c53fe29d.
-**Active work:** Q2: último intento2/2 para entregar ayuda declarada sin inventar evidencia. Ninguna nueva lección real todavía.
-**Next:** Q2-JOINT-LAST (Luna implementation owner; Sol integration owner) — Luna congela la corrección; Sol revisa los ocho controles y recorrido completo. Solo un PASS admite una nueva lección real.
+**Active work:** Q2: estrategia anterior cerrada2/2; diagnóstico acotado de quién puede crear una duda pendiente. Fuente recuperable restaurada.
+**Next:** Q2-CONCERN-AUTHORITY (Luna bounded evidence owner; Sol engineering owner) — Trazar solo escritores actuales del pendiente antiguo y restauración; decisión independiente sobre una corrección distinta, sin código todavía.
 
 ## Release milestone map
 
@@ -54,7 +54,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** No hay candidata corregida verificada. Índice y emisión deben pasar juntos; ayuda pertinente y evidencia siguen pendientes. Next: Luna congela la corrección; Sol revisa los ocho controles y recorrido completo. Solo un PASS admite una nueva lección real.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Recuperación reclasifica una cita como pregunta propia y fabrica pending=true sin identidad de pregunta. Next: Trazar solo escritores actuales del pendiente antiguo y restauración; decisión independiente sobre una corrección distinta, sin código todavía.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T12:27:00Z: 26% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -135,16 +135,17 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-JOINT | R4 | Luna implementation owner; Sol integration owner | Q2-TURN-AUTHORITY | FAILED | Conservar fallo1/2. Último alcance admitido corrige índice y emisión en Q2-JOINT-LAST; admisión de índice solo retirada. |
 | Q2-JOINT-PACKET | R4 | Sol integration owner | Q2-TURN-AUTHORITY | FAILED | No repetir este packet. Única ejecución vigente Q2-JOINT con ocho criterios correctos. |
 | Q2-SOURCE-SNAPSHOTS | R1, R4 | Sol integration owner | Q2-EVIDENCE-VERIFY | VERIFIED | Conservar copias antiguas; verificar la fuente conjunta congelada actual en Q2-JOINT. |
-| Q2-JOINT-LAST | R4 | Luna implementation owner; Sol integration owner | Q2-TURN-AUTHORITY, Q2-SOURCE-SNAPSHOTS | ACTIVE | Luna congela la corrección; Sol revisa los ocho controles y recorrido completo. Solo un PASS admite una nueva lección real. |
+| Q2-JOINT-LAST | R4 | Luna implementation owner; Sol integration owner | Q2-TURN-AUTHORITY, Q2-SOURCE-SNAPSHOTS | FAILED | No tercer parche. Examinar los comandos que pueden cambiar el estado de preguntas y su autorización en el dueño canónico. |
+| Q2-CONCERN-AUTHORITY | R4 | Luna bounded evidence owner; Sol engineering owner | none | ACTIVE | Trazar solo escritores actuales del pendiente antiguo y restauración; decisión independiente sobre una corrección distinta, sin código todavía. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** Conservados T3, cuatro hechos y reapertura anteriores. Nuevo resultado de producto pendiente.
-- **Problems:** No hay candidata corregida verificada. Índice y emisión deben pasar juntos; ayuda pertinente y evidencia siguen pendientes.
-- **Resources:** Último intento25min/60solicitudes simuladas/0modelo o externas/USD0. Primer intento1506215/1500000ms, sobrelímite6215ms.
-- **Performance:** ÚltimoT1real2467tokens/23.803sFAIL; ninguna medición real nueva.
-- **Decision:** Una corrección conjunta de índice y emisión; intento2/2. No reabrir parser, cartucho, fábrica o modelos.
-- **Next action:** Luna congela la corrección; Sol revisa los ocho controles y recorrido completo. Solo un PASS admite una nueva lección real.
+- **Verified progress:** T3 pista correcta/relevante en replay; mejoras parciales de selección conservadas como evidencia. No nueva lección real aprobada.
+- **Problems:** Recuperación reclasifica una cita como pregunta propia y fabrica pending=true sin identidad de pregunta.
+- **Resources:** 20solicitudes simuladas;0reales/externas/USD0; último intento1284924/1500000ms. Nuevo diagnóstico8min/0solicitudes.
+- **Performance:** La cita produce pending=true sin ninguna pregunta propia. Prueba estructural13/13 no pasó criterio semántico.
+- **Decision:** Cerrar estrategia. Autoridad de estado canónico es la siguiente frontera técnica; no tercer fallback patch.
+- **Next action:** Trazar solo escritores actuales del pendiente antiguo y restauración; decisión independiente sobre una corrección distinta, sin código todavía.
 
 **History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -153,14 +154,14 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-JOINT-LAST ACTIVE / R4-Q2-JOINT-TURN-KNOWLEDGE-AUTHORITY-LAST /933be332-7b20-4905-8b52-4e5983e71d51; started2026-10-03T13:18:08.438Z, harddeadline13:43:08.438Z inclusive review. Lastsamejointrepair2/2. Source target13:25:08.438Z; root compaction/handoff consumed6min before owner dispatch, no timer reset. Luna sole implementation owner; GPT-6.1 Sol independently reviews.
-- **Baseline:** Private GitHubdf88826e55b8bcf61f255a2666fbdf225b8f40f7 verified; source/recoveryc53fe29da3a66727fc5c5d941dad0d565f96c76c. Actualruntime7866e5d8/PID9584/3036 unchanged. Source fourbaseline098d54d5/583cb26a/dc5316b1/4308b8eb; acceptedledger06aa. Cartridge7.0.0/5482ddd7; finalGemma4/max_tokens360/temp0.4 unchanged. Primarydirty2679 and deployed installation preserved separately.
-- **Evidence:** Oldnative0a T3sign/source, Tutor4facts(2observations+2assistedresults), originalturn7/date2026-10-03T05:28:27.771Z and restart0semanticdiff are scoped acceptedproof; oldwholelessonfailedT4/T7. Latestactualnative7866 failedT1: dd0b572a/review247ad31c, onecall2467tokens/23.803s, noT2–7/Tutor/restart. Firstjointowner1c7d15/review0d02 rejected offgraph source availability;4rejectedexactsnapshots d69/6a8/99a/2c86 retained. No newnative calls.
-- **Blockers:** Knowledge omitted from index, source render wrongly tied to inquiry scope, free word-only procedure could pass visible-body filtering. Rootstatic branch evidence only for latter; not an executed negative. WholeQ2 remainsFAIL/unverified. Oldfailedsession continuation denied by automatic review; do not bypass. Signing/pristineWindows and expertpedagogycalibration later dependencies.
-- **Decisions:** Addendum0f0fe2e90a9369766f59f6bfa545240c0adff746f2d588550958e85bab516dd3 withdraws index-only admission; admits LAST joint correction2/2. Reapply exact4 firstrejected snapshots, newedits only selector/index propercart.problem_contract.learner_questions and orchestrator source-owned delivery independentlyofscope. Interpretation99a1/prompt2c86 then fixed. No source permits only existing neutral unassessed clarification, except exact canonical current-result close without outstanding/newquestion. Registeredsnapshots review273163 lets accepted06aa recover all3historicalrefs without furtherfactorycode.
-- **Invalidation:** All8 originalcriteria plus complete7 controlled productionconsumers and highprioritynegative/transfer mandatory. Preserve pendingquestions/ACKidentity/UNKNOWN, fourvisiblefacts, source/turn/date and independentresult/help. No question-ID/answer/parser/newfields/schema/modules/controllers, cannedalternatemethod, settingschanges, source-onlygreen. One causalchange and ≤oneexistingcall/currentturn. Mandatoryfailure closes strategy2/2 acrossnames; no thirdpatch. Actualfixed-model journey separateafter sourcePASS.
-- **Resources:** Firstjoint14owner+1review mockrequests,0actualmodel/external/USD0;1506215/1500000ms(over6215). LAST≤60requests45owner+15review,25min inclusive review; rootdelaycounted. Last sharedaccount12:27used26%/remaining74%,0credits; projectengineeringcostunknown. Historicalregistration83,486ms attempt/190,045ms finalreviewrecord against180,000cap, over10,045 retained.
-- **Next action:** Freeze last correction immediately, verify all8criteria and actual7controlledconsumer flow plus negatives/transfer; independent frozenreview before13:43:08Z. Save acceptedcandidate or restoredbase/evidence/checkpoint toprivateGitHub. Only sourcePASS admits fresh original7 actualStudent→authenticatedTutor→save→ownedrestart→reopen. No96campaign until Q2/fullreuse admission.
+- **Task:** Q2-CONCERN-AUTHORITY ACTIVE / R4-Q2-CANONICAL-CONCERN-AUTHORITY-DECISION /685ffcfd-2dac-40b1-81de-3af75e74184b; started13:43:52.712Z, harddeadline13:51:52.712Z inclusive review/registration. Luna boundedread-only evidence owner, GPT-6.1 Sol independent decision. No code admission yet. Jointstrategyclosed2/2; no thirdfallback/index/bodypatch.
+- **Baseline:** PrivateGitHubc1a476ed3230f23244bd98e75803c3a87756e17c verified; source/recoveryc53fe29da3a66727fc5c5d941dad0d565f96c76c. All4source098d54d5/583cb26a/dc5316b1/4308b8eb restored. Runtime7866e5d8/PID9584/3036 unchanged; acceptedledger06aa and registeredoldsourcecopieskeep. Cartridge7.0.0/5482ddd7, finalGemma4/max360/temp0.4, actualmath/source/transport unchanged. Primarydirty2679 and installation separate/preserved.
+- **Evidence:** Lastjointsource0cb84/9098/99a1/2c86 frozen and retained immutable4snapshots+patch. Owner2914263a/sevenHTTP73af8199 and independent10cbe50b/precision85173e20/rawcf13932e reject current reported quotation→orphanlegacy_pending_unknown→publicpending/Tutorfalseownquestion. Firstlossfrozenorchestrator526fallback/530lexicalclassification/538pendingwrite/541guardfailureevent. Structural13/13 notsemanticacceptance. T3 sourcehintnegativecrossproducts iscorrect/relevant; literal−6x/−12xassertion alone isnotproductfailure. Understanding/nativeusabilityunknown. Oldnative0a T3/fourfacts/reopenacceptedscoped; latestactualnative7866T1FAIL2467tokens/23.803s, noT2–7/Tutor/restart.
+- **Blockers:** Guard/recovery owns secondcontradictorymeaning andwritescurrentlegacyconcernwithoutcanonicalquestionidentity. Ametadata-onlydeny wouldstillleavefalsevisible'questionrecorded/open'; allactualvisible/state/Tutor/persistence must use samedisposition. No newnativeadmitted. Existingfailedsessioncontinuationdeniedbyautomaticreview; no bypass. Signing/pristineWindows andpedagogyhumancalibration laterexternalrequirements.
+- **Decisions:** Jointcounter2/2 closedacrossnames, rejectedfoundation preserved/reverted; norepeat source/index/fallbackwrapperstrategy. Independent10cbe allows onlyexactread-only map ofeverycurrentlegacy_pending_unknownwriter andoriginalrestorecompatibility. Determine existingcanonicalstateowner source/actor/turnauthorization, preservingactualown/none/reported/planned/unknown, actualoldpending/uncertainty, provider/finalguardfailure and legacyrestore. One materiallydifferent correction scope onlyafter independent definiteadmission. No newmodel/parser/schema/module/factory/cartridge/settings changes.
+- **Invalidation:** Controlledsourcegains notnativeproduct. NoFalseownquestion/help/error/mastery, nounsupportedmathcredit orsilentrouting; completionturn/date/fourfacts independentresult+help retained. Fulloriginal7, transfer and sourcefreeze/reviewrequired beforefreshactualStudent→authenticatedTutor→save→ownedrestart→reopen.96campaign deferred untilQ2andreuse gates.
+- **Resources:** Lastjoint20mockrequests(7owner+13review),0actualmodel/external/USD0; finished1284924/1500000ms. Freeze observed13:33:35vs13:25:08target; root6minhandoffdelaycounted. Sourcefreezepasttarget retained. Formalreviewappenderrors invalid_review/invalid_reviewer_or_state causedno newreviewevent; failedattemptcontainsactualindependentreceipt as immutableproof, noledgerchange. Newdecision8min0requests/calls/USD0; engineeringtoken/costunknown. Account12:27used26%/remaining74%,sharednotprojectcost,0credits.
+- **Next action:** Finish exactstatewriter/restore map, receive independentdefinitecausaldecision by13:50, register/savewithin13:51:52.712Z. No newsource beforeadmission. Keep evidence/frozenfoundation/currentboard/checkpoint recoverableinprivateGitHub; rootownsengineeringsequence.
 
 ## Evidence retention and conflict resolution
 

@@ -1,0 +1,307 @@
+diff --git a/lib/authored-teaching-selection.js b/lib/authored-teaching-selection.js
+index af6d983..c571be3 100644
+--- a/lib/authored-teaching-selection.js
++++ b/lib/authored-teaching-selection.js
+@@ -180,10 +180,11 @@ export function learnerAsksExpansionCheck(message = '') {
+     && /\b(?:expand|expansion|polynomial|trinomial|expression|sign|développ|polynôme|trinôme|expression|signe)\b/iu.test(text);
+ }
+ 
+-function addCandidate(out, seen, candidate, context) {
++function addCandidate(out, seen, candidate, context, { retainDeclaredKnowledge = false } = {}) {
+   const text = String(candidate.text || '').trim();
+-  if (!text || seen.has(text) || context.deliveredSourceIds?.has(candidate.id)) return;
+-  if (context.deliveredAuthored?.has(replyFingerprint(text))) return;
++  const seenKey = retainDeclaredKnowledge ? candidate.id : text;
++  if (!text || seen.has(seenKey) || (!retainDeclaredKnowledge && context.deliveredSourceIds?.has(candidate.id))) return;
++  if (!retainDeclaredKnowledge && context.deliveredAuthored?.has(replyFingerprint(text))) return;
+   const guard = evaluateTutorReply(text, {
+     cart: context.cart,
+     activeStepId: context.activeStepId,
+@@ -193,9 +194,9 @@ function addCandidate(out, seen, candidate, context) {
+     requireActiveQuestion: false,
+   });
+   if (!guard.allow) return;
+-  if (context.session && (isRepeatedTutorReply(context.session, text)
++  if (!retainDeclaredKnowledge && context.session && (isRepeatedTutorReply(context.session, text)
+     || ineffectiveRepeatReason(context.session, text, context.repeatContext || {}))) return;
+-  seen.add(text);
++  seen.add(seenKey);
+   const concept = candidate.conceptId ? context.cart?.concepts?.[candidate.conceptId] : null;
+   const misconceptionFocus = candidate.kind === 'misconception'
+     ? String(candidate.id || '').split('.').at(-1).replace(/_/g, ' ')
+@@ -362,6 +363,7 @@ export function buildAuthoredTeachingCatalog({
+   focusConcern = false,
+   graphProgressedThisTurn = false,
+   mathAssessment = null,
++  declarationOwnedScope = false,
+ } = {}) {
+   const context = { cart, activeStepId, studentMessage, locale, session, repeatContext };
+   context.deliveredSourceIds = new Set((session?.analytics?.events || [])
+@@ -373,6 +375,78 @@ export function buildAuthoredTeachingCatalog({
+   context.deliveredAuthored = deliveredAuthored;
+   const candidates = [];
+   const seen = new Set();
++  if (declarationOwnedScope) {
++    const addDeclared = (id, text, kind, conceptId = null) => addCandidate(candidates, seen, {
++      id, text, kind, conceptId,
++    }, context, { retainDeclaredKnowledge: true });
++    const contract = cart?.problem_contract;
++    for (const item of (Array.isArray(contract?.learner_questions?.items) ? contract.learner_questions.items : [])) {
++      if (typeof item?.id !== 'string' || !item.id.trim()) continue;
++      const contextText = localized(item.context, locale);
++      const fact = localized(item.source_fact, locale);
++      if (fact) addDeclared(`problem_contract.learner_questions.items.${item.id}.source_fact`,
++        [contextText, fact].filter(Boolean).join(' '), 'declared_learner_question_source_fact');
++    }
++    for (const item of (Array.isArray(contract?.transformations?.items) ? contract.transformations.items : [])) {
++      if (!['source_solution', 'booklet'].includes(item?.origin) || typeof item?.id !== 'string') continue;
++      const help = localized(item.help, locale);
++      const justification = localized(item.justification, locale);
++      if (help || justification) addDeclared(`problem_contract.transformations.items.${item.id}.teaching_support`,
++        [justification, help].filter(Boolean).join(' '), 'connected_booklet_transformation_support');
++    }
++    for (const [topic, value] of Object.entries(cart?.conversation_anchors?.clarification_responses || {})) {
++      const base = localized(value, locale);
++      if (base) addDeclared(`conversation_anchors.clarification_responses.${topic}`, base,
++        'declared_clarification_support', value.concept_id || null);
++      for (const [index, variant] of (value?.variants || []).entries()) {
++        const text = localized(variant, locale);
++        if (text) addDeclared(`conversation_anchors.clarification_responses.${topic}.variants[${index}]`,
++          text, 'declared_clarification_support', value.concept_id || null);
++      }
++    }
++    const conceptIds = cart?.concept_order || Object.keys(cart?.concepts || {});
++    for (const conceptId of conceptIds) {
++      for (const entry of boundSolutionPathEntries(cart, conceptId, locale)) {
++        addDeclared(entry.source_id, entry.text, 'connected_booklet_solution_step', entry.concept_id || conceptId);
++      }
++      const concept = cart?.concepts?.[conceptId];
++      for (const [field, kind] of [['recovery_scaffold', 'declared_recovery_scaffold'],
++        ['formula_explanation', 'declared_formula_explanation']]) {
++        const text = localized(concept?.[field], locale);
++        if (text) addDeclared(`concepts.${conceptId}.${field}`, text, kind, conceptId);
++      }
++      for (const [misconceptionId, value] of Object.entries(concept?.misconceptions || {})) {
++        const text = localized(value, locale);
++        if (text) addDeclared(`concepts.${conceptId}.misconceptions.${misconceptionId}`,
++          text, 'declared_misconception_support', conceptId);
++      }
++    }
++    for (const route of (Array.isArray(cart?.solution_routes) ? cart.solution_routes : [])) {
++      const explanation = localized(route.teaching_explanation, locale);
++      if (explanation) addDeclared(`solution_routes.${route.id}.teaching_explanation`, explanation,
++        'declared_solution_route_support');
++      for (const [index, followup] of (route.teaching_followups || []).entries()) {
++        const text = localized(followup, locale);
++        if (text) addDeclared(`solution_routes.${route.id}.teaching_followups.${index}`, text,
++          'declared_solution_route_support');
++      }
++    }
++    return candidates.sort((a, b) => a.id.localeCompare(b.id));
++  }
++  // Cartridge-declared learner questions are source authority independently
++  // of graph position. Keep their identifiers and guards exactly like other
++  // authored candidates; do not infer eligibility from graph proximity.
++  for (const item of (Array.isArray(cart?.learner_questions?.items) ? cart.learner_questions.items : [])) {
++    if (typeof item?.id !== 'string' || !item.id.trim()) continue;
++    const text = localized(item.source_fact, locale);
++    if (!text) continue;
++    addCandidate(candidates, seen, {
++      id: `learner_questions.items.${item.id}.source_fact`,
++      text,
++      conceptId: null,
++      kind: 'declared_learner_question_source_fact',
++    }, context);
++  }
+   for (const entry of boundSolutionPathEntries(cart, activeStepId, locale)) {
+     addCandidate(candidates, seen, {
+       id: entry.source_id, text: entry.text, conceptId: entry.concept_id, kind: 'bound_solution_path',
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 0e348c3..5bfc186 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -1042,7 +1042,85 @@ export async function runChatTurn(ctx) {
+     deps,
+   } = ctx;
+ 
+-  const finalizeReply = createFinalizeReply(ctx);
++  const finalizeVisibleReply = createFinalizeReply(ctx);
++  let jointTurnTransaction = null;
++  let jointTurnTransactionFailed = false;
++  let jointTurnUsage = null;
++  const jointUnavailableReply = pick({
++    en: 'I cannot verify a source-backed response to this message right now. Please try again.',
++    fr: 'Je ne peux pas vérifier une réponse fondée sur la source pour ce message pour le moment. Réessaie.',
++  }, locale).value;
++  const finalizeReply = (reply, mode, options = {}) => {
++    if (!cart?.problem_contract) return finalizeVisibleReply(reply, mode, options);
++    if (jointTurnTransactionFailed || !jointTurnTransaction) {
++      const safeOptions = { ...options };
++      delete safeOptions.inquiryInterpretation;
++      delete safeOptions.completionConcernSupport;
++      delete safeOptions.completionConcernRouteId;
++      delete safeOptions.openConcernTurn;
++      delete safeOptions.authoredSourceId;
++      delete safeOptions.authoredSupportConceptId;
++      delete safeOptions.authoredExplanationSelected;
++      delete safeOptions.addressesClaimIds;
++      if (['solution_close', 'mastery_close', 'completion_concern'].includes(safeOptions.kind)) delete safeOptions.kind;
++      return finalizeVisibleReply(jointUnavailableReply, 'clarification', safeOptions);
++    }
++    const currentOwn = jointTurnTransaction.inquiryScope === 'current_own';
++    const selected = jointTurnTransaction.selectedSource || null;
++    const canonicalInterpretation = {
++      inquiryScope: jointTurnTransaction.inquiryScope,
++      quote: jointTurnTransaction.quote,
++      binding: jointTurnTransaction.binding,
++      reply: jointTurnTransaction.reply,
++      ...(jointTurnTransaction.uncertaintyTarget
++        ? { uncertaintyTarget: jointTurnTransaction.uncertaintyTarget } : {}),
++    };
++    const unresolvedState = session.questionThreads?.legacy_pending_unknown === true
++      || session.openConcernPending === true
++      || pendingLearnerQuestions(session).length > 0
++      || (session.questionThreads?.inquiry_interpretations || []).some(item => item.scope === 'uncertain'
++        && item.status === 'unassessed' && !item.resolved_by);
++    const exactVerifiedClose = jointTurnTransaction.inquiryScope === 'no_current_inquiry'
++      && options.kind === 'solution_close' && !unresolvedState
++      && Boolean(liveCurrentAlgebraicProofView(cart, session, message, nextSessionTurn(session), locale));
++    const safeOptions = { ...options, usage: options.usage || jointTurnUsage,
++      inquiryInterpretation: canonicalInterpretation };
++    let visible = jointUnavailableReply;
++    let visibleMode = 'clarification';
++    if (selected) {
++      visible = selected.text;
++      safeOptions.pedagogy_source = 'authored_selection';
++      safeOptions.authoredSourceId = selected.id;
++      safeOptions.authoredSupportConceptId = selected.conceptId || null;
++      safeOptions.authoredExplanationSelected = true;
++      if (currentOwn) {
++        safeOptions.completionConcernSupport = true;
++        safeOptions.completionConcernRouteId = null;
++        safeOptions.openConcernTurn = true;
++      } else {
++        delete safeOptions.completionConcernSupport;
++        delete safeOptions.completionConcernRouteId;
++        delete safeOptions.openConcernTurn;
++      }
++      visibleMode = 'clarification';
++    } else if (exactVerifiedClose) {
++      visible = reply;
++      visibleMode = mode;
++    } else {
++      safeOptions.pedagogy_source = 'unassessed';
++      delete safeOptions.authoredSourceId;
++      delete safeOptions.authoredSupportConceptId;
++      delete safeOptions.authoredExplanationSelected;
++      delete safeOptions.completionConcernSupport;
++      delete safeOptions.completionConcernRouteId;
++      delete safeOptions.addressesClaimIds;
++      delete safeOptions.attemptLevel;
++      delete safeOptions.kind;
++      if (currentOwn) safeOptions.openConcernTurn = true;
++      else delete safeOptions.openConcernTurn;
++    }
++    return finalizeVisibleReply(visible, visibleMode, safeOptions);
++  };
+   const mathAssessment = assessSolutionRouteTurn(cart, message, session.history || [], locale, nextSessionTurn(session));
+   for (const claim of mathAssessment.claims.filter(item => mathAssessment.observed_errors.includes(item.id))) {
+     appendInsightEvent(session, { turn: mathAssessment.turn, type: 'observed_math_error',
+@@ -1069,7 +1147,62 @@ export async function runChatTurn(ctx) {
+   const uncertainTarget = (session.questionThreads?.inquiry_interpretations || [])
+     .filter(item => item.scope === 'uncertain' && item.status === 'unassessed' && !item.resolved_by)
+     .sort((a, b) => a.turn - b.turn)[0] || null;
+-  const boundInquiryOpportunity = ['confirm', 'open_concern'].includes(earlyCompletionKind) || Boolean(uncertainTarget);
++  const currentTurn = nextSessionTurn(session);
++  let jointCatalog = null;
++  let jointTutorClient = null;
++  if (cart?.problem_contract) {
++    try {
++      if (deps.isTutorLLMAvailable(req)) {
++        jointTutorClient = deps.getTutorClient(req);
++        const [jointActiveStepId] = deps.getNextBlockedConcept(cart, session);
++        jointCatalog = buildAuthoredTeachingCatalog({ cart, session, studentMessage: message,
++          activeStepId: jointActiveStepId, locale, focusConcern: true, mathAssessment,
++          declarationOwnedScope: true, maxCandidates: 48 });
++        const allowedSelectionIds = [...jointCatalog.map(item => item.id), NO_RELEVANT_AUTHORED_SUPPORT_ID];
++        const prompt = boundInquiryInterpretationPrompt(locale, uncertainTarget, jointCatalog);
++        const messages = [
++          { role: 'system', content: `You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\n${prompt}` },
++          ...(session.history || []).slice(-8).map(({ role, content }) => ({ role, content })),
++          { role: 'user', content: message },
++        ];
++        const completion = await jointTutorClient.client.chat.completions.create(
++          deps.buildCompletionOptions(jointTutorClient.provider, {
++            model: jointTutorClient.model, messages, temperature: 0.4, max_tokens: 360,
++            response_format: { type: 'json_object' },
++          }),
++          deps.llmRequestOptions(jointTutorClient.provider),
++        );
++        jointTurnUsage = deps.normalizeTokenUsage(completion.usage, {
++          provider: jointTutorClient.provider, model: jointTutorClient.model, source: 'maestro_tutor_chat',
++        });
++        deps.recordProviderSuccess(jointTutorClient.provider);
++        const raw = completion.choices?.[0]?.message?.content;
++        const validated = validateBoundInquiryInterpretation(raw, {
++          message, turn: currentTurn, turnRequestId, locale, uncertainTarget, allowedSelectionIds,
++        });
++        const safeReply = typeof validated.reply === 'string'
++          && !/[\d=×÷^\\]/u.test(validated.reply)
++          && !/\b(?:correct|incorrect|wrong|right answer|bonne réponse|faux|incorrecte?)\b/iu.test(validated.reply);
++        if (validated.allow && safeReply) {
++          const selectedSource = validated.selectionId === NO_RELEVANT_AUTHORED_SUPPORT_ID ? null
++            : jointCatalog.find(item => item.id === validated.selectionId) || null;
++          jointTurnTransaction = { ...validated, selectedSource };
++        } else {
++          jointTurnTransactionFailed = true;
++          deps.recordProviderFailure(jointTutorClient.provider);
++        }
++      } else {
++        jointTurnTransactionFailed = true;
++      }
++    } catch {
++      jointTurnTransactionFailed = true;
++      if (jointTutorClient?.provider) deps.recordProviderFailure(jointTutorClient.provider);
++    }
++  }
++  const boundInquiryOpportunity = cart?.problem_contract
++    ? jointTurnTransaction?.inquiryScope === 'current_own' || jointTurnTransaction?.inquiryScope === 'uncertain'
++      || Boolean(uncertainTarget)
++    : ['confirm', 'open_concern'].includes(earlyCompletionKind) || Boolean(uncertainTarget);
+   // A concern already left open by the prior delivered tutor turn is a
+   // continuation, not a fresh chance to rotate through the cartridge's broad
+   // misconception catalog. Preserve exact source-grounded corrections below;
+@@ -1100,7 +1233,6 @@ export async function runChatTurn(ctx) {
+   const relevantAttempt = findRelevantStepAttempt(cart, session, message, locale, blockedStepId);
+   const clarificationActiveId = relevantAttempt.conceptId || blockedStepId;
+   const clarificationAttempt = relevantAttempt.attempt;
+-  const currentTurn = nextSessionTurn(session);
+   const currentProofView = currentTurnSolutionVerified
+     ? liveCurrentAlgebraicProofView(cart, session, message, currentTurn, locale) : null;
+   const hasPendingQuestionOrUncertainty = session.questionThreads?.legacy_pending_unknown === true
+@@ -1477,8 +1609,9 @@ export async function runChatTurn(ctx) {
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+         studentMessage: message, locale, focusConcern: true }) : null;
+     const contextualProblemContractConcern = Boolean(completionConcern && cart.problem_contract);
+-    const authoredSelectionDelivery = boundInquiryOpportunity ? false : contextualProblemContractConcern ? false
+-      : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
++    const authoredSelectionDelivery = cart?.problem_contract ? false
++      : boundInquiryOpportunity ? false : contextualProblemContractConcern ? false
++        : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
+     traceOpenConcernRoute('delivery', { routed: Boolean(completionConcern), authoredSelectionDelivery,
+       route: pedagogyRoute.route, reason: pedagogyRoute.reason || null });
+     const recoveryStepId = turnContext.activeStepId || targetIdAtTurnStart;
+@@ -1697,6 +1830,13 @@ export async function runChatTurn(ctx) {
+         getNextBlockedConcept: deps.getNextBlockedConcept,
+         graphDelta: turnGraphDelta,
+       });
++      if (cart?.problem_contract) {
++        return finalizeReply(jointTurnTransaction?.reply || jointUnavailableReply, 'clarification', {
++          moveClass: studentMove.class,
++          ...(jointTurnTransaction?.inquiryScope === 'current_own' ? { openConcernTurn: true } : {}),
++          attemptLevel: 'none',
++        });
++      }
+       if (authoredSelectionDelivery) {
+         const catalog = authoredConcernCatalog
+           || buildAuthoredTeachingCatalog({ cart, session, activeStepId, studentMessage: message,
