@@ -1,0 +1,17 @@
+{
+  "schema": "maestro.q2-joint-authority-preexecution-admission-error.v1",
+  "task_id": "R4-Q2-JOINT-TURN-KNOWLEDGE-AUTHORITY",
+  "attempt_id": "6f087147-5f0a-4a84-85ce-2d483c74f92b",
+  "observed_at": "2026-10-03T12:36:17.515Z",
+  "status": "STOPPED_BEFORE_CODE_INFRASTRUCTURE",
+  "observed_failure": "Root copied acceptance_criteria from the inventory fallback because joint receipt uses required_stops, not mandatory_stops. Allowedexecution scope was jointcode but stored criteria referred to read-only inventory. No implementation owner dispatched; no source/code/mocks/model changes.",
+  "causal_hypothesis": "Packet construction used incorrect receipt property.",
+  "correction": "Preserve wrongpacket/event; end this preexecution attempt as failed infrastructure. Register corrected execution packet with exact eight reviewed required_stops plus original7 and heldout evidence. Same jointstrategy sourceattempt remains1; no productrepaircounterreset.",
+  "resources": {
+    "source_edits": 0,
+    "mocks": 0,
+    "model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  }
+}

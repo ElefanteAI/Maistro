@@ -1,0 +1,57 @@
+{
+  "schema": "maestro.q2-joint-turn-knowledge-authority-owner-result.v1",
+  "task_id": "R4-Q2-JOINT-TURN-KNOWLEDGE-AUTHORITY-EXECUTION",
+  "attempt_id": "342a33b5-f1f2-4b8f-bc3a-bbc029dd4822",
+  "verdict": "STOPPED_MANDATORY_SOURCE_AUTHORITY_FAILURE",
+  "source_frozen_at": "2026-10-03T12:48:32Z",
+  "frozen_source_sha256": {
+    "lib/session-orchestrator.js": "d69aa683f16ef99870f488467a191dbee2462a3a7af34a9e9b06973e335d5edb",
+    "lib/authored-teaching-selection.js": "6a8c84bd36089a1d9d76d0050418c1f37bf871af961b530928ecbb35ed8be45a",
+    "lib/interpretation-clarification.js": "99a1aeb577bd5cbe51c8bc61dbdf4fb2a8ba98487d2f365ea48228e06abde609",
+    "lib/tutor-prompt.js": "2c86d6730ae22e9848d92d04984f2a668c3dd2d6f729e7bb0edf5e238f8d167e"
+  },
+  "hypothesis": "A shared pre-emission turn transaction can bind current discourse and a declared source selection before ordinary successful Q2 response branches.",
+  "scope": [
+    "One provider transaction per problem_contract turn emits inquiry_scope, exact learner_quote, safe reply and selection_id.",
+    "A selected catalog source is rendered by the engine and passed through existing final guards/finalizer.",
+    "The catalog should contain connected declared booklet/support knowledge independently of active graph focus."
+  ],
+  "checks": [
+    {
+      "name": "node --check on all four frozen source files",
+      "status": "PASS"
+    },
+    {
+      "name": "owner original-seven HTTP run with initial T5 expected-id value",
+      "status": "FAIL_SETUP_EXPECTATION_MISMATCH",
+      "mock_requests": 7,
+      "result": "Harness expected problem_contract.learner_questions.items.support_02.source_fact; production candidate IDs omit the problem_contract prefix. Raw result preserved."
+    },
+    {
+      "name": "owner corrected original-seven HTTP run",
+      "status": "FAIL_MANDATORY_SOURCE_CANDIDATE_ABSENT",
+      "mock_requests": 7,
+      "result": "Corrected T5 ID learner_questions.items.support_02.source_fact still was absent from the actual system catalog."
+    },
+    {
+      "name": "independent exact mixed current-sign inquiry HTTP control",
+      "status": "FAIL_MANDATORY_SOURCE_HELP",
+      "result": "Valid four-field request used the no-relevant sentinel because the offered catalog lacked concepts.expands_second_square.recovery_scaffold; output was generic unverified-source clarification."
+    }
+  ],
+  "evidence": {
+    "owner_first_run": "q2-joint-turn-knowledge-authority-owner-seven-turn-http-result.json",
+    "owner_corrected_run": "q2-joint-turn-knowledge-authority-owner-seven-turn-http-corrected-result.json",
+    "owner_runner_initial": "q2-joint-turn-knowledge-authority-owner-seven-turn-http.mjs",
+    "owner_runner_corrected": "q2-joint-turn-knowledge-authority-owner-seven-turn-http-corrected.mjs",
+    "source_location": "lib/authored-teaching-selection.js: buildAuthoredTeachingCatalog reads cart?.learner_questions?.items; the observed Q2 declarations are nested under cart.problem_contract.learner_questions.items. Existing off-graph recovery remains active-step-limited."
+  },
+  "resources": {
+    "owner_mock_requests": 14,
+    "real_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "engineering_tokens_or_cost": "UNKNOWN"
+  },
+  "stop_reason": "A mandatory criterion failed on frozen source: the source authority offered to the joint response is incomplete for the declared support item and the current off-graph sign question. The one admitted source attempt is stopped; no post-freeze source edit or retry was made."
+}

@@ -1,0 +1,1714 @@
+{
+  "schema": "maestro.q2-source-core-assignment-order-attempt2-seven-turn-http.v1",
+  "status": "FAIL",
+  "session_id": "q2-source-core-seven-1791031904415",
+  "source_hashes": {
+    "orchestrator": "d69aa683f16ef99870f488467a191dbee2462a3a7af34a9e9b06973e335d5edb",
+    "selector": "6a8c84bd36089a1d9d76d0050418c1f37bf871af961b530928ecbb35ed8be45a"
+  },
+  "calls": 7,
+  "inputs": [
+    {
+      "stage": "start",
+      "student": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+    },
+    {
+      "stage": "first-square",
+      "student": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+    },
+    {
+      "stage": "sign-check",
+      "student": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+    },
+    {
+      "stage": "second-square",
+      "student": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+    },
+    {
+      "stage": "organize-product",
+      "student": "How can I organize multiplying the two trinomials so that I include every product?"
+    },
+    {
+      "stage": "product-rows",
+      "student": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4."
+    },
+    {
+      "stage": "finish",
+      "student": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished."
+    }
+  ],
+  "transcript": [
+    {
+      "turn": 1,
+      "student": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+      "tutor": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+      "meta": null
+    },
+    {
+      "turn": 2,
+      "student": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+      "tutor": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?",
+      "meta": null
+    },
+    {
+      "turn": 3,
+      "student": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "tutor": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product.",
+      "meta": null
+    },
+    {
+      "turn": 4,
+      "student": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+      "tutor": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?",
+      "meta": null
+    },
+    {
+      "turn": 5,
+      "student": "How can I organize multiplying the two trinomials so that I include every product?",
+      "tutor": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "meta": null
+    },
+    {
+      "turn": 6,
+      "student": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+      "tutor": "I do not have further verified support to offer for \"Collects like terms\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+      "meta": null
+    },
+    {
+      "turn": 7,
+      "student": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+      "tutor": "I do not have further verified support to offer for \"Collects like terms\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+      "meta": null
+    }
+  ],
+  "mock_requests": [
+    {
+      "turn": 1,
+      "current": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\nconcepts.expands_first_square.recovery_scaffold [recovery_scaffold]: \"A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?\"\nsolution_path.0 [bound_solution_path]: \"(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1. A square repeats the whole bracket; distribution gives two cross-products.\""
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "current": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\nsolution_path.0 [bound_solution_path]: \"(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1. A square repeats the whole bracket; distribution gives two cross-products.\""
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "current": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\nsolution_path.1 [bound_solution_path]: \"(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product.\""
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+        },
+        {
+          "role": "assistant",
+          "content": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?"
+        },
+        {
+          "role": "user",
+          "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "current": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\n"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+        },
+        {
+          "role": "assistant",
+          "content": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?"
+        },
+        {
+          "role": "user",
+          "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+        },
+        {
+          "role": "assistant",
+          "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "current": "How can I organize multiplying the two trinomials so that I include every product?",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\n"
+        },
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+        },
+        {
+          "role": "assistant",
+          "content": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?"
+        },
+        {
+          "role": "user",
+          "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+        },
+        {
+          "role": "assistant",
+          "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+        },
+        {
+          "role": "assistant",
+          "content": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?"
+        },
+        {
+          "role": "user",
+          "content": "How can I organize multiplying the two trinomials so that I include every product?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "current": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\n"
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+        },
+        {
+          "role": "assistant",
+          "content": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?"
+        },
+        {
+          "role": "user",
+          "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+        },
+        {
+          "role": "assistant",
+          "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+        },
+        {
+          "role": "assistant",
+          "content": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?"
+        },
+        {
+          "role": "user",
+          "content": "How can I organize multiplying the two trinomials so that I include every product?"
+        },
+        {
+          "role": "assistant",
+          "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4."
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "current": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\n"
+        },
+        {
+          "role": "user",
+          "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+        },
+        {
+          "role": "assistant",
+          "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+        },
+        {
+          "role": "assistant",
+          "content": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?"
+        },
+        {
+          "role": "user",
+          "content": "How can I organize multiplying the two trinomials so that I include every product?"
+        },
+        {
+          "role": "assistant",
+          "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4."
+        },
+        {
+          "role": "assistant",
+          "content": "I do not have further verified support to offer for \"Collects like terms\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?"
+        },
+        {
+          "role": "user",
+          "content": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished."
+        }
+      ]
+    }
+  ],
+  "tutor_export": {
+    "schema": "maestro-session-insight-v1",
+    "session_id": "q2-source-core-seven-1791031904415",
+    "cartridge_id": "s3q02",
+    "student_id": null,
+    "student_label": null,
+    "source": "session_export",
+    "exported_at": "2026-10-03T12:51:46.822Z",
+    "completed_at": null,
+    "session_complete": false,
+    "open_concern_pending": true,
+    "solution_completion": {
+      "schema": "maestro.solution-completion.snapshot.v1",
+      "question_id": "s3q02",
+      "route_id": "verified_result",
+      "locale": "en",
+      "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+      "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+      "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+      "requirements": [
+        {
+          "requirement_index": 0,
+          "required_form": "expanded",
+          "result_claim_id": "472636fd7c514b6c975373d32af6937bc7aea2ec6634632b95cf27a3e5ba3c8d",
+          "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+          "result_origin": "independent",
+          "result_source_id": "solution_routes.verified_result.source_expression",
+          "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+          "witness_sha256": "a265eb42f8c693b9bfbce49660446b0e183d86e8e0be5895bfd14a7425430aec"
+        }
+      ],
+      "conclusion_sha256": "a265eb42f8c693b9bfbce49660446b0e183d86e8e0be5895bfd14a7425430aec",
+      "history_prefix_sha256": "598ee239bc575f6053515c61c98532ac46d56c76c6910e52cfb3436df69a2d6a",
+      "conclusion_history_index": 13,
+      "provenance": {
+        "schema": "maestro.verified-solution-provenance.v1",
+        "original_turn": 7,
+        "accepted_at": "2026-10-03T12:51:46.746Z",
+        "route_id": "verified_result",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+        "provenance_sha256": "41cccb9d3709694db99e62d0327b658bb31412a00fda0f22bbbea11f8a736f94"
+      },
+      "outcome_sha256": "0bd5129af820c348e68e28ab93255752c6ced5330e3d6bbb494de19895db3fbb"
+    },
+    "meta": {
+      "locale": "en",
+      "version": "6.12.0",
+      "cartridge_title": "Polynomial Expansion (S3 Q02)",
+      "concept_tag": "Algebraic expressions — Polynomial expansion"
+    },
+    "analytics": {
+      "tutor_debrief": {
+        "demonstrated": [],
+        "graph_progress": [
+          {
+            "concept_id": "expands_first_square",
+            "description": "states the expanded value of (4x − 1)²",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 2,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "expands_second_square",
+            "description": "states the expanded value of (3x − 2)²",
+            "turn": 4,
+            "source_turn": 4,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "turn": 7,
+            "source_turn": 7,
+            "application_turn": 7,
+            "support_status": "progress_after_logged_support"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "description": "selects the original choice matching the verified expanded polynomial",
+            "turn": 7,
+            "source_turn": 7,
+            "application_turn": 7,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "solution_completion": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1,
+          "original_turn": 7,
+          "accepted_at": "2026-10-03T12:51:46.746Z",
+          "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+        },
+        "verified_solution_results": [
+          {
+            "turn": 7,
+            "accepted_at": "2026-10-03T12:51:46.746Z",
+            "route_id": "verified_result",
+            "result_origin": "independent",
+            "result_claim_id": "472636fd7c514b6c975373d32af6937bc7aea2ec6634632b95cf27a3e5ba3c8d",
+            "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "role": "source_result",
+            "relationship_id": "full_source",
+            "source_reference": "solution: combine like powers and compare with the choices",
+            "value": "144*x^4-264*x^3+169*x^2-44*x+4",
+            "quantity_label": "Expanded result: 144*x^4-264*x^3+169*x^2-44*x+4"
+          },
+          {
+            "turn": 7,
+            "accepted_at": "2026-10-03T12:51:46.746Z",
+            "route_id": "verified_result",
+            "result_origin": "independent",
+            "result_claim_id": "472636fd7c514b6c975373d32af6937bc7aea2ec6634632b95cf27a3e5ba3c8d",
+            "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "role": "choice_match",
+            "relationship_id": "matching_choice",
+            "source_reference": "solution: ANSWER B",
+            "choice_id": "B",
+            "value": "144*x^4-264*x^3+169*x^2-44*x+4",
+            "quantity_label": "Matching choice B"
+          }
+        ],
+        "support": [
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "source_id": null,
+            "turn": 6,
+            "type": "scaffold",
+            "scaffold_level": 3,
+            "subsequent_evidence_turn": 7,
+            "subsequent_evidence_application_turn": 7
+          },
+          {
+            "description": "Tutor response delivered; learner indicated the concern was resolved at turn 2 (not independently verified).",
+            "source_id": "completion.concern.authored_selection",
+            "authored_source_id": "concepts.expands_first_square.recovery_scaffold",
+            "turn": 1,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "resolution_status": "learner_indicated_resolved_not_independently_verified",
+            "learner_resolution_turn": 2,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "description": "Tutor response delivered; learner indicated the concern was resolved at turn 4 (not independently verified).",
+            "source_id": "completion.concern.authored_selection",
+            "authored_source_id": "solution_path.1",
+            "turn": 3,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "resolution_status": "learner_indicated_resolved_not_independently_verified",
+            "learner_resolution_turn": 4,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          }
+        ],
+        "observed_math_errors": [],
+        "unassessed": [
+          {
+            "concept_id": "expands_first_square",
+            "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "expands_second_square",
+            "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "multiplies_binomials",
+            "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+            "reason": "method_evidence_not_recorded"
+          }
+        ],
+        "unresolved_support": [
+          {
+            "concept_id": null,
+            "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+            "source_id": "recovery.student_question.guard_rejected",
+            "turn": 5,
+            "reason": "tutor_support_unavailable"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "MAESTRO had no further verified help: states a fully expanded polynomial equivalent to the given whole expression — work demonstrated later; the earlier support limitation remains recorded",
+            "source_id": "recovery.support_exhausted",
+            "turn": 6,
+            "reason": "tutor_support_unavailable",
+            "subsequent_evidence_turn": 7
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "MAESTRO had no further verified help: states a fully expanded polynomial equivalent to the given whole expression",
+            "source_id": "recovery.support_exhausted",
+            "turn": 7,
+            "reason": "tutor_support_unavailable"
+          },
+          {
+            "concept_id": null,
+            "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+            "source_id": "completion.concern.authored_selection",
+            "authored_source_id": "solution_path.1",
+            "turn": 3,
+            "reason": "concern_outcome_unconfirmed"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "scope": "current_own",
+            "quote": "How can I start expanding them without losing any terms?",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 2,
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+            "status": "unassessed"
+          },
+          {
+            "turn": 3,
+            "scope": "current_own",
+            "quote": "Is the middle term’s sign right?",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 4,
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+            "status": "unassessed"
+          },
+          {
+            "turn": 6,
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+            "status": "unassessed"
+          },
+          {
+            "turn": 7,
+            "scope": "no_current_inquiry",
+            "quote": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+            "status": "unassessed"
+          }
+        ],
+        "follow_up": [
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "reason": "check_independent_application_after_support"
+          }
+        ],
+        "interpretation_uncertainty_count": 0,
+        "coverage": "recorded_events_only_not_causal_or_exhaustive"
+      },
+      "solution": {
+        "completed": true,
+        "route_id": "verified_result",
+        "completion_turn": 7,
+        "unassessed_concepts": [
+          "multiplies_binomials"
+        ]
+      },
+      "started_at": "2026-10-03T12:51:45.554Z",
+      "elapsed_seconds": 1,
+      "mastery": {
+        "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+        "lit": 4,
+        "total": 5,
+        "percent": 80,
+        "completed": false,
+        "completion_turn": null,
+        "active_concept_id": null,
+        "active_concept_description": null,
+        "pending_evidence_count": 0,
+        "last_concept_delta": 2
+      },
+      "turns": {
+        "student": 7,
+        "productive": 6,
+        "idle": 1,
+        "idle_ratio": 0.143,
+        "current_idle_streak": 0,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": 1.75
+      },
+      "modes": {
+        "current": "guardrail",
+        "counts": {
+          "clarification": 2,
+          "guardrail": 5
+        }
+      },
+      "interventions": {
+        "misconceptions": 0,
+        "tutor_uncertainty": 0,
+        "tutor_uncertainty_streak": 0,
+        "scaffolds": 1,
+        "scaffold_max_tier": 3,
+        "engagement_triggers": 0
+      },
+      "quality": {
+        "concepts_per_turn": 0.571,
+        "tutor_question_ratio": 0.714,
+        "tutor_questions": 5,
+        "tutor_turns": 7,
+        "tutor_question_ratio_basis": "computed_from_counts",
+        "desync_events": 0,
+        "leakage_redactions": 0,
+        "idle_ratio_status": "pass",
+        "max_idle_streak_status": "pass"
+      },
+      "usage_totals": {
+        "prompt_tokens": 60,
+        "completion_tokens": 72,
+        "total_tokens": 132
+      },
+      "last_turn_flags": {
+        "desync": false,
+        "scaffold_level": null
+      }
+    },
+    "concept_states": {
+      "expands_first_square": "LIT",
+      "expands_second_square": "LIT",
+      "collects_like_terms": "LIT",
+      "identifies_answer": "LIT",
+      "multiplies_binomials": "BLOCKED"
+    },
+    "concept_states_summary": {
+      "LIT": 4,
+      "BLOCKED": 1,
+      "UNLIT": 0
+    },
+    "mastery_summary": {
+      "lit": 4,
+      "total": 5,
+      "percent": 80,
+      "completed": false,
+      "completion_turn": null
+    },
+    "modes_summary": {
+      "clarification": 2,
+      "guardrail": 5
+    },
+    "events": [
+      {
+        "turn": 1,
+        "type": "teaching_support",
+        "concept_id": "expands_first_square",
+        "source_id": "completion.concern.authored_selection",
+        "authored_source_id": "concepts.expands_first_square.recovery_scaffold"
+      },
+      {
+        "turn": 1,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 1,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 1,
+        "type": "mode",
+        "mode": "clarification",
+        "delta": 0
+      },
+      {
+        "turn": 2,
+        "type": "concept_lit",
+        "concept_id": "expands_first_square",
+        "source_turn": 2
+      },
+      {
+        "turn": 2,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 2,
+        "type": "concern_resolution",
+        "source_id": "learner.confirmed_concern_resolution"
+      },
+      {
+        "turn": 2,
+        "type": "concept_progress",
+        "delta": 1
+      },
+      {
+        "turn": 2,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 1
+      },
+      {
+        "turn": 3,
+        "type": "teaching_support",
+        "concept_id": "expands_second_square",
+        "source_id": "completion.concern.authored_selection",
+        "authored_source_id": "solution_path.1"
+      },
+      {
+        "turn": 3,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 3,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 3,
+        "type": "mode",
+        "mode": "clarification",
+        "delta": 0
+      },
+      {
+        "turn": 4,
+        "type": "concept_lit",
+        "concept_id": "expands_second_square",
+        "source_turn": 4
+      },
+      {
+        "turn": 4,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 4,
+        "type": "concern_resolution",
+        "source_id": "learner.confirmed_concern_resolution"
+      },
+      {
+        "turn": 4,
+        "type": "concept_progress",
+        "delta": 1
+      },
+      {
+        "turn": 4,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 1
+      },
+      {
+        "turn": 5,
+        "type": "teaching_support",
+        "concept_id": null,
+        "source_id": "recovery.student_question.guard_rejected"
+      },
+      {
+        "turn": 5,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 0
+      },
+      {
+        "turn": 6,
+        "type": "scaffold",
+        "concept_id": "collects_like_terms",
+        "scaffold_level": 3
+      },
+      {
+        "turn": 6,
+        "type": "teaching_support",
+        "concept_id": "collects_like_terms",
+        "source_id": "recovery.support_exhausted"
+      },
+      {
+        "turn": 6,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 6,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 0
+      },
+      {
+        "turn": 7,
+        "type": "concept_lit",
+        "concept_id": "collects_like_terms",
+        "source_turn": 7
+      },
+      {
+        "turn": 7,
+        "type": "concept_lit",
+        "concept_id": "identifies_answer",
+        "source_turn": 7
+      },
+      {
+        "turn": 7,
+        "type": "teaching_support",
+        "concept_id": "collects_like_terms",
+        "source_id": "recovery.support_exhausted"
+      },
+      {
+        "turn": 7,
+        "type": "verified_solution_completion",
+        "route_id": "verified_result",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5"
+      },
+      {
+        "turn": 7,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 7,
+        "type": "concept_progress",
+        "delta": 2
+      },
+      {
+        "turn": 7,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 2
+      }
+    ]
+  },
+  "private_snapshot": {
+    "schema": "maestro-session-insight-v1",
+    "session_id": "q2-source-core-seven-1791031904415",
+    "cartridge_id": "s3q02",
+    "student_id": null,
+    "student_label": null,
+    "source": "session_progress",
+    "exported_at": "2026-10-03T12:51:46.779Z",
+    "completed_at": null,
+    "session_complete": false,
+    "open_concern_pending": true,
+    "solution_completion": {
+      "schema": "maestro.solution-completion.snapshot.v1",
+      "question_id": "s3q02",
+      "route_id": "verified_result",
+      "locale": "en",
+      "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+      "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+      "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+      "requirements": [
+        {
+          "requirement_index": 0,
+          "required_form": "expanded",
+          "result_claim_id": "472636fd7c514b6c975373d32af6937bc7aea2ec6634632b95cf27a3e5ba3c8d",
+          "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+          "result_origin": "independent",
+          "result_source_id": "solution_routes.verified_result.source_expression",
+          "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+          "witness_sha256": "a265eb42f8c693b9bfbce49660446b0e183d86e8e0be5895bfd14a7425430aec"
+        }
+      ],
+      "conclusion_sha256": "a265eb42f8c693b9bfbce49660446b0e183d86e8e0be5895bfd14a7425430aec",
+      "history_prefix_sha256": "598ee239bc575f6053515c61c98532ac46d56c76c6910e52cfb3436df69a2d6a",
+      "conclusion_history_index": 13,
+      "provenance": {
+        "schema": "maestro.verified-solution-provenance.v1",
+        "original_turn": 7,
+        "accepted_at": "2026-10-03T12:51:46.746Z",
+        "route_id": "verified_result",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+        "provenance_sha256": "41cccb9d3709694db99e62d0327b658bb31412a00fda0f22bbbea11f8a736f94"
+      },
+      "outcome_sha256": "0bd5129af820c348e68e28ab93255752c6ced5330e3d6bbb494de19895db3fbb"
+    },
+    "meta": {
+      "locale": "en",
+      "version": "6.12.0",
+      "cartridge_title": "Polynomial Expansion (S3 Q02)",
+      "concept_tag": "Algebraic expressions — Polynomial expansion"
+    },
+    "analytics": {
+      "tutor_debrief": {
+        "demonstrated": [],
+        "graph_progress": [
+          {
+            "concept_id": "expands_first_square",
+            "description": "states the expanded value of (4x − 1)²",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 2,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "expands_second_square",
+            "description": "states the expanded value of (3x − 2)²",
+            "turn": 4,
+            "source_turn": 4,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "turn": 7,
+            "source_turn": 7,
+            "application_turn": 7,
+            "support_status": "progress_after_logged_support"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "description": "selects the original choice matching the verified expanded polynomial",
+            "turn": 7,
+            "source_turn": 7,
+            "application_turn": 7,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "solution_completion": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1,
+          "original_turn": 7,
+          "accepted_at": "2026-10-03T12:51:46.746Z",
+          "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+        },
+        "verified_solution_results": [
+          {
+            "turn": 7,
+            "accepted_at": "2026-10-03T12:51:46.746Z",
+            "route_id": "verified_result",
+            "result_origin": "independent",
+            "result_claim_id": "472636fd7c514b6c975373d32af6937bc7aea2ec6634632b95cf27a3e5ba3c8d",
+            "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "role": "source_result",
+            "relationship_id": "full_source",
+            "source_reference": "solution: combine like powers and compare with the choices",
+            "value": "144*x^4-264*x^3+169*x^2-44*x+4",
+            "quantity_label": "Expanded result: 144*x^4-264*x^3+169*x^2-44*x+4"
+          },
+          {
+            "turn": 7,
+            "accepted_at": "2026-10-03T12:51:46.746Z",
+            "route_id": "verified_result",
+            "result_origin": "independent",
+            "result_claim_id": "472636fd7c514b6c975373d32af6937bc7aea2ec6634632b95cf27a3e5ba3c8d",
+            "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "role": "choice_match",
+            "relationship_id": "matching_choice",
+            "source_reference": "solution: ANSWER B",
+            "choice_id": "B",
+            "value": "144*x^4-264*x^3+169*x^2-44*x+4",
+            "quantity_label": "Matching choice B"
+          }
+        ],
+        "support": [
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "source_id": null,
+            "turn": 6,
+            "type": "scaffold",
+            "scaffold_level": 3,
+            "subsequent_evidence_turn": 7,
+            "subsequent_evidence_application_turn": 7
+          },
+          {
+            "description": "Tutor response delivered; learner indicated the concern was resolved at turn 2 (not independently verified).",
+            "source_id": "completion.concern.authored_selection",
+            "authored_source_id": "concepts.expands_first_square.recovery_scaffold",
+            "turn": 1,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "resolution_status": "learner_indicated_resolved_not_independently_verified",
+            "learner_resolution_turn": 2,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "description": "Tutor response delivered; learner indicated the concern was resolved at turn 4 (not independently verified).",
+            "source_id": "completion.concern.authored_selection",
+            "authored_source_id": "solution_path.1",
+            "turn": 3,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "resolution_status": "learner_indicated_resolved_not_independently_verified",
+            "learner_resolution_turn": 4,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          }
+        ],
+        "observed_math_errors": [],
+        "unassessed": [
+          {
+            "concept_id": "expands_first_square",
+            "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "expands_second_square",
+            "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+            "reason": "method_evidence_not_recorded"
+          },
+          {
+            "concept_id": "multiplies_binomials",
+            "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+            "reason": "method_evidence_not_recorded"
+          }
+        ],
+        "unresolved_support": [
+          {
+            "concept_id": null,
+            "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+            "source_id": "recovery.student_question.guard_rejected",
+            "turn": 5,
+            "reason": "tutor_support_unavailable"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "MAESTRO had no further verified help: states a fully expanded polynomial equivalent to the given whole expression — work demonstrated later; the earlier support limitation remains recorded",
+            "source_id": "recovery.support_exhausted",
+            "turn": 6,
+            "reason": "tutor_support_unavailable",
+            "subsequent_evidence_turn": 7
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "MAESTRO had no further verified help: states a fully expanded polynomial equivalent to the given whole expression",
+            "source_id": "recovery.support_exhausted",
+            "turn": 7,
+            "reason": "tutor_support_unavailable"
+          },
+          {
+            "concept_id": null,
+            "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+            "source_id": "completion.concern.authored_selection",
+            "authored_source_id": "solution_path.1",
+            "turn": 3,
+            "reason": "concern_outcome_unconfirmed"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "scope": "current_own",
+            "quote": "How can I start expanding them without losing any terms?",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 2,
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+            "status": "unassessed"
+          },
+          {
+            "turn": 3,
+            "scope": "current_own",
+            "quote": "Is the middle term’s sign right?",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 4,
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+            "status": "unassessed"
+          },
+          {
+            "turn": 6,
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+            "status": "unassessed"
+          },
+          {
+            "turn": 7,
+            "scope": "no_current_inquiry",
+            "quote": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+            "status": "unassessed"
+          }
+        ],
+        "follow_up": [
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "reason": "check_independent_application_after_support"
+          }
+        ],
+        "interpretation_uncertainty_count": 0,
+        "coverage": "recorded_events_only_not_causal_or_exhaustive"
+      },
+      "solution": {
+        "completed": true,
+        "route_id": "verified_result",
+        "completion_turn": 7,
+        "unassessed_concepts": [
+          "multiplies_binomials"
+        ]
+      },
+      "started_at": "2026-10-03T12:51:45.554Z",
+      "elapsed_seconds": 1,
+      "mastery": {
+        "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+        "lit": 4,
+        "total": 5,
+        "percent": 80,
+        "completed": false,
+        "completion_turn": null,
+        "active_concept_id": null,
+        "active_concept_description": null,
+        "pending_evidence_count": 0,
+        "last_concept_delta": 2
+      },
+      "turns": {
+        "student": 7,
+        "productive": 6,
+        "idle": 1,
+        "idle_ratio": 0.143,
+        "current_idle_streak": 0,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": 1.75
+      },
+      "modes": {
+        "current": "guardrail",
+        "counts": {
+          "clarification": 2,
+          "guardrail": 5
+        }
+      },
+      "interventions": {
+        "misconceptions": 0,
+        "tutor_uncertainty": 0,
+        "tutor_uncertainty_streak": 0,
+        "scaffolds": 1,
+        "scaffold_max_tier": 3,
+        "engagement_triggers": 0
+      },
+      "quality": {
+        "concepts_per_turn": 0.571,
+        "tutor_question_ratio": 0.714,
+        "tutor_questions": 5,
+        "tutor_turns": 7,
+        "tutor_question_ratio_basis": "computed_from_counts",
+        "desync_events": 0,
+        "leakage_redactions": 0,
+        "idle_ratio_status": "pass",
+        "max_idle_streak_status": "pass"
+      },
+      "usage_totals": {
+        "prompt_tokens": 60,
+        "completion_tokens": 72,
+        "total_tokens": 132
+      },
+      "last_turn_flags": {
+        "desync": false,
+        "scaffold_level": null
+      }
+    },
+    "concept_states": {
+      "expands_first_square": "LIT",
+      "expands_second_square": "LIT",
+      "collects_like_terms": "LIT",
+      "identifies_answer": "LIT",
+      "multiplies_binomials": "BLOCKED"
+    },
+    "concept_states_summary": {
+      "LIT": 4,
+      "BLOCKED": 1,
+      "UNLIT": 0
+    },
+    "mastery_summary": {
+      "lit": 4,
+      "total": 5,
+      "percent": 80,
+      "completed": false,
+      "completion_turn": null
+    },
+    "modes_summary": {
+      "clarification": 2,
+      "guardrail": 5
+    },
+    "events": [
+      {
+        "turn": 1,
+        "type": "teaching_support",
+        "concept_id": "expands_first_square",
+        "source_id": "completion.concern.authored_selection",
+        "authored_source_id": "concepts.expands_first_square.recovery_scaffold"
+      },
+      {
+        "turn": 1,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 1,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 1,
+        "type": "mode",
+        "mode": "clarification",
+        "delta": 0
+      },
+      {
+        "turn": 2,
+        "type": "concept_lit",
+        "concept_id": "expands_first_square",
+        "source_turn": 2
+      },
+      {
+        "turn": 2,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 2,
+        "type": "concern_resolution",
+        "source_id": "learner.confirmed_concern_resolution"
+      },
+      {
+        "turn": 2,
+        "type": "concept_progress",
+        "delta": 1
+      },
+      {
+        "turn": 2,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 1
+      },
+      {
+        "turn": 3,
+        "type": "teaching_support",
+        "concept_id": "expands_second_square",
+        "source_id": "completion.concern.authored_selection",
+        "authored_source_id": "solution_path.1"
+      },
+      {
+        "turn": 3,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 3,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 3,
+        "type": "mode",
+        "mode": "clarification",
+        "delta": 0
+      },
+      {
+        "turn": 4,
+        "type": "concept_lit",
+        "concept_id": "expands_second_square",
+        "source_turn": 4
+      },
+      {
+        "turn": 4,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 4,
+        "type": "concern_resolution",
+        "source_id": "learner.confirmed_concern_resolution"
+      },
+      {
+        "turn": 4,
+        "type": "concept_progress",
+        "delta": 1
+      },
+      {
+        "turn": 4,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 1
+      },
+      {
+        "turn": 5,
+        "type": "teaching_support",
+        "concept_id": null,
+        "source_id": "recovery.student_question.guard_rejected"
+      },
+      {
+        "turn": 5,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 0
+      },
+      {
+        "turn": 6,
+        "type": "scaffold",
+        "concept_id": "collects_like_terms",
+        "scaffold_level": 3
+      },
+      {
+        "turn": 6,
+        "type": "teaching_support",
+        "concept_id": "collects_like_terms",
+        "source_id": "recovery.support_exhausted"
+      },
+      {
+        "turn": 6,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 6,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 0
+      },
+      {
+        "turn": 7,
+        "type": "concept_lit",
+        "concept_id": "collects_like_terms",
+        "source_turn": 7
+      },
+      {
+        "turn": 7,
+        "type": "concept_lit",
+        "concept_id": "identifies_answer",
+        "source_turn": 7
+      },
+      {
+        "turn": 7,
+        "type": "teaching_support",
+        "concept_id": "collects_like_terms",
+        "source_id": "recovery.support_exhausted"
+      },
+      {
+        "turn": 7,
+        "type": "verified_solution_completion",
+        "route_id": "verified_result",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "8144b214457ea4070053ef51865f343f4100ab337843949bad6ed0641a6598b5"
+      },
+      {
+        "turn": 7,
+        "type": "learner_inquiry_interpretation",
+        "source_id": "learner.inquiry.first_reply"
+      },
+      {
+        "turn": 7,
+        "type": "concept_progress",
+        "delta": 2
+      },
+      {
+        "turn": 7,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 2
+      }
+    ],
+    "resume_state": {
+      "history": [
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+          "turn": 1,
+          "answerTask": {
+            "conceptId": "expands_first_square",
+            "level": "none",
+            "scope": "unverified",
+            "independentMessage": "I see that both brackets are squared.",
+            "dependentMessage": "",
+            "conflictedConceptId": null
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+          "turn": 2
+        },
+        {
+          "role": "assistant",
+          "content": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?",
+          "teachingTask": {
+            "conceptId": "expands_second_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Which cross-products appear when you distribute?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+          "turn": 3
+        },
+        {
+          "role": "assistant",
+          "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product.",
+          "teachingTask": {
+            "conceptId": "expands_second_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+          }
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+          "turn": 4
+        },
+        {
+          "role": "assistant",
+          "content": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?",
+          "teachingTask": {
+            "conceptId": "collects_like_terms",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "What full polynomial do you obtain?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "How can I organize multiplying the two trinomials so that I include every product?",
+          "turn": 5,
+          "answerTask": {
+            "conceptId": "collects_like_terms",
+            "level": "none",
+            "scope": "unverified",
+            "independentMessage": "",
+            "dependentMessage": "",
+            "conflictedConceptId": null
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+          "teachingTask": {
+            "conceptId": "collects_like_terms",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+          }
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+          "turn": 6
+        },
+        {
+          "role": "assistant",
+          "content": "I do not have further verified support to offer for \"Collects like terms\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+          "teachingTask": {
+            "conceptId": "collects_like_terms",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Next action: which rule do you want to apply here?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+          "turn": 7
+        },
+        {
+          "role": "assistant",
+          "content": "I do not have further verified support to offer for \"Collects like terms\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+          "teachingTask": {
+            "conceptId": "collects_like_terms",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Next action: which rule do you want to apply here?"
+          }
+        }
+      ],
+      "pendingConceptEvidence": {},
+      "questionThreads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "How can I start expanding them without losing any terms?",
+                "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+                "request_id": "553e087b9834d7fb38265a7425ef30bd",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.concern.authored_selection",
+                "final_text": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+                "content_sha256": "f8d10e388634b0964e62b3101032cbedd812e58b51ff2f44a30a96a27021374e",
+                "authored_source_id": "concepts.expands_first_square.recovery_scaffold"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:3",
+            "origin": {
+              "turn": 3,
+              "source_id": "learner.open_concern",
+              "question": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "Is the middle term’s sign right?",
+                "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+                "request_id": "10b9c903ed14c9a23f0f146d494e3028",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 3,
+                "source_id": "completion.concern.authored_selection",
+                "final_text": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product.",
+                "content_sha256": "087c1a7db8202e7b3d8f620a9a7b0aab5bae944f093535755f80810994b639b1",
+                "authored_source_id": "solution_path.1"
+              }
+            ],
+            "confirmation": {
+              "turn": 4,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 3
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": true,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "553e087b9834d7fb38265a7425ef30bd",
+            "scope": "current_own",
+            "quote": "How can I start expanding them without losing any terms?",
+            "message": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+            "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 2,
+            "request_id": "c1d7adca591983583a45a0dc1c8a0d98",
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+            "message": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+            "message_sha256": "e9e4bcee1241d82ada15e1a1060056c58fc6c639f1a218153f43cd91ebc4a702",
+            "status": "unassessed"
+          },
+          {
+            "turn": 3,
+            "request_id": "10b9c903ed14c9a23f0f146d494e3028",
+            "scope": "current_own",
+            "quote": "Is the middle term’s sign right?",
+            "message": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+            "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 4,
+            "request_id": "6fe3e5b1b13241eae45b92ee3db242a7",
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+            "message": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+            "message_sha256": "8ee5c57c8358b3c206378356b7c770d1828cc71fefc2a9b98de18536f8d9f8a1",
+            "status": "unassessed"
+          },
+          {
+            "turn": 6,
+            "request_id": "b8e7e3b900ebe1c3b412c2f3f2ebb084",
+            "scope": "no_current_inquiry",
+            "quote": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+            "message": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+            "message_sha256": "4a050fbb64d972a450ca4b08ba82eff252854a1109d78982b63aa5ab13571400",
+            "status": "unassessed"
+          },
+          {
+            "turn": 7,
+            "request_id": "2af650d5f765fa057e1114358301e22e",
+            "scope": "no_current_inquiry",
+            "quote": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+            "message": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+            "message_sha256": "a265eb42f8c693b9bfbce49660446b0e183d86e8e0be5895bfd14a7425430aec",
+            "status": "unassessed"
+          }
+        ]
+      }
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: failed selected_declared_source_offered\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-joint-turn-knowledge-authority-owner-seven-turn-http-corrected.mjs:138:59",
+  "logs": "  sec3: 20 cartridges\n  sec4: 27 cartridges\nLoaded 47 cartridges total\nMAESTRO running on http://localhost:55310\n",
+  "resources": {
+    "simulated_provider_calls": 7,
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  }
+}

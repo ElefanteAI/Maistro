@@ -1,0 +1,749 @@
+{
+  "schema": "maestro.q2-joint-turn-knowledge-independent-http.v1",
+  "source_hashes": {
+    "lib/session-orchestrator.js": "d69aa683f16ef99870f488467a191dbee2462a3a7af34a9e9b06973e335d5edb",
+    "lib/authored-teaching-selection.js": "6a8c84bd36089a1d9d76d0050418c1f37bf871af961b530928ecbb35ed8be45a",
+    "lib/interpretation-clarification.js": "99a1aeb577bd5cbe51c8bc61dbdf4fb2a8ba98487d2f365ea48228e06abde609",
+    "lib/tutor-prompt.js": "2c86d6730ae22e9848d92d04984f2a668c3dd2d6f729e7bb0edf5e238f8d167e"
+  },
+  "status": "STOPPED_MANDATORY_CONSUMER_FAILURE",
+  "checks": [
+    {
+      "name": "retained_mixed_actual_failure",
+      "status": "FAIL",
+      "expectation": "Retained75c first loss removed at real producer, second-square current support and canonical question.",
+      "checks": {
+        "http_success": true,
+        "one_request": true,
+        "no_false_math_errors": true,
+        "exact_origin": true,
+        "exact_delivery": false,
+        "current_pending": true,
+        "expected_declared_source_delivered": false
+      },
+      "actual": {
+        "status": 200,
+        "response": "I do not have a verified source passage for that exact question yet. Which part should I check?",
+        "public": {
+          "schema": "maestro-session-insight-v1",
+          "session_id": "q2-independent-b65837fa-e7fb-4585-9abb-1a25dfeb4c14",
+          "cartridge_id": "s3q02",
+          "student_id": null,
+          "student_label": null,
+          "source": "session_export",
+          "exported_at": "2026-10-03T12:51:36.862Z",
+          "completed_at": null,
+          "session_complete": false,
+          "open_concern_pending": true,
+          "meta": {
+            "locale": "en",
+            "version": "6.12.0",
+            "cartridge_title": "Polynomial Expansion (S3 Q02)",
+            "concept_tag": "Algebraic expressions — Polynomial expansion"
+          },
+          "analytics": {
+            "tutor_debrief": {
+              "demonstrated": [],
+              "graph_progress": [],
+              "solution_completion": null,
+              "verified_solution_results": [],
+              "support": [],
+              "observed_math_errors": [],
+              "unassessed": [
+                {
+                  "concept_id": "expands_first_square",
+                  "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "expands_second_square",
+                  "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "collects_like_terms",
+                  "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "identifies_answer",
+                  "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "multiplies_binomials",
+                  "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                  "reason": "method_evidence_not_recorded"
+                }
+              ],
+              "unresolved_support": [
+                {
+                  "concept_id": null,
+                  "description": "The learner’s question remains open; no accepted response is recorded.",
+                  "source_id": "completion.open_concern.pending",
+                  "turn": null,
+                  "reason": "concern_outcome_unconfirmed"
+                }
+              ],
+              "inquiry_interpretations": [
+                {
+                  "turn": 1,
+                  "scope": "current_own",
+                  "quote": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                  "status": "unverified_model_interpretation"
+                }
+              ],
+              "follow_up": [
+                {
+                  "concept_id": "expands_first_square",
+                  "description": "states the expanded value of (4x − 1)²",
+                  "reason": "not_assessed_in_this_lesson"
+                },
+                {
+                  "concept_id": "expands_second_square",
+                  "description": "states the expanded value of (3x − 2)²",
+                  "reason": "not_assessed_in_this_lesson"
+                }
+              ],
+              "interpretation_uncertainty_count": 0,
+              "coverage": "recorded_events_only_not_causal_or_exhaustive"
+            },
+            "started_at": "2026-10-03T12:51:36.458Z",
+            "elapsed_seconds": 0,
+            "mastery": {
+              "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+              "lit": 0,
+              "total": 5,
+              "percent": 0,
+              "completed": false,
+              "completion_turn": null,
+              "active_concept_id": "expands_first_square",
+              "active_concept_description": "states the expanded value of (4x − 1)²",
+              "pending_evidence_count": 0,
+              "last_concept_delta": 0
+            },
+            "turns": {
+              "student": 1,
+              "productive": 1,
+              "idle": 0,
+              "idle_ratio": 0,
+              "current_idle_streak": 0,
+              "max_idle_streak": 0,
+              "turns_per_lit_concept": null
+            },
+            "modes": {
+              "current": "clarification",
+              "counts": {
+                "clarification": 1
+              }
+            },
+            "interventions": {
+              "misconceptions": 0,
+              "tutor_uncertainty": 0,
+              "tutor_uncertainty_streak": 0,
+              "scaffolds": 0,
+              "scaffold_max_tier": 0,
+              "engagement_triggers": 0
+            },
+            "quality": {
+              "concepts_per_turn": 0,
+              "tutor_question_ratio": 1,
+              "tutor_questions": 1,
+              "tutor_turns": 1,
+              "tutor_question_ratio_basis": "computed_from_counts",
+              "desync_events": 0,
+              "leakage_redactions": 0,
+              "idle_ratio_status": "pass",
+              "max_idle_streak_status": "pass"
+            },
+            "usage_totals": {
+              "prompt_tokens": 10,
+              "completion_tokens": 10,
+              "total_tokens": 20
+            },
+            "last_turn_flags": {
+              "desync": false,
+              "scaffold_level": null
+            }
+          },
+          "concept_states": {
+            "expands_first_square": "BLOCKED",
+            "expands_second_square": "BLOCKED",
+            "collects_like_terms": "BLOCKED",
+            "identifies_answer": "UNLIT",
+            "multiplies_binomials": "BLOCKED"
+          },
+          "concept_states_summary": {
+            "LIT": 0,
+            "BLOCKED": 4,
+            "UNLIT": 1
+          },
+          "mastery_summary": {
+            "lit": 0,
+            "total": 5,
+            "percent": 0,
+            "completed": false,
+            "completion_turn": null
+          },
+          "modes_summary": {
+            "clarification": 1
+          },
+          "events": [
+            {
+              "turn": 1,
+              "type": "learner_inquiry_interpretation",
+              "source_id": "learner.inquiry.first_reply"
+            },
+            {
+              "turn": 1,
+              "type": "learner_question_open",
+              "source_id": "learner.open_concern"
+            },
+            {
+              "turn": 1,
+              "type": "mode",
+              "mode": "clarification",
+              "delta": 0
+            }
+          ]
+        },
+        "private": {
+          "schema": "maestro-session-insight-v1",
+          "session_id": "q2-independent-b65837fa-e7fb-4585-9abb-1a25dfeb4c14",
+          "cartridge_id": "s3q02",
+          "student_id": null,
+          "student_label": null,
+          "source": "session_progress",
+          "exported_at": "2026-10-03T12:51:36.836Z",
+          "completed_at": null,
+          "session_complete": false,
+          "open_concern_pending": true,
+          "meta": {
+            "locale": "en",
+            "version": "6.12.0",
+            "cartridge_title": "Polynomial Expansion (S3 Q02)",
+            "concept_tag": "Algebraic expressions — Polynomial expansion"
+          },
+          "analytics": {
+            "tutor_debrief": {
+              "demonstrated": [],
+              "graph_progress": [],
+              "solution_completion": null,
+              "verified_solution_results": [],
+              "support": [],
+              "observed_math_errors": [],
+              "unassessed": [
+                {
+                  "concept_id": "expands_first_square",
+                  "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "expands_second_square",
+                  "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "collects_like_terms",
+                  "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "identifies_answer",
+                  "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                  "reason": "method_evidence_not_recorded"
+                },
+                {
+                  "concept_id": "multiplies_binomials",
+                  "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                  "reason": "method_evidence_not_recorded"
+                }
+              ],
+              "unresolved_support": [
+                {
+                  "concept_id": null,
+                  "description": "The learner’s question remains open; no accepted response is recorded.",
+                  "source_id": "completion.open_concern.pending",
+                  "turn": null,
+                  "reason": "concern_outcome_unconfirmed"
+                }
+              ],
+              "inquiry_interpretations": [
+                {
+                  "turn": 1,
+                  "scope": "current_own",
+                  "quote": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                  "status": "unverified_model_interpretation"
+                }
+              ],
+              "follow_up": [
+                {
+                  "concept_id": "expands_first_square",
+                  "description": "states the expanded value of (4x − 1)²",
+                  "reason": "not_assessed_in_this_lesson"
+                },
+                {
+                  "concept_id": "expands_second_square",
+                  "description": "states the expanded value of (3x − 2)²",
+                  "reason": "not_assessed_in_this_lesson"
+                }
+              ],
+              "interpretation_uncertainty_count": 0,
+              "coverage": "recorded_events_only_not_causal_or_exhaustive"
+            },
+            "started_at": "2026-10-03T12:51:36.458Z",
+            "elapsed_seconds": 0,
+            "mastery": {
+              "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+              "lit": 0,
+              "total": 5,
+              "percent": 0,
+              "completed": false,
+              "completion_turn": null,
+              "active_concept_id": "expands_first_square",
+              "active_concept_description": "states the expanded value of (4x − 1)²",
+              "pending_evidence_count": 0,
+              "last_concept_delta": 0
+            },
+            "turns": {
+              "student": 1,
+              "productive": 1,
+              "idle": 0,
+              "idle_ratio": 0,
+              "current_idle_streak": 0,
+              "max_idle_streak": 0,
+              "turns_per_lit_concept": null
+            },
+            "modes": {
+              "current": "clarification",
+              "counts": {
+                "clarification": 1
+              }
+            },
+            "interventions": {
+              "misconceptions": 0,
+              "tutor_uncertainty": 0,
+              "tutor_uncertainty_streak": 0,
+              "scaffolds": 0,
+              "scaffold_max_tier": 0,
+              "engagement_triggers": 0
+            },
+            "quality": {
+              "concepts_per_turn": 0,
+              "tutor_question_ratio": 1,
+              "tutor_questions": 1,
+              "tutor_turns": 1,
+              "tutor_question_ratio_basis": "computed_from_counts",
+              "desync_events": 0,
+              "leakage_redactions": 0,
+              "idle_ratio_status": "pass",
+              "max_idle_streak_status": "pass"
+            },
+            "usage_totals": {
+              "prompt_tokens": 10,
+              "completion_tokens": 10,
+              "total_tokens": 20
+            },
+            "last_turn_flags": {
+              "desync": false,
+              "scaffold_level": null
+            }
+          },
+          "concept_states": {
+            "expands_first_square": "BLOCKED",
+            "expands_second_square": "BLOCKED",
+            "collects_like_terms": "BLOCKED",
+            "identifies_answer": "UNLIT",
+            "multiplies_binomials": "BLOCKED"
+          },
+          "concept_states_summary": {
+            "LIT": 0,
+            "BLOCKED": 4,
+            "UNLIT": 1
+          },
+          "mastery_summary": {
+            "lit": 0,
+            "total": 5,
+            "percent": 0,
+            "completed": false,
+            "completion_turn": null
+          },
+          "modes_summary": {
+            "clarification": 1
+          },
+          "events": [
+            {
+              "turn": 1,
+              "type": "learner_inquiry_interpretation",
+              "source_id": "learner.inquiry.first_reply"
+            },
+            {
+              "turn": 1,
+              "type": "learner_question_open",
+              "source_id": "learner.open_concern"
+            },
+            {
+              "turn": 1,
+              "type": "mode",
+              "mode": "clarification",
+              "delta": 0
+            }
+          ],
+          "resume_state": {
+            "history": [
+              {
+                "role": "assistant",
+                "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+              },
+              {
+                "role": "user",
+                "content": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "content": "I do not have a verified source passage for that exact question yet. Which part should I check?",
+                "teachingTask": {
+                  "conceptId": "expands_first_square",
+                  "kind": "unverified",
+                  "scope": "unverified",
+                  "question": "Which part should I check?"
+                }
+              }
+            ],
+            "pendingConceptEvidence": {},
+            "questionThreads": {
+              "schema": "maestro.question-threads.v1",
+              "threads": [
+                {
+                  "thread_id": "learner.open_concern:1",
+                  "origin": {
+                    "turn": 1,
+                    "source_id": "learner.open_concern",
+                    "question": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                    "interpretation": {
+                      "scope": "current_own",
+                      "quote": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                      "message_sha256": "bbb610b9fb86ec1722d3378e4bb90fc69a61dee0d5f101bbc6a8d2ed96c75bc6",
+                      "request_id": "8e53e3ccad6506a7f4a2a298a943ceb1",
+                      "status": "unverified_model_interpretation"
+                    }
+                  },
+                  "deliveries": [],
+                  "confirmation": null,
+                  "legacy_resolution": null
+                }
+              ],
+              "confirmation_target_thread_id": null,
+              "legacy_pending_unknown": false,
+              "unbound_deliveries": [],
+              "inquiry_interpretations": [
+                {
+                  "turn": 1,
+                  "request_id": "8e53e3ccad6506a7f4a2a298a943ceb1",
+                  "scope": "current_own",
+                  "quote": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                  "message": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                  "message_sha256": "bbb610b9fb86ec1722d3378e4bb90fc69a61dee0d5f101bbc6a8d2ed96c75bc6",
+                  "status": "unverified_model_interpretation"
+                }
+              ]
+            }
+          }
+        },
+        "calls": 1,
+        "requests": [
+          {
+            "ordinal": 1,
+            "case": "retained_mixed_actual_failure",
+            "message": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+            "source_id": "concepts.expands_second_square.recovery_scaffold",
+            "selection_present": false,
+            "system": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\nconcepts.expands_first_square.recovery_scaffold [recovery_scaffold]: \"A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?\"\nsolution_path.0 [bound_solution_path]: \"(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1. A square repeats the whole bracket; distribution gives two cross-products.\"",
+            "expected_source_offered": false,
+            "actual_selection": "__no_relevant_authored_support__",
+            "response": "{\"inquiry_scope\":\"current_own\",\"learner_quote\":\"The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.\",\"reply\":\"I have noted your current statement.\",\"selection_id\":\"__no_relevant_authored_support__\"}"
+          }
+        ]
+      }
+    }
+  ],
+  "requests": [
+    {
+      "ordinal": 1,
+      "case": "retained_mixed_actual_failure",
+      "message": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+      "source_id": "concepts.expands_second_square.recovery_scaffold",
+      "selection_present": false,
+      "system": "You are the current-turn response owner for this source-grounded math tutor. Read the recent conversation and the latest learner message. Return only the requested JSON object.\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. Return the required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"brief clarification without a mathematical claim\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. The engine renders a selected source verbatim; do not add procedures or mathematics in reply. Permitted catalog:\nconcepts.expands_first_square.recovery_scaffold [recovery_scaffold]: \"A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?\"\nsolution_path.0 [bound_solution_path]: \"(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1. A square repeats the whole bracket; distribution gives two cross-products.\"",
+      "expected_source_offered": false,
+      "actual_selection": "__no_relevant_authored_support__",
+      "response": "{\"inquiry_scope\":\"current_own\",\"learner_quote\":\"The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.\",\"reply\":\"I have noted your current statement.\",\"selection_id\":\"__no_relevant_authored_support__\"}"
+    }
+  ],
+  "http": [
+    {
+      "path": "/api/start",
+      "status": 200,
+      "body": {
+        "response": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "resumed": false,
+        "resumed_from_snapshot": false,
+        "diagram": null,
+        "diagram_visible": false,
+        "concept_tag": "Algebraic expressions — Polynomial expansion",
+        "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+        "formulas": null,
+        "problem_text": "Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4"
+      }
+    },
+    {
+      "path": "/api/chat",
+      "status": 200,
+      "body": {
+        "response": "I do not have a verified source passage for that exact question yet. Which part should I check?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "path": "/api/session/export?session_id=q2-independent-b65837fa-e7fb-4585-9abb-1a25dfeb4c14&cartridge_id=s3q02",
+      "status": 200,
+      "body": {
+        "schema": "maestro-session-insight-v1",
+        "session_id": "q2-independent-b65837fa-e7fb-4585-9abb-1a25dfeb4c14",
+        "cartridge_id": "s3q02",
+        "student_id": null,
+        "student_label": null,
+        "source": "session_export",
+        "exported_at": "2026-10-03T12:51:36.862Z",
+        "completed_at": null,
+        "session_complete": false,
+        "open_concern_pending": true,
+        "meta": {
+          "locale": "en",
+          "version": "6.12.0",
+          "cartridge_title": "Polynomial Expansion (S3 Q02)",
+          "concept_tag": "Algebraic expressions — Polynomial expansion"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [
+              {
+                "concept_id": null,
+                "description": "The learner’s question remains open; no accepted response is recorded.",
+                "source_id": "completion.open_concern.pending",
+                "turn": null,
+                "reason": "concern_outcome_unconfirmed"
+              }
+            ],
+            "inquiry_interpretations": [
+              {
+                "turn": 1,
+                "scope": "current_own",
+                "quote": "The handout quotes someone asking about another method. My question now is why each negative sign must stay with its term when I expand the second square.",
+                "status": "unverified_model_interpretation"
+              }
+            ],
+            "follow_up": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "reason": "not_assessed_in_this_lesson"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-10-03T12:51:36.458Z",
+          "elapsed_seconds": 0,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 0,
+            "total": 5,
+            "percent": 0,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "expands_first_square",
+            "active_concept_description": "states the expanded value of (4x − 1)²",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 1,
+            "productive": 1,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": null
+          },
+          "modes": {
+            "current": "clarification",
+            "counts": {
+              "clarification": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 0,
+            "tutor_question_ratio": 1,
+            "tutor_questions": 1,
+            "tutor_turns": 1,
+            "tutor_question_ratio_basis": "computed_from_counts",
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 10,
+            "completion_tokens": 10,
+            "total_tokens": 20
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "concept_states": {
+          "expands_first_square": "BLOCKED",
+          "expands_second_square": "BLOCKED",
+          "collects_like_terms": "BLOCKED",
+          "identifies_answer": "UNLIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "concept_states_summary": {
+          "LIT": 0,
+          "BLOCKED": 4,
+          "UNLIT": 1
+        },
+        "mastery_summary": {
+          "lit": 0,
+          "total": 5,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null
+        },
+        "modes_summary": {
+          "clarification": 1
+        },
+        "events": [
+          {
+            "turn": 1,
+            "type": "learner_inquiry_interpretation",
+            "source_id": "learner.inquiry.first_reply"
+          },
+          {
+            "turn": 1,
+            "type": "learner_question_open",
+            "source_id": "learner.open_concern"
+          },
+          {
+            "turn": 1,
+            "type": "mode",
+            "mode": "clarification",
+            "delta": 0
+          }
+        ]
+      }
+    }
+  ],
+  "provider_calls": 1,
+  "model_calls": 0,
+  "external_calls": 0,
+  "cost_usd": 0,
+  "owned_pid": 5168,
+  "stop": "Mandatory consumer failed: retained_mixed_actual_failure",
+  "owned_server_stopped": true,
+  "logs": "  sec3: 20 cartridges\n  sec4: 27 cartridges\nLoaded 47 cartridges total\nMAESTRO running on http://localhost:55291\n",
+  "storage": "C:\\Users\\PC-02\\AppData\\Local\\Temp\\q2-core-independent-tXLE9n",
+  "source_stable": true
+}

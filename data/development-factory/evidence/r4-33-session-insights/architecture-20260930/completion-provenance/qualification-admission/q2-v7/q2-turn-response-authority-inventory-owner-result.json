@@ -1,0 +1,85 @@
+{
+  "schema": "maestro.q2-turn-response-authority-inventory.v1",
+  "task_id": "R4-Q2-TURN-RESPONSE-AUTHORITY-INVENTORY",
+  "attempt_id": "0c1287db-4036-4c8a-9959-3aed05a16783",
+  "requirement_id": "R4",
+  "scope": "Read-only map of current Q2 response producers/early exits and one bounded, reusable authority-boundary candidate. No code, tests, mocks, providers, external calls, or runtime mutation.",
+  "source_identity": {
+    "lib/session-orchestrator.js": "098d54d570953f52342fb1b7f291e19fbd47085156fb8265a8854761261a7dee",
+    "lib/authored-teaching-selection.js": "583cb26a7e754932851d84d5d4a17229cc965c1f482c0244d7a81ebc1a91b221",
+    "lib/interpretation-clarification.js": "dc5316b176e8b389a1bda78a520d171d6375181077ec962c5b7daab971004f3f",
+    "lib/tutor-prompt.js": "4308b8eb33dc57127a0fe781932111f3605c469cfbe85a5e2f40ffb7c4f7f182",
+    "lib/solution-completion.js": "6958c8498334d074f8fb4b6c9c0c822d031b524e91c8e0f49bf743cddf338a42"
+  },
+  "observed_current_producers": [
+    {
+      "producer": "Bound inquiry JSON response",
+      "path": "lib/session-orchestrator.js:1068-1072, 1852-1868; lib/tutor-prompt.js:643-650; lib/interpretation-clarification.js:53-75",
+      "input_and_contract": "runChatTurn binds scope only if classifyCompletionTurn is confirm/open_concern or a prior uncertainTarget exists. Then one tutor call receives the current-message JSON prompt and json_object response format. The accepted object is inquiry_scope + exact learner_quote + natural reply, with optional clarifies_target only for an engine-selected uncertainty target. The caller binds turn, request ID and message SHA; model cannot choose identity.",
+      "meaning_reachable": "Only when the earlier gate is true. A mixed current request classified plain never enters this contract."
+    },
+    {
+      "producer": "Authored source selection",
+      "path": "lib/session-orchestrator.js:1480-1482, 1700-1753; lib/authored-teaching-selection.js:599-627, 634-654",
+      "input_and_contract": "When authoredSelectionDelivery is true, the model chooses a single strict {selection_id} from the catalog. There are no meaning/scope/quote fields. If the catalog has one eligible item, line 1717 selects it without an LLM call. Selected source text returns directly through finalizeReply.",
+      "meaning_reachable": "No. Both multi-item selector output and deterministic single-item selection lack canonical learner-message meaning."
+    },
+    {
+      "producer": "Generic tutor draft and repair",
+      "path": "lib/session-orchestrator.js:1819-1869, 1937-2001",
+      "input_and_contract": "When boundInquiryOpportunity is false, ordinary prompt output is natural text (JSON format is only set for the bound path or workspace); guard repair follows the same branch contract. No canonical scope/quote result is required.",
+      "meaning_reachable": "Not as validated response metadata."
+    },
+    {
+      "producer": "Local/deterministic and verified-close early replies",
+      "path": "lib/session-orchestrator.js:1154-1165, 1203-1211, 1225-1235, 1288-1356, 1374-1395, 1410-1439, 1496-1511, 1530-1644, 1653-1681",
+      "input_and_contract": "These return from runChatTurn before the general tutor call, using clarification, local progress/idle replies, authored route text, or verified result close. They do not carry a validated current meaning object. In particular a complete result can close at 1374-1395 whenever boundInquiryOpportunity is false.",
+      "meaning_reachable": "No. A local/no-call exit cannot establish semantic none; it must not be upgraded into none/current-own evidence by absence of a model envelope."
+    },
+    {
+      "producer": "Guard/provider fallback",
+      "path": "lib/session-orchestrator.js:2021-2110",
+      "input_and_contract": "A rejected draft, provider error, or unusable reply can return an unresolved close or local fallback. Failed delivery deletes inquiryInterpretation at 900. This prevents a failed body from committing meaning, but fallback text itself does not carry a canonical interpretation.",
+      "meaning_reachable": "No new meaning is accepted from a failed draft; old canonical pending state is preserved."
+    }
+  ],
+  "first_loss_and_commit": {
+    "gate": "The earliest loss for the retained mixed question occurs at runChatTurn:1068-1072; current meaning is conditioned on a narrow completion-kind classifier. With a plain classification, authored selection is independently eligible at 1480-1482.",
+    "retained_case": "q2-source-core-assignment-order-attempt2-independent-quoted-protocol-result.json (SHA 1a75103ae1783dac95a325e23c63d0530e052fa9f52cf27c68d9fe0940589e1e): reported handout method plus own second-square sign question takes actual_plain_authored_selector; the response is the first-square scaffold, open_concern_pending=false, and no current origin is recorded.",
+    "finalizer": "createFinalizeReply at 898-900 first runs prepareReplyWithRecovery; delivery failure removes inquiryInterpretation. On accepted preparation, it appends authored teaching_support at 916-935, then calls emitTurnBundle. turn-bundle.js:144 commits the question-thread turn; :151-189 records history and persists the insight snapshot; :195-213 builds and sends the response. Current meaning and emitted support therefore need to be carried independently through this finalizer boundary."
+  },
+  "candidate_boundary": {
+    "proposal": "Before source selection and final guards, have every provider-backed first response path use one existing-turn transaction envelope that combines a canonical discourse result (scope plus exact quote; identity remains caller-bound) with a tagged response body: authored selection ID or natural text. Reuse the existing scope validator and source catalog validator; only the body mode changes which existing renderer handles it. Accept neither missing scope nor implicit none. The same validated interpretation survives selected-text rendering and is attached to finalizeReply only after the actual response is validated. Existing finalizer commits only after visible reply preparation succeeds. Do not add a second inference call.",
+    "minimum_candidate_files": [
+      "lib/session-orchestrator.js",
+      "lib/authored-teaching-selection.js",
+      "lib/interpretation-clarification.js",
+      "lib/tutor-prompt.js"
+    ],
+    "migration_cost": "No persisted schema migration is indicated: session questionThreads already persists scope, quote, message hash, turn and request identity. The shared response envelope is a prompt/validator contract change. Existing strict old selection-only and bound-envelope consumers must be migrated together; rolling mixed producers would leave the same gap.",
+    "deterministic_exit_limit": "This contract cannot create meaning for single-candidate/no-call or local early returns. They must remain semantically unassessed, never default to none, and must preserve old pending/uncertainty. A future implementation must demonstrate that a deterministic exit cannot consume a current inquiry before it is allowed to emit; if that requires a new intent parser, keyword gate or extra model call, reject this scope instead of expanding it.",
+    "material_difference_from_closed_strategies": "This is a shared producer-contract redesign across the independent bound-envelope and strict selection protocols plus ordinary LLM output. It does not broaden the 1068 eligibility gate, add question cues, patch source-catalog selection, or repeat the null assignment fix. The 2/2 single-bound-current-inquiry and 2/2 source-core/current-transaction strategies remain closed; this inventory alone does not reopen or authorize implementation.",
+    "source_catalog_limit": "This contract is necessary but not sufficient for current relevance: authored catalog at authored-teaching-selection.js:567-576 adds recovery/formula entries only for conceptId === activeStepId; prompt evidence for the retained mixed inquiry shows second-square support absent while first-square source is offered. focusConcern questionFocusText/relevance/slice at :606-611 remains a separate constrained selector, not a validated meaning authority.",
+    "disposition": "NO IMPLEMENTATION READY. The unified response contract is a distinct producer boundary but cannot alone answer the observed off-active-step question. Existing evidence does not establish a reusable source-authority method that exposes the right fact without reusing closed source-core/current-transaction logic, active-step inference, or a new lexical/parser authority. Root should hold implementation admission until that exact source-availability/matching dependency is technically resolved.",
+    "source_availability_dependency": "Prove the current provider transaction can be supplied an authorized set containing the exact requested second-square fact while keeping irrelevant/different-given facts excluded and preserving no-progress disclosure rules. Exact retained source core prompt in q2-source-core-assignment-order-attempt2-independent-quoted-protocol-result.json has no matching second-square support and selected the first-square scaffold."
+  },
+  "required_transfer_and_stop_matrix": [
+    "Reported material with an own current sign question, current plain question without a question mark, mixed correct work plus request, and fresh earlier/later request when graph focus differs: exact own origin and relevant source help only after accepted output.",
+    "Reported-only, hypothetical/future-only, no-current ACK, uncertain/malformed/missing scope: no fabricated own origin; none cannot clear pending/uncertainty; uncertainty blocks completion and remains until exact authorized clarification.",
+    "Multi-item and single-candidate authored catalogs; current source relevance; source proof/route support distinct from learner reasoning; no source_result/choice_match or uncombined final disclosure at zero progress.",
+    "Accepted and rejected final guard/provider delivery, stale/mismatched request/turn/source, repeated or missing selection, two pending origins and exact ACK: no commit before accepted final response; failed emission changes neither support nor question state.",
+    "Changed givens/notation and EN/FR; exact original-seven actual API consumer; verify public response, Tutor export, private persistence/restart, canonical result/provenance/date and four visible facts without claiming method mastery."
+  ],
+  "evidence_and_resources": {
+    "independent_decision": "q2-current-meaning-reachability-independent-decision.json SHA 79b79271a419293c72be6f9afeace310e2cf0eb61e5ab1cd1f43ca7e1a76ce77",
+    "retained_attempt2_failure": "q2-source-core-assignment-order-attempt2-independent-quoted-protocol-result.json",
+    "retained_seven_turn_case": "q2-source-permission-native-journey-result.json",
+    "source_edits": 0,
+    "tests_or_mocks": 0,
+    "model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  },
+  "acceptance_check": "Independent review of this producer/exit map and bounded candidate; no implementation acceptance implied.",
+  "stop_condition": "If the shared contract cannot cover existing selector and free-text producers without an extra inference call, a parser/keyword authority, or unsafe semantic defaults on no-call exits, report the exact uncovered producer and stop. No source edit is authorized by this inventory."
+}
