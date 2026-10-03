@@ -1,0 +1,95 @@
+{
+  "schema": "maestro-independent-review-v1",
+  "task_id": "R4-Q2-CONFIRMED-CONCERN-TEACHING-STATE",
+  "reviewed_at": "2026-10-02T23:55:09.4352614Z",
+  "source_verdict": "SOURCE_RETAIN",
+  "packet_verdict": "UNVERIFIED_REQUIRED_CONTROLS_NOT_EXECUTED",
+  "source_sha256": "2cc13debc5b45e1f3a2cce82ced25c1823d47123762b1cc6a427b2b1b7cd0bf3",
+  "runtime_sha256": "b855f92832a55af390db855c37b712a9326cbe880d221e08fa4477ecb9c3fd5f",
+  "http_evidence": "q2-confirmed-concern-teaching-state-candidate-http-result.json",
+  "http_sha256": "361e7390600f4dd4b61100d6e29fae06cc409c60718fb2e6097aafc096b32ad3",
+  "source_findings": [
+    {
+      "finding": "Only the actual successful staged resolution for this exact turn/message/request is excluded from the temporary teaching pending view. Other canonical threads remain unchanged.",
+      "refs": [
+        "lib/session-orchestrator.js:1065",
+        "lib/session-orchestrator.js:1075",
+        "lib/session-orchestrator.js:1090"
+      ]
+    },
+    {
+      "finding": "Pending projection supplies thread_id. Shared resolver requires a prior delivery and current bound target. Staging does not write confirmation. Shared accepted-emission preparation precedes commit; chronology, target and request checks remain unchanged.",
+      "refs": [
+        "lib/session-analytics.js:100",
+        "lib/session-analytics.js:134",
+        "lib/session-analytics.js:176",
+        "lib/turn-bundle.js:137",
+        "lib/session-orchestrator.js:877"
+      ]
+    }
+  ],
+  "inspected_http": {
+    "owner_cases_passed": 1,
+    "independent_artifact_review": 1,
+    "confirmation_basis": "explicit_learner_confirmation",
+    "external_provider_calls": 0,
+    "visible_next_step": "Expands second square",
+    "outbound_index_0": "Legitimate T1 original question and open-priority context retained",
+    "canonical_pending_after": false,
+    "exact_native_T1_T2_identity": true,
+    "confirmation_turn": 2,
+    "executed_owner_cases": 1,
+    "outbound_indices_1_2": "Both T2 requests omit retained-original and open-priority directives; exact T2 work remains in user history; both support catalogs concern the second square",
+    "mock_calls": 3,
+    "baseline_mock_calls": 2,
+    "whole_session_complete": false,
+    "observed_errors": 0,
+    "qualification_claim": false,
+    "math_claims": "Two retained adopted unknown claims",
+    "T1_delivery_turn": 1
+  },
+  "independent_execution": {
+    "regression_controls_executed": 0,
+    "reserved_controls_executed": 0,
+    "harness_failure": "Runner extraction expected if immediately after predicate; inserted stagedConcernThreadId declaration caused SyntaxError before cases. This is evaluator infrastructure failure, not product failure.",
+    "reserved_controls_planned": 17,
+    "deadline": "2026-10-02T23:53:27Z",
+    "stop_rule": "No new control launches after cap. Read-only receipt finalization followed cap.",
+    "regression_controls_planned": 33
+  },
+  "criteria": [
+    {
+      "limits": "Mock state/context replay only; no actual native teaching or restart qualification",
+      "state": "SCOPED_HTTP_AND_SOURCE_PASS",
+      "id": 1
+    },
+    {
+      "limits": "Wrong request/message/turn, missing/failed support, other-origin and delivery-failure controls were not independently executed",
+      "state": "SOURCE_PASS_EXECUTION_UNVERIFIED",
+      "id": 2
+    },
+    {
+      "limits": "0/17 reserved and 0/33 regression controls executed in this candidate review",
+      "state": "MISSING_EXECUTION",
+      "id": 3
+    },
+    {
+      "limits": "Only named orchestrator consumer changed. Existing mathematics/helper/analytics/transport retained; full packet and real journey not GREEN",
+      "state": "SOURCE_SCOPE_PASS",
+      "id": 4
+    }
+  ],
+  "limitations": [
+    "Prior ACK 33/33 proof remains retained historical evidence; it is not a fresh run against this candidate.",
+    "Good mock output demonstrates reachable context/state behavior, not real Gemma teaching performance.",
+    "Original question remains in conversational history legitimately; the removed defect is its active unresolved teaching authority.",
+    "Actual canonical restore duplication remains a separate open failure.",
+    "The current teaching-view correction is retained provisionally; mandatory affected controls are still required before whole packet verification."
+  ],
+  "resources": {
+    "new_test_launches_after_deadline": 0,
+    "new_model_calls": 0,
+    "cost_usd": 0,
+    "new_product_calls": 0
+  }
+}

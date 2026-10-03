@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-02T23:04:38.372Z; actual native failure and independent diagnosis reconciled with task queue.
+> **Updated:** 2026-10-03T00:02:45.403Z; source retained, affected verification pending; dashboard and queue reconciled.
 
 ## Delivery contract
 
@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:ccfc4ee698bc26cb76534f84ab93e774ae63d3f281a883e2b24290b31be4180e -->
+<!-- project-control-sha256:819e84d5749fe011aac42229d389a1c0bedeb3dddf3024c32c50845046cd6af8 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** d60562c6 / runtime 3e28e427; recovery 1be5d24e.
-**Active work:** La lección real se detuvo en turno2 por dos fallos del motor, revisados independientemente. Prioridad única: Q2-CONFIRM; después Q2-RESTORE y retomar la lección.
-**Next:** Q2-CONFIRM (Luna implementation owner) — Luna: separar la confirmación de una duda de la evaluación matemática en su consumidor. Un cambio, controles afectados y revisión independiente; sin cambiar parser, cartucho o modelo.
+**Candidate:** e25d1d19 / runtime 08995a96; recovery 1be5d24e.
+**Active work:** Q2-FLOW: completar17controles afectados, sin editar código. Fuente/contexto exacto aceptados con alcance limitado; no GREEN ni lección real. Segundoúltimointento.
+**Next:** Q2-FLOW (Luna implementation owner) — Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia.
 
 ## Release milestone map
 
@@ -54,12 +54,12 @@
 
 ### Blockers and resources
 
-- **B-Q2-CONFIRM / Luna implementation owner / Sol independent review:** La duda sigue pendiente pese a la confirmación explícita. Prueba detenida en turno2; no hay conclusión ni lección completada. Next: Luna: separar la confirmación de una duda de la evaluación matemática en su consumidor. Un cambio, controles afectados y revisión independiente; sin cambiar parser, cartucho o modelo.
-- **B-Q2-RESTORE / Luna implementation owner / Sol independent review:** Sesión incompleta. La ayuda visible cambia1→3 aunque conversación e indicador de preguntas se conservan. Next: Después: separar restauración canónica de migración de legado. Un cambio, comprobar el caso real y legado conservado; luego retomar la lección.
+- **B-Q2-FLOW / Luna implementation owner / Sol independent review:** Faltan17controles afectados; el runner anterior falló antes de ejecutarlos. Next: Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia.
+- **B-Q2-RESTORE / Luna implementation owner / Sol independent review:** Sesión incompleta. La ayuda visible cambia1→3 aunque conversación e indicador de preguntas se conservan. Next: Después de Q2-FLOW: restaurar el estado canónico sin añadir eventos derivados; comprobar caso retenido y legado.
 - **B-Q2-TEACH / Luna teaching evaluation / Sol integration:** Retained normal and novice teaching still fail; current competentT1–T4 passes only its scope. Next: Retomar la lección normal después de resolver confirmación y restauración; sin iniciar96lecciones.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-02T21:17:56.523Z: 0% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T00:03:25.353Z: 6% used; no extra/reset credits. This is shared account allowance, not project spend.
 - **Measured:** Última prueba real:2llamadas Tutor,5.328tokens;0externas/reintentos. Respuestas51,35s y8,44s. Observación474,3s excedió el límite420s; no conforme ni calificada.. Unknowns: Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas..
 
 ### Performance against baseline
@@ -81,7 +81,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 |---|---|---|---|---|---|
 | TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL. |
 | Q2-MATH | R4 | Luna implementation owner | none | VERIFIED | Reuse accepted evidence unless its source or dependencies change. |
-| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO | FAILED | Reanudar solo después de corregir los dos fallos demostrados del motor; mantener modelo, ruta y criterios. |
+| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-FLOW | FAILED | Reanudar solo después de corregir los dos fallos demostrados del motor; mantener modelo, ruta y criterios. |
 | Q2-PERSONAS | R4 | Luna evaluation owner | Q2-NORMAL | WAITING | Use retained normal/novice failures for diagnosis and new independent variations for transfer. |
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar la corrección comprobada. Resolver confirmación de dudas y duplicación de ayuda. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | BLOCKED | Después del cierre real, comprobar cuatro progresos visibles y los mismos apoyos antes/después del reinicio. |
@@ -102,35 +102,35 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | BOARD-LOCAL | R1 | Luna implementation owner | TRACKING-STORIES | VERIFIED | Mantener el estado después de cada evidencia nueva. Prioridad: Q2-CONFIRM → Q2-RESTORE → lección real Q2-NORMAL. |
 | Q2-THREAD | R4 | Luna implementation owner | Q2-MATH | FAILED | Conservar la base durable y los controles válidos. Estrategia cerrada tras el segundo intento; seguir la separación de responsabilidades revisada, sin otro parche del mismo enfoque. |
 | Q2-DECISION | R4 | Sol integration owner | none | VERIFIED | Diagnóstico terminado. El fallo pertenece al motor: mezcla confirmación y evaluación; luego reconstruye un estado canónico desde eventos. |
-| Q2-CONFIRM | R4 | Luna implementation owner | Q2-MATH, Q2-DECISION | READY | Luna: separar la confirmación de una duda de la evaluación matemática en su consumidor. Un cambio, controles afectados y revisión independiente; sin cambiar parser, cartucho o modelo. |
-| Q2-RESTORE | R4 | Luna implementation owner | Q2-CONFIRM | WAITING | Después: separar restauración canónica de migración de legado. Un cambio, comprobar el caso real y legado conservado; luego retomar la lección. |
+| Q2-CONFIRM | R4 | Luna implementation owner | Q2-MATH, Q2-DECISION | VERIFIED | Conservar la corrección revisada; siguiente Q2-FLOW corrige la selección de enseñanza todavía desfasada. |
+| Q2-RESTORE | R4 | Luna implementation owner | Q2-FLOW | WAITING | Después de Q2-FLOW: restaurar el estado canónico sin añadir eventos derivados; comprobar caso retenido y legado. |
+| Q2-FLOW | R4 | Luna implementation owner | Q2-CONFIRM | ACTIVE | Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** Conversación e indicador/cuentas del informe conservados en reinicio real. Dos respuestas correctas; diagnóstico independiente exacto terminado.
-- **Problems:** ACK reconocido bloqueado por matemática desconocida; ayuda del Tutor1→3al reabrir. Q2 incompleta; plazo del ejercicio excedido.
-- **Resources:** Última prueba real:2llamadas Tutor,5.328tokens;0externas/reintentos. Respuestas51,35s y8,44s. Observación474,3s excedió el límite420s; no conforme ni calificada.
-- **Performance:** Controles anteriores conservados con alcance explícito; integración realFAIL. n=2no permite estimar fiabilidad o mejora.
-- **Decision:** Cerrar la estrategia de parche fallida. Conservar la base útil; separar confirmación/matemática y autoridad canónica/legado en dos cambios secuenciales.
-- **Next action:** Luna: separar la confirmación de una duda de la evaluación matemática en su consumidor. Un cambio, controles afectados y revisión independiente; sin cambiar parser, cartucho o modelo.
+- **Verified progress:** ACK33/33conservado. Contexto actual corregido en fuente/replayexacto; estado correcto sin error/crédito/finalización inventados.
+- **Problems:** Faltan17controles afectados; el runner anterior falló antes de ejecutarlos. Reapertura1→3yQ2real siguenpendientes.
+- **Resources:** 0llamadasmodeloproducto/externas;7HTTPsimuladas. Ingeniería/tokens/coste desconocidos.
+- **Performance:** CandidateHTTP3calls vsbaseline2; no mediciónrealdeganancia/speed.33ACKhistóricosreusablesencontratointacto, no17 nuevos inventados.
+- **Decision:** Conservar fuente acotada2cc13bajo revisión. Verificaciónsolo2/2; sin otro parche. Después RESTORE y realQ2.
+- **Next action:** Luna ejecuta solo los17controles afectados con código congelado; revisión independiente. Segundo y último intento de esta estrategia.
 
-**History:** 71 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 73 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-CONFIRM, Luna implementation owner. Independent causal diagnosis is verified; implementation has not started. Then Q2-RESTORE, then resume the real normal lesson.
-- **Baseline:** d60562c6cbe9a558f49e89954f513ae589c40640, runtime3e28e4270b4cea3f89dd8a0ce1b2b4a5aa11d70f0547c877d9e970e08966b3b0; Q2schema7.0.0/hash5482ddd7. Active .q2-usability-diagnostic / codex/q2-usability-diagnostic; source/model frozen during observation. Canonical2679 dirty work and installed snapshot preserved.
-- **Evidence:** Actual session q2-normal-native-final-1790980993686, native Student→authenticated Tutor→save→owned restart→reopen. Result32a8ec7a; independent decision026412cd. StoppedT2: useful correct help and first-square feedback, but recognized acknowledgment did not reach confirmation. No completed lesson or four-progress claim.
-- **Exact failures:** Orchestrator1065–1073 globally vetoes acknowledgment when a co-occurring mathematical span is unknown. Analytics263–275 reimports stripped derived support events despite valid canonical state; public support1→3and pending sourceT1→T2afterrestart. Product failures, not evaluator/provider failures.
-- **Verified:** Mathematical affected/heldout controls; prior source10/10andHTTP12/12retain their exact scope. Ratio validation13/13; actual new ratio1/counts2/2and conversation survive restart. These passes do not certify the failed integration.
-- **Decisions:** Preserve the working durable foundation and close its two-failed-repair strategy. Separately carry learner self-report and mathematical assessment; unknown staysunknown, contradiction staysincorrect, no mastery or automaticcompletion. Preserve valid current canonical authority; migrate only genuinelegacy. New controls must explicitly review the previous ACK+unknown expectation; do not quietly weaken or rewrite it.
-- **Resources:** New actual2Tutorcalls,5168prompt+160completion=5328tokens;0external/retries,$0localprovider. Response51.349s/8.435s. Observation474306ms exceeded420000ms; nonconforming/unqualified. Factoryfinalization wallclock retained separately. Engineeringtokens/cost and backend inputtruncation unknown. No renewal/additionalcredits.
-- **Blockers:** Q2-CONFIRM→Q2-RESTORE→actualQ2-NORMAL/Tutor/completedreopen→personas/reuse→freeze→separate150/96→Windows. Human grader labels and later signing/pristine native x64/ARM64 remain external dependencies; they do not block current engineering. No96campaign, modelchange or thirdclosed-strategyrepair now.
-- **Next action:** Luna Q2-CONFIRM: separate help acknowledgment from mathematical evaluation; retained/unseen checks and independent review before source retention. Then Q2-RESTORE and actual completed native journey.
-- **Invalidation:** Recovery commit1be5d24 contains the exact source, actual failure evidence and reconciled board. Private GitHub branch is the handoff; no mainmerge, publicrelease or tagchange. Retained b4/150PASS remains b4-only. Contradictory actual observations invalidate only affected integration proof; a renamed task does not reset the two-failure count.
+- **Task:** Q2-FLOW ACTIVE verificationonlyattempt2/2. Source2cc13frozen; nofurtherproductedit. Claim1c7bfba5at23:59:45Z/deadline2026-10-03T00:09:45Z. Source/rawHTTPgainreviewed; independent17missingafterharnessfailure. Then RESTORE and actualQ2.
+- **Baseline:** Sourcee25d1d199467acf3082763a0ff7659d62a625300/runtime08995a96; Q2V7/hash5482ddd7/modelGemma4fixed. Lastactualnativewasd60562c6/runtime3e28e427, incompleteT2. Canonical2679dirty andinstalledsnapshotpreserved.
+- **Evidence:** ACKreview96b5a8f9/33controls1faeac61retainown-cue/mathscope. FLOWrawbefore09d5c38d/after361e7390andreviewfe77dcdf: no staleT1priorityinT2, confirmation2, unknownmath/noerrors/nocomplete. Independent17unexecuted;33notrerun. WrongtagFALSIFIEDreceipt retainedsupersededbyactualrawprompt/review89287.
+- **Verified:** Mathematicalscopedcontrols; ratio13/13 plusactualnative1/counts2/2preserved. ACKowncue/source/state33/33reviewed. Old10/10and12/12remainlimited; nofullQ2teachingorcompletedreopenclaim.
+- **Decisions:** Fulloutboundcapture09d5c38d andindependentreview89287e40 demonstraterealpromptT2prioritizesoldT1questiondespitevalidACK. Earlierwrongtagrefutationandstaticbranchclaimremainretainedbutnotauthoritative. Oneorchestratorconsumerpatch2cc13underreviewremovesonlyvalidstagedcurrenttargetfromteachingview;noearlycommit/guardchange. Actualmodelcausality/wholelessonunverified. Separatecanonicalrestore1→3remains.
+- **Resources:** Currentsourcecomparison0model/externalcalls,2HTTPsimulated. Source/33controlsbefore23:31:37deadline; laterreceipt/finalization exceeds600000msendtoend, disclosednotqualifiedresourceperformance. Engineeringtokens/costunknown. Lastactual2Tutorcalls5328tokens,51.349s/8.435s;474306ms>420000cap retainednonconforming. Noextra credits.
+- **Blockers:** Q2-FLOW→Q2-RESTORE→actualQ2normal/Tutor/completedreopen→personas/reuse→freeze→separate150/96→Windows. Humanlabels/signing/pristinenativeaccess later; do notblockcurrentengineering. No96campaignnow.
+- **Next action:** Luna oneconsumerchange andaffectedpositive/negative+exactHTTPchecks; independentSolreview. Then fixcanonicalrestore and runactualStudent→Tutor→save→ownedrestart→reopen. No proxy-onlycompletion.
+- **Invalidation:** e25d1d1recoverablesource; privateGitHubhandoff next. Originalnativefailure32a8ec7a/decision026412cd retainedimmutable; b4/150pass appliesb4only. Formerdurabletransporttwofailedstrategy remainsclosed. A taskrename doesnot resettwofailures.
 
 ## Evidence retention and conflict resolution
 

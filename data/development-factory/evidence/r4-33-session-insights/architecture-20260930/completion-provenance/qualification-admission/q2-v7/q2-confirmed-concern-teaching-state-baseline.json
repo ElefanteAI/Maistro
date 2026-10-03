@@ -1,0 +1,376 @@
+{
+  "requirement_id": "R4-Q2-INDEPENDENT-CONCERN-CONFIRMATION",
+  "attempt": 1,
+  "tests": [
+    {
+      "family": "exact_native_two_turn_consumer_replay",
+      "pass": true,
+      "details": {
+        "stale_original_unresolved_in_prompt": false,
+        "original_question_in_prompt": true,
+        "prompt_contains_current_t2": true,
+        "student_inputs": [
+          "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+          "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+        ],
+        "support_delivery_before_ack": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "final_text": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+            "content_sha256": "d681c3f67402c73414e989739e39c19afa8ccbc5b868bdb626a5fb85629866a9"
+          }
+        ],
+        "confirmation": {
+          "turn": 2,
+          "basis": "explicit_learner_confirmation",
+          "delivery_turn": 1
+        },
+        "math_claims": [
+          {
+            "raw_span": "in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1",
+            "role": "adopted",
+            "assessment": "unknown",
+            "ownership": "component"
+          },
+          {
+            "raw_span": "16x² − 8x + 1",
+            "role": "adopted",
+            "assessment": "unknown",
+            "ownership": "intermediate"
+          }
+        ],
+        "observed_math_errors": [],
+        "first_square_task": null,
+        "open_concern_pending": false,
+        "whole_session_complete": false,
+        "replies": [
+          {
+            "response": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+            "progress_label": "Step 1/5: Expands first square",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 0,
+            "total_concepts": 5,
+            "all_lit": false,
+            "session_complete": false
+          },
+          {
+            "response": "Good, that first square is correct. Now expand (3x − 2)(3x − 2) and identify the four products.",
+            "progress_label": "Step 2/5: Expands second square",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 1,
+            "total_concepts": 5,
+            "all_lit": false,
+            "session_complete": false
+          }
+        ],
+        "source_checkpoint": {
+          "schema": "maestro.question-threads.v1",
+          "threads": [
+            {
+              "thread_id": "learner.open_concern:1",
+              "origin": {
+                "turn": 1,
+                "source_id": "learner.open_concern",
+                "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+              },
+              "deliveries": [
+                {
+                  "turn": 1,
+                  "source_id": "completion.open_concern.tutor",
+                  "final_text": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+                  "content_sha256": "d681c3f67402c73414e989739e39c19afa8ccbc5b868bdb626a5fb85629866a9"
+                }
+              ],
+              "confirmation": {
+                "turn": 2,
+                "basis": "explicit_learner_confirmation",
+                "delivery_turn": 1
+              },
+              "legacy_resolution": null
+            }
+          ],
+          "confirmation_target_thread_id": null,
+          "legacy_pending_unknown": false,
+          "unbound_deliveries": []
+        }
+      }
+    }
+  ],
+  "external_provider_calls": 0,
+  "fake_local_provider_calls": 2,
+  "chat_observations": [
+    {
+      "session": "q2-confirmed-state-baseline",
+      "message": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+      "status": 200,
+      "response": {
+        "response": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "q2-confirmed-state-baseline",
+      "message": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+      "status": 200,
+      "response": {
+        "response": "Good, that first square is correct. Now expand (3x − 2)(3x − 2) and identify the four products.",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    }
+  ],
+  "private_state_observations": [
+    {
+      "session": "q2-confirmed-state-baseline",
+      "analytics_turns": {
+        "student": 1,
+        "productive": 1,
+        "idle": 0,
+        "idle_ratio": 0,
+        "current_idle_streak": 0,
+        "max_idle_streak": 0,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+              "content_sha256": "d681c3f67402c73414e989739e39c19afa8ccbc5b868bdb626a5fb85629866a9"
+            }
+          ],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "target": "learner.open_concern:1",
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+          "content_sha256": "d681c3f67402c73414e989739e39c19afa8ccbc5b868bdb626a5fb85629866a9"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+          "turn": 1,
+          "answerTask": {
+            "conceptId": "expands_first_square",
+            "level": "none",
+            "scope": "unverified",
+            "independentMessage": "I see that both brackets are squared.",
+            "dependentMessage": "",
+            "conflictedConceptId": null
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "To expand each squared bracket, first write it as a repeated product, then distribute its terms."
+          }
+        }
+      ]
+    },
+    {
+      "session": "q2-confirmed-state-baseline",
+      "analytics_turns": {
+        "student": 2,
+        "productive": 2,
+        "idle": 0,
+        "idle_ratio": 0,
+        "current_idle_streak": 0,
+        "max_idle_streak": 0,
+        "turns_per_lit_concept": 2
+      },
+      "open_concern_pending": false,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+              "content_sha256": "d681c3f67402c73414e989739e39c19afa8ccbc5b868bdb626a5fb85629866a9"
+            }
+          ],
+          "confirmation": {
+            "turn": 2,
+            "basis": "explicit_learner_confirmation",
+            "delivery_turn": 1
+          },
+          "legacy_resolution": null
+        }
+      ],
+      "target": null,
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+          "content_sha256": "d681c3f67402c73414e989739e39c19afa8ccbc5b868bdb626a5fb85629866a9"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "user",
+          "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+          "turn": 1,
+          "answerTask": {
+            "conceptId": "expands_first_square",
+            "level": "none",
+            "scope": "unverified",
+            "independentMessage": "I see that both brackets are squared.",
+            "dependentMessage": "",
+            "conflictedConceptId": null
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "To expand each squared bracket, first write it as a repeated product, then distribute its terms.",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "To expand each squared bracket, first write it as a repeated product, then distribute its terms."
+          }
+        },
+        {
+          "role": "user",
+          "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+          "turn": 2
+        },
+        {
+          "role": "assistant",
+          "content": "Good, that first square is correct. Now expand (3x − 2)(3x − 2) and identify the four products.",
+          "teachingTask": {
+            "conceptId": "expands_second_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Good, that first square is correct. Now expand (3x − 2)(3x − 2) and identify the four products."
+          }
+        }
+      ]
+    }
+  ],
+  "exact_native_input_identity": {
+    "evidence": "q2-normal-native-final-result.json",
+    "session_id": "q2-normal-native-final-1790980993686",
+    "turns": [
+      0,
+      1
+    ]
+  },
+  "cases_executed": 1,
+  "families_passed": 1,
+  "families_failed": 0,
+  "shutdown": {
+    "pid": 1980,
+    "exit_code": null,
+    "signal": "SIGTERM",
+    "still_running": false
+  },
+  "server_stopped": true,
+  "source_sha256": {
+    "lib/session-orchestrator.js": "7547d01a0d13168b386bb0796f39ff0e032658e1ec793df8a625eb839ea0879b"
+  }
+}

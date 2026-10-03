@@ -1,0 +1,45 @@
+{
+  "requirement_id": "R4-Q2-CONFIRMED-CONCERN-TEACHING-STATE",
+  "diagnosis": "Stale current-turn priority is present in outbound T2 prompt despite staged/committed T1 ACK.",
+  "corrected_from_prior_receipt": "Prior hypothesis-falsified receipt searched for ORIGINAL UNRESOLVED LEARNER QUESTION; that was the wrong tag. Preserve it unchanged and supersede its conclusion with this accurate tag inspection.",
+  "t2_prompt": {
+    "contains_open_student_question_priority": true,
+    "contains_current_T2": false,
+    "contains_original_T1_text": true,
+    "contains_retained_original_label": true
+  },
+  "exact_prompt_excerpts": [
+    "RETAINED ORIGINAL LEARNER QUESTION (turn 1, separate from CURRENT LEARNER MESSAGE):\nI see that both brackets are squared. How can I start expanding them without losing any terms?\nPROBLEM-CONTRACT TEACHING REFERENCES (grounding only, not a script or evidence of what this learner did):\nWhy can U²V² be rewritten as (UV)²?",
+    "OPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\nThe latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mi"
+  ],
+  "observed_after_turn2": {
+    "confirmation": {
+      "turn": 2,
+      "basis": "explicit_learner_confirmation",
+      "delivery_turn": 1
+    },
+    "open_concern_pending": false,
+    "whole_session_complete": false
+  },
+  "accepted_mock_reply": "Good, that first square is correct. Now expand (3x − 2)(3x − 2) and identify the four products.",
+  "interpretation": "The actual consumer prompt still labels the already-confirmed prior question as retained and tells the model the latest message contains an open question/doubt. The useful mock answered the current second-square step despite this conflict. This confirms stale prompt state; the mocked response does not establish causal effect on real model behavior.",
+  "unavailable_telemetry": "No orchestrator guard/catch mode or structured active teachingQuestion field appears in API response; captured full outbound request is direct consumer evidence.",
+  "artifacts": {
+    "native_source_sha256": "32A8EC7A9B22B8E3C8B621CC3F422B146F959E255FD317A132D65EBAEC822986",
+    "native_source": "q2-normal-native-final-result.json",
+    "http_result_sha256": "09D5C38DD5C4D24EA105F0971E2D6EB289898E82338D7B704EC5FC1102D5163B",
+    "http_result": "q2-confirmed-concern-teaching-state-outbound-diagnostic.json"
+  },
+  "code_hashes": {
+    "orchestrator": "7547D01A0D13168B386BB0796F39FF0E032658E1EC793DF8A625EB839EA0879B",
+    "analytics": "92405D60BCA822E620C75EAE9E1585A1F095E75D61E6846E937AEB53C892ECB1",
+    "turn_bundle": "4FE2978D03788CEFBE424A10BAEBA930B2E53D1151C2E0A72DB4E387197B46B4",
+    "completion_close": "928AD5F906433F735AAD815A1D7C406FF889730304E6A4CD478E3DAF0413E734",
+    "server": "111155E9F0A0A49C3706A328B98A2E16B1BBEA97FF1F73EAF41763FE108E825A"
+  },
+  "resources": {
+    "external_product_calls": 0,
+    "source_edits": 0,
+    "mock_calls": 2
+  }
+}

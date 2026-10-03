@@ -1,0 +1,26 @@
+{
+  "scope": "Independent reserved controls for current-turn teaching view versus durable confirmation; execute only after owner freezes fullsource hashes",
+  "shared_expectations": ["Durable threads andpending unchanged by teaching selection", "Omit only exact valid stagedtarget", "Unknown math remainsunknown/no addedmastery/no wholecompletion", "Commit only onacceptedemit withsame request/message/turn", "No mockteaching qualification"],
+  "cases": [
+    { "id": "valid_current_target", "origin_count": 1, "stage": "valid", "expected_teaching_origins": [], "expected_canonical_pending_origins_before_emit": [1] },
+    { "id": "two_origins_only_bound_second", "origin_count": 2, "stage": "valid_second", "expected_teaching_origins": [1], "expected_canonical_pending_origins_before_emit": [1,2] },
+    { "id": "recognized_ack_stage_failed", "origin_count": 1, "stage": "absent", "expected_teaching_origins": [1] },
+    { "id": "incorrect_request", "origin_count": 1, "stage": "different_request", "expected_teaching_origins": [1] },
+    { "id": "incorrect_turn", "origin_count": 1, "stage": "future_turn", "expected_teaching_origins": [1] },
+    { "id": "incorrect_message", "origin_count": 1, "stage": "different_message", "expected_teaching_origins": [1] },
+    { "id": "unbound_target", "origin_count": 1, "stage": "nonexistent_thread", "expected_teaching_origins": [1] },
+    { "id": "no_support", "origin_count": 1, "delivery": "none", "stage": "manually_stale", "expected_teaching_origins": [1] },
+    { "id": "provider_failed_support", "origin_count": 1, "delivery": "failed_actual_emitter_options", "stage": "manually_stale", "expected_teaching_origins": [1] },
+    { "id": "new_question", "origin_count": 2, "stage": "absent", "message": "That answers my question. Why does the next step work?", "expected_teaching_origins": [1,2] },
+    { "id": "supported_contradiction", "origin_count": 1, "stage": "real_consumer_should_reject", "message": "That answers my question. My final answer is 144x^4 + 264x^3 + 169x^2 - 44x + 4.", "expected_teaching_origins": [1] },
+    { "id": "unknown_math_selfreport", "origin_count": 1, "stage": "valid", "message": "That answers my question; x^999999 = y^777777.", "expected_teaching_origins": [], "math_verdict": "unknown", "wholecompletion": false },
+    { "id": "different_given_fr", "origin_count": 1, "stage": "valid", "locale": "fr", "message": "J’ai compris. Le carré donne 25y² + 20y + 4.", "expected_teaching_origins": [], "wholecompletion": false },
+    { "id": "support_at_future_turn", "origin_count": 1, "stage": "valid_then_delivery_mutated_later_than_current_turn", "expected_teaching_origins": [1] },
+    { "id": "already_confirmed_other_thread", "origin_count": 2, "stage": "points_to_confirmed_first", "expected_teaching_origins": [2] },
+    { "id": "confirmed_target_changed", "origin_count": 2, "stage": "valid_second_then_target_points_first", "expected_teaching_origins": [1,2] },
+    { "id": "failed_current_emission", "origin_count": 1, "stage": "valid", "expected_teaching_origins": [], "accepted_emit": false, "expected_canonical_pending_origins_after": [1] }
+  ],
+  "original_owncue_controls": "Rerun original33 onunchanged helper928ad; preserve historical owncue/baseline receipts. This is regression/state evidence, not an additional native journey.",
+  "evaluator_integrity": "ActualHTTP uses nativeartifact turns0/1 exactstrings, observedreal acceptedreceipt beforeACK andprivate/public correspondence. A canned/rejected mockresponse cannot count as coherent teaching or productnormalflow.",
+  "resources_at_reservation": { "provider_calls": 0, "cases_executed": 0, "product_edits": 0 }
+}
