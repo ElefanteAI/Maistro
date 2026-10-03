@@ -1,0 +1,556 @@
+{
+  "schema": "sanitized-actual-final-model-calls-v1",
+  "task_id": "R4-Q2-TUTOR-CHECK-NATIVE-JOURNEY",
+  "session_id": "q2-t3-frozen-native-1791005082260",
+  "source_commit": "6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0",
+  "runtime_sha256": "22582b87372fe8c799f139528119bd631b7b163bafaf6d047a27c4f57ed9567f",
+  "model": "gemma4:e2b-it-qat",
+  "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+  "loaded_context_length": 16384,
+  "calls": [
+    {
+      "request_utc": "2026-10-03T05:25:17.594Z",
+      "response_utc": "2026-10-03T05:25:33.196Z",
+      "latency_ms": 15602.433500000014,
+      "request_body": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher context, not earned learner evidence):\n[{\"method\":\"Verified expanded result and matching choice\",\"source_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"required_forms\":[\"expanded\"]}]\n- A declared route is an allowed method, not proof that this learner's particular derivation is valid. Acknowledge the method choice without endorsing unverified working.\n- For this source-bound booklet task, teach through the bound source steps in their authored order. Recognize valid alternate work and preserve what is already verified, but do not teach an authored extension as another teaching route or make it a prerequisite.\n- Check each material claim and relationship separately. A matching final value does not verify unlisted intermediate equations or the derivation that produced it. Preserve verified parts, correct only contradicted parts, and say what remains unverified when the source contract cannot check it. Route declarations do not certify calculations; leave completion and skill credit to the server. Do not supply missing intermediate or final results.\nEND DECLARED SOLUTION ROUTES\n\nCLARIFY YOUR OWN QUESTION:\nThe learner is asking what you mean, not asserting a mathematical answer. Do not call the answer wrong or correct, and do not assume it answers the whole goal. Briefly clarify what you meant using the source facts and one clear calculation or named quantity. Build on any separately verified learner work. Do not demand a restatement, justification, or repetition of the whole solution.\n\nOPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\nThe latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mistake plainly. Do not turn a problem-specific relationship into a universal rule, invent unsupported facts, or claim the concern is resolved. If the question goes beyond what the source establishes, distinguish the established result from what is not established. No compulsory reflection/check question.\n\nRETAINED ORIGINAL LEARNER QUESTION (turn 1, separate from CURRENT LEARNER MESSAGE):\nI see that both brackets are squared. How can I start expanding them without losing any terms?\nPROBLEM-CONTRACT TEACHING REFERENCES (grounding only, not a script or evidence of what this learner did):\nWhy can U²V² be rewritten as (UV)²?\nThis asks about regrouping the same four factors, not expanding either square.\nU²V² = U·U·V·V = (UV)(UV) = (UV)².\n\nHow can the repeated-square route and product-first route be compared?\nThe booklet shows the repeated-product meaning of each square, then distributes across the resulting trinomials before combining like terms.\nThe booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This makes both the repeated-product meaning of squaring and the later distribution visible. Use only the work the learner has shown to choose the next booklet step; keep verified steps and do not ask for them again.\n\nWhat can a substitution U = 4x − 1 and V = 3x − 2 prove?\nRenaming expressions can expose a general identity, while testing only one numerical value cannot prove two polynomials identical; a counterexample can refute an identity.\nU²V² = (UV)² follows by grouping the same factors. Substituting back and expanding proves the claimed polynomial equality; one matching numerical point alone does not.\n\n(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1\nA square repeats the whole bracket; distribution gives two cross-products.\nWrite the whole bracket twice, then multiply each term across.\n\n(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4\nThe repeated product contains two negative cross-products and a positive constant product.\nKeep each negative sign attached to its term as you distribute.\n\n(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4\nEach of the three terms in the first factor multiplies all three terms in the second.\nWork one term from the first factor at a time and check that it meets all three terms.\n\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4\nAdd coefficients only within the same power: −192−72, 64+96+9, and −32−12.\nGroup the x³, x², and x terms separately before adding their coefficients.\n\nThe full expanded result → The matching original choice\nCompare all coefficients in the displayed choices.\nWhich displayed choice has the same coefficients?\nThe full current question is in the learner message. Attribute a method to the learner only when that message states they used it. Source wording such as “your product-first route” may describe a general case; do not transfer that attribution to this learner. Use the connected transformations to explain the relevant teaching purpose in relation to the method the learner actually states.\nEXACT CURRENT-TURN MATHEMATICAL ASSESSMENT (structured evidence; do not add claims or credit):\n{\"schema\":\"maestro.learner-math-assessment.v1\",\"locale\":\"en\",\"turn\":1,\"claims\":[],\"observed_errors\":[]}\nShared claim fields apply unchanged to every claim entry; claim order is preserved.\nThis assessment applies to the current learner message. Preserve its validated, unknown, and contradicted distinctions. Unknown or hypothetical work is neither an error nor demonstrated work. Do not infer intent or performed steps from algebraic syntax; do not change assessment, completion, or provenance.\nAVAILABLE CARTRIDGE SUPPORT (possible relevant explanations; select only facts that directly answer the learner's question, adapt naturally, and do not assume the learner holds a listed misconception):\nconcepts.expands_first_square.recovery_scaffold: A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?\nsolution_path.0: (4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1. A square repeats the whole bracket; distribution gives two cross-products.\n\nOPEN CONCERN RESPONSE: Use 1–4 concise sentences. Explain the relevant idea or answer the learner’s specific check request; do not force a next-step question. If the provided source does not settle it, state the uncertainty plainly.\n\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the inquiry belongs to the learner now; reported_noncurrent when it is clearly reported as someone else's or from another time; uncertain when scope is unclear. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer ownership from mathematics alone. Respond to the current request with brief relevant support from the available source. Do not claim the learner learned or understood."
+          },
+          {
+            "role": "assistant",
+            "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+          },
+          {
+            "role": "user",
+            "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360,
+        "response_format": {
+          "type": "json_object"
+        },
+        "reasoning_effort": "none"
+      },
+      "response_status": 200,
+      "response_body": {
+        "id": "chatcmpl-764",
+        "object": "chat.completion",
+        "created": 1791005133,
+        "model": "gemma4:e2b-it-qat",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"inquiry_scope\":\"current_own\",\"learner_quote\":\"I see that both brackets are squared. How can I start expanding them without losing any terms?\",\"reply\":\"To expand the expression (4x - 1)² × (3x - 2)², you should first expand each squared bracket individually. For example, (4x - 1)² means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). You can use the FOIL method or the distributive property to multiply these two binomials, which will give you the expanded form of the first part. Then, you repeat this process for the second bracket, (3x - 2)², and finally, multiply the two resulting polynomials together. This method ensures you account for all terms. \"}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2284,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 173,
+          "total_tokens": 2457
+        }
+      }
+    },
+    {
+      "request_utc": "2026-10-03T05:25:52.553Z",
+      "response_utc": "2026-10-03T05:25:54.698Z",
+      "latency_ms": 2145.411100000012,
+      "request_body": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.expands_second_square.recovery_scaffold [kind=recovery_scaffold; concept=expands_second_square; focus=states the expanded value of (3x − 2)²]: \"Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?\"\nsolution_path.1 [kind=bound_solution_path; concept=expands_second_square; focus=states the expanded value of (3x − 2)²]: \"(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product.\"\n__no_relevant_authored_support__ [kind=no_relevant_support; concept=general; focus=general]: \"No authored response directly addresses the latest learner concern.\""
+          },
+          {
+            "role": "assistant",
+            "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+          },
+          {
+            "role": "user",
+            "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          {
+            "role": "assistant",
+            "content": "To expand the expression (4x - 1)² × (3x - 2)², you should first expand each squared bracket individually. For example, (4x - 1)² means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). You can use the FOIL method or the distributive property to multiply these two binomials, which will give you the expanded form of the first part. Then, you repeat this process for the second bracket, (3x - 2)², and finally, multiply the two resulting polynomials together. This method ensures you account for all terms."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+          }
+        ],
+        "temperature": 0.2,
+        "max_tokens": 96,
+        "response_format": {
+          "type": "json_object"
+        },
+        "reasoning_effort": "none"
+      },
+      "response_status": 200,
+      "response_body": {
+        "id": "chatcmpl-514",
+        "object": "chat.completion",
+        "created": 1791005154,
+        "model": "gemma4:e2b-it-qat",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"selection_id\":\"solution_path.1\"}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 680,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 12,
+          "total_tokens": 692
+        }
+      }
+    },
+    {
+      "request_utc": "2026-10-03T05:26:35.242Z",
+      "response_utc": "2026-10-03T05:26:45.194Z",
+      "latency_ms": 9951.943,
+      "request_body": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher context, not earned learner evidence):\n[{\"method\":\"Verified expanded result and matching choice\",\"source_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"required_forms\":[\"expanded\"]}]\n- A declared route is an allowed method, not proof that this learner's particular derivation is valid. Acknowledge the method choice without endorsing unverified working.\n- For this source-bound booklet task, teach through the bound source steps in their authored order. Recognize valid alternate work and preserve what is already verified, but do not teach an authored extension as another teaching route or make it a prerequisite.\n- Check each material claim and relationship separately. A matching final value does not verify unlisted intermediate equations or the derivation that produced it. Preserve verified parts, correct only contradicted parts, and say what remains unverified when the source contract cannot check it. Route declarations do not certify calculations; leave completion and skill credit to the server. Do not supply missing intermediate or final results.\nEND DECLARED SOLUTION ROUTES\n\nOPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\nThe latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mistake plainly. Do not turn a problem-specific relationship into a universal rule, invent unsupported facts, or claim the concern is resolved. If the question goes beyond what the source establishes, distinguish the established result from what is not established. No compulsory reflection/check question.\n\nRETAINED ORIGINAL LEARNER QUESTION (turn 3, separate from CURRENT LEARNER MESSAGE):\nFor the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?\nPROBLEM-CONTRACT TEACHING REFERENCES (grounding only, not a script or evidence of what this learner did):\nWhy can U²V² be rewritten as (UV)²?\nThis asks about regrouping the same four factors, not expanding either square.\nU²V² = U·U·V·V = (UV)(UV) = (UV)².\n\nHow can the repeated-square route and product-first route be compared?\nThe booklet shows the repeated-product meaning of each square, then distributes across the resulting trinomials before combining like terms.\nThe booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This makes both the repeated-product meaning of squaring and the later distribution visible. Use only the work the learner has shown to choose the next booklet step; keep verified steps and do not ask for them again.\n\nWhat can a substitution U = 4x − 1 and V = 3x − 2 prove?\nRenaming expressions can expose a general identity, while testing only one numerical value cannot prove two polynomials identical; a counterexample can refute an identity.\nU²V² = (UV)² follows by grouping the same factors. Substituting back and expanding proves the claimed polynomial equality; one matching numerical point alone does not.\n\n(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1\nA square repeats the whole bracket; distribution gives two cross-products.\nWrite the whole bracket twice, then multiply each term across.\n\n(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4\nThe repeated product contains two negative cross-products and a positive constant product.\nKeep each negative sign attached to its term as you distribute.\n\n(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4\nEach of the three terms in the first factor multiplies all three terms in the second.\nWork one term from the first factor at a time and check that it meets all three terms.\n\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4\nAdd coefficients only within the same power: −192−72, 64+96+9, and −32−12.\nGroup the x³, x², and x terms separately before adding their coefficients.\n\nThe full expanded result → The matching original choice\nCompare all coefficients in the displayed choices.\nWhich displayed choice has the same coefficients?\nThe full current question is in the learner message. Attribute a method to the learner only when that message states they used it. Source wording such as “your product-first route” may describe a general case; do not transfer that attribution to this learner. Use the connected transformations to explain the relevant teaching purpose in relation to the method the learner actually states.\nEXACT CURRENT-TURN MATHEMATICAL ASSESSMENT (structured evidence; do not add claims or credit):\n{\"schema\":\"maestro.learner-math-assessment.v1\",\"locale\":\"en\",\"turn\":3,\"claims\":[{\"id\":\"c25e70e658e30d7954e36870dc6bb2709012fa5973fcc1da32cd16642282783d\",\"raw_span\":\"9x² + 12x + 4\",\"raw_start\":47,\"raw_end\":60,\"syntax\":\"supported\",\"reference_expression\":\"got (3x − 2)(3x − 2)\",\"math_verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"9x^2+12x+4\",\"polynomial_key\":\"0:4/1|1:12/1|2:9/1\",\"reference_expression\":null,\"reference_key\":null,\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"unbound\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_result.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":47,\"end\":60}}},{\"id\":\"fcdf904627d1c0f4bf4cde86087e99f5c604e5d5e4ded31cc67978c132037805\",\"raw_span\":\"got (3x − 2)(3x − 2)\",\"raw_start\":24,\"raw_end\":44,\"syntax\":\"unsupported\",\"math_verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":null,\"reference_key\":null,\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"unbound\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_result.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":24,\"end\":44}}}],\"observed_errors\":[],\"shared_claim_fields\":{\"raw_clause\":\"For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4.\",\"declaration_id\":\"verified_result\",\"source_id\":\"solution_routes.verified_result.source_expression\",\"source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"canonical_source_id\":\"solution_routes.verified_result.source_expression\",\"relationship_source_reference\":null,\"antecedent_claim_ids\":[],\"role\":\"adopted\",\"provenance\":\"independent\",\"ownership\":\"unbound\",\"assessment\":\"unknown\",\"result_scope\":null}}\nShared claim fields apply unchanged to every claim entry; claim order is preserved.\nThis assessment applies to the current learner message. Preserve its validated, unknown, and contradicted distinctions. Unknown or hypothetical work is neither an error nor demonstrated work. Do not infer intent or performed steps from algebraic syntax; do not change assessment, completion, or provenance.\nAVAILABLE CARTRIDGE SUPPORT (possible relevant explanations; select only facts that directly answer the learner's question, adapt naturally, and do not assume the learner holds a listed misconception):\nconcepts.expands_second_square.recovery_scaffold: Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?\n\nOPEN CONCERN RESPONSE: Use 1–4 concise sentences. Explain the relevant idea or answer the learner’s specific check request; do not force a next-step question. If the provided source does not settle it, state the uncertainty plainly.\n\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the inquiry belongs to the learner now; reported_noncurrent when it is clearly reported as someone else's or from another time; uncertain when scope is unclear. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer ownership from mathematics alone. Respond to the current request with brief relevant support from the available source. Do not claim the learner learned or understood."
+          },
+          {
+            "role": "assistant",
+            "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+          },
+          {
+            "role": "user",
+            "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          {
+            "role": "assistant",
+            "content": "To expand the expression (4x - 1)² × (3x - 2)², you should first expand each squared bracket individually. For example, (4x - 1)² means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). You can use the FOIL method or the distributive property to multiply these two binomials, which will give you the expanded form of the first part. Then, you repeat this process for the second bracket, (3x - 2)², and finally, multiply the two resulting polynomials together. This method ensures you account for all terms."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+          },
+          {
+            "role": "assistant",
+            "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+          },
+          {
+            "role": "user",
+            "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360,
+        "response_format": {
+          "type": "json_object"
+        },
+        "reasoning_effort": "none"
+      },
+      "response_status": 200,
+      "response_body": {
+        "id": "chatcmpl-719",
+        "object": "chat.completion",
+        "created": 1791005205,
+        "model": "gemma4:e2b-it-qat",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"inquiry_scope\": \"current_own\",\n  \"learner_quote\": \"For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?\",\n  \"reply\": \"Yes, the expansion of (3x - 2)(3x - 2) is 9x² - 12x + 4. The middle term's sign is negative because of the product of the two terms with $x$ and $-2x$, which results in $-6x^2$, and the constant term is positive.\"\n}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 3252,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 146,
+          "total_tokens": 3398
+        }
+      }
+    },
+    {
+      "request_utc": "2026-10-03T05:26:59.268Z",
+      "response_utc": "2026-10-03T05:27:01.966Z",
+      "latency_ms": 2698.480199999991,
+      "request_body": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.collects_like_terms.recovery_scaffold [kind=recovery_scaffold; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\"\nsolution_path_bindings.collects_like_terms [kind=bound_solution_path; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. Each of the three terms in the first factor multiplies all three terms in the second.\\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4. Add coefficients only within the same power: −192−72, 64+96+9, and −32−12.\"\n__no_relevant_authored_support__ [kind=no_relevant_support; concept=general; focus=general]: \"No authored response directly addresses the latest learner concern.\""
+          },
+          {
+            "role": "assistant",
+            "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+          },
+          {
+            "role": "user",
+            "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          {
+            "role": "assistant",
+            "content": "To expand the expression (4x - 1)² × (3x - 2)², you should first expand each squared bracket individually. For example, (4x - 1)² means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). You can use the FOIL method or the distributive property to multiply these two binomials, which will give you the expanded form of the first part. Then, you repeat this process for the second bracket, (3x - 2)², and finally, multiply the two resulting polynomials together. This method ensures you account for all terms."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+          },
+          {
+            "role": "assistant",
+            "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+          },
+          {
+            "role": "user",
+            "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+          },
+          {
+            "role": "assistant",
+            "content": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+          }
+        ],
+        "temperature": 0.2,
+        "max_tokens": 96,
+        "response_format": {
+          "type": "json_object"
+        },
+        "reasoning_effort": "none"
+      },
+      "response_status": 200,
+      "response_body": {
+        "id": "chatcmpl-408",
+        "object": "chat.completion",
+        "created": 1791005221,
+        "model": "gemma4:e2b-it-qat",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n\"selection_id\": \"solution_path_bindings.collects_like_terms\"\n}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1046,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          },
+          "completion_tokens": 24,
+          "total_tokens": 1070
+        }
+      }
+    },
+    {
+      "request_utc": "2026-10-03T05:27:27.142Z",
+      "response_utc": "2026-10-03T05:27:36.362Z",
+      "latency_ms": 9219.647799999977,
+      "request_body": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher context, not earned learner evidence):\n[{\"method\":\"Verified expanded result and matching choice\",\"source_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"required_forms\":[\"expanded\"]}]\n- A declared route is an allowed method, not proof that this learner's particular derivation is valid. Acknowledge the method choice without endorsing unverified working.\n- For this source-bound booklet task, teach through the bound source steps in their authored order. Recognize valid alternate work and preserve what is already verified, but do not teach an authored extension as another teaching route or make it a prerequisite.\n- Check each material claim and relationship separately. A matching final value does not verify unlisted intermediate equations or the derivation that produced it. Preserve verified parts, correct only contradicted parts, and say what remains unverified when the source contract cannot check it. Route declarations do not certify calculations; leave completion and skill credit to the server. Do not supply missing intermediate or final results.\nEND DECLARED SOLUTION ROUTES\n\nSTUDENT SIGNAL:\n- The latest message is low-signal / stuck (first stuck turn).\n- Explain the confusing idea or notation in plain language, then offer ONE doable check. Asking the same question more simply is not an explanation.\n- Do NOT repeat the same hint verbatim from earlier turns.\n\nCLARIFY YOUR OWN QUESTION:\nThe learner is asking what you mean, not asserting a mathematical answer. Do not call the answer wrong or correct, and do not assume it answers the whole goal. Briefly clarify what you meant using the source facts and one clear calculation or named quantity. Build on any separately verified learner work. Do not demand a restatement, justification, or repetition of the whole solution.\n\nOPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\nThe latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mistake plainly. Do not turn a problem-specific relationship into a universal rule, invent unsupported facts, or claim the concern is resolved. If the question goes beyond what the source establishes, distinguish the established result from what is not established. No compulsory reflection/check question.\n\nRETAINED ORIGINAL LEARNER QUESTION (turn 5, separate from CURRENT LEARNER MESSAGE):\nHow can I organize multiplying the two trinomials so that I include every product?\nPROBLEM-CONTRACT TEACHING REFERENCES (grounding only, not a script or evidence of what this learner did):\nWhy can U²V² be rewritten as (UV)²?\nThis asks about regrouping the same four factors, not expanding either square.\nU²V² = U·U·V·V = (UV)(UV) = (UV)².\n\nHow can the repeated-square route and product-first route be compared?\nThe booklet shows the repeated-product meaning of each square, then distributes across the resulting trinomials before combining like terms.\nThe booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This makes both the repeated-product meaning of squaring and the later distribution visible. Use only the work the learner has shown to choose the next booklet step; keep verified steps and do not ask for them again.\n\nWhat can a substitution U = 4x − 1 and V = 3x − 2 prove?\nRenaming expressions can expose a general identity, while testing only one numerical value cannot prove two polynomials identical; a counterexample can refute an identity.\nU²V² = (UV)² follows by grouping the same factors. Substituting back and expanding proves the claimed polynomial equality; one matching numerical point alone does not.\n\n(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1\nA square repeats the whole bracket; distribution gives two cross-products.\nWrite the whole bracket twice, then multiply each term across.\n\n(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4\nThe repeated product contains two negative cross-products and a positive constant product.\nKeep each negative sign attached to its term as you distribute.\n\n(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4\nEach of the three terms in the first factor multiplies all three terms in the second.\nWork one term from the first factor at a time and check that it meets all three terms.\n\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4\nAdd coefficients only within the same power: −192−72, 64+96+9, and −32−12.\nGroup the x³, x², and x terms separately before adding their coefficients.\n\nThe full expanded result → The matching original choice\nCompare all coefficients in the displayed choices.\nWhich displayed choice has the same coefficients?\nThe full current question is in the learner message. Attribute a method to the learner only when that message states they used it. Source wording such as “your product-first route” may describe a general case; do not transfer that attribution to this learner. Use the connected transformations to explain the relevant teaching purpose in relation to the method the learner actually states.\nEXACT CURRENT-TURN MATHEMATICAL ASSESSMENT (structured evidence; do not add claims or credit):\n{\"schema\":\"maestro.learner-math-assessment.v1\",\"locale\":\"en\",\"turn\":5,\"claims\":[],\"observed_errors\":[]}\nShared claim fields apply unchanged to every claim entry; claim order is preserved.\nThis assessment applies to the current learner message. Preserve its validated, unknown, and contradicted distinctions. Unknown or hypothetical work is neither an error nor demonstrated work. Do not infer intent or performed steps from algebraic syntax; do not change assessment, completion, or provenance.\nAVAILABLE CARTRIDGE SUPPORT (possible relevant explanations; select only facts that directly answer the learner's question, adapt naturally, and do not assume the learner holds a listed misconception):\nconcepts.collects_like_terms.recovery_scaffold: Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\n\nOPEN CONCERN RESPONSE: Use 1–4 concise sentences. Explain the relevant idea or answer the learner’s specific check request; do not force a next-step question. If the provided source does not settle it, state the uncertainty plainly.\n\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the inquiry belongs to the learner now; reported_noncurrent when it is clearly reported as someone else's or from another time; uncertain when scope is unclear. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer ownership from mathematics alone. Respond to the current request with brief relevant support from the available source. Do not claim the learner learned or understood."
+          },
+          {
+            "role": "assistant",
+            "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+          },
+          {
+            "role": "user",
+            "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          {
+            "role": "assistant",
+            "content": "To expand the expression (4x - 1)² × (3x - 2)², you should first expand each squared bracket individually. For example, (4x - 1)² means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). You can use the FOIL method or the distributive property to multiply these two binomials, which will give you the expanded form of the first part. Then, you repeat this process for the second bracket, (3x - 2)², and finally, multiply the two resulting polynomials together. This method ensures you account for all terms."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+          },
+          {
+            "role": "assistant",
+            "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+          },
+          {
+            "role": "user",
+            "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+          },
+          {
+            "role": "assistant",
+            "content": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+          },
+          {
+            "role": "assistant",
+            "content": "(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. Each of the three terms in the first factor multiplies all three terms in the second.\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4. Add coefficients only within the same power: −192−72, 64+96+9, and −32−12."
+          },
+          {
+            "role": "user",
+            "content": "How can I organize multiplying the two trinomials so that I include every product?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360,
+        "response_format": {
+          "type": "json_object"
+        },
+        "reasoning_effort": "none"
+      },
+      "response_status": 200,
+      "response_body": {
+        "id": "chatcmpl-131",
+        "object": "chat.completion",
+        "created": 1791005256,
+        "model": "gemma4:e2b-it-qat",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"inquiry_scope\": \"current_own\",\n  \"learner_quote\": \"How can I organize multiplying the two trinomials so that I include every product?\",\n  \"reply\": \"You can organize the multiplication by ensuring every term in the first trinomial is multiplied by every term in the second trinomial. This involves taking each term from (16x² − 8x + 1) and multiplying it by each term in (9x² − 12x + 4). For instance, you would multiply 16x² by 9x², 16x² by -12x, and so on, before combining like terms.\"\n}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2913,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 148,
+          "total_tokens": 3061
+        }
+      }
+    },
+    {
+      "request_utc": "2026-10-03T05:27:54.231Z",
+      "response_utc": "2026-10-03T05:27:57.566Z",
+      "latency_ms": 3334.5726999999897,
+      "request_body": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.collects_like_terms.recovery_scaffold [kind=recovery_scaffold; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\"\nconversation_anchors.clarification_responses.support_01 [kind=clarification; concept=general; focus=general]: \"This asks about regrouping the same four factors, not expanding either square. U²V² = U·U·V·V = (UV)(UV) = (UV)².\"\nconversation_anchors.clarification_responses.support_02 [kind=clarification; concept=general; focus=general]: \"The booklet shows the repeated-product meaning of each square, then distributes across the resulting trinomials before combining like terms. The booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This makes both the repeated-product meaning of squaring and the later distribution visible. Use only the work the learner has shown to choose the next booklet step; keep verified steps and do not ask for them again.\"\nconversation_anchors.clarification_responses.support_03 [kind=clarification; concept=general; focus=general]: \"Renaming expressions can expose a general identity, while testing only one numerical value cannot prove two polynomials identical; a counterexample can refute an identity. U²V² = (UV)² follows by grouping the same factors. Substituting back and expanding proves the claimed polynomial equality; one matching numerical point alone does not.\"\n__no_relevant_authored_support__ [kind=no_relevant_support; concept=general; focus=general]: \"No authored response directly addresses the latest learner concern.\""
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+          },
+          {
+            "role": "assistant",
+            "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+          },
+          {
+            "role": "user",
+            "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+          },
+          {
+            "role": "assistant",
+            "content": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+          },
+          {
+            "role": "assistant",
+            "content": "(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. Each of the three terms in the first factor multiplies all three terms in the second.\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4. Add coefficients only within the same power: −192−72, 64+96+9, and −32−12."
+          },
+          {
+            "role": "user",
+            "content": "How can I organize multiplying the two trinomials so that I include every product?"
+          },
+          {
+            "role": "assistant",
+            "content": "You can organize the multiplication by ensuring every term in the first trinomial is multiplied by every term in the second trinomial. This involves taking each term from (16x² − 8x + 1) and multiplying it by each term in (9x² − 12x + 4). For instance, you would multiply 16x² by 9x², 16x² by -12x, and so on, before combining like terms."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4."
+          }
+        ],
+        "temperature": 0.2,
+        "max_tokens": 96,
+        "response_format": {
+          "type": "json_object"
+        },
+        "reasoning_effort": "none"
+      },
+      "response_status": 200,
+      "response_body": {
+        "id": "chatcmpl-866",
+        "object": "chat.completion",
+        "created": 1791005277,
+        "model": "gemma4:e2b-it-qat",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n\"selection_id\": \"concepts.collects_like_terms.recovery_scaffold\"\n}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1308,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          },
+          "completion_tokens": 25,
+          "total_tokens": 1333
+        }
+      }
+    },
+    {
+      "request_utc": "2026-10-03T05:28:17.043Z",
+      "response_utc": "2026-10-03T05:28:27.733Z",
+      "latency_ms": 10689.634300000005,
+      "request_body": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher context, not earned learner evidence):\n[{\"method\":\"Verified expanded result and matching choice\",\"source_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"required_forms\":[\"expanded\"]}]\n- A declared route is an allowed method, not proof that this learner's particular derivation is valid. Acknowledge the method choice without endorsing unverified working.\n- For this source-bound booklet task, teach through the bound source steps in their authored order. Recognize valid alternate work and preserve what is already verified, but do not teach an authored extension as another teaching route or make it a prerequisite.\n- Check each material claim and relationship separately. A matching final value does not verify unlisted intermediate equations or the derivation that produced it. Preserve verified parts, correct only contradicted parts, and say what remains unverified when the source contract cannot check it. Route declarations do not certify calculations; leave completion and skill credit to the server. Do not supply missing intermediate or final results.\nEND DECLARED SOLUTION ROUTES\n\nOPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\nThe latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mistake plainly. Do not turn a problem-specific relationship into a universal rule, invent unsupported facts, or claim the concern is resolved. If the question goes beyond what the source establishes, distinguish the established result from what is not established. No compulsory reflection/check question.\n\nRETAINED ORIGINAL LEARNER QUESTION (turn 7, separate from CURRENT LEARNER MESSAGE):\nI combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.\nPROBLEM-CONTRACT TEACHING REFERENCES (grounding only, not a script or evidence of what this learner did):\nWhy can U²V² be rewritten as (UV)²?\nThis asks about regrouping the same four factors, not expanding either square.\nU²V² = U·U·V·V = (UV)(UV) = (UV)².\n\nHow can the repeated-square route and product-first route be compared?\nThe booklet shows the repeated-product meaning of each square, then distributes across the resulting trinomials before combining like terms.\nThe booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This makes both the repeated-product meaning of squaring and the later distribution visible. Use only the work the learner has shown to choose the next booklet step; keep verified steps and do not ask for them again.\n\nWhat can a substitution U = 4x − 1 and V = 3x − 2 prove?\nRenaming expressions can expose a general identity, while testing only one numerical value cannot prove two polynomials identical; a counterexample can refute an identity.\nU²V² = (UV)² follows by grouping the same factors. Substituting back and expanding proves the claimed polynomial equality; one matching numerical point alone does not.\n\n(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1\nA square repeats the whole bracket; distribution gives two cross-products.\nWrite the whole bracket twice, then multiply each term across.\n\n(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4\nThe repeated product contains two negative cross-products and a positive constant product.\nKeep each negative sign attached to its term as you distribute.\n\n(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4\nEach of the three terms in the first factor multiplies all three terms in the second.\nWork one term from the first factor at a time and check that it meets all three terms.\n\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4\nAdd coefficients only within the same power: −192−72, 64+96+9, and −32−12.\nGroup the x³, x², and x terms separately before adding their coefficients.\n\nThe full expanded result → The matching original choice\nCompare all coefficients in the displayed choices.\nWhich displayed choice has the same coefficients?\nThe full current question is in the learner message. Attribute a method to the learner only when that message states they used it. Source wording such as “your product-first route” may describe a general case; do not transfer that attribution to this learner. Use the connected transformations to explain the relevant teaching purpose in relation to the method the learner actually states.\nEXACT CURRENT-TURN MATHEMATICAL ASSESSMENT (structured evidence; do not add claims or credit):\n{\"schema\":\"maestro.learner-math-assessment.v1\",\"locale\":\"en\",\"turn\":7,\"claims\":[{\"id\":\"bc59d769e391a694fb5f158a076e5eec710d99162a0de284ae614c1d899a7653\",\"raw_span\":\"144x⁴ − 264x³ + 169x² − 44x + 4\",\"raw_clause\":\"I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4.\",\"raw_start\":37,\"raw_end\":68,\"declaration_id\":\"verified_result\",\"source_id\":\"solution_routes.verified_result.source_expression\",\"source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"canonical_source_id\":\"solution_routes.verified_result.source_expression\",\"relationship_source_reference\":null,\"antecedent_claim_ids\":[],\"role\":\"adopted\",\"provenance\":\"tutor_supplied\",\"ownership\":\"whole_result\",\"syntax\":\"supported\",\"assessment\":\"validated\",\"framing_assessment\":\"unknown\",\"framing_prefix\":\"I combine terms with the same power: \",\"framing_start\":0,\"framing_end\":37,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"math_verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+4\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"tutor_supplied\",\"authored_source_id\":\"solution_routes.verified_result.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":37,\"end\":68}},\"result_scope\":\"complete_solution\"}],\"observed_errors\":[]}\nShared claim fields apply unchanged to every claim entry; claim order is preserved.\nThis assessment applies to the current learner message. Preserve its validated, unknown, and contradicted distinctions. Unknown or hypothetical work is neither an error nor demonstrated work. Do not infer intent or performed steps from algebraic syntax; do not change assessment, completion, or provenance.\n\nOPEN CONCERN RESPONSE: Use 1–4 concise sentences. Explain the relevant idea or answer the learner’s specific check request; do not force a next-step question. If the provided source does not settle it, state the uncertainty plainly.\n\nCURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain\",\"learner_quote\":\"exact excerpt from the current message\",\"reply\":\"natural response\"}. Use current_own only when the inquiry belongs to the learner now; reported_noncurrent when it is clearly reported as someone else's or from another time; uncertain when scope is unclear. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer ownership from mathematics alone. Respond to the current request with brief relevant support from the available source. Do not claim the learner learned or understood."
+          },
+          {
+            "role": "assistant",
+            "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+          },
+          {
+            "role": "user",
+            "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          {
+            "role": "assistant",
+            "content": "To expand the expression (4x - 1)² × (3x - 2)², you should first expand each squared bracket individually. For example, (4x - 1)² means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). You can use the FOIL method or the distributive property to multiply these two binomials, which will give you the expanded form of the first part. Then, you repeat this process for the second bracket, (3x - 2)², and finally, multiply the two resulting polynomials together. This method ensures you account for all terms."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+          },
+          {
+            "role": "assistant",
+            "content": "(3x − 2)² → (3x − 2)(3x − 2) = 9x² − 12x + 4. The repeated product contains two negative cross-products and a positive constant product."
+          },
+          {
+            "role": "user",
+            "content": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+          },
+          {
+            "role": "assistant",
+            "content": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4."
+          },
+          {
+            "role": "assistant",
+            "content": "(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. Each of the three terms in the first factor multiplies all three terms in the second.\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4. Add coefficients only within the same power: −192−72, 64+96+9, and −32−12."
+          },
+          {
+            "role": "user",
+            "content": "How can I organize multiplying the two trinomials so that I include every product?"
+          },
+          {
+            "role": "assistant",
+            "content": "You can organize the multiplication by ensuring every term in the first trinomial is multiplied by every term in the second trinomial. This involves taking each term from (16x² − 8x + 1) and multiplying it by each term in (9x² − 12x + 4). For instance, you would multiply 16x² by 9x², 16x² by -12x, and so on, before combining like terms."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4."
+          },
+          {
+            "role": "assistant",
+            "content": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?"
+          },
+          {
+            "role": "user",
+            "content": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished."
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360,
+        "response_format": {
+          "type": "json_object"
+        },
+        "reasoning_effort": "none"
+      },
+      "response_status": 200,
+      "response_body": {
+        "id": "chatcmpl-195",
+        "object": "chat.completion",
+        "created": 1791005307,
+        "model": "gemma4:e2b-it-qat",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"inquiry_scope\":\"current_own\",\"learner_quote\":\"I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.\",\"reply\":\"That is correct. You have successfully expanded the expression and combined the like terms to arrive at the polynomial shown in choice B.\"}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 3670,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 99,
+          "total_tokens": 3769
+        }
+      }
+    }
+  ],
+  "resources": {
+    "actual_provider_calls": 7,
+    "input_tokens": 15153,
+    "output_tokens": 627,
+    "total_tokens": 15780,
+    "external_calls": 0,
+    "retries": 0,
+    "provider_cost_usd": 0,
+    "engineering_cost": "unknown"
+  }
+}

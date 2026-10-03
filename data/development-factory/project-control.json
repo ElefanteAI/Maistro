@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T05:17:23.204Z",
+  "updated_at": "2026-10-03T05:43:53.014Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -9,9 +9,9 @@
     "acceptance_policy": "Existing production contract preserved; task completion requires evidence, not documentation or counts."
   },
   "candidate": {
-    "source_commit": "673b93b2a1970d8209c2645bd2292e1c7e8ccec9",
-    "recovery_commit": "5767be7143f86b329e5bd280d9659ae9b3a0f08d",
-    "runtime_sha256": "741e9218deb2ccc3bd3fa08d3bbb5545760611be8d1bbe744baefbfeaafb2c8a",
+    "source_commit": "6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0",
+    "recovery_commit": "6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0",
+    "runtime_sha256": "22582b87372fe8c799f139528119bd631b7b163bafaf6d047a27c4f57ed9567f",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
     "cartridge_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
@@ -19,12 +19,12 @@
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
-    "state": "IN_DEVELOPMENT; T3 real matemáticoFAIL. Fuente/componentes conservados; no lección completa/calificación/release.",
-    "working_tree_state": "Baseline741 restaurado; Luna ejecuta último intento de dos sobre mismos3archivos. No nuevo candidato validado.",
-    "working_tree": "Baseline741 restaurado; Q2-TEACH-FACTS en desarrollo, sin nuevo candidato calificado."
+    "state": "IN_DEVELOPMENT; fuente+transporte aprobados; prueba real ACTIVE; no calificación/release.",
+    "working_tree_state": "Tres fuentes congeladas y guardadas en GitHub; sin ediciones durante prueba real.",
+    "working_tree": "Tres fuentes congeladas y guardadas en GitHub; sin ediciones durante prueba real."
   },
-  "active_work": "Q2-NORMAL: fuente y transporte aprobados; preparar un recorrido real con reinicio y reapertura.",
-  "next_task_id": "Q2-NORMAL",
+  "active_work": "Q2-ALG-REPORT: conservar resultadosalgebraicos ya probados en informe; T3matemático/reapertura conservados.",
+  "next_task_id": "Q2-ALG-REPORT",
   "outcomes": [
     {
       "id": "R0",
@@ -464,7 +464,7 @@
         "Q2-VIEW",
         "Q2-FACT-PERSIST"
       ],
-      "status": "READY",
+      "status": "FAILED",
       "strategy_id": "Q2-NORMAL",
       "resources": {
         "required": [
@@ -500,10 +500,12 @@
         {
           "id": "normal-resolution",
           "check": "The current supported answer and acknowledged concerns produce truthful live completion; no unresolved handoff accepted.",
-          "status": "FAIL",
+          "status": "PASS",
           "evidence": [
             "normal-owned-state-current",
-            "normal-owned-state-review"
+            "normal-owned-state-review",
+            "t3-frozen-native-journey",
+            "t3-frozen-native-review"
           ]
         },
         {
@@ -590,32 +592,35 @@
         "normal-owned-state-provider",
         "t3-actual-native",
         "t3-actual-capture",
-        "t3-actual-review"
+        "t3-actual-review",
+        "t3-frozen-native-journey",
+        "t3-frozen-native-provider",
+        "t3-frozen-native-review"
       ],
-      "blocker": "Pendiente de congelar fuente exacta y admitir un recorrido real.",
-      "next_action": "Mismas siete necesidades, modelo y ajustes: Student→Tutor→guardar→reiniciar→reabrir. Parar ante enseñanza incorrecta/no útil.",
+      "blocker": "T3/T5yreiniciopasan. Tutor2/4progresos por omisión de resultadosalgebraicos; T4revelaresultado antesdepropuesta/T7sobreafirmaderivación, tareas separadas.",
+      "next_action": "Q2-ALG-REPORT corrige solo proyección de resultado algebraico ya probado; Q2-HELP-PERMISSION atiende permiso de ayuda por separado.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
         "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
         "area": "Producto completo",
-        "cause_status": "Última prueba real atribuida al guard de la matemática entregada",
-        "symptom": "T1/T2 útiles; T3 afirma +12x cuando el término debe ser−12x.",
+        "cause_status": "Fallo real localizado en informe; causa compartida bajo revisión independiente",
+        "symptom": "Lección completa y reapertura real: signoT3 correcto, resultadoB correcto; Tutor deja dos resultados observados sin mostrar.",
         "cause": "La fuente y el historial contienen el signo correcto; el modelo afirma el signo contrario y el motor acepta la respuesta.",
         "change": "Ejecutar una lección normal con necesidades previstas y redacciones naturales; modelo y evaluación fijos.",
-        "check": "Cada duda crítica recibe enseñanza correcta y útil; la conclusión es válida; Tutor no inventa aprendizaje.",
-        "next": "Mismas siete necesidades, modelo y ajustes: Student→Tutor→guardar→reiniciar→reabrir. Parar ante enseñanza incorrecta/no útil.",
+        "check": "T3correcto y reinicio conservan evidencia; falta cuatro progresos visibles y alerta consistente.",
+        "next": "Q2-ALG-REPORT corrige solo proyección de resultado algebraico ya probado; Q2-HELP-PERMISSION atiende permiso de ayuda por separado.",
         "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
         "owner": "Sol",
-        "blocker": "Pendiente de congelar fuente exacta y admitir un recorrido real."
+        "blocker": "T3/T5yreiniciopasan. Tutor2/4progresos por omisión de resultadosalgebraicos; T4revelaresultado antesdepropuesta/T7sobreafirmaderivación, tareas separadas."
       },
-      "factory_task_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
-      "packet": "data/development-factory/packets/sdd-q2-normal-native-owned-state.json",
+      "factory_task_id": "R4-Q2-TUTOR-CHECK-NATIVE-JOURNEY",
+      "packet": "data/development-factory/packets/sdd-q2-tutor-check-native-journey.json",
       "repair_attempts": {
-        "issue_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
-        "current_attempt": "c6e35f4d-3efc-41a2-b767-e4e80dde3635",
-        "deadline": "2026-10-03T01:07:06Z",
-        "note": "New actual verification after accepted causes; no reset of closed repair strategies."
+        "issue_id": "R4-Q2-TUTOR-CHECK-NATIVE-JOURNEY",
+        "current_attempt": "cb669528-5cda-4647-a651-af732a5e6d69",
+        "deadline": "2026-10-03T05:44:28.286Z",
+        "note": "Native observation on different independently accepted source-fact design; no reset of failed strategies."
       },
       "admission_scope": "Independent1a659006 accepts complete source math+metadata consumers. Closed INTERPRET packet remains partial history; its old strategy is not a mandatory implementation dependency. All real lesson criteria unchanged."
     },
@@ -2974,6 +2979,155 @@
         "next": "Conservar código congelado; verificar ahora el recorrido real en Q2-NORMAL.",
         "owner": "Luna; Sol revisa e integra",
         "blocker": "Sin bloqueo en este transporte; falta el recorrido real completo."
+      }
+    },
+    {
+      "id": "Q2-ALG-REPORT",
+      "title": "Mostrar resultados algebraicos comprobados en Tutor",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-FACT-PERSIST"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "receipt-proven-source-driven-algebraic-result-projection",
+      "factory_task_id": "R4-Q2-ALGEBRAIC-RESULT-PROJECTION",
+      "packet": "data/development-factory/packets/sdd-q2-algebraic-result-projection.json",
+      "resources": {
+        "required": [
+          "Actual7turnnativefailure9a657bc7 + acceptedcompletionreceipt",
+          "Existingcartridge source_result/choice_match authority",
+          "SingleLunaowner/strongindependentreview"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 2,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 900000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "algebraic-result-1",
+          "check": "Accepted current algebraic outcome projects source_result and choice_match observations using existing cartridge mathematics and matching accepted proof; originalturn/date/source/support and assistedorigin retained. No questionID/exampleanswers/keywords/numericfields/schema/parser changes.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "algebraic-result-2",
+          "check": "Actual retained7turn session shows allfourobservedfacts inTutor with graph/methodmastery unchanged; verifiedcorrectness/help/method limits stay distinct. Verifiedfinalresult not silently labeled missing; no help-caused-success claim.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "algebraic-result-3",
+          "check": "Invalid/no/unknown/staleproof, contradictorychoice, ambiguoussource mappings and unsupportedlater work produce no new certifiedresultrows. Existingnumericresultprojection/graphstates/chronology/sourcefactfields unchanged. Equivalentnotation/differentgivens transfer throughsame source-drivenrule.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "algebraic-result-4",
+          "check": "Affected existingchecks + independently reservedpositives/negatives and actual retainedStudent/Tutor/restart/reopen projection pass; exactsource+evidence frozen/reviewed. This scope doesnotfix T4disclosure/T7derivationwording orcertifyfullQ2/release.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "t3-frozen-native-journey",
+        "t3-frozen-native-review"
+      ],
+      "blocker": "Resultadosalgebraicos certificados no llegan a filas del informe; no falta prueba matemática.",
+      "next_action": "Luna corrigeúnicamenteanalytics; controlesafuentes/negativos/transferencia; revisiónantesde vista/reinicio real.",
+      "completion_basis": null,
+      "human": {
+        "title": "Mostrar en Tutor los cuatro hechos aportados",
+        "outcome": "Mostrar los dos cuadrados, el resultado y la elección comprobados. La ayuda recibida y los métodos no demostrados quedan separados.",
+        "area": "Motor · informe de evidencia",
+        "cause_status": "Causa comprobada en la sesión real",
+        "symptom": "El resultado B está verificado, pero Tutor solo muestra los dos cuadrados.",
+        "cause": "El informe admite resultados numéricos y omite los algebraicos.",
+        "change": "Mostrar los hechos del resultado ya certificado, con su turno, fuente y ayuda recibida.",
+        "check": "Cuatro hechos visibles, sin atribuir dominio ni pasos no demostrados. Conservación exacta tras reiniciar.",
+        "next": "Luna corrige el informe; revisión independiente; comprobar Tutor y reapertura.",
+        "owner": "Luna",
+        "blocker": "Falta transportar el resultado algebraico al informe."
+      },
+      "repair_attempts": {
+        "issue_id": "R4-Q2-ALGEBRAIC-RESULT-PROJECTION",
+        "strategy_id": "receipt-proven-source-driven-algebraic-result-projection",
+        "failed": 0,
+        "maximum": 2,
+        "prior_closed_strategies": "Allpriorfailedmixedsurface/intentstrategies remainclosed; currentdifferentobservedconsumerissue.",
+        "current_attempt": "828e4e02-7c0e-4843-b5d0-eabee6a700a5",
+        "deadline": "2026-10-03T05:56:21.739Z"
+      }
+    },
+    {
+      "id": "Q2-HELP-PERMISSION",
+      "title": "Respetar lo que la ayuda puede revelar y certificar",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Sol scopes; Luna implementation owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-ALG-REPORT"
+      ],
+      "status": "WAITING",
+      "strategy_id": "unadmitted-actual-disclosure-and-derivation-guard",
+      "resources": {
+        "required": [
+          "Actual7turnnativefailure9a657bc7 + acceptedcompletionreceipt",
+          "Existingcartridge source_result/choice_match authority",
+          "SingleLunaowner/strongindependentreview"
+        ],
+        "budget": {
+          "admitted": false,
+          "max_attempts": 2,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 900000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "disclosure-governance",
+          "check": "Source mathematics is only delivered within existing help/disclosure permission; no unsubmitted full answer, no deriving mastery/steps from correctresult. Preserve usefulbookletguidance.",
+          "status": "FAIL",
+          "evidence": [
+            "t3-frozen-native-journey",
+            "t3-frozen-native-provider",
+            "t3-frozen-native-review"
+          ]
+        }
+      ],
+      "evidence": [
+        "t3-frozen-native-journey",
+        "t3-frozen-native-review"
+      ],
+      "blocker": "T4authoringsource disclosequarticbeforeT7; T7claimsderivation notshown and redacts Balreadyintroduced.",
+      "next_action": "Despuésdeproyección, trazar permiso existente en consumidoresdelivered y admitirúnicamente causa comprobada; nocambiarfuente/matemáticas.",
+      "completion_basis": null,
+      "human": {
+        "title": "Dar ayuda sin anticipar el resultado ni inventar aprendizaje",
+        "outcome": "La ayuda sigue el cuadernillo y respeta lo que el alumno ha mostrado.",
+        "area": "Motor · permiso de enseñanza",
+        "cause_status": "Falloactualretenido; fronteraaúnsin diagnóstico final",
+        "symptom": "T4 anticipó el polinomio final; T7 afirmó una derivación no verificada.",
+        "cause": "La referencia correcta se entregó completa antes de que el alumno propusiera la conclusión. Falta trazar el permiso de entrega.",
+        "change": "Pendiente de diagnóstico acotado. Ningún parche admitido.",
+        "check": "Source mathematics is only delivered within existing help/disclosure permission; no unsubmitted full answer, no deriving mastery/steps from correctresult. Preserve usefulbookletguidance.",
+        "next": "Después de corregir el informe, comprobar dónde se omite el permiso de entrega.",
+        "owner": "Luna",
+        "blocker": "Falta corregir la entrega anticipada y las afirmaciones sobre pasos no demostrados."
       }
     }
   ],
@@ -7412,6 +7566,36 @@
         },
         "limits": "No nuevo PASS, ningún contador de reparación reiniciado ni reducción del contrato."
       }
+    },
+    {
+      "task_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
+      "title": "Retained earlier native normal observation",
+      "requirement_ids": [
+        "R4"
+      ],
+      "owner": "Sol integration owner",
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Earlier observed failure retained unchanged; a new exact-source observation now runs with unchanged product acceptance.",
+      "disposition": "RETAINED_FAILURE_DIAGNOSIS_ONLY",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Criticalplannedneeds receive mathematicallycorrect,relevant,usefulbookletteaching; genuineacknowledgment only,not unresolvedhandoff.",
+        "Actual nativeStudent supportedcurrentanswer/concerns leadtruthfulcompletion; same-sessionauthenticatedTutor separates observedwork/help/result/openquestions,fourprogresslabels.",
+        "Saveactualprivatefile,restartownedserver,reopenactualnativeStudent/Tutor; completionoriginalturn/date/supportidentitiesandfullexportsemanticfidelity; unknownmethodstepsunassessed.",
+        "Raw fullrequest/output/configuration/usagemeasured; unknownbackendtruncation remainsunknown; independent teaching/reportingreview beforewholeQ2GREEN."
+      ],
+      "resources": {
+        "recorded_budget": {
+          "max_provider_calls": 14,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0
+        }
+      },
+      "evidence": [],
+      "blocker": "Historical native failure retained.",
+      "next_action": "Current source-bound observation Q2-NORMAL."
     }
   ],
   "evidence": [
@@ -8630,20 +8814,41 @@
       "kind": "component_proof",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Supports frozen source/API admission, not product completion."
+    },
+    {
+      "id": "t3-frozen-native-journey",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-t3-frozen-native-journey-result.json",
+      "sha256": "d143c979d0a5485baa8318d4ae4f4137c108d35c71702508ed4ffe1d1c7e7199",
+      "classification": "current_actual_product_observation",
+      "use": "T3realcorrecto, siete turnos, conclusión válida y reapertura; cuatro progresos visibles FAIL2/4. No aprobaciónQ2."
+    },
+    {
+      "id": "t3-frozen-native-provider",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-t3-frozen-native-provider-capture.json",
+      "sha256": "1a0aafb1d2c7a1550eb6a1fc534dac73b05c5ed2aae18db30cf02c56510857ed",
+      "classification": "current_actual_product_resources",
+      "use": "Siete solicitudes/respuestas locales finales,settingsfijos y uso medido;headerssecretos excluidos."
+    },
+    {
+      "id": "t3-frozen-native-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-t3-frozen-native-independent-review.json",
+      "sha256": "9a657bc7f5c8db822e5a5ca16e101d284b519173ffd24e80f2f1e6f41cb3d472",
+      "classification": "current_actual_independent_review",
+      "use": "FAILfullnative;T3/T5/currentassistedresult/originalchronology/reopenPASS. Differentnumeric-onlyreportingconsumer identified."
     }
   ],
   "ledger_anchor": {
-    "event_count": 480,
-    "last_event_sha256": "062482ccdb906016aa4076a066d868ccdb67bc8a4ac7441997a66dc1024bc902",
-    "latest_occurred_at": "2026-10-03T05:13:39.341Z"
+    "event_count": 489,
+    "last_event_sha256": "4561784c3ca5efd4411049f09782e671f9d329902cd3f0b608f72ec9046f608a",
+    "latest_occurred_at": "2026-10-03T05:41:21.739Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; Sol integration owner",
       "problem": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
-      "next_action": "Mismas siete necesidades, modelo y ajustes: Student→Tutor→guardar→reiniciar→reabrir. Parar ante enseñanza incorrecta/no útil.",
-      "description": "Nueva fuente aprobada en APIs, aún no verificada en una lección real completa."
+      "next_action": "Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura.",
+      "description": "Tutor muestra2de4progresos exigidos y alerta pendiente pese a resultado verificado. T3signo ya correcto; revisión independiente del fallo de informe pendiente."
     },
     {
       "id": "B-HUMAN",
@@ -8670,7 +8875,7 @@
       "reset_credits": 0,
       "attribution": "Sharedaccountallowance, notprojecttokens/spend. No renewal or additional credits."
     },
-    "measured": "Último producto real:3llamadas/6375tokens,T3FAIL. Estos encargos:36mocks (17+4+8+7),0nuevasreales/externas/$0proveedores. Fuente+transporte31/31 aprobados; ingeniería total desconocida.",
+    "measured": "Producto nuevo:7llamadaslocales/15780tokens,0fallosproveedor/truncaciónsalida/externas/reintentos/$0proveedores. T3correcto; reapertura0diferenciassemánticas; Tutor2/4progresos:FAIL. Ingeniería/desgloseentrada desconocidos.",
     "unknowns": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
   },
   "resource_runs": [
@@ -9051,12 +9256,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Fuente matemática completa y transporte a Tutor verificados en componentes/API; no nueva lección real.",
-    "problems": "Falta demostrar enseñanza útil, cierre y persistencia en producto.",
-    "resources": "Último producto real:3llamadas/6375tokens,T3FAIL. Estos encargos:36mocks (17+4+8+7),0nuevasreales/externas/$0proveedores. Fuente+transporte31/31 aprobados; ingeniería total desconocida.",
-    "performance": "31/31componentes y HTTPindependiente con apoyo previo→consulta nueva aprobados.",
-    "decision": "Congelar estos tres archivos y ejecutar exactamente el recorrido normal original.",
-    "next_action": "Mismas siete necesidades, modelo y ajustes: Student→Tutor→guardar→reiniciar→reabrir. Parar ante enseñanza incorrecta/no útil."
+    "verified_progress": "T3real corrige−12x; siete turnos resuelven preguntas; resultado correcto en turno7 y timestamp original conservados trasreinicio. Revisiónfinalpendiente.",
+    "problems": "Tutor muestra2de4progresos exigidos y alerta pendiente pese a resultado verificado. T3signo ya correcto; revisión independiente del fallo de informe pendiente.",
+    "resources": "Producto nuevo:7llamadaslocales/15780tokens,0fallosproveedor/truncaciónsalida/externas/reintentos/$0proveedores. T3correcto; reapertura0diferenciassemánticas; Tutor2/4progresos:FAIL. Ingeniería/desgloseentrada desconocidos.",
+    "performance": "AntesT3falso y recorridoincompleto; ahoraT3correcto/conclusión/reinicio, pero4progresos no pasan.",
+    "decision": "Conservar fuente corregida y prueba real; no llamarQ2completo ni recalificarproducto.",
+    "next_action": "Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura."
   },
   "user_stories": [
     {
