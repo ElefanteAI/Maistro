@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T17:58:05.736Z",
+  "updated_at": "2026-10-03T18:34:09.813Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -23,10 +23,10 @@
     "state": "IN_DEVELOPMENT: catálogo congelado sin aprobación; Q2 real pendiente.",
     "working_tree_state": "Fuente congelada17:39:27, rechazo independiente T6; servidor3036 sigue cargando7866 anterior.",
     "working_tree": "Fuente congelada17:39:27, rechazo independiente T6; servidor3036 sigue cargando7866 anterior.",
-    "github_checkpoint_commit": "7aa30ef31dc25d5559f6461408b029007db4a0d8"
+    "github_checkpoint_commit": "eb201fee6e52e0ab545f057b17436b9ac477f334"
   },
-  "active_work": "Q2: elegir enseñanza desde el contexto del trabajo y ayuda entregada, sin exigir crédito. Revisión técnica independiente en curso.",
-  "next_task_id": "Q2-DELIVER-COPY",
+  "active_work": "Q2: feedback desde prueba matemática verificada; conservar duda/ayuda separadas. Una Luna, tres comparaciones.",
+  "next_task_id": "Q2-FEEDBACK",
   "outcomes": [
     {
       "id": "R0",
@@ -6879,6 +6879,317 @@
           "review_sha256": "ceb609104cef2c8e33644fc7a21cce61876d1353955ef06be0f4079446081b7a"
         },
         "material_difference": "Eliminar resolver paralelo: compilerdefineun registroinmutable compartido por oferta/selección/emisión, no añadir excepción."
+      },
+      "resumed_from": {
+        "factory_task_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT",
+        "attempt_id": "8f5d0b2a-9e4a-4894-83ed-a3a776bd3899",
+        "outcome": "interrupted_by_user_before_source_edit",
+        "not_failed_repair": true,
+        "resources_ms": 349419
+      }
+    },
+    {
+      "id": "Q2-CONTINUITY",
+      "title": "Continuar enseñando sin confundir ayuda con dominio",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna sole implementation owner; Sol integration owner",
+      "reviewer": "GPT-6 Astra delivery director and independent reviewer",
+      "depends_on": [
+        "Q2-DELIVERY-CONTRACT"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R4-Q2-INSTRUCTIONAL-CONTINUITY",
+      "packet": "data/development-factory/packets/sdd-q2-instructional-continuity.json",
+      "resources": {
+        "required": [
+          "Una Luna: selector y orchestrator",
+          "Revisión independiente Astra",
+          "Recorrido real posterior con Gemma4 final fijo"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_elapsed_ms": 1500000,
+          "max_provider_calls": 40,
+          "max_cost_usd": 0,
+          "freeze_by_ms": 900000,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 1352563,
+            "max_elapsed_ms": 1500000,
+            "owner_mock_requests": 13,
+            "review_mock_requests": 6,
+            "actual_model_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "outcome": "rejected_full_source_gate",
+            "scope": "Normal7 controlledPASS; contradictionFAIL; remainingmatrixUNRUN"
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "deliver-copy-1",
+          "check": "Add compiler-validated bilingual student_help alongside retained source_fact/context knowledge for declared support. Selected knowledge ID remains unchanged; delivery uses only explicit student_help or existing role-approved transformation.help/recovery_scaffold. Retain assessment reasoning/open_concerns for engine/Tutor; completion student copy uses correct_solution, without concatenating engine policy. Knowledge-only entries cannot authorize student text.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-2",
+          "check": "All V7 producers pass either a compiled student-deliverable reference or a server notice descriptor into the existing finalization/emitter. Free text and ordinary pedagogy_source/kind flags cannot mint permission. Bind permission to exact final text/hash, compiled source identity, draft session, message/request and turn; keep it transient/private.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-3",
+          "check": "After ALL sanitation, guard fallback and repetition replacement, re-run existing math/disclosure guard on the actual delivery. Derive server notice descriptor from actual post-commit draft canonical threads/uncertainty/confirmation, never aggregate pending. Own-question notice requires an exact unconfirmed own origin; uncertainty/invalid attribution is explicitly unassessed; acknowledged concern cannot produce an own-question-unresolved notice. No-suitable-source is system limitation, never learner deficiency.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-4",
+          "check": "Mandatory emit checks before history/response construction validate exact text against compiled student copy or deterministic server-notice rendering; unsupported replacement invalidates its permission. Final server check immediately before sessions.set2728 verifies the same delivery receipt against staged payload/history and final canonical draft. Missing/stale/mismatched permission rejects entire draft503. Nothing can silently downgrade to unchecked fallback.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-5",
+          "check": "Tutor export and saved/reloaded analytics use the same canonical distinction: own pending versus attribution uncertainty versus system support unavailable versus confirmed concern. Standalone export needs no current-turn capability; canonical origin/delivery/confirmation records own claims. Historical real limitations remain historical. Public aggregate Boolean may block completion but never authorizes owned-question prose.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-6",
+          "check": "Reuse outer draft/serialization transaction; do not redesign persistence. Reject/abort before publication must leave committed history, origin, support, confirmation and completion provenance unchanged. Post-acceptance snapshot failures remain explicit best-effort storage status. Preserve independent Tutor pause/note merge and existing concurrency lock.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-7",
+          "check": "Freeze exact hashes. One controlled original7 with correct IDs; retained uncertain exact input, ACK, reported/noncurrent, offgraph own, stale binding, unknown attribution, corrupt/V1/legacy restore, ENFR, changed-givens/notation transfer, rejected final/replacement and provider503/serialization/abort rollback. Every success must show Student/private/Tutor/source-turn/history agreement; deliberately remove/tamper delivery permission and prove rejection before publish. T3 mathematical correctness adjudicated without requiring literal -6x. First critical failure stops; no forced ACK, no second design in the same task, global two-repair rule retained. Source PASS only after entire matrix and independent review; then fresh pinned-model Student7 -> authenticated same-session Tutor -> save -> owned restart -> reopen before product acceptance.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-8",
+          "check": "Integrate compiler-validated student_help fields into existing translation registry and pair enforcement; preserve ENFR/pick behavior, source math/answer/reference/assessment policy, unknown-version rejection and legacy cartridges. No added new module/controller/factory/parser or model/settings change.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "continuity-9",
+          "check": "Instructional continuity derives from canonically confirmed, history-matching authored delivery and existing same-task booklet bindings. Exact T6 delivers useful nonrepeating guidance while all three rows remain unknown/delta0/noerror/noearlycompletion. No trustworthy anchor means no inferred cursor. Transfer with renamed IDs, different coefficients, changed source order, ENFR, repeated/ambiguous/disconnected/legacy/stale anchors, unconfirmed questions/uncertainty, contradiction and disclosure negatives. Selected and actually delivered support remain identical in Student/Tutor/persistence.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-single-catalog-final-review",
+        "q2-single-catalog-final-freeze",
+        "q2-instructional-continuity-admission",
+        "q2-continuity-discriminant",
+        "q2-continuity-owner-freeze",
+        "q2-continuity-seven",
+        "q2-continuity-review",
+        "q2-continuity-contradiction"
+      ],
+      "blocker": "Continuidad mejora ensayo7, pero contradicción pierde ACK/corrección y Tutor omite ayuda previa. Fuente completa rechazada.",
+      "next_action": "Conservar continuidad parcial; corregir permiso de feedback verificado y sus dos proyecciones probadas en Q2-FEEDBACK.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: enseñanza efectiva, Tutor veraz, persistencia",
+        "observed_failure": "T6: evaluaciónunknown provoca repetición de pista. Falta continuidad desde ayuda confirmada y referencia conectada.",
+        "hypothesis": "La última ayuda confirmada y sus vínculos al cuadernillo permiten continuar sin requerir progreso del grafo.",
+        "owning_code_path": "lib/authored-teaching-selection.js; lib/session-orchestrator.js",
+        "bounded_scope": "Solo dos módulos; cartucho/compilador/matemáticas/Tutor/persistencia/modelo sin cambio.",
+        "stopping_check": "ExactT6 ayuda nueva/all3unknown/delta0/controlsinanchor; transfer y8criterios completos; revisión independiente antes de real.",
+        "resource_limit": "25mininclreview hasta18:26:42,freeze18:16:42,40mocks30+10,0model/external/USD0"
+      },
+      "human": {
+        "title": "Continuar enseñando sin confundir ayuda con dominio",
+        "outcome": "Como alumno recibo el siguiente apoyo del cuadernillo; como tutor veo ayuda separada de aprendizaje demostrado.",
+        "area": "Selección de enseñanza del motor",
+        "cause_status": "Código congelado; revisión independiente pendiente",
+        "symptom": "Después de aclarar una duda, Maestro repite una pista y declara falta de ayuda.",
+        "cause": "La puntuación del grafo se usa como cursor de enseñanza.",
+        "change": "Continuar desde ayuda realmente entregada/confirmada y secuencia del mismo trabajo, sin conceder crédito.",
+        "check": "Guía nueva pertinente; cálculosunknown ysinavance; variaciones/Tutor/reapertura.",
+        "owner": "Luna implementa; Astra revisa; Sol integra yverifica producto",
+        "blocker": "Ensayo7pasa; continuidad podría sustituir corrección de error. Controles restantes sin ejecutar. Tutor etiqueta ayuda previa de forma inexacta.",
+        "next": "Revisión independiente comprueba prioridad de corrección; conservar resultado parcial y decidir ajuste mínimo. Sin admisión nativa todavía."
+      },
+      "attempt_id": "6a896b2f-0da3-46f6-8c6c-8d4f21a1bcc1",
+      "started_at": "2026-10-03T18:01:42.211Z",
+      "deadline": "2026-10-03T18:26:42.211Z",
+      "strategy_id": "confirmed-source-bound-instructional-continuity",
+      "repair_context": {
+        "strategy_id": "confirmed-source-bound-instructional-continuity",
+        "failed_repairs": 1,
+        "current_repair": 1,
+        "maximum_repairs": 2,
+        "no_counter_reset": true,
+        "closed_predecessor": "single-compiled-student-copy-catalog-authority",
+        "material_difference": "Catálogo autoriza texto; continuación decide enseñanza desde ayuda confirmada y secuencia existente, sin crédito."
+      },
+      "resumed_from": {
+        "factory_task_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT",
+        "attempt_id": "8f5d0b2a-9e4a-4894-83ed-a3a776bd3899",
+        "outcome": "interrupted_by_user_before_source_edit",
+        "not_failed_repair": true,
+        "resources_ms": 349419
+      }
+    },
+    {
+      "id": "Q2-FEEDBACK",
+      "title": "Entregar la corrección comprobada y mostrar la ayuda recibida",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna sole implementation owner; Sol integration owner",
+      "reviewer": "GPT-6 Astra delivery director and independent reviewer",
+      "depends_on": [
+        "Q2-DELIVERY-CONTRACT"
+      ],
+      "status": "ACTIVE",
+      "factory_task_id": "R4-Q2-EVALUATOR-FEEDBACK-AUTHORITY",
+      "packet": "data/development-factory/packets/sdd-q2-evaluator-feedback-authority.json",
+      "resources": {
+        "required": [
+          "Una Luna en tres módulos, tres comparaciones separadas",
+          "Revisión independiente Astra de fuente/resultados",
+          "Después: recorrido real Student/Tutor/reinicio/reapertura"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_elapsed_ms": 1500000,
+          "max_provider_calls": 40,
+          "max_cost_usd": 0,
+          "freeze_by_ms": 900000,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "deliver-copy-1",
+          "check": "Add compiler-validated bilingual student_help alongside retained source_fact/context knowledge for declared support. Selected knowledge ID remains unchanged; delivery uses only explicit student_help or existing role-approved transformation.help/recovery_scaffold. Retain assessment reasoning/open_concerns for engine/Tutor; completion student copy uses correct_solution, without concatenating engine policy. Knowledge-only entries cannot authorize student text.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-2",
+          "check": "All V7 producers pass either a compiled student-deliverable reference or a server notice descriptor into the existing finalization/emitter. Free text and ordinary pedagogy_source/kind flags cannot mint permission. Bind permission to exact final text/hash, compiled source identity, draft session, message/request and turn; keep it transient/private.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-3",
+          "check": "After ALL sanitation, guard fallback and repetition replacement, re-run existing math/disclosure guard on the actual delivery. Derive server notice descriptor from actual post-commit draft canonical threads/uncertainty/confirmation, never aggregate pending. Own-question notice requires an exact unconfirmed own origin; uncertainty/invalid attribution is explicitly unassessed; acknowledged concern cannot produce an own-question-unresolved notice. No-suitable-source is system limitation, never learner deficiency.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-4",
+          "check": "Mandatory emit checks before history/response construction validate exact text against compiled student copy or deterministic server-notice rendering; unsupported replacement invalidates its permission. Final server check immediately before sessions.set2728 verifies the same delivery receipt against staged payload/history and final canonical draft. Missing/stale/mismatched permission rejects entire draft503. Nothing can silently downgrade to unchecked fallback.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-5",
+          "check": "Tutor export and saved/reloaded analytics use the same canonical distinction: own pending versus attribution uncertainty versus system support unavailable versus confirmed concern. Standalone export needs no current-turn capability; canonical origin/delivery/confirmation records own claims. Historical real limitations remain historical. Public aggregate Boolean may block completion but never authorizes owned-question prose.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-6",
+          "check": "Reuse outer draft/serialization transaction; do not redesign persistence. Reject/abort before publication must leave committed history, origin, support, confirmation and completion provenance unchanged. Post-acceptance snapshot failures remain explicit best-effort storage status. Preserve independent Tutor pause/note merge and existing concurrency lock.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-7",
+          "check": "Freeze exact hashes. One controlled original7 with correct IDs; retained uncertain exact input, ACK, reported/noncurrent, offgraph own, stale binding, unknown attribution, corrupt/V1/legacy restore, ENFR, changed-givens/notation transfer, rejected final/replacement and provider503/serialization/abort rollback. Every success must show Student/private/Tutor/source-turn/history agreement; deliberately remove/tamper delivery permission and prove rejection before publish. T3 mathematical correctness adjudicated without requiring literal -6x. First critical failure stops; no forced ACK, no second design in the same task, global two-repair rule retained. Source PASS only after entire matrix and independent review; then fresh pinned-model Student7 -> authenticated same-session Tutor -> save -> owned restart -> reopen before product acceptance.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "deliver-copy-8",
+          "check": "Integrate compiler-validated student_help fields into existing translation registry and pair enforcement; preserve ENFR/pick behavior, source math/answer/reference/assessment policy, unknown-version rejection and legacy cartridges. No added new module/controller/factory/parser or model/settings change.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "continuity-9",
+          "check": "Instructional continuity derives from canonically confirmed, history-matching authored delivery and existing same-task booklet bindings. Exact T6 delivers useful nonrepeating guidance while all three rows remain unknown/delta0/noerror/noearlycompletion. No trustworthy anchor means no inferred cursor. Transfer with renamed IDs, different coefficients, changed source order, ENFR, repeated/ambiguous/disconnected/legacy/stale anchors, unconfirmed questions/uncertainty, contradiction and disclosure negatives. Selected and actually delivered support remain identical in Student/Tutor/persistence.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "feedback-1",
+          "check": "Evaluator-owned supported adopted independent contradiction renders true current-source/witness correction through the existing exact receipt; forged/stale/changed/unsupported/quoted/copied claims cannot authorize feedback. Math/disclosure/repeat guards and prehistory/source/session/request/locale/body identity remain exact; no arbitrary generated source ID permission.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "feedback-2",
+          "check": "Explicit bound ACK may coexist with contradicted mathematics: only actual prior delivered concern confirmed, contradiction remains recorded/delta0/notcomplete. Same message without ACK cannot confirm. Record causal comparison against previous code stage.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "feedback-3",
+          "check": "Canonical authored assistance concept/source/turn binding survives Tutorprojection; actual T1 support makes T2 visible after-logged-help, not independent mastery. Same-turn/later/unbound/ambiguous support remains unknown/noncausal. Record independent causal comparison and final save/reopen preservation.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-evaluator-feedback-admission",
+        "q2-continuity-review",
+        "q2-continuity-contradiction",
+        "q2-continuity-seven"
+      ],
+      "blocker": "El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación.",
+      "next_action": "Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: enseñar/corregir con verdad y conservar evidencia",
+        "observed_failure": "El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación.",
+        "hypothesis": "The evaluator already supplies a source-bound contradiction and witness. Giving that existing proof its own bounded deterministic feedback representation at the existing delivery receipt boundary removes the false requirement that computed corrective feedback have an authored catalog ID. This can preserve concern ACKs and correction precedence without inferring learner intent or awarding mastery.",
+        "owning_code_path": "lib/authored-teaching-selection.js, lib/session-orchestrator.js, lib/session-analytics.js",
+        "bounded_scope": "Tres módulos; misma frontera de receipt/guard. Tres cambios y comparaciones separados según admisiónfd95100.",
+        "stopping_check": "Pruebaactual5vs4 recibe corrección exacta; ACKprevio preservado; noerroresunknown/copy; Tutorpriorhelp veraz;matriz/transfer/review/recorrido real.",
+        "resource_limit": "25mininclreview hasta18:56:21;freeze18:46:21;40mocks30+10;0real/external/USD0"
+      },
+      "human": {
+        "title": "Entregar la corrección comprobada y mostrar la ayuda recibida",
+        "outcome": "Como alumno entiendo el error comprobado; como tutor veo qué mostró y qué ayuda recibió.",
+        "area": "Feedback matemático y evidencia del motor",
+        "cause_status": "Causa comprobada; permiso de feedback verificado admitido",
+        "symptom": "Maestro detecta un error, pero entrega un aviso sin corregirlo; Tutor dice que no hubo ayuda.",
+        "cause": "Prueba matemática, confirmación de duda y registro de ayuda tienen consumidores inconsistentes.",
+        "change": "Autorizar corrección desde prueba verificable; confirmar duda por su propio contexto; conservar ayuda en Tutor.",
+        "check": "Tres comparaciones separadas, controles negativos y lecciónrealconreapertura.",
+        "owner": "Luna sole implementation owner; Sol integration owner",
+        "blocker": "El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación.",
+        "next": "Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir."
+      },
+      "attempt_id": "f5b1323f-9f97-4838-8d78-46446e3f5dab",
+      "started_at": "2026-10-03T18:31:21.150Z",
+      "deadline": "2026-10-03T18:56:21.150Z",
+      "strategy_id": "verified-evaluator-proof-feedback-authority",
+      "repair_context": {
+        "strategy_id": "verified-evaluator-proof-feedback-authority",
+        "failed_repairs": 0,
+        "current_repair": 1,
+        "maximum_repairs": 2,
+        "no_counter_reset": true,
+        "closed_catalog_strategy_preserved": true,
+        "continuation_failed_repairs_retained": 1,
+        "material_difference": "Permiso derivado de prueba verificable actual; no excepción ni cambio del catálogo de texto autorizado."
       },
       "resumed_from": {
         "factory_task_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT",
@@ -13891,19 +14202,61 @@
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-single-catalog-final-independent-causal-review-20261003T1751Z.json",
       "sha256": "a2553d4957cfffe76dd8184c970452e3739bd2446d642d1d1ae5c9e44e5bf279",
       "current_use": "Failure preserved; no Q2 or native acceptance"
+    },
+    {
+      "id": "q2-instructional-continuity-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-instructional-continuity-admission-20261003T1758Z.json",
+      "sha256": "3b1e86d4d51584aca7e27fe6cec7170294a028ab52b9e1043f63eab863e84d64",
+      "current_use": "Independent distinct bounded correction admission; not product acceptance"
+    },
+    {
+      "id": "q2-continuity-discriminant",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-instructional-continuity-owner-discriminant-result.json",
+      "sha256": "52ab6d96c52f6ca5523ba8ae39e863b76532a79e584225b9e243c4f46e655437",
+      "current_use": "Controlled partial improvement T6 only; not actual Q2 acceptance"
+    },
+    {
+      "id": "q2-continuity-owner-freeze",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-instructional-continuity-owner-freeze.json",
+      "sha256": "da934d5ea6cbbd33dcb3fbfa2d177bde57288a9d9de72c09fc244e1aa0b31dc9",
+      "current_use": "Frozen controlled partial proof; full matrix and independent acceptance still pending"
+    },
+    {
+      "id": "q2-continuity-seven",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-instructional-continuity-owner-seven-turn-http-result.json",
+      "sha256": "a947d4938bffeef59eb7053108a249288c32beec895cebc22ab47d0f3809ae23",
+      "current_use": "Frozen controlled partial proof; full matrix and independent acceptance still pending"
+    },
+    {
+      "id": "q2-continuity-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-continuity-attempt1-independent-review-20261003T1821Z.json",
+      "sha256": "7924f30a69e17a7e3a3cccb4b05a1f012ed635a53f6c2a78ef4b1ba7d5e45c91",
+      "current_use": "Retained causal evidence/admission; no actual Q2 acceptance"
+    },
+    {
+      "id": "q2-continuity-contradiction",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-continuity-attempt1-independent-contradiction-result.json",
+      "sha256": "82f8cdae26fd024fb874528c55edfd7d557ba9bdb1ed64d6ebc7950ec0e559bb",
+      "current_use": "Retained causal evidence/admission; no actual Q2 acceptance"
+    },
+    {
+      "id": "q2-evaluator-feedback-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-evaluator-feedback-authority-admission-20261003T1828Z.json",
+      "sha256": "fd95100f4f15ab6efbc01ae2f6ac6be4cf06bc555bf85392b8b09c8e8e549c3e",
+      "current_use": "Retained causal evidence/admission; no actual Q2 acceptance"
     }
   ],
   "ledger_anchor": {
-    "event_count": 687,
-    "last_event_sha256": "1ad954d89ce82494db060cd0a8adfd19592be96957d74a0f49f1fb9b772f3dab",
-    "last_event_at": "2026-10-03T17:56:10.337Z"
+    "event_count": 696,
+    "last_event_sha256": "45ae195e5449262dcce1a835435a9e48c64f6f1f1033bad18b7f9f07c34e52a3",
+    "last_event_at": "2026-10-03T18:31:21.150Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; Sol integration owner",
-      "problem": "T6: el motor repite una pista al escoger el primer concepto bloqueado. Existe ayuda pertinente sin usar; las filas siguen sin evaluar.",
-      "next_action": "Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo.",
+      "problem": "El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación.",
+      "next_action": "Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.",
       "description": "El texto de enseñanza debe estar autorizado y mantener continuidad hacia el siguiente paso.",
       "detail": "Confirmación preservada. Falta elegir enseñanza desde referencia conectada/contexto/historial, independientemente de evaluación."
     },
@@ -13923,11 +14276,12 @@
   "resources": {
     "budget": "Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.",
     "account_snapshot": {
-      "at": "2026-10-03T17:25:17Z",
-      "used_percent": 37,
-      "remaining_percent": 63,
+      "measured_at_utc": "2026-10-03T18:06:07Z",
+      "used_percent": 39,
+      "remaining_percent": 61,
+      "ordinary_usage_allowed": true,
       "additional_credits": 0,
-      "shared_account_not_project_spend": true
+      "not_project_spend": true
     },
     "measured": "Contador del objetivo:11h17m20s y8.780.986tokens registrados; no coste facturado calculado.36intentos finalizados en ventana; duraciones pueden solaparse. Última implementación interrumpida sin editar código.",
     "unknowns": "Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre.",
@@ -14377,13 +14731,13 @@
     "Read-only unchanged6117 comparison copy remains local recoverable/ignored; exact3failure receipt0b942803 and sourcebaseline identity retained. Accidental duplicate archive Git staging removed from currentindex, no projectsource/evidence deletion; no historyrewrite."
   ],
   "last_cycle": {
-    "goal": "MAESTRO-WIN-EN-RELEASE; Q2 completo primero",
-    "verified_progress": "T1/T3/T5 entregan ayuda del catálogo; confirmación conservada. Ninguna lección real nueva aprobada.",
-    "problems": "T6: el motor repite una pista al escoger el primer concepto bloqueado. Existe ayuda pertinente sin usar; las filas siguen sin evaluar.",
-    "resources": "7 respuestas simuladas, 0 modelos reales/externos, proveedor$0. Cierre administrativo119632ms sobre el límite; fuente congelada a tiempo.",
-    "performance": "T6 FAIL. Tres filas quedan sin evaluar; no son errores ni progreso demostrado.",
-    "decision": "Cerrar estrategia catálogo tras2fallos; continuar solo con decisión causal distinta revisada independientemente.",
-    "next_action": "Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo."
+    "goal": "MAESTRO-WIN-EN-RELEASE; Q2 real completo primero",
+    "verified_progress": "Ensayo7enseña bien ypreserva cierre7;T6trescálculosUNKNOWN/delta0. La contradicción independiente falla y muestra permisos/evidencia mal conectados.",
+    "problems": "El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación.",
+    "resources": "Último13owner+6reviewmocks/0real/external/$0; fuentecongelada. Cuenta18:06UTC61%restante,no gasto proyecto.",
+    "performance": "Normal7PASScontrolado;contradicciónconstant5vs4FAIL;sin prueba real nueva.",
+    "decision": "ADMITfd95100: pruebas matemáticas autorizan feedback exacto; ACK y ayudas separados. Trescomparaciones,sin tocar catálogo/evaluador/modelo.",
+    "next_action": "Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir."
   },
   "user_stories": [
     {
@@ -14721,6 +15075,16 @@
           "task_id": "Q2-DELIVER-COPY",
           "criterion_id": "deliver-copy-8",
           "observable": "Integrate compiler-validated student_help fields into existing translation registry and pair enforcement; preserve ENFR/pick behavior, source math/answer/reference/assessment policy, unknown-version rejection and legacy cartridges. No added new module/controller/factory/parser or model/settings change."
+        },
+        {
+          "task_id": "Q2-CONTINUITY",
+          "criterion_id": "continuity-9",
+          "observable": "Después de confirmar una explicación, recibo la siguiente guía del mismo trabajo según el cuadernillo; Tutor conserva los cálculos sin evaluar y no inventa dominio."
+        },
+        {
+          "task_id": "Q2-FEEDBACK",
+          "criterion_id": "feedback-1",
+          "observable": "Recibo una corrección verdadera de un error demostrado; ninguna sintaxis no comprobada se considera error."
         }
       ],
       "q2_gates": [
@@ -15223,6 +15587,11 @@
           "task_id": "Q2-DELIVER-COPY",
           "criterion_id": "deliver-copy-5",
           "observable": "Tutor export and saved/reloaded analytics use the same canonical distinction: own pending versus attribution uncertainty versus system support unavailable versus confirmed concern. Standalone export needs no current-turn capability; canonical origin/delivery/confirmation records own claims. Historical real limitations remain historical. Public aggregate Boolean may block completion but never authorizes owned-question prose."
+        },
+        {
+          "task_id": "Q2-FEEDBACK",
+          "criterion_id": "feedback-3",
+          "observable": "Tutor muestra ayuda previa real, preserva sus turnos y no afirma éxito independiente ni causado por la ayuda."
         }
       ],
       "evidence_refs": [
@@ -15699,7 +16068,9 @@
         "Q2-DISCLOSURE-DECISION",
         "Q2-SOURCE-PERMISSION",
         "Q2-LIVE-LOCALE",
-        "Q2-SOURCE-NATIVE"
+        "Q2-SOURCE-NATIVE",
+        "Q2-CONTINUITY",
+        "Q2-FEEDBACK"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [
@@ -15837,10 +16208,10 @@
         ]
       },
       {
-        "title": "Lo que se está terminando",
-        "detail": "Confirmación y catálogo se conservan. T6 falla porque Maestro selecciona enseñanza con la puntuación del grafo; revisión independiente define corrección causal distinta.",
+        "title": "Mejora parcial comprobada",
+        "detail": "La prueba controlada de T6 ya ofrece la siguiente guía del cuadernillo sin inventar dominio. Faltan conversación completa, variaciones y comprobación real con Tutor/reapertura.",
         "evidence_ids": [
-          "q2-single-catalog-final-review"
+          "q2-continuity-discriminant"
         ]
       }
     ],

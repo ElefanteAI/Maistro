@@ -1,0 +1,99 @@
+{
+  "schema": "maestro.q2-instructional-continuity-owner-freeze.v1",
+  "attempt_id": "6a896b2f-0da3-46f6-8c6c-8d4f21a1bcc1",
+  "frozen_at_utc": "2026-10-03T18:17:36.1452475Z",
+  "source_status": "NOT_ACCEPTED",
+  "source_paths": [
+    "lib/authored-teaching-selection.js",
+    "lib/session-orchestrator.js"
+  ],
+  "frozen_sources": [
+    {
+      "snapshot_sha256": "357674C7319468F3A8E1B3A6B81D8791CA4E318E2BC24B6D5CB904D8173023D6",
+      "comparison_snapshot": "q2-single-catalog-final-source-lib-authored-teaching-selection-js.txt",
+      "path": "q2-instructional-continuity-owner-frozen-lib-authored-teaching-selection.js",
+      "sha256": "E1AF348918C2488ABE90BFF8E23CC17D3EDD77032500FF48C20E344C99FB8D39"
+    },
+    {
+      "snapshot_sha256": "C820D563F3DA681F64F2DCDCADB4A786C21A3B510BCE5B916DF8CF39EC280A74",
+      "comparison_snapshot": "q2-single-catalog-final-source-lib-session-orchestrator-js.txt",
+      "path": "q2-instructional-continuity-owner-frozen-lib-session-orchestrator.js",
+      "sha256": "DF95447DFE0DC721DBE636A56A229C25B3EC128066C0210F8F5204E1BB0702BF"
+    }
+  ],
+  "attribution_diff": "q2-instructional-continuity-owner-attribution-diff.txt",
+  "verified": {
+    "resources": {
+      "actual_model_calls": 0,
+      "owner_mock_calls": 13,
+      "cost_usd": 0,
+      "external_calls": 0
+    },
+    "discriminant": {
+      "mock_calls": 6,
+      "status": "COMPLETE_CASES_RECORDED",
+      "result": "q2-instructional-continuity-owner-discriminant-result.json",
+      "checks": {
+        "exact_six_inputs": true,
+        "one_mock_per_turn": true,
+        "joint_contract_all_turns": true,
+        "t1_t3_t5_copy_integrity": true,
+        "t6_next_connected_guidance": true,
+        "t6_no_unavailable_fallback": true,
+        "t6_no_math_error_or_concept_credit": true,
+        "t6_not_complete": true,
+        "six_student_turns_saved": true,
+        "t6_not_claimed_verified": true,
+        "no_false_full_mastery": true
+      }
+    },
+    "syntax": "PASS",
+    "original_seven": {
+      "mock_calls": 7,
+      "status": "COMPLETE_CASES_RECORDED",
+      "result": "q2-instructional-continuity-owner-seven-turn-http-result.json",
+      "checks": {
+        "exact_seven_inputs": true,
+        "one_mock_per_turn": true,
+        "joint_contract_all_turns": true,
+        "t1_t3_t5_copy_integrity": true,
+        "t6_next_connected_guidance": true,
+        "t6_no_error_or_concept_credit": true,
+        "t6_not_completed_early": true,
+        "t6_not_claimed_verified": true,
+        "t7_correct_solution_copy": true,
+        "t7_solution_provenance": true,
+        "seven_student_turns_saved": true,
+        "export_complete": true,
+        "no_false_full_mastery": true
+      }
+    }
+  },
+  "boundary": {
+    "contradiction_transfer": "UNRUN; wrapper may replace deterministic contradiction correction with connected guidance",
+    "runner_setup": "Attempted harness creation failed in PowerShell quoting before product execution",
+    "native_admission": "BLOCKED_PENDING_INDEPENDENT_REVIEW_AND_BOUNDARY_DISPOSITION",
+    "remaining_affected_matrix": "UNRUN"
+  },
+  "findings": [
+    "T6 delivered exact next connected source guidance after T5 anchor.",
+    "All three T6 row claims assessed UNKNOWN; no concept delta, observed math error, or early completion.",
+    "Original seven-turn mock journey passed; T7 used exact completion copy and recorded turn-7 solution provenance.",
+    "Baseline analytics reported T2 progress_without_prior_logged_support despite canonical T1 help; preserved as reporting finding, no analytics edits.",
+    "No real model or external calls."
+  ],
+  "coverage": {
+    "no_anchor_transfer": "UNRUN",
+    "normal_discriminant": "PASS",
+    "uncertain_ack_reported_offgraph": "UNRUN",
+    "provider_503_serialization_abort": "UNRUN",
+    "normal_original_seven": "PASS",
+    "legacy_corrupt_restore": "UNRUN",
+    "contradiction_priority": "UNRUN",
+    "known_invalid_global_baseline_fixtures": "EXCLUDED_NOT_RERUN",
+    "locale_en_fr_policy_i18n": "UNRUN",
+    "other_transfer_controls": "UNRUN",
+    "transaction_receipt_and_rollback": "UNRUN"
+  },
+  "edits_after_freeze": "NONE"
+}

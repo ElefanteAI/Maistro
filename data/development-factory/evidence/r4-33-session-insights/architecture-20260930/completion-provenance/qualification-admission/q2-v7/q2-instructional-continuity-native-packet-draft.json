@@ -1,0 +1,94 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-CONTINUITY-NATIVE-JOURNEY",
+    "title": "ActualQ2StudentTutorSaveOwnedRestartReopen",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R4-Q2-INSTRUCTIONAL-CONTINUITY"
+    ],
+    "acceptance_criteria": [
+      "T1–T7 necesidades originales reciben enseñanza correcta/relevante/útil siguiendo cuadernillo. T3 resuelve signo mediante productos; T5 organiza cada término por los tres del otro. No forzar ACK si ayuda falla.",
+      "Student/Tutor autenticado/snapshot conservan pregunta original, turno y apoyo; el progreso demostrado es separado del resultado verificado y ayuda recibida; cuatro progresos visibles, método alternativo no ejecutado sin evaluar.",
+      "Completar la conclusión actual correcta, guardar, reiniciar únicamente servidor propio y reabrir la misma sesión: mismas evidencias y cronología/turno/date originales; comparación semántica exacta.",
+      "Fuente/modelo/cartridge/configuración congelados, recursos reales medidos y revisión independiente del transcript/Tutor/reinicio. No pruebasproxy ni calificación150/96/release.",
+      "Actual fixed-model scope interpretation preserves no-current result declaration; independent real current requests and noncurrent/unknown cases never lose help or earn unsupported credit. JSON binding and mocks are not model semantic qualification."
+    ],
+    "baseline_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/interpretation-clarification.js",
+      "lib/tutor-prompt.js",
+      "lib/turn-bundle.js",
+      "server.js",
+      "lib/leakage-redaction.js",
+      "lib/tutor-claim-guard.js",
+      "lib/solution-completion.js",
+      "data/i18n/ui/en.json",
+      "data/i18n/ui/fr.json",
+      "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "lib/cartridge-compiler.js",
+      "lib/authored-teaching-selection.js",
+      "scripts/i18n/lib.js",
+      "scripts/i18n/audit.js"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "sol-integration-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling",
+        "ollama"
+      ],
+      "data_scope": "One actual original7stage normalStudent lesson onlocalfinalGemma4, existing browser/authTutor/save/restart/reopen; same source/model/temp0.4/max_tokens360/json_object/reasoningnone. ≤14calls20min/USD0,0external/retries/developmentmodels. After useful actual seven stages, reserve remaining calls for independent currentrequest/noncurrent/unknown semantics if source reviewer requires them. Stop at first mathematicallyincorrect or unusable critical help; never forceACK afterfailure.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 14,
+        "max_elapsed_ms": 1200000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "SOURCE_FREEZE_PENDING_NOT_ADMITTED",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Full actual original7Student transcript; matching authenticatedTutor export, screenshots and private persistence",
+      "Loaded exact source/cartridge/model/config identities and providerusage/timing",
+      "Owned process restart and same Student/Tutor semantic reopen comparison",
+      "Independent teaching/reporting/persistence review"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-mandatory-delivery-native-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6-astra-reviewer"
+      ]
+    },
+    "failure_action": "Stop and preserve actual failure, source/settings unchanged; no new repair under this native packet. No selected demo as full Q2 or release; independent semantic negatives and all other Q2 gates remain explicit.",
+    "resume_point": "DRAFT ONLY: source/runtimehash and independent full acceptance must be bound before intake. No current native admission."
+  }
+}

@@ -1,0 +1,190 @@
+diff --git a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-single-catalog-final-source-lib-authored-teaching-selection-js.txt b/lib/authored-teaching-selection.js
+index 455a353..e784cdb 100644
+--- a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-single-catalog-final-source-lib-authored-teaching-selection-js.txt
++++ b/lib/authored-teaching-selection.js
+@@ -286,6 +286,144 @@ function addCandidate(out, seen, candidate, context, { retainDeclaredKnowledge =
+       .filter(Boolean).join('; ') || null });
+ }
+ 
++function assistantCopyAtTurn(session, turn) {
++  let learnerTurn = 0;
++  const matches = [];
++  for (const entry of Array.isArray(session?.history) ? session.history : []) {
++    if (entry?.role === 'user') {
++      learnerTurn = Number.isInteger(entry.turn) ? entry.turn : learnerTurn + 1;
++    } else if (entry?.role === 'assistant' && learnerTurn === turn) matches.push(entry.content);
++  }
++  return matches.length === 1 ? matches[0] : null;
++}
++
++function boundInstructionalSequence(cart, transformationId) {
++  const contract = cart?.problem_contract;
++  const transformations = contract?.transformations?.items;
++  if (!Array.isArray(transformations)) return null;
++  const official = transformations.filter(item => item?.origin === 'source_solution');
++  const byId = new Map(official.map((item, index) => [item.id, { item, index }]));
++  const observations = (contract.learning_objectives?.observations || []).filter(observation => {
++    const ids = observation.support_transformation_ids ?? [observation.transformation_id];
++    return Array.isArray(ids) && ids.includes(transformationId);
++  });
++  if (observations.length !== 1) return null;
++  const observation = observations[0];
++  const ids = observation.support_transformation_ids ?? [observation.transformation_id];
++  if (!Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length
++    || ids.at(-1) !== observation.transformation_id) return null;
++  const bound = ids.map(id => byId.get(id));
++  if (bound.some(item => !item) || bound.some((item, index) => index > 0
++    && bound[index - 1].index >= item.index)) return null;
++  const relationships = new Map((contract.mathematical_problem?.relationships || [])
++    .map(item => [item.id, item]));
++  if (bound.some(({ item }) => {
++    const relation = relationships.get(item.relationship_id);
++    return !relation || relation.origin !== 'source_solution';
++  })) return null;
++  if (bound.at(-1).item.relationship_id !== observation.relationship_id) return null;
++  const anchorIndex = ids.indexOf(transformationId);
++  return anchorIndex < 0 ? null : { ids, anchorIndex };
++}
++
++/**
++ * Find the next source-ordered teaching entry after a committed, history-matched
++ * transformation explanation. No math assessment or learner syntax is read.
++ * `anchored` distinguishes an exhausted/guarded connected sequence from the
++ * absence of an instructional cursor, for which the caller keeps bootstrap.
++ */
++export function selectConnectedInstructionalContinuation({ cart, session, locale = DEFAULT_LOCALE,
++  turn, requestId, message, projectedPending, activeStepId = null } = {}) {
++  if (!cart?.problem_contract || projectedPending !== false
++    || session?.questionThreads?.schema !== 'maestro.question-threads.v1') {
++    return { anchored: false, candidate: null };
++  }
++  const catalog = cart.student_copy_catalog || [];
++  const entries = new Map(catalog.map(entry => [entry.id, entry]));
++  const events = session.analytics?.events || [];
++  const currentStage = session.pendingQuestionThreadConfirmation;
++  const anchors = [];
++  const isRealCopyAtTurn = (sourceId, sourceTurn, finalText, expectedHash = null) => {
++    const copy = resolveStudentDeliveryCopy(cart, sourceId, locale);
++    const historyText = assistantCopyAtTurn(session, sourceTurn);
++    const hash = createHash('sha256').update(String(finalText || '')).digest('hex');
++    if (!copy || copy.role !== 'transformation_help' || !historyText
++      || historyText !== copy.text || finalText !== copy.text
++      || (expectedHash && expectedHash !== hash)) return null;
++    const event = events.find(item => item?.type === 'teaching_support'
++      && Number(item.turn) === sourceTurn
++      && (item.authored_source_id || item.source_id) === sourceId
++      && (!item.final_text || item.final_text === copy.text)
++      && (!item.content_sha256 || item.content_sha256 === hash));
++    return event ? { copy, event } : null;
++  };
++  for (const thread of session.questionThreads.threads || []) {
++    if (thread?.origin?.source_id !== 'learner.open_concern'
++      || thread.origin.interpretation?.scope !== 'current_own') continue;
++    for (const delivery of thread.deliveries || []) {
++      const sourceId = delivery.authored_source_id;
++      if (typeof sourceId !== 'string') continue;
++      const stagedForDelivery = Boolean(currentStage
++        && currentStage.thread_id === thread.thread_id
++        && currentStage.turn === turn && currentStage.request_id === requestId
++        && currentStage.message === message
++        && currentStage.basis === 'explicit_learner_confirmation'
++        && session.questionThreads.confirmation_target_thread_id === thread.thread_id
++        && Number(delivery.turn) < turn);
++      const confirmed = thread.confirmation?.basis === 'explicit_learner_confirmation'
++        && thread.confirmation.delivery_turn === delivery.turn
++        && thread.confirmation.turn > delivery.turn;
++      if (!confirmed && !stagedForDelivery) continue;
++      const resolved = isRealCopyAtTurn(sourceId, Number(delivery.turn), delivery.final_text,
++        delivery.content_sha256);
++      const matchingEvent = events.find(item => item?.type === 'teaching_support'
++        && Number(item.turn) === Number(delivery.turn)
++        && item.thread_id === thread.thread_id
++        && item.authored_source_id === sourceId
++        && item.content_sha256 === delivery.content_sha256
++        && item.final_text === delivery.final_text);
++      if (resolved && matchingEvent) anchors.push({ sourceId,
++        transformationId: entries.get(sourceId)?.id?.match(/^problem_contract\.transformations\.items\.([^.]+)\.teaching_support$/u)?.[1],
++        turn: Number(delivery.turn), copy: resolved.copy });
++    }
++  }
++  for (const event of events) {
++    if (event?.type !== 'teaching_support' || String(event.source_id || '').startsWith('completion.')
++      || Number(event.turn) >= turn) continue;
++    const sourceId = event.authored_source_id || event.source_id;
++    const transformationId = entries.get(sourceId)?.id?.match(
++      /^problem_contract\.transformations\.items\.([^.]+)\.teaching_support$/u)?.[1];
++    if (!transformationId) continue;
++    const resolved = isRealCopyAtTurn(sourceId, Number(event.turn),
++      event.final_text || assistantCopyAtTurn(session, Number(event.turn)), event.content_sha256);
++    if (resolved) anchors.push({ sourceId, transformationId, turn: Number(event.turn), copy: resolved.copy });
++  }
++  const latest = anchors.sort((a, b) => b.turn - a.turn)[0];
++  if (!latest?.transformationId) return { anchored: false, candidate: null };
++  const sequence = boundInstructionalSequence(cart, latest.transformationId);
++  // A singleton observation has no connected continuation; preserve normal bootstrap.
++  if (!sequence || sequence.anchorIndex >= sequence.ids.length - 1) return { anchored: false, candidate: null };
++
++  const currentStep = sequence.ids[sequence.anchorIndex + 1];
++  const sourceId = `problem_contract.transformations.items.${currentStep}.teaching_support`;
++  const entry = entries.get(sourceId);
++  if (!entry || entry.role !== 'transformation_help') return { anchored: true, candidate: null };
++  const priorDelivery = events.some(event => event?.type === 'teaching_support'
++    && Number(event.turn) < turn && (event.authored_source_id || event.source_id) === sourceId
++    && isRealCopyAtTurn(sourceId, Number(event.turn), event.final_text
++      || assistantCopyAtTurn(session, Number(event.turn)), event.content_sha256));
++  if (priorDelivery) return { anchored: true, candidate: null };
++  const context = { cart, session, locale, studentMessage: String(message || ''), activeStepId,
++    deliveredSourceIds: new Set(events.filter(event => event?.type === 'teaching_support'
++      && event.source_id).map(event => event.source_id)),
++    deliveredAuthored: new Set((session.history || []).filter(item => item?.role === 'assistant')
++      .map(item => replyFingerprint(item.content)).filter(Boolean)) };
++  const result = [];
++  addCandidate(result, new Set(), { id: sourceId, text: localized(entry.text, locale),
++    conceptId: entry.concept_id, kind: entry.role }, context);
++  return { anchored: true, candidate: result[0] || null };
++}
++
+ /** A source-owned answer to the learner's present concern, before generic step
+  * recovery. Authorship grants teaching access, never mastery credit; the same
+  * math, disclosure and repeat guards still decide if it may be delivered. */
+diff --git a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-single-catalog-final-source-lib-session-orchestrator-js.txt b/lib/session-orchestrator.js
+index 04554a9..a3f36e4 100644
+--- a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-single-catalog-final-source-lib-session-orchestrator-js.txt
++++ b/lib/session-orchestrator.js
+@@ -50,7 +50,7 @@ import { classifyStepAttempt } from './step-attempt.js';
+ import { expertPilotEnabled, clarificationMessages, validateBoundInquiryInterpretation, validateInterpretationClarification } from './interpretation-clarification.js';
+ import { verifiedMathEnabled, buildMathReference, verifiedMathPrompt, validateNaturalMath } from './verified-math.js';
+ import { createRectangleWorkspace, workspaceSelectionPrompt, workspaceResponseFormat, renderWorkspaceResponse } from './rectangle-math-workspace.js';
+-import { buildAuthoredTeachingCatalog, hasAuthoredOpenConcernSupport, authoredTeachingSelectionPrompt, NO_RELEVANT_AUTHORED_SUPPORT_ID, renderAuthoredTeachingSelection, previouslyDeliveredDirectConcern, sourceGroundedConcernCandidate, usesAuthoredTeachingSelection, createStudentDeliveryReceipt, renderStudentDeliveryNotice, resolveStudentDeliveryCopy } from './authored-teaching-selection.js';
++import { buildAuthoredTeachingCatalog, hasAuthoredOpenConcernSupport, authoredTeachingSelectionPrompt, NO_RELEVANT_AUTHORED_SUPPORT_ID, renderAuthoredTeachingSelection, previouslyDeliveredDirectConcern, sourceGroundedConcernCandidate, usesAuthoredTeachingSelection, createStudentDeliveryReceipt, renderStudentDeliveryNotice, resolveStudentDeliveryCopy, selectConnectedInstructionalContinuation } from './authored-teaching-selection.js';
+ import { numericResultAssertionStatus } from './numeric-result-evidence.js';
+ import {
+   buildCompletionClose,
+@@ -1183,18 +1183,21 @@ export async function runChatTurn(ctx) {
+       }
+       visibleMode = mode;
+     } else if (jointTurnTransaction.inquiryScope === 'no_current_inquiry' && projectedPending === false) {
+-      // Accepted work with no remaining concern should move to the next
+-      // unverified booklet action from the same compiled catalog. ACK alone
+-      // grants no evidence; the current draft's evaluated state owns this step.
+       const [nextBookletConcept] = deps.getNextBlockedConcept(cart, session);
+-      const nextSourceId = nextBookletConcept
++      const continuation = selectConnectedInstructionalContinuation({ cart, session, locale,
++        turn: nextSessionTurn(session), requestId: turnRequestId, message, projectedPending,
++        activeStepId: nextBookletConcept });
++      const bootstrapSourceId = !continuation.anchored && nextBookletConcept
+         ? `concepts.${nextBookletConcept}.recovery_scaffold` : null;
+-      const nextSource = nextSourceId ? resolveStudentDeliveryCopy(cart, nextSourceId, locale) : null;
++      const bootstrapSource = bootstrapSourceId
++        ? resolveStudentDeliveryCopy(cart, bootstrapSourceId, locale) : null;
++      const nextSource = continuation.anchored ? continuation.candidate : bootstrapSource;
++      const nextSourceId = nextSource?.id || bootstrapSourceId;
+       if (nextSource) {
+         visible = nextSource.text;
+         safeOptions.studentDeliverySourceId = nextSourceId;
+         safeOptions.authoredSourceId = nextSourceId;
+-        safeOptions.authoredSupportConceptId = nextBookletConcept;
++        safeOptions.authoredSupportConceptId = nextSource.conceptId || nextBookletConcept;
+         safeOptions.authoredExplanationSelected = true;
+         safeOptions.pedagogy_source = 'authored_selection';
+       } else {

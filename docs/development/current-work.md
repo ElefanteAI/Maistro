@@ -13,11 +13,10 @@
 **Non-goals:** French pedagogical release, mobile release, replacement factory, unrelated architecture work, method catalogue, paid inference or added credits. Preserve bilingual shape, working transport/evaluator, frozen candidates, accepted evidence and the approved S4Q17 correction.
 **SDD authority:** Existing specifications/product contracts define acceptance. [project-control.json](../../data/development-factory/project-control.json) is this owner’s structured task/evidence source; the dashboard below is its checked projection. Factory events retain original executions/reviews. Imported evidence never invents an execution. The engineering skill owns the execution procedure.
 
-
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:166b9e368017c51ceb460f55ea51ade30fe4a115cb0cf142921eb771dc9e63cb -->
+<!-- project-control-sha256:41925b5749d2ae9160b46b4026f95220135094177152e15e2c1f7dafadd743f0 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -25,8 +24,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** c53fe29d / runtime 7866e5d8; recovery c53fe29d.
-**Active work:** Q2: elegir enseñanza desde el contexto del trabajo y ayuda entregada, sin exigir crédito. Revisión técnica independiente en curso.
-**Next:** Q2-DELIVER-COPY (Luna sole implementation owner; Sol integration owner) — Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo.
+**Active work:** Q2: feedback desde prueba matemática verificada; conservar duda/ayuda separadas. Una Luna, tres comparaciones.
+**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.
 
 ## Release milestone map
 
@@ -54,10 +53,10 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** T6: el motor repite una pista al escoger el primer concepto bloqueado. Existe ayuda pertinente sin usar; las filas siguen sin evaluar. Next: Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación. Next: Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot undefined: 37% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot undefined: 39% used; no extra/reset credits. This is shared account allowance, not project spend.
 - **Measured:** Contador del objetivo:11h17m20s y8.780.986tokens registrados; no coste facturado calculado.36intentos finalizados en ventana; duraciones pueden solaparse. Última implementación interrumpida sin editar código.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
@@ -143,15 +142,17 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-EXACT-BINDING | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-CONTRACT-ESCALATION | VERIFIED | Corregir roles de contenido y límite de entrega solo tras admisión técnica concreta. |
 | Q2-DELIVERY-CONTRACT | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-EXACT-BINDING | VERIFIED | Ejecutar Q2-DELIVER-COPY y verificar todos sus criterios antes de la lección real. |
 | Q2-DELIVER-COPY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo. |
+| Q2-CONTINUITY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar continuidad parcial; corregir permiso de feedback verificado y sus dos proyecciones probadas en Q2-FEEDBACK. |
+| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | ACTIVE | Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir. |
 
 **Latest cycle:**
-- **Goal:** MAESTRO-WIN-EN-RELEASE; Q2 completo primero
-- **Verified progress:** T1/T3/T5 entregan ayuda del catálogo; confirmación conservada. Ninguna lección real nueva aprobada.
-- **Problems:** T6: el motor repite una pista al escoger el primer concepto bloqueado. Existe ayuda pertinente sin usar; las filas siguen sin evaluar.
-- **Resources:** 7 respuestas simuladas, 0 modelos reales/externos, proveedor$0. Cierre administrativo119632ms sobre el límite; fuente congelada a tiempo.
-- **Performance:** T6 FAIL. Tres filas quedan sin evaluar; no son errores ni progreso demostrado.
-- **Decision:** Cerrar estrategia catálogo tras2fallos; continuar solo con decisión causal distinta revisada independientemente.
-- **Next action:** Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo.
+- **Goal:** MAESTRO-WIN-EN-RELEASE; Q2 real completo primero
+- **Verified progress:** Ensayo7enseña bien ypreserva cierre7;T6trescálculosUNKNOWN/delta0. La contradicción independiente falla y muestra permisos/evidencia mal conectados.
+- **Problems:** El evaluador prueba el error, pero la entrega no autoriza esa corrección. ACK y contexto de ayuda se mezclan con evaluación.
+- **Resources:** Último13owner+6reviewmocks/0real/external/$0; fuentecongelada. Cuenta18:06UTC61%restante,no gasto proyecto.
+- **Performance:** Normal7PASScontrolado;contradicciónconstant5vs4FAIL;sin prueba real nueva.
+- **Decision:** ADMITfd95100: pruebas matemáticas autorizan feedback exacto; ACK y ayudas separados. Trescomparaciones,sin tocar catálogo/evaluador/modelo.
+- **Next action:** Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir.
 
 **History:** 82 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -160,7 +161,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-DELIVER-COPY FAILED; R4-Q2-SINGLE-CATALOG-FINAL-INTEGRATION / a77cecfd-7815-435e-ad8e-bf193ba5a686. Fuente congelada17:39:27; no nuevo modelo real ni ejecución nativa.
+- **Task:** Q2-CONTINUITY ACTIVE / R4-Q2-INSTRUCTIONAL-CONTINUITY /6a896b2f-0da3-46f6-8c6c-8d4f21a1bcc1. Start18:01:42;freeze18:16:42;hard18:26:42inclreview. UnaLuna,dosarchivos;Astra independiente.
 - **Baseline:** GitHub7aa30ef verificado; recuperaciónc53fe29d. Servidor3036 mantiene runtime7866 anterior; fuente congelada es distinta y no está calificada. Otros cambios preservados.
 - **Evidence:** q2-single-catalog-final-owner-freeze; HTTP0fb4cca1; revisión independienteAstra a2553d49. Diez hashes coinciden. Catálogo23entradas; T1/T3/T5útiles controlados; T6FAIL. Filasunknown/noerrores; no calificarlas correctas.
 - **Blockers:** La confirmación está intacta. session-orchestrator1185–1199 selecciona primer conceptoBLOCKED/único scaffold, repiteT4; guard676–786rechaza;923–955aviso source_unavailable. Existe guía de fuente no usada. Predicado de harness resume_state.turns inválido, excluido.
