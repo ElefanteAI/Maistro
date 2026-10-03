@@ -1,0 +1,44 @@
+{
+  "schema": "maestro.q2-final-delivery-support-provenance-decision.v1",
+  "created_at_utc": "2026-10-03T19:25:00Z",
+  "decision": "ADMIT_DISTINCT_FINALIZED_DELIVERY_FACT_BOUNDARY",
+  "prior_rejection": "2382c2e6e755000d67e7bfa11b11c8f27d1b26b9c5a16eac45575ea2092b32c8",
+  "closed_strategies": "Retrospective prior-support reporting is closed after two actual repairs. No further inequality/locale/role reconstruction patch is admitted.",
+  "cause": "Canonical delivery drops the source's concept binding. Reporting later reconstructs it from the observer's current source/locale and changes historical help truth. The existing verified final delivery receipt has the information at the correct moment.",
+  "existing_boundary": "lib/turn-bundle.js145-149 verifies the exact receipt before commitQuestionThreadTurn; session-analytics.js382-385 then constructs the canonical delivery. Existing snapshot persistence and restore retain canonical records.",
+  "lowest_risk_design": [
+    "Compiler owns concept binding: existing concept help already has concept_id; for official transformation help derive a unique concept from existing validated observation/support-transformation references. Ambiguous or missing mapping stays null. No new method or source authority.",
+    "At the existing verified precommit boundary derive a small serializable delivered-support fact from the final receipt: exact authored source ID/role/path/hash, compiler-owned concept ID or null, delivered locale, existing final text/hash and turn. Keep the transient receipt itself private. Do not read arbitrary authoredSupportConceptId or the current blocked concept as authority.",
+    "Ensure the receipt's concept binding is immutable and verified against the current compiled entry, just like role/text/hash. Current source objects are nested under an outer-frozen receipt; do not assume outer Object.freeze alone protects source.concept_id.",
+    "Store the fact on the actual canonical delivery and propagate the same fact to its insight projection. Non-question authored support should use the same verified fact at its existing final support event. Discarded proposals, notices and free text cannot create it.",
+    "Analytics reads the persisted delivery fact and chronology only. Report locale translates labels; it must not revalidate delivered English text against French copy or reconstruct a concept from the current cartridge.",
+    "Keep origin <= delivery < evidence roles separate. This records earlier assistance only, never assistance-caused mastery. Evaluator correction remains its separate proven source/witness authority and does not acquire a fictional authored concept.",
+    "Restore validates the persisted fact's structure and its binding to canonical source/text/hash/turn, preserving original delivered locale. Never silently backfill missing facts from present-day source or report locale. Legacy records remain explicitly unbound/unknown; do not present missing provenance as affirmative proof of no prior help."
+  ],
+  "owner_paths": {
+    "primary": [
+      "lib/cartridge-compiler.js",
+      "lib/authored-teaching-selection.js",
+      "lib/turn-bundle.js",
+      "lib/session-analytics.js"
+    ],
+    "orchestrator": "Only if required to route existing non-question support through the same final verified delivery fact; do not alter evaluator, ACK or instructional selection.",
+    "legacy_presentation": "If current existing labels cannot express missing historical support provenance truthfully, expose that precise integration dependency before implementation scope expands. Do not reuse an inaccurate no-help or unknown-evidence-origin label."
+  },
+  "distinctness": {
+    "old": "Two repairs queried live compiled copy and report locale while projecting historical events.",
+    "new": "One already-authorized final delivery produces an immutable persisted historical fact; reporting projects that fact.",
+    "known_prior_attempts": "Known current receipts show no implementation attempt at this canonical delivery-write boundary. The historical-source-frozen verification controls inspected here concern development-factory ledger source snapshots, not delivered-support records; lossless-claim-view concerns mathematical assessment. Do not reopen either.",
+    "not_permitted": "No third reporting helper patch, new provenance module/framework, new parser, model changes, duplicate catalog or retroactive invented history."
+  },
+  "decisive_proof": [
+    "Finalized source→receipt→canonical delivery→Tutor event has identical concept/source/body/hash/locale/turn; mutation of concept binding or source metadata cannot forge a fact.",
+    "Run actual original7 once on frozen composition. English session reported in English and French preserves identical factual prior-help attribution; reverse French→English too.",
+    "Save/restart/reopen preserves original fact and completion turn/date with no current-turn capability. Standalone export never relabels history through current locale.",
+    "Missing legacy fact remains unknown; corrupted concept/source/role/locale/hash/turn and pre-origin records rejected or explicitly unbound. Current source changes cannot rewrite historical facts.",
+    "Missing/stale/replaced final permission and aborted publication leave no delivered-support fact. Same-turn/later assistance never becomes earlier assistance.",
+    "All prior twelve source criteria remain mandatory, including evaluator proof/ACK/unknown row work, source policy/disclosure, full rollback/restore/transfer matrix and independent review. No native admission from a positive original7 alone."
+  ],
+  "limits": "One bounded implementation owner; exact source freeze and existing full verification budget must be specified by root before dispatch. No code edits, mock/provider calls or migration performed by this review.",
+  "goal": "Preserve working math, ACK and instructional continuity; then complete actual native Q2 after full source acceptance. No deferral of required bilingual or four-fact truthfulness."
+}

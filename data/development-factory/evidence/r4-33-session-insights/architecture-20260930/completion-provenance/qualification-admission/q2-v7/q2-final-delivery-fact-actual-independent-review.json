@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-10-03T20:14:48.3515168Z",
+  "disposition": "REJECT_ACTUAL_PRODUCT_FIRST_TURN",
+  "evidence_sha256": "F3863E8DB78C42908CEE767A3B48A12F0A00BC1297942AB0BEB8B909425DC424",
+  "provider_calls": 1,
+  "review_provider_calls": 0,
+  "first_divergence": "Actual request contains three-key natural-reply contract then four-key selector contract. Actual valid JSON follows three-key contract and omits selection_id. Correct math cannot establish selected-source delivery authority.",
+  "source_locations": [
+    "lib/tutor-prompt.js:651",
+    "lib/tutor-prompt.js:655"
+  ],
+  "cause_certainty": "Missing required selection_id observed directly. Dual conflicting reply instructions are an evidenced integration defect; no counterfactual causal guarantee without another run.",
+  "model_finish": "stop",
+  "completion_tokens": 92,
+  "limit": 360,
+  "student_result": "Source-unavailable error instead of useful first guidance",
+  "tutor_correction": "Retained evidence has committed one student turn and three events, not zero-event rollback. Scaffold tier3 is projected as support with follow-up after support although visible final response is only system source-unavailable notice.",
+  "actual_student_turns": 1,
+  "actual_events": [
+    {
+      "turn": 1,
+      "type": "scaffold",
+      "concept_id": "expands_first_square",
+      "scaffold_level": 3
+    },
+    {
+      "turn": 1,
+      "type": "system_support_unavailable",
+      "source_id": "system.student_copy_unavailable"
+    },
+    {
+      "turn": 1,
+      "type": "mode",
+      "mode": "guardrail",
+      "delta": 0
+    }
+  ],
+  "not_run": [
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "visible Tutor journey",
+    "save restart reopen"
+  ],
+  "no_new_strategy_or_repair": null,
+  "qualification": null
+}

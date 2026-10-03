@@ -1,0 +1,56 @@
+{
+  "schema": "maestro.q2-final-delivery-fact-legacy-projection-freeze.v1",
+  "attempt_id": "3dd3391f-7f0e-4c44-a3fd-599a052779b8",
+  "frozen_at_utc": "2026-10-03T19:50:13.000Z",
+  "sources": {
+    "lib/session-analytics.js": {
+      "sha256": "807458c4882188d88cb995d30b082726a45fcf146f4cf17fb8fd521c9831b4c7",
+      "frozen_copy_sha256": "807458c4882188d88cb995d30b082726a45fcf146f4cf17fb8fd521c9831b4c7",
+      "copy_matches": true
+    },
+    "public/index.html": {
+      "sha256": "f6c896260e661fc0973b05924eba5e303ecf9e2d0a52e175201e812a67c2ae80",
+      "frozen_copy_sha256": "f6c896260e661fc0973b05924eba5e303ecf9e2d0a52e175201e812a67c2ae80",
+      "copy_matches": true
+    },
+    "data/i18n/ui/en.json": {
+      "sha256": "5fa984cbade662018b1b87698825d20a4ac12b5319a766c23755aaee4fa8dbf3",
+      "frozen_copy_sha256": "5fa984cbade662018b1b87698825d20a4ac12b5319a766c23755aaee4fa8dbf3",
+      "copy_matches": true
+    },
+    "data/i18n/ui/fr.json": {
+      "sha256": "9ec7310aeed24f66190dccd44e01cc49c881a4fb9365e1e41e80b59a24555a66",
+      "frozen_copy_sha256": "9ec7310aeed24f66190dccd44e01cc49c881a4fb9365e1e41e80b59a24555a66",
+      "copy_matches": true
+    },
+    "lib/cartridge-compiler.js": {
+      "sha256": "9eb34d56bef12e840000a3e55712d83cea9bb59a0260a5dd270793dc7921b968",
+      "immutable_core": true
+    },
+    "lib/authored-teaching-selection.js": {
+      "sha256": "9047c25c027ddd96ca0c9b80997ad629e91f4d2625e6e9adbece3eab298a2254",
+      "immutable_core": true
+    },
+    "lib/turn-bundle.js": {
+      "sha256": "a4b6ac439827e2dc7ab166ad6045ec00eba62fc0d49fd9c52f9bfeec69bc1df3",
+      "immutable_core": true
+    },
+    "lib/session-orchestrator.js": {
+      "sha256": "0c402f99c625339bffe0901a78909a4e8b2f5d826ea5ffb23ce04958aab122da",
+      "immutable_core": true
+    }
+  },
+  "change": "Analytics adds distinct prior-support-unknown when earlier help exists but no trusted concept binding; existing Tutor/history renderers map it to the EN/FR label pair. No assistance, concept, chronology, evidence, or mastery records are added or rewritten.",
+  "tests_before_freeze": {
+    "node_check_session_analytics": "PASS",
+    "en_json_parse": "PASS",
+    "fr_json_parse": "PASS"
+  },
+  "full_matrix": "PENDING",
+  "resources": {
+    "provider_calls": 0,
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  }
+}

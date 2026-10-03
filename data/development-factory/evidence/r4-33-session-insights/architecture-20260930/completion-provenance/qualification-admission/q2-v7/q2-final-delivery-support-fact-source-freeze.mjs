@@ -1,0 +1,10 @@
+import { copyFile, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+const root=process.cwd(),e=join(root,'data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7');
+const paths=['cartridge-compiler.js','authored-teaching-selection.js','turn-bundle.js','session-analytics.js','session-orchestrator.js'];
+const sha=async b=>createHash('sha256').update(b).digest('hex');
+const sources={}; for(const name of paths){const source=await readFile(join(root,'lib',name)); const frozen=await readFile(join(e,`q2-final-delivery-support-fact-frozen-lib-${name}`)); sources[`lib/${name}`]={sha256:await sha(source),frozen_copy_sha256:await sha(frozen),copy_matches:await sha(source)===await sha(frozen)};}
+const result=JSON.parse(await readFile(join(e,'q2-final-delivery-support-fact-focused-result.json'),'utf8'));
+const out={schema:'maestro.q2-final-delivery-support-fact-source-freeze.v1',attempt_id:'920fcc45-c2a7-44c8-81f0-e5cb2dd6d34c',frozen_at_utc:new Date().toISOString(),sources,focused_result:'q2-final-delivery-support-fact-focused-result.json',focused_status:result.status,attributable_changes:['compiler assigns transformation_help concept only for a unique existing observation/support-transformation binding','receipt freezes resolved source metadata and includes immutable delivered_support_fact','receipt verification compares compiler concept binding','turn-bundle passes only WeakSet-owned receipt fact into commit options after precommit verification','orchestrator projects same receipt fact into final authored support events','analytics persists and restores fact, rejects mismatched binding, and projects concept without re-reading current locale/catalog'],resources:{provider_calls:0,actual_model_calls:0,external_calls:0,cost_usd:0},next:'Run full unchanged criteria and independent review; no native acceptance before that gate.'};
+await writeFile(join(e,'q2-final-delivery-support-fact-source-freeze.json'),JSON.stringify(out,null,2)+'\n'); console.log(JSON.stringify(out,null,2));

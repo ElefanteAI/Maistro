@@ -1,0 +1,79 @@
+{
+  "schema": "maestro.q2-reporting-independent-transfer.v1",
+  "source_input": "q2-reporting-event-role-final-seven-turn-http-result.json",
+  "source_input_sha256": "910d79580483b982376544dc37c70935f07fbfd9fa2a292f9763a04e66f8d7ad",
+  "analytics_sha256": "9e9fffd529bc8ad1b5cf2264c186a9db468f1e825dd732269eb7f283efa6d79e",
+  "checks": {
+    "actual_t5_normal_maps": true,
+    "actual_t5_competing_observation_remains_unbound": true,
+    "preorigin_rejected": true,
+    "compiled_misconception_support_maps": true,
+    "historical_english_assistance_survives_french_export": false
+  },
+  "details": {
+    "t5_normal": {
+      "concept_id": "collects_like_terms",
+      "description": "Tutor response delivered; learner indicated the concern was resolved at turn 6 (not independently verified).",
+      "source_id": "completion.concern.authored_selection",
+      "authored_source_id": "problem_contract.transformations.items.multiply_trinomials.teaching_support",
+      "turn": 5,
+      "type": "teaching_support",
+      "scaffold_level": null,
+      "resolution_status": "learner_indicated_resolved_not_independently_verified",
+      "learner_resolution_turn": 6,
+      "subsequent_evidence_turn": 7,
+      "subsequent_evidence_application_turn": 7
+    },
+    "t5_ambiguous": {
+      "description": "Tutor response delivered; learner indicated the concern was resolved at turn 6 (not independently verified).",
+      "source_id": "completion.concern.authored_selection",
+      "authored_source_id": "problem_contract.transformations.items.multiply_trinomials.teaching_support",
+      "turn": 5,
+      "type": "teaching_support",
+      "scaffold_level": null,
+      "resolution_status": "learner_indicated_resolved_not_independently_verified",
+      "learner_resolution_turn": 6,
+      "subsequent_evidence_turn": null,
+      "subsequent_evidence_application_turn": null
+    },
+    "preorigin": {
+      "concept_id": "expands_first_square",
+      "description": "states the expanded value of (4x − 1)²",
+      "turn": 2,
+      "source_turn": 2,
+      "application_turn": 2,
+      "support_status": "progress_without_prior_logged_support"
+    },
+    "misconception": {
+      "concept_id": "expands_first_square",
+      "description": "states the expanded value of (4x − 1)²",
+      "turn": 2,
+      "source_turn": 2,
+      "application_turn": 2,
+      "support_status": "progress_after_logged_support"
+    },
+    "english": {
+      "concept_id": "expands_first_square",
+      "description": "states the expanded value of (4x − 1)²",
+      "turn": 2,
+      "source_turn": 2,
+      "application_turn": 2,
+      "support_status": "progress_after_logged_support"
+    },
+    "french_same_session": {
+      "concept_id": "expands_first_square",
+      "description": "énonce le développement de (4x − 1)²",
+      "turn": 2,
+      "source_turn": 2,
+      "application_turn": 2,
+      "support_status": "progress_without_prior_logged_support"
+    }
+  },
+  "locale_path": "server2942 resolves export locale; server2957 passes same unchanged session to buildInsightSnapshot; historical delivery remains English",
+  "fixture_note": "Misconception support exists only in in-memory compiler fixture; no product cartridge edit.",
+  "resources": {
+    "mocks": 0,
+    "models": 0,
+    "external": 0
+  }
+}

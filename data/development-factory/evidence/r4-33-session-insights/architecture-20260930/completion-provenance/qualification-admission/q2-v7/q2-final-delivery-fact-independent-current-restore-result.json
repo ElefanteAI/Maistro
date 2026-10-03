@@ -1,0 +1,37 @@
+{
+  "fixture": "q2-final-delivery-fact-normal7-http-result.json",
+  "fixture_sha256": "e24e46a27884c2c55f5109381b70baf3e1f1824a98eee1092486500b7a90af44",
+  "analytics_sha256": "807458c4882188d88cb995d30b082726a45fcf146f4cf17fb8fd521c9831b4c7",
+  "rows": [
+    {
+      "id": "valid",
+      "pass": true,
+      "unchanged": true,
+      "threads": 3,
+      "legacy_unknown": false
+    },
+    {
+      "id": "idempotent",
+      "pass": true,
+      "unchanged": true,
+      "threads": 3,
+      "legacy_unknown": false
+    },
+    {
+      "id": "corrupt_body",
+      "pass": false,
+      "unchanged": true,
+      "threads": 3,
+      "legacy_unknown": false
+    },
+    {
+      "id": "corrupt_concept",
+      "pass": true,
+      "unchanged": true,
+      "threads": 0,
+      "legacy_unknown": true
+    }
+  ],
+  "provider_calls": 0,
+  "scope": "current canonical snapshot component restore, not server restart"
+}
