@@ -1,0 +1,39 @@
+{
+  "schema": "maestro-independent-contract-transfer-admission.v1",
+  "reviewer": "gpt-6.1-sol-reviewer",
+  "verdict": "REJECT_PROPOSED_CARTRIDGE_ONLY_V7_TRANSFER",
+  "scope": "Q12 source-grounded open-answer transfer using the current shared Q2 compiler with engine/compiler/Q2 unchanged",
+  "checkout": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
+  "source_identity": {
+    "cartridge_sha256": "84565e2ebdadc5837692c9e11da92fd8caffd56e4bc2cd8e9927698ac4c0fc2e",
+    "compiler_sha256": "9eb34d56bef12e840000a3e55712d83cea9bb59a0260a5dd270793dc7921b968",
+    "solution_completion_sha256": "6958c8498334d074f8fb4b6c9c0c822d031b524e91c8e0f49bf743cddf338a42"
+  },
+  "source_material": {
+    "authority": "Source locators and material verification supplied by the source owner; this reviewer inspected current compiler and cartridge, without reopening PDF/DOCX",
+    "booklet_sha256": "f584af4a8b6e408b07038ed8447358a751e87a609255fe358981cf21f0db1caf",
+    "booklet_locator": "printed page 23 / PDF page 24, Section 1 Q12",
+    "solution_docx_sha256": "52fa4ca4d34c210b0d982e155c025a143f48cb77c087544f14a8f6b7fb844b2c",
+    "solution_locator": "paragraphs 160-168",
+    "source_expression": "3*(12*x-5)^2+2*x*(5*x-1)^2",
+    "expanded_result": "50*x^3+412*x^2-358*x+75",
+    "choices": "NONE_IN_SOURCE"
+  },
+  "first_blocker": {
+    "file": "lib/cartridge-compiler.js",
+    "line": 79,
+    "finding": "problemContractV7Error requires at least two choices and a matching_choice_id. A faithful open-answer Q12 contract cannot pass the current validator."
+  },
+  "additional_same_boundary_evidence": [
+    "normalizeProblemContractV7 at lines 174-175 dereferences the matching choice and rejects a legacy final_answer different from that choice ID; Q12 final_answer is the polynomial.",
+    "Compiler line 255 replaces final_answer with answer.id and line 269 always emits proof_contract expanded_result_and_choice.",
+    "solution-completion.js lines 343-349 reject other explicit proof_contract values; generic routes without that contract require intermediate and final proof rather than the proposed single polynomial requirement."
+  ],
+  "decision": "Do not edit Q12 under the proposed unchanged-compiler admission. Source-faithful open-answer V7 representation requires a separately admitted shared capability change and retained Q2 regression evidence. Do not synthesize choices or relabel the polynomial as a source choice.",
+  "qualification_limits": [
+    "No provider calls or tests executed by this reviewer.",
+    "No engine, compiler, cartridge, model, or Q2 source edits made.",
+    "Accepted Q2 qualification and prior failed phases remain unchanged.",
+    "Cumulative resources remain 23 of 24 actual calls; this rejection grants no reset or extra calls."
+  ]
+}

@@ -2,7 +2,7 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-04T03:09:39.215Z; Q2 actual seven-turn/Tutor/restart/reopen accepted; runtime5301 frozen; live reuse next.
+> **Updated:** 2026-10-04T04:30:14.441Z; Q2 accepted/GitHub853efda preserved; Q5 actualT2 rejected, read-only final coverage proof pending.
 
 ## Delivery contract
 
@@ -15,16 +15,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:721c8db5514fe4212d8847505b09a3d4d5664c5a2ec5e47888e049d28377a88b -->
+<!-- project-control-sha256:77a72e61bc524b37a39a98b96b42a2e1f7c26bb98577904f39040333e9c9fd32 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 4/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 7a1e2b6f / runtime 5301f665; recovery 7a1e2b6f.
-**Active work:** Q2normalaceptado: guardar GitHub; reutilización y calificación pendientes
-**Next:** TRANSFER (Luna implementation owner) — Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor.
+**Candidate:** 853efdab / runtime 5301f665; recovery 853efdab.
+**Active work:** Q5: probar la corrección de cobertura del cartucho, sin cambios de motor
+**Next:** TRANSFER (Luna implementation owner) — Probar en memoria la cobertura del cartucho en el límite real T2; última reparación2/2 solo tras revisión independiente.
 
 ## Release milestone map
 
@@ -52,11 +52,11 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Recorrido normalQ2aceptado. Reutilización real y variaciones pendientes; no existe una entrega Windows calificada. Next: Preparar prueba de reutilización específica; preservar la candidata normal aprobada.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Recorrido normalQ2aceptado. Reutilización real y variaciones pendientes; no existe una entrega Windows calificada. Next: Completar Q5 con Tutor y reapertura; conservar Q2 aprobada.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Ciclos anteriores cerrados y conservados. Corrección actual30min; máximo5llamadas adicionales desde16/21,6mocks desde14/20; sin créditos ni renovación. Fuente y modelo anteriores preservados.. Account snapshot 2026-10-04T01:20:30.647Z: 56% used; no extra/reset credits. This is shared account allowance, not project spend.
-- **Measured:** Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
+- **Budget:** Fase cerrada;24/24llamadas usadas. Solo diagnóstico y prueba en memoria0llamadas; ninguna reparación o llamada adicional admitida.. Account snapshot 2026-10-04T01:20:30.647Z: 56% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Measured:** 24 llamadas locales reales/38.342tokens acumulados. Q5:1llamada/2.434tokens,0mocks/0externas; lección detenidaT2. Coste de agentes desconocido.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
 
@@ -64,10 +64,10 @@
 |---|---|---|---|
 | False mathematical errors (matched scope) | 7 false errors; genuine2/2 and stale2/2 detected | 0 false errors; genuine2/2 and stale2/2 preserved | Deterministic paired controls; actual result accepted. Not whole Q2 teaching acceptance. |
 | Independent unseen controls | 14/20 | 17/20; zero regressions; safety11/11 | 3existing syntax/framing limits remain; synthetic controls, not human learning. |
-| Actual Q2 lesson closure | Retained personas failed | Runtime1d1889e4:3/7turnos observados,2 ayudas útiles,1 progreso visible. Control500 y omisiónT3 rechazan candidata; cierre/reapertura sin ejecutar. | Éxitos parciales se conservan con su identidad; no califican la nueva fuente. Faltan Student7/Tutor/reinicio/reapertura. |
+| Actual Q2 lesson closure | Retained personas failed | 7/7 actual turns;4 visible progress facts; independent authenticated Tutor/restart/reopen acceptance. | One normal Q2 lesson; broader personas and human grader calibration pending. No inferred learning or Windows readiness. |
 | Grader validity/variance | Human calibration and repeat noise unknown | Unknown; tasks EVAL-CAL/EVAL-NOISE | AI independent review cannot substitute human labels; no invented precision. |
-| Response speed | Historical b4/150 median1688ms,p955497ms | Dos respuestas del modelo:21.218ms y1.186ms. Sin muestra comparable para declarar mejora o percentiles. | No extrapolar percentiles o mejora desde turnos parciales de otras candidatas. |
-| Cost | Historical free learner $0 reported; Tutor/Codex cost unknown | Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos. | No paid learner calls or extra-credit purchase; tokens and dollars are separate. |
+| Response speed | Historical b4/150 median1688ms,p955497ms | Final Q2 model responses12,838ms /1,145ms /1,675ms. | Three responses, no comparable percentile or credible speed-gain claim. |
+| Cost | Historical free learner $0 reported; Tutor/Codex cost unknown | 23 actual local calls/35,908 tokens cumulative; final Q2 run3calls/5,911tokens;14 historical mocks separately,0external. Agent billed cost unknown. | No paid learner calls or extra-credit purchase; tokens and dollars are separate. |
 
 ### Task board
 
@@ -82,7 +82,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-FEEDBACK | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
 | Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
-| TRANSFER | R3, R4 | Luna implementation owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | READY | Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor. |
+| TRANSFER | R3, R4 | Luna implementation owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | FAILED | Probar en memoria la cobertura del cartucho en el límite real T2; última reparación2/2 solo tras revisión independiente. |
 | EVAL-CAL | R5-96 | Sol evaluation owner | none | BLOCKED | Prepare the smallest representative labeled-review packet; request human expert judgment only for missing labels. |
 | EVAL-NOISE | R5-96 | Luna evaluation owner | EVAL-CAL | WAITING | Fix dataset, rubric, grader and settings; measure repeats before interpreting a performance gain. |
 | FREEZE | R3, R4 | Sol integration owner | TRANSFER | WAITING | Freeze only after Q2 and actual reuse pass; bind the qualification packets to that exact identity. |
@@ -145,26 +145,26 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | VERIFIED | RecorridoQ2aceptado; no repetir. Probar contrato en otra pregunta sin parche del motor. |
 
 **Latest cycle:**
-- **Goal:** Q2 útil con Tutor/save/restart/reopen.
-- **Verified progress:** Authenticatedaccepted Q2normalrealflow, fourfacts, originalturn/date,0semanticreopendifferences
-- **Problems:** Liveotherquestionreuse,humangradercalibration, full150/96 andsignednativeWindows remain; minorvisualduplicate retained.
-- **Resources:** Fase30mincerrada;0actuales/0mocks. APIprobada:runtime564c3c04. EntregapropuestaNOTRUN/revertida. Tokens/costedeagentesdesconocidos.
-- **Performance:** Antesmissingaction500; ahora400y0delta. No mejora de leccióncompleta afirmada.
-- **Decision:** Retainoneconditionfix; freeze5301. No further product edits in thisphase.
-- **Next action:** Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor.
+- **Goal:** Conservar Q2 aprobada; demostrar reutilización real antes de expandir.
+- **Verified progress:** Q2 original7/Tutor/reinicio/reapertura aceptados yGitHub853efda. Q5fuente ycontroles mecánicos pasan, peroT2real falla; no se contabiliza lección calificada.
+- **Problems:** Q5 T2 real: trabajo correcto recibe aviso; falta vínculo matemático y ayuda accesible en el concepto activo. ACK sí se guardó.
+- **Resources:** Q5oneactualcall/2434tokens/15923ms; cumulative24/24calls/38342tokens. Phaseended04:20:24.664Z; only0callread-only diagnosis. No additional credits, paid/external calls or hidden reset.
+- **Performance:** Q5unarespuesta15.923ms/2.434tokens; sin estimar mejora o percentiles.
+- **Decision:** Rechazar candidataQ5actual; conservar fallo1/2. Diagnóstico independiente permite solo prueba enmemoria de cobertura antes de admitir última corrección.
+- **Next action:** Complete semantic graph-attribution review and retainedT2/fullnormalflow negative proof in memory; admit finalsame-task attempt2/2 only if credible, with explicit cumulative resource amendment. Preserve current Q2 result and verified GitHub handoff.
 
-**History:** 101 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 102 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-FEEDBACK/TUTOR/REOPEN accepted by authenticated GPT-6.1 Sol review24af8c1a. Next tracked taskTRANSFER; admission pending.
+- **Task:** Q2-FEEDBACK/TUTOR/REOPEN accepted24af8c1a. TRANSFER/R3-Q5-CONTRACT-TRANSFER actual attempt1 failed atT2; no second product edit/call admitted.
 - **Baseline:** Exact runtime5301f665 frozen; app6.12.0/Q2schema7.0.0; rawQ2SHA23de1030; model/settings unchanged. Source recovery delta against16a2f5ce saved.
-- **Evidence:** Finaloriginalseven fullStudent/Tutor/snapshots/providerusage, ownedrestart/reopen comparison and independent review; authenticatedledgeracceptance all15hashes.
-- **Decisions:** Retain source-backed continuity one-condition correction; Q2normal actualflowPASS. Earlier failures and unsafeprefixrevert preserved. No architecture/parser/model changes.
-- **Blockers:** Live same-contract otherquestion reuse NOTRUN; broaderpersona/rotation checks and human grader calibration pending; full150/96/signednativeWindows qualification open.
+- **Evidence:** Accepted Q2original7/Tutor/restart/reopen all15hashes; Q5source/controls/actualT1-T2/export/snapshot/visibleTutor/usage and independentcausalreviewed482b78 retained.
+- **Decisions:** Q2 remains frozen and accepted. Q12 open-answer unsupported by currentV7. Q5cartridge coverage incomplete in actual consumers; ACK didresolve. No engine/parser/model edit; coverage correction notadmitted until full-boundary/negative proof.
+- **Blockers:** Q5actualcorrectbasework receives systemnotice because intermediate validator/source-support owner absent. Read-only candidate proof incomplete; broadpersona/human calibration/full150/96/signednative Windows remain.
 - **Resources:** Finalrun3actual/5911tokens; cumulative23/24actual/35908tokens. Previousdeadline2026-10-04T02:56:24.224Z ended; no more implementation/providercalls thisphase. Agentcost unknown.
 - **Next action:** Save exactsource/evidence/checkpoint toGitHub; then admit source-grounded Q12 reuse without enginepatch and preserve Q2candidate.
 - **Invalidation:** Source/model/settings edit invalidates exactcandidate qualification; accepted Q2flow remains scoped to5301. Reopen duplicate finalcopy is minorUIdefect, no extraevents/credit.

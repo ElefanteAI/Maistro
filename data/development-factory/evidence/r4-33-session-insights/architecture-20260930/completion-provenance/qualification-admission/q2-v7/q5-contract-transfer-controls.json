@@ -1,0 +1,129 @@
+{
+  "artifact": "q5-contract-transfer-deterministic-controls",
+  "recorded_at_utc": "2026-10-04T04:09:15.0458345Z",
+  "attempt": "R3-Q5-CONTRACT-TRANSFER",
+  "source_edit": "data/cartridges/sec3/s3q05_rectangular_prism.json only",
+  "before": {
+    "path": "data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-contract-transfer-before.json",
+    "sha256": "a8c922d5c15a19073e1cba7a6c6507dd1bafcba878ae852596b892b33fe28e62"
+  },
+  "after": {
+    "path": "data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-contract-transfer-after.json",
+    "sha256": "d42fcbce87e24d6278fbf45bab4a397ac437622c9291230a60cd29bdf59ff7c7"
+  },
+  "diff": {
+    "path": "data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-contract-transfer-attributable.diff",
+    "sha256": "61f78f28c56782c4171077cb53a5c021ee67df9d2a1b47c488ebc79097de1930"
+  },
+  "unchanged_hashes": {
+    "data\\cartridges\\sec3\\s3q02_polynomial_expansion.json": "23de1030b2037b1243274324602fb1647e82c100d8cf8807552c117bd2dc8682",
+    "server.js": "2019f4ddde21bc0fedb67cd043b0f2faa15f9873dc5c149a1df04a09100becef",
+    "data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-contract-transfer-after.json": "d42fcbce87e24d6278fbf45bab4a397ac437622c9291230a60cd29bdf59ff7c7",
+    "data\\cartridges\\sec3\\s3q05_rectangular_prism.json": "d42fcbce87e24d6278fbf45bab4a397ac437622c9291230a60cd29bdf59ff7c7",
+    "lib\\cartridge-compiler.js": "9eb34d56bef12e840000a3e55712d83cea9bb59a0260a5dd270793dc7921b968"
+  },
+  "compile": {
+    "final_answer": "B",
+    "scope": "Only the polynomial computation and matching choice are evidence; general geometric understanding is unassessed.",
+    "expanded_expected": "10*x^2+18*x+4",
+    "compiled": true,
+    "question_id": "s3q05",
+    "proof_contract": "expanded_result_and_choice",
+    "concept_path_bindings": {
+      "identifies_answer": [
+        4
+      ],
+      "computes_surface_area": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "transformation_copy_ids": [
+      "problem_contract.transformations.items.surface_area_components.teaching_support",
+      "problem_contract.transformations.items.base_area.teaching_support",
+      "problem_contract.transformations.items.base_perimeter.teaching_support",
+      "problem_contract.transformations.items.full_source.teaching_support",
+      "problem_contract.transformations.items.matching_choice.teaching_support"
+    ],
+    "cartridge_version": "7.0.0",
+    "choices": 4,
+    "official_transformations": [
+      "surface_area_components",
+      "base_area",
+      "base_perimeter",
+      "full_source",
+      "matching_choice"
+    ]
+  },
+  "controls": [
+    {
+      "name": "official source expression expands to result and choice B",
+      "claim": "validated/equivalent/whole_result/independent",
+      "result": "PASS",
+      "receipt": true
+    },
+    {
+      "name": "equivalent substituted expansion plus choice B",
+      "claim": "validated/equivalent",
+      "result": "PASS",
+      "receipt": true
+    },
+    {
+      "name": "genuine wrong polynomial against source expression",
+      "claim": "contradicted/different/whole_result",
+      "result": "PASS",
+      "receipt": false
+    },
+    {
+      "name": "correct expanded result without choice",
+      "result": "PASS",
+      "receipt": false
+    },
+    {
+      "name": "correct expanded result with incorrect choice A",
+      "result": "PASS",
+      "receipt": false
+    },
+    {
+      "name": "unsupported sin(x) syntax",
+      "claim": "unknown/unsupported",
+      "result": "PASS",
+      "receipt": false
+    },
+    {
+      "name": "quoted answer",
+      "claim": "unknown/unsupported",
+      "result": "PASS",
+      "receipt": false
+    },
+    {
+      "name": "planned answer",
+      "claim": "unknown/unsupported",
+      "result": "PASS",
+      "receipt": false
+    },
+    {
+      "name": "legacy cartridge version with v7 contract",
+      "detail": "compileCartridge rejects version other than 7.0.0",
+      "result": "PASS"
+    }
+  ],
+  "missing_action_guard": {
+    "details": "Prior EN and FR missing-action HTTP 400 and unknown-enum 400; existing-session semantic state unchanged. Server is unchanged in this Q5-only patch.",
+    "evidence": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-input-boundary-api-comparison.json",
+    "server_sha256": "2019f4ddde21bc0fedb67cd043b0f2faa15f9873dc5c149a1df04a09100becef",
+    "evidence_sha256": "3e8834860bab03562ad40d42ba4361bd094a9f6d9e7b608554f82983354494c6",
+    "result": "RETAINED_PRIOR_PASS_NOT_RERUN"
+  },
+  "resources": {
+    "mock_calls": 0,
+    "external_calls": 0,
+    "provider_calls": 0
+  },
+  "limitations": [
+    "No actual Student/Tutor flow, save/restart/reopen in this worker task; root owns this acceptance.",
+    "One exploratory copied-answer assertion was outside the admitted criteria; the existing evaluator accepted assisted adoption. No product change followed from it."
+  ]
+}

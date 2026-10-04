@@ -1,0 +1,58 @@
+{
+  "artifact": "q12-contract-transfer-source-intake",
+  "recorded_at_utc": "2026-10-04T03:49:11.5050271Z",
+  "status": "read_only_source_intake",
+  "provider_calls": 0,
+  "product_edits": 0,
+  "workspace": "C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic",
+  "sources": [
+    {
+      "facts": [
+        "Simplify 3(12x - 5)^2 + 2x(5x - 1)^2.",
+        "Tip: a bracket to exponent two is repeated multiplication; distribute elements of one bracket to elements of the other."
+      ],
+      "locator": "printed page 23, Section 1 Question 12; PDF page 24",
+      "sha256": "F584AF4A8B6E408B07038ED8447358A751E87A609255FE358981CF21F0DB1CAF",
+      "path": "C:\\Users\\PC-02\\Documents\\Maistro\\Documentation\\Secondary3\\Sec 3 Math Booklet.pdf"
+    },
+    {
+      "facts": [
+        "Repeated products: 3(12x-5)(12x-5)+2x(5x-1)(5x-1).",
+        "Expanded squares: 3(144x^2-60x-60x+25)+2x(25x^2-5x-5x+1).",
+        "Distributed: 432x^2-360x+75+50x^3-20x^2+2x.",
+        "Official answer: 50x^3+412x^2-358x+75; repeated as answer in paragraph 168."
+      ],
+      "locator": "paragraphs 160-168, Question 12",
+      "sha256": "52FA4CA4D34C210B0D982E155C025A143F48CB77C087544F14A8F6B7FB844B2C",
+      "path": "C:\\Users\\PC-02\\Documents\\Maistro\\Documentation\\Secondary3\\Sec 3 Math Solutions.docx"
+    }
+  ],
+  "cartridges": {
+    "q12": {
+      "current_state": "No problem_contract or solution_routes; existing expands_second_square validation covers only (5x-1)^2 = 25x^2-10x+1.",
+      "sha256": "84565E2EBDADC5837692C9E11DA92FD8CAFFD56E4BC2CD8E9927698AC4C0FC2E",
+      "path": "data/cartridges/sec3/s3q12_polynomial_simplification.json"
+    },
+    "q2_reference": {
+      "note": "Accepted Q2 v7 contract reference; exact file identity to confirm during admitted migration.",
+      "sha256": "23DE1030B2037B1243274324602FB1647E82C100D8CF8807552C117BD2DC8682",
+      "path": "data/cartridges/sec3/s3q02_polynomial_expansion.json"
+    }
+  },
+  "migration_proposal": {
+    "reuse": "Existing Q2 v7 compiler, selector, delivery, provenance and receipt path; no engine/parser/model changes.",
+    "scope": "Q12 cartridge only",
+    "boundaries": [
+      "No choices or matching_choice_id for this open response.",
+      "Keep existing concept IDs and validations; separate source-backed worked steps from learner evidence/credit.",
+      "Bilingual prompt wording is pedagogical text, not a booklet quotation.",
+      "Reversible cartridge-only delta; no question-ID engine branch or method-as-credit."
+    ],
+    "contract": "Add source identity/locators and an open-response polynomial equivalence contract with variables x, source expression 3*(12*x-5)^2+2*x*(5*x-1)^2, expanded result 50*x^3+412*x^2-358*x+75, and expanded required form.",
+    "transformations": [
+      "Expand each square by repeated products, preserving the solution source sequence.",
+      "Distribute to 432*x^2-360*x+75+50*x^3-20*x^2+2*x.",
+      "Collect like terms to the official answer."
+    ]
+  }
+}

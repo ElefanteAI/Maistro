@@ -1,0 +1,56 @@
+{
+  "schema": "maestro-independent-actual-failure-causal-review.v1",
+  "reviewer": "gpt-6.1-sol-reviewer",
+  "task": "R3-Q5-CONTRACT-TRANSFER",
+  "attempt_id": "922bea8b-fc51-4c4a-9b15-846df9bb5709",
+  "verdict": "REJECT_CURRENT_Q5_PRODUCT_CANDIDATE",
+  "cartridge_sha256": "d42fcbce87e24d6278fbf45bab4a397ac437622c9291230a60cd29bdf59ff7c7",
+  "runtime_contract_sha256": "5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187",
+  "session_id": "q5-transfer-normal-1791087107754",
+  "actual_evidence": [
+    "q5-contract-transfer-student-turns.json",
+    "q5-contract-transfer-t2-failed-tutor-export.json",
+    "q5-contract-transfer-t2-failed-saved-state.json",
+    "q5-contract-transfer-t2-stopping-result.json"
+  ],
+  "retained_values": {
+    "t1_source_id": "concepts.understands_goal.formula_explanation",
+    "t1_source_role": "formula_explanation",
+    "t2_message": "That answers my question. 2*x*(x+2) = 2*x^2 + 4*x.",
+    "t2_active_concept": "finds_base_area",
+    "t2_source_notice": "I cannot verify a source-backed response to this message right now. Please try again.",
+    "t2_question_confirmation": "Committed at turn 2 for turn-1 delivery; open_concern_pending is false",
+    "t2_progress": "understands_goal LIT; finds_base_area remains BLOCKED; session incomplete"
+  },
+  "first_source_boundary": {
+    "file": "lib/authored-teaching-selection.js",
+    "line": 415,
+    "finding": "Connected continuation recognizes transformation_help copies. The actual T1 copy has role formula_explanation and no canonical transformation teaching-support ID, so it cannot provide a connected transformation anchor. This restriction is existing behavior, not a newly failed math or repetition guard."
+  },
+  "blocking_consumers": [
+    "Q5 learning_objectives.observations maps only computes_surface_area/full_source and identifies_answer/matching_choice. The actually active finds_base_area lacks a declared expression-equivalence observation/validator for the source-grounded base_area relationship.",
+    "finds_base_area also has no recovery_scaffold. The compiler at lines 238-241 creates that catalog copy only when the localized field exists; no generated scaffold supplies the missing source identity.",
+    "For work/no-current inquiry after committed acknowledgment, session-orchestrator.js lines 1235-1243 requests concepts.finds_base_area.recovery_scaffold when no transformation anchor exists. That source is absent, so lines 1252-1256 select the source_unavailable system notice."
+  ],
+  "causal_limits": [
+    "The base-area identity is mathematically correct. No evidence establishes a parser, model-provider or repetition failure as this notice's cause.",
+    "The acknowledgment was committed; a lingering-question explanation is contradicted by the retained export and saved thread.",
+    "The recorded T1 goal transition originates from legacy goal recognition. It must not be reported as proof of geometric formula comprehension or mastery."
+  ],
+  "minimum_cartridge_correction_boundary": {
+    "scope": "Q5 cartridge mapping and existing source-copy fields only; shared engine/Q2/parser/model remain unchanged",
+    "required_bindings": "Bind finds_base_area and finds_base_perimeter to their existing source-grounded polynomial relationships using expression_equivalence observations. Supply bilingual source-grounded recovery_scaffold copies for every reachable active concept used by the existing bootstrap continuation.",
+    "reason": "A final-result relationship and connected official transforms do not populate the legacy intermediate concept consumers or their exact bootstrap source paths.",
+    "status": "Exact absent consumer inputs are demonstrated; a repaired full turn has not been executed. Require an attributable retained-T2 before/after comparison and negative source/credit controls before admitting any actual retry. This review does not grant implementation or provider authorization."
+  },
+  "resources": {
+    "reviewer_provider_calls": 0,
+    "reviewer_tests": 0,
+    "actual_transfer_calls": 1,
+    "cumulative_actual_calls": 24,
+    "existing_cumulative_ceiling": 24,
+    "deadline": "2026-10-04T04:20:24.664Z",
+    "reset": false
+  },
+  "disposition": "Preserve failed transfer attempt 1 and source/control evidence with their scope. Q5 product transfer is not accepted. Any further same-issue repair or resource amendment must be explicit and retain this failure and cumulative usage; no new pool or architecture is admitted. Accepted Q2 remains unchanged."
+}
