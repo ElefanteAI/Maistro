@@ -2649,8 +2649,8 @@ app.post('/api/chat', async (req, res) => {
     if (hasCompletedCalculation !== (completed_calculation_version === 1)) {
       return res.status(400).json({ error: 'completed_calculation_version_required' });
     }
-    if (!cartridge_id || (!hasDialogue && !hasCompletedCalculation)) {
-      return res.status(400).json({ error: 'cartridge_id and message or completed_calculation required' });
+    if (!cartridge_id || (!hasDialogue && !hasCompletedCalculation && !selected_choice_id)) {
+      return res.status(400).json({ error: 'cartridge_id and message, completed_calculation, or selected_choice_id required' });
     }
     if (learner_action !== undefined && !['work', 'help'].includes(learner_action)) {
       return res.status(400).json({ error: 'learner_action must be work or help' });

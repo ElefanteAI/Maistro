@@ -1,0 +1,47 @@
+{
+  "schema": "maestro.explicit-work.final-supplementary-source-review.v1",
+  "recorded_at": "2026-10-04T10:43:56.2247669Z",
+  "reviewer": "gpt-6.1-sol-reviewer",
+  "task_id": "R4-V7-EXPLICIT-COMPLETED-CALCULATION-LAST",
+  "attempt_id": "33c3f217-04e6-4973-a0c4-ead66f3e8a79",
+  "verdict": "REJECT_DEMONSTRATED_COMPLETION_FAILURE",
+  "historical_gate_review_sha256": "ace0c3a0f7bca548028469587cd6e13088f8e3a68661c542bdc3624b9ed89c80",
+  "manifest_sha256": "68d268b3de714082ae8e2a9258e05e9935c84cf156f8ee9fdc9c148975b42530",
+  "controls_sha256": "82c6cd6ea46e07c365c0169a7117b3d7a1022c9aabe74f6eea72cd84b3deec63",
+  "source_binding": "All eleven current file hashes match frozen manifest",
+  "executed_scope": "Three direct real compiled Q5 assessor/completion controls only, zero provider or mock-provider",
+  "fixed_scoped_negatives": [
+    "Selected A plus dialogue Choice B returns no completion receipt.",
+    "Whole calculation My plan is 10*x^2+18*x+4. produces no claims/errors and no receipt; parser boundary blocks suffix salvage."
+  ],
+  "demonstrated_failure": {
+    "input": {
+      "completed_calculation": "10*x^2+18*x+4",
+      "selected_choice_id": "B",
+      "message": "I am finished."
+    },
+    "assessment": "validated/adopted/independent whole_result",
+    "error": "ReferenceError: record is not defined",
+    "first_failure": "lib/solution-completion.js:907, assessSolutionCompletion receipt conclusion accesses record.selected_choice_id outside its record scope",
+    "impact": "Correct current mathematical result and explicit source-defined matching selection cannot obtain completion through this function."
+  },
+  "selected_id_trace": [
+    "server passes selectedChoiceId into runChatTurn.",
+    "orchestrator completion callers1318 and1702 now include selectedChoiceId.",
+    "createFinalizeReply destructures the existing context915 and passes signal to emitTurnBundle1091.",
+    "turn-bundle195-201 stores selected_choice with turn/request/message/source-choice hashes.",
+    "Completion819-821 uses explicit matching selection; receipt907 throws before it can bind that selection.",
+    "concept-evaluator687 still omits selectedChoiceId in its own completion call; downstream product effect not independently executed."
+  ],
+  "remaining_unverified": [
+    "Full graph/finalizer, malformed atomic HTTP, source/offset namespace, assisted Q2 progress.",
+    "Current unknown versus historical receipt, persisted assessment reuse, Tutor, saved state and owned restart/reopen.",
+    "Fresh normal Q2/Q5 input-contract product flows."
+  ],
+  "provider_calls": 0,
+  "mock_provider_calls": 0,
+  "product_source_edits": 0,
+  "disposition": "Final same-strategy attempt has a second demonstrated source failure. No third repair, new inference admission or product qualification; preserve exact source/diff, controls and earlier historical missed gates. Accepted old candidate remains separate.",
+  "original_end": "2026-10-04T10:46:44.515Z",
+  "budget_reset": null
+}

@@ -4311,12 +4311,6 @@
           renderProblem(state.currentCartridge);
         }
 
-        const decodedChoiceText = decodeHtmlEntities(choiceText || '');
-        const submission = decodedChoiceText
-          ? t('main_panel.choice_submission', { letter, text: decodedChoiceText })
-          : t('main_panel.choice_submission_letter', { letter });
-
-        els.messageInput.value = submission;
         await sendMessage('work', letter);
       }
 
@@ -5428,7 +5422,7 @@
         const calculationDraft = els.completedCalculationInput.value;
         const text = els.messageInput.value.trim();
         const calculation = calculationDraft.trim() ? calculationDraft : '';
-        if ((!text && !calculation) || !state.currentId) return;
+        if ((!text && !calculation && !selectedChoiceId) || !state.currentId) return;
         if (state.paused || state.tutorView || state.sending || state.questionLoading) return;
         const myToken = _activeRequestToken;
         const draftKey = `${state.sessionId}:${state.currentId}`;

@@ -1,0 +1,44 @@
+{
+  "schema": "maestro.explicit-work.independent-source-review.v1",
+  "recorded_at": "2026-10-04T10:26:40.8137416Z",
+  "reviewer": "gpt-6.1-sol-reviewer",
+  "attempt_id": "d63874d3-314c-4b95-8491-023c7a4d79cc",
+  "verdict": "REJECT",
+  "actual_admission": "REJECT_NO_INFERENCE",
+  "manifest_sha256": "404a015204d335b3e1c678efa815d22415918d7f8e482cf6a0c1b1d9ae0908dc",
+  "critical_controls_sha256": "4439b4eca809063eb254b2ffe88350af75be955b4c25ab587a13957e7fba2c69",
+  "provider_calls": 0,
+  "mock_provider_calls": 0,
+  "source_edits": 0,
+  "scope": "Frozen real compiled Q5 and exported current assessor/completion functions; full HTTP/orchestrator/Tutor qualification NOT_RUN",
+  "findings": [
+    {
+      "id": "CHOICE_AUTHORITY_UNBOUND",
+      "severity": "blocking",
+      "evidence": "Selected A with dialogue Choice B completes; selected B with dialogue I am finished does not.",
+      "first_consumer": "lib/solution-completion.js:807 adoptedFinalChoice(cart,message,locale) ignores selectedChoiceId",
+      "persistence": "lib/turn-bundle.js:128 receives selectedChoiceId but history commit at 180-198 does not persist it; acceptedSolutionCompletion at 1050 rechecks narrative choice.",
+      "ownership": "server validates source-defined selected_choice_id, but completion/current receipt/history do not consume the signal."
+    },
+    {
+      "id": "WHOLE_CALCULATION_BOUNDARY_NOT_ENFORCED",
+      "severity": "blocking",
+      "evidence": "Completed field My plan is 10*x^2+18*x+4. is adopted/validated/independent, raw_span only 10*x^2+18*x+4 at offsets 11-24; assessSolutionCompletion returns independent verified_result receipt.",
+      "first_consumer": "lib/learner-math-assessment.js:191-192 copular prefix removal plus roleOf at 169 defaults adopted",
+      "current_caller": "lib/session-orchestrator.js:1297-1298 passes the entire separate field into the existing free-text assessor.",
+      "ownership": "A calculation-field binding/hash does not prove complete mathematical coverage. Existing extraction salvages prose-framed suffix, violating the admitted whole-field mathematical input contract."
+    }
+  ],
+  "useful_retained_source": [
+    "Separate bilingual calculation control, exact request fields, source-defined choice validation and math-only request support are implemented scaffolding, unqualified.",
+    "Turn bundle retains original dialogue and a hash-bound completed-calculation object with persisted assessment."
+  ],
+  "required_not_run": [
+    "Full concept graph/teaching/finalizer controls and current unknown supersession.",
+    "Assisted Q2 first/second square progress and error attribution across dialogue versus calculation namespace.",
+    "Atomic malformed HTTP controls, choice persistence, matching Tutor, owned restart/reopen.",
+    "Fresh actual seven-turn Q2 and six-turn Q5 after input migration."
+  ],
+  "disposition": "Preserve frozen partial source/diff and controls as evidence; do not publish or qualify candidate. Accepted old source/proofs remain separate. Additional mathematical/evidence defect is demonstrated, so this is not only a mechanical selected-ID binding gap.",
+  "timing": "Original source-window miss retained separately from source defects. Review recorded within original review window. No deadline, call budget, strategy count or acceptance reset."
+}
