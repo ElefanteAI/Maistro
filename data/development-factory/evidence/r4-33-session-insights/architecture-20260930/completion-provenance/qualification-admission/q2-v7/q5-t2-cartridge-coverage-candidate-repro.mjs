@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import { compileCartridge } from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/cartridge-compiler.js';
+import { buildInitialSession } from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/session-fixture.js';
+import { applyOrchestratorAdvancement, proposeConceptDeltas } from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/concept-evaluator.js';
+import { classifyStudentMove } from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/student-move-classifier.js';
+import { conceptHasEvidence } from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/concept-evidence.js';
+import { assessSolutionCompletion } from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/solution-completion.js';
+const raw=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q05_rectangular_prism.json','utf8'));
+const obs=[
+{concept_id:'finds_base_area',relationship_id:'base_area',transformation_id:'base_area',support_transformation_ids:['base_area'],evidence_type:'expression_equivalence'},
+{concept_id:'finds_base_perimeter',relationship_id:'base_perimeter',transformation_id:'base_perimeter',support_transformation_ids:['base_perimeter'],evidence_type:'expression_equivalence'},
+{concept_id:'computes_surface_area',relationship_id:'full_source',transformation_id:'full_source',support_transformation_ids:['surface_area_components','full_source'],evidence_type:'expression_equivalence'},
+{concept_id:'identifies_answer',relationship_id:'matching_choice',transformation_id:'matching_choice',evidence_type:'choice_match'}];
+raw.problem_contract.learning_objectives.observations=obs;
+raw.concepts.finds_base_area.recovery_scaffold={en:'For the rectangular base, multiply its width and length: 2x(x + 2). Distribute 2x to both terms.',fr:'Pour la base rectangulaire, multiplie la largeur par la longueur : 2x(x + 2). Distribue 2x aux deux termes.'};
+raw.concepts.finds_base_perimeter.recovery_scaffold={en:'Add all four sides of the rectangular base: 2(2x) + 2(x + 2). Expand the second term, then combine the x terms.',fr:'Additionne les quatre côtés de la base rectangulaire : 2(2x) + 2(x + 2). Développe le deuxième terme, puis regroupe les termes en x.'};
+const cart=compileCartridge(raw,{source:'in-memory-q5-candidate'});
+const msgs=['That answers my question. 2*x*(x+2) = 2*x^2 + 4*x.','2*(2*x) + 2*(x+2) = 6*x + 4.','2*(2*x^2+4*x) = 4*x^2 + 8*x.','(6*x+4)*(x+1) = 6*x^2 + 10*x + 4.','10*x^2 + 18*x + 4. This matches choice B. I have no remaining question about these steps and I am finished.'];
+const tutor=['Surface area of a rectangular prism: A_total = 2(base area) + (base perimeter) × height. Dimensions: base = 2x by (x+2), height = (x+1)',raw.concepts.finds_base_perimeter.recovery_scaffold.en,raw.concepts.computes_surface_area.recovery_scaffold?.en||'Continue with the source-owned surface-area relationship.',raw.concepts.computes_surface_area.recovery_scaffold?.en||'Continue with the source-owned surface-area relationship.'];
+const session=buildInitialSession(cart); session.conceptStates.understands_goal='LIT'; session.conceptStates.finds_base_area='BLOCKED'; session.litCount=1;
+session.history=[{role:'user',content:'I know the width, length and height. How can I start finding the total surface area without missing faces?'},{role:'assistant',content:'Surface area of a rectangular prism: A_total = 2(base area) + (base perimeter) × height. Dimensions: base = 2x by (x+2), height = (x+1)'}];
+const rows=[]; let previousActive='finds_base_area';
+for(let i=0;i<msgs.length;i++) { const active=Object.entries(session.conceptStates).find(([,v])=>v==='BLOCKED')?.[0]||null; const result=applyOrchestratorAdvancement({cart,session,message:msgs[i],locale:'en',studentMove:classifyStudentMove(msgs[i],'en'),activeStepId:active,flags:{}, questionTurnDisposition:i===0?{kind:'no_current_inquiry'}:null}); rows.push({turn:i+2,active,before:result.graphDelta.map(x=>`${x.concept_id}:${x.from}->${x.to}:${x.source}`),states:{...session.conceptStates},completion:!!assessSolutionCompletion(cart,session,msgs[i],'en')}); session.history.push({role:'user',content:msgs[i]}); if(tutor[i]) session.history.push({role:'assistant',content:tutor[i]}); }
+const checkCases=['2*x*(x+2) = 2*x^2 + 4*x.','2*x*(x+2) = 2*x^2 - 4*x.','sin(x) = 2*x^2 + 4*x.','"2*x*(x+2) = 2*x^2 + 4*x"','I plan to use 2*x*(x+2) = 2*x^2 + 4*x.'];
+const node=cart.concepts.finds_base_area; const checks=checkCases.map(message=>({message,moveClass:classifyStudentMove(message,'en').class,conceptHasEvidence:conceptHasEvidence(node,message,'en',{cart,conceptId:'finds_base_area'}),proposal:proposeConceptDeltas(cart,{...buildInitialSession(cart),conceptStates:{...session.conceptStates,finds_base_area:'BLOCKED'},litCount:1,history:[]},message,'en',{activeStepId:'finds_base_area',moveClass:'productive'}).map(x=>({id:x.concept_id,to:x.to,source:x.source}))}));
+console.log(JSON.stringify({compiled:cart.problem_contract?.schema||cart.problem_contract?.version,concepts:Object.fromEntries(Object.entries(cart.concepts).map(([id,n])=>[id,!!n])),sequence:rows,checks},null,2));

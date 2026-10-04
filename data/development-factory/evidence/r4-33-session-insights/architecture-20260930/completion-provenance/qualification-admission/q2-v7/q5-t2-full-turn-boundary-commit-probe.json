@@ -1,0 +1,29 @@
+{
+  "schema": "maestro-q5-full-turn-boundary-probe.v1",
+  "task": "R3-Q5-CONTRACT-TRANSFER",
+  "attempt_id": "922bea8b-fc51-4c4a-9b15-846df9bb5709",
+  "verdict": "NOT_RUN_BLOCKED_NO_EXISTING_ZERO_PROVIDER_HARNESS_FOR_IN_MEMORY_CART",
+  "provider_calls": 0,
+  "mock_calls": 0,
+  "product_edits": 0,
+  "candidate_artifact": "q5-t2-cartridge-coverage-full-proof.json",
+  "candidate_artifact_sha256": "ada32667699f43fd277be5672b8610a3a185e34101c652ca07442471b105c900",
+  "repro_runner": "q5-t2-cartridge-coverage-candidate-repro.mjs",
+  "repro_runner_sha256": "319953cf4350d9fa72e0a98444516007b1c9ae51b83203613a3d751d782d949a",
+  "planned_input": "I plan to use 2*x*(x+2) = 2*x^2 + 4*x.",
+  "independent_review": "q5-planned-evidence-full-boundary-independent-decision.json",
+  "independent_review_sha256": "e201ce5fab94cf52e9cb0696fded5e1b093aa04ba8a3c6e7d22acdc1f3825a71",
+  "source_inspection": {
+    "harnessConstraint": "uses actual HTTP server with child-only injected fake provider; excluded by this zero-provider/no-mock assignment",
+    "publishedReceiptCheck": "server.js:2769-2772",
+    "runChatTurn": "lib/session-orchestrator.js:1121",
+    "workAction": "lib/session-orchestrator.js:1306-1309",
+    "serverDependencyContext": "server.js:2696-2762",
+    "serverImportConstraint": "server.js boots and loads the on-disk cartridge; dependency bundle is not exported and cannot accept the in-memory candidate clone",
+    "availableHarness": "scripts/verify-chat-failure-containment.js",
+    "commit": "server.js:2782"
+  },
+  "result": "No full runChatTurn or publish-receipt probe was executed. Direct graph evaluator result remains only an evaluator-level signal; not a committed product-credit finding.",
+  "blocker": "No existing harness found that passes the exact in-memory compiled candidate and faithful actual T1 session through the server dependency bundle with zero provider/mock calls. Creating substitute dependencies would violate the requested actual-boundary criterion.",
+  "disposition": "Stop without source changes, provider calls, mocks, or resource reset. Preserve prior actual failure and candidate proof."
+}

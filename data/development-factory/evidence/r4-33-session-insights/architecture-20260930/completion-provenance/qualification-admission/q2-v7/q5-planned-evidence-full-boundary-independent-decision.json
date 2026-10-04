@@ -1,0 +1,29 @@
+{
+  "schema": "maestro.q5-planned-evidence-independent-decision.v1",
+  "reviewer": "gpt-6.1-sol-independent",
+  "task": "R3-Q5-CONTRACT-TRANSFER",
+  "failed_attempt_preserved": "922bea8b-fc51-4c4a-9b15-846df9bb5709",
+  "verdict": "NOT_ADMITTED_PENDING_FULL_BOUNDARY; SHARED_GRAPH_NEGATIVE_IS_MATERIAL",
+  "provider_calls": 0,
+  "tests_run_by_reviewer": 0,
+  "product_edits": 0,
+  "evidence": [
+    {"file": "q5-t2-cartridge-coverage-full-proof.json", "sha256": "ada32667699f43fd277be5672b8610a3a185e34101c652ca07442471b105c900"},
+    {"file": "q5-t2-cartridge-coverage-candidate-repro.mjs", "sha256": "319953cf4350d9fa72e0a98444516007b1c9ae51b83203613a3d751d782d949a"}
+  ],
+  "negative": "I plan to use 2*x*(x+2) = 2*x^2 + 4*x.",
+  "findings": [
+    "The retained negative calls conceptHasEvidence and proposeConceptDeltas; its proposal forcibly uses moveClass productive and history empty. It does not run applyOrchestratorAdvancement or runChatTurn for that negative. The classifier is separately reported productive, so this forced class is not demonstrated to differ from the actual classification.",
+    "runChatTurn computes mathAssessment at session-orchestrator.js:1273, but does not project its eligible claims into graph evidence. At1540-1549 it passes the original message, classified studentMove, actual flags/history/activeStep into applyOrchestratorAdvancement. Learner action work at1306-1309 declares no current inquiry; it does not assert that the mathematical sentence describes completed work.",
+    "The graph projection in concept-evaluator.js:58-68 applies quantityAssertionText before independentEvidenceText. quantity-claim-evidence.js:61-76 excludes quoted/conditional statements but not this plan sentence. Algebraic-equivalence.js:249-254 flushes unrecognized prose lexemes, retaining the following equation; expression equivalence can therefore validate a relation without preserving its plan framing. This is the first concrete semantic loss on the graph path.",
+    "applyOrchestratorAdvancement applies resolved concept deltas at concept-evaluator.js:815-816. There is no later mathematical claim-eligibility veto visible in runChatTurn. Publication still requires a valid student-delivery receipt at server.js:2765-2773 before committing the staged session at2782; a full replay is needed to prove that the delta becomes committed product credit rather than a discarded draft.",
+    "The retained Q2 planned check in q2-resumed-real-delivery-grammar-probe-active-compiled.json tests learner math-assessment claims/observed errors. It does not establish the planned no-concept-credit property for the graph path. This is a distinct evidence-consumer scope, not proof that the original Q2 actual qualification was false."
+  ],
+  "correct_existing_caller_for_owner": {
+    "entrypoint": "lib/session-orchestrator.js runChatTurn; reproduce server.js:2696-2762 context/dependencies",
+    "input": "Compile the exact in-memory clone with absolute active checkout paths. Use a faithful retained actual T1 session including its exact history, delivered support event/receipt, question thread, flags, and concept states; clone it before each paired case. Pass the unchanged planned sentence, learnerAction work, locale en, a fresh turnRequestId, actual lit/target-at-start values, and an empty turnGraphDelta.",
+    "dependencies": "Use the existing server dependency contract, including real recordSessionTurn/analytics/delivery processing; capture serialization and staged receipt. Do not replace mathematical eligibility or source guards with stubs. Work must make zero provider requests. Then apply the same verifyStudentDeliveryReceipt published check used at server.js:2769-2772 before treating staged states as committed.",
+    "observations": "Retain baseline/staged/published concept states, graph deltas, concept_lit events, support receipt, emitted text, question ACK state, analytics, and any thrown failure. Compare identical retained context for correct completed work versus planned, wrong, quoted, and unsupported statements. This is bounded diagnosis, not admission to edit or call a provider."
+  },
+  "limits": "Full six-turn authored delivery and committed planned-negative outcome remain unexecuted. No new parser patch, candidate edit, resource amendment, or provider admission is authorized by this review. Cumulative24 calls and failed attempt remain preserved; Q2 frozen source remains unchanged."
+}

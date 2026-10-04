@@ -1,0 +1,52 @@
+{
+  "schema": "maestro.shared-eligibility-attempt-source-review.v1",
+  "reviewer": "gpt-6.1-sol-independent",
+  "attempt": "1_of_2",
+  "verdict": "REJECT",
+  "scope": "Inspected first shared-eligibility draft; no qualification provider calls",
+  "source": [
+    {"path": "lib/learner-math-assessment.js", "sha256": "86d5a10863e84c31cc8feb7cbfbc2ffddf04082791f6f07d2d673bdbc166fc13"},
+    {"path": "lib/concept-evaluator.js", "sha256": "3f5b2c88c4c523ce547719800c7c0e5c3b22762784e585f06aab13cada9e470a"},
+    {"path": "lib/solution-completion.js", "sha256": "327f5f9903060a5fa0e46a0240bffa28240eaf754c46098ce642683b97d3c875"}
+  ],
+  "critical_findings": [
+    {
+      "id": "unconstrained_copula_subject",
+      "example": "My plan is 2*x*(x+2)=2*x^2+4*x.",
+      "owning_path": "lib/learner-math-assessment.js eligibleAssertionFrame",
+      "finding": "The optional determiner and unconstrained one-or-two-word noun phrase match this prospective statement. Its mathematical equivalence cannot establish completed learner work.",
+      "evidence_type": "Direct regular-expression/code inspection; no executed probe claimed"
+    },
+    {
+      "id": "colon_context_laundering",
+      "example": "I plan to use: 2*x*(x+2)=2*x^2+4*x.",
+      "owning_path": "lib/learner-math-assessment.js frames:143 and eligibleLearnerEvidenceText",
+      "finding": "Structural colon splitting produces a non-math preface and a bare equation. The gate preserves the preface but independently accepts the following mathematical frame; unresolved original context does not constrain its eligibility.",
+      "evidence_type": "Direct frame-split/gate code inspection; no executed probe claimed"
+    },
+    {
+      "id": "projected_input_replaces_provenance",
+      "example": "Original Q2 T7: I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+      "owning_paths": ["lib/learner-math-assessment.js eligibleLearnerEvidenceText", "lib/solution-completion.js eligibleProblemContractInput/assessSolutionRouteTurn/assessSolutionCompletion"],
+      "finding": "Filtering frames and joining with newlines replaces raw message and user-history content before assessment and receipt creation. Removed unknown mathematical frames disappear from Tutor assessment, original offsets refer to a different string, and receipt hashes identify projected text. Receipt creation884-895 stores projected history/message while acceptedSolutionCompletion969/980/1017 compares actual persisted history; orchestrator1294 also compares conclusion.message to original input. Exact input identity is materially changed even when every retained sentence is valid.",
+      "evidence_type": "Direct consumer comparison with retained actual Q2 T7 input; successor live failure not claimed"
+    }
+  ],
+  "final_correction_boundary": {
+    "lib/learner-math-assessment.js": "Assess eligibility over the original raw assertion and its structural parent context, including colon framing. Preserve original raw clauses, spans, unknown claims and provenance. Resolve only fully recognized completed-work framing; unrecognized framing remains unknown. Use existing claim role/assessment fields rather than replacing raw input or introducing plan phrase exceptions.",
+    "lib/concept-evaluator.js": "Apply eligibility before positive source-owned observation deltas for current and reconciled history evidence. Preserve the existing mathematical validators; generic source keyword labels alone do not demonstrate a bypass. No unknown/planned text may become credit through candidate extraction, pending evidence or later reconciliation.",
+    "lib/solution-completion.js": "Consume eligibility from the same original claim owner while retaining raw current message/history for witness identity, hashes, conclusion and saved proof. Unknown latest result evidence must remain visible to existing completion vetoes rather than being deleted."
+  },
+  "critical_final_acceptance": [
+    "Exact planned-to-use negative, My plan is, colon-framed planned statement, FR counterparts, hypothetical/quoted/copied/unknown-prefix/function/tail statements: no independent credit or completion",
+    "Original Q2 T2/T4 natural work and T7 multi-sentence conclusion plus original Q5 T2 must remain usable without input rewrites or phrase-specific branches",
+    "Unknown text before/after a valid claim and a newer unknown/contradicted final claim: original raw claims retained, exact offsets match raw input, no completion from silently deleting adverse evidence",
+    "Wrong independent work remains an observed error; unknown/copied text does not become a wrong independent claim",
+    "Current, history reconciliation, Tutor assessment, completion receipt and saved/reopened proof share eligibility and preserve raw identity",
+    "Held-out equivalent wording/different-givens transfer and prior source/hash/action/version negatives pass before qualification",
+    "Fresh successor Q2 seven and Q5 six actual turns plus Tutor/save/restart/reopen required; no reuse of frozen Q2 runtime proof"
+  ],
+  "five_minute_boundary": "A bounded final implementation attempt in these three paths is admissible, but five minutes is not independently established as sufficient for correction plus controls. The concrete dependency is demonstrating parent-context eligibility without suppressing original Q2 natural work, and preserving original raw receipt identity. Source retention is conditional on those checks; failing or unfinished checks close attempt2 rather than extending scope or weakening acceptance.",
+  "resources": {"review_provider_calls": 0, "review_tests": 0, "product_edits": 0, "qualification_calls_spent_before_stage": 24, "qualification_ceiling": 28},
+  "preserved": "Attempt1 rejection, Q5 prior failure and all spent calls remain immutable. Q2 frozen commit853efdabb3cc0f1991628ccc54bc51de3ff4bbbb and runtime proof remain valid only for that frozen candidate."
+}

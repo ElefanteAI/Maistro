@@ -1,0 +1,137 @@
+{
+  "schema": "maestro-q5-contract-transfer-full-candidate-proof.v1",
+  "task": "R3-Q5-CONTRACT-TRANSFER",
+  "attempt_id": "922bea8b-fc51-4c4a-9b15-846df9bb5709",
+  "actual_session": "q5-transfer-normal-1791087107754",
+  "source_file": "data/cartridges/sec3/s3q05_rectangular_prism.json",
+  "source_sha256": "d42fcbce87e24d6278fbf45bab4a397ac437622c9291230a60cd29bdf59ff7c7",
+  "mode": "in-memory compiled cartridge clone; shared applyOrchestratorAdvancement + classifyStudentMove + assessSolutionCompletion; no delivery/provider",
+  "provider_calls": 0,
+  "mock_calls": 0,
+  "product_edits": 0,
+  "repro_runner_path": "C:\\Users\\PC-02\\AppData\\Local\\Temp\\q5-candidate-readonly.mjs",
+  "repro_runner_sha256": "319953cf4350d9fa72e0a98444516007b1c9ae51b83203613a3d751d782d949a",
+  "candidate_delta": {
+    "observations": [
+      {
+        "transformation_id": "base_area",
+        "concept_id": "finds_base_area",
+        "support_transformation_ids": [
+          "base_area"
+        ],
+        "evidence_type": "expression_equivalence",
+        "relationship_id": "base_area"
+      },
+      {
+        "transformation_id": "base_perimeter",
+        "concept_id": "finds_base_perimeter",
+        "support_transformation_ids": [
+          "base_perimeter"
+        ],
+        "evidence_type": "expression_equivalence",
+        "relationship_id": "base_perimeter"
+      },
+      {
+        "transformation_id": "full_source",
+        "concept_id": "computes_surface_area",
+        "support_transformation_ids": [
+          "surface_area_components",
+          "full_source"
+        ],
+        "evidence_type": "expression_equivalence",
+        "relationship_id": "full_source"
+      },
+      {
+        "transformation_id": "matching_choice",
+        "concept_id": "identifies_answer",
+        "evidence_type": "choice_match",
+        "relationship_id": "matching_choice"
+      }
+    ],
+    "recovery_scaffolds": {
+      "finds_base_area": {
+        "en": "For the rectangular base, multiply its width and length: 2x(x + 2). Distribute 2x to both terms.",
+        "fr": "Pour la base rectangulaire, multiplie la largeur par la longueur : 2x(x + 2). Distribue 2x aux deux termes."
+      },
+      "finds_base_perimeter": {
+        "en": "Add all four sides of the rectangular base: 2(2x) + 2(x + 2). Expand the second term, then combine the x terms.",
+        "fr": "Additionne les quatre côtés de la base rectangulaire : 2(2x) + 2(x + 2). Développe le deuxième terme, puis regroupe les termes en x."
+      }
+    }
+  },
+  "six_turns": [
+    {
+      "delta_label": "keyword (review confirms label follows mathematical validation; label itself is not validation)",
+      "turn": 2,
+      "active": "finds_base_area",
+      "delta": "BLOCKED->LIT",
+      "evidence": "actual learner base-area equation"
+    },
+    {
+      "delta_label": "keyword",
+      "turn": 3,
+      "active": "finds_base_perimeter",
+      "delta": "BLOCKED->LIT",
+      "evidence": "perimeter identity"
+    },
+    {
+      "turn": 4,
+      "active": "computes_surface_area",
+      "delta": "none",
+      "assessment": "unassessed partial doubled-base expression"
+    },
+    {
+      "turn": 5,
+      "active": "computes_surface_area",
+      "delta": "none",
+      "assessment": "unassessed partial lateral expansion"
+    },
+    {
+      "turn": 6,
+      "active": "computes_surface_area",
+      "delta": "LIT; identifies_answer UNLIT->PENDING->LIT",
+      "assessment": "final polynomial plus B; assessSolutionCompletion true"
+    }
+  ],
+  "same_keyword_controls": [
+    {
+      "result": "pass",
+      "evidence": null,
+      "input": "2*x*(x+2) = 2*x^2 + 4*x.",
+      "graph_proposal": "finds_base_area LIT"
+    },
+    {
+      "result": "pass",
+      "evidence": null,
+      "input": "2*x*(x+2) = 2*x^2 - 4*x.",
+      "graph_proposal": "none"
+    },
+    {
+      "result": "pass",
+      "evidence": null,
+      "input": "sin(x) = 2*x^2 + 4*x.",
+      "graph_proposal": "none"
+    },
+    {
+      "result": "pass",
+      "evidence": null,
+      "input": "\"2*x*(x+2) = 2*x^2 + 4*x\"",
+      "graph_proposal": "none"
+    },
+    {
+      "graph_proposal": "finds_base_area LIT",
+      "result": "FAIL critical negative",
+      "evidence": null,
+      "input": "I plan to use 2*x*(x+2) = 2*x^2 + 4*x.",
+      "classifier": "productive"
+    }
+  ],
+  "delivery_boundary": "NOT RUN: no student delivery receipt, Tutor response, transaction/persistence, or actual connected-help selection in this candidate replay; T4/T5 did not resolve, so source-next usefulness is NOT proven.",
+  "verdict": "REJECT_FINAL_CANDIDATE",
+  "reason": "Required planned-work negative is credited by the existing shared evaluator on this candidate; source-help delivery across T4/T5 is also unverified. No further candidate patch or strategy is proposed.",
+  "unchanged": "Actual failed attempt retained; Q2 source bytes untouched; no product files edited; no provider/mock calls/resource reset.",
+  "repro_runner_artifact": "q5-t2-cartridge-coverage-candidate-repro.mjs",
+  "repro_runner_artifact_sha256": "319953cf4350d9fa72e0a98444516007b1c9ae51b83203613a3d751d782d949a",
+  "reproduction_command": "Set-Location C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic; node data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q5-t2-cartridge-coverage-candidate-repro.mjs",
+  "planned_negative_scope": "Direct shared graph advancement/evidence APIs only; not processLearnerTurn or runChatTurn. Treat as evaluator-level signal pending upstream eligibility review, not product-level failure."
+}

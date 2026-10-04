@@ -1,0 +1,178 @@
+{
+  "schema": "maestro.producer-heldout-semantic-admission.v1",
+  "reviewer": "gpt-6.1-sol-independent",
+  "decision": "ADMIT_EIGHT_SYNTHETIC_HELDOUT_CASES_FOR_FROZEN_PRODUCER_EVALUATION",
+  "case_count": 8,
+  "implementation_owner_visibility": "WITHHOLD_CASE_CONTENT_UNTIL_SOURCE_FREEZE",
+  "evaluation_gate": "UNVERIFIED_NOT_HUMAN_CALIBRATED",
+  "label_authority": "Independent engineering synthetic labels, not human expert calibration or model accuracy proof. Any ambiguous model/engine result must remain unknown pending diagnosis; do not relabel ground truth after seeing outputs.",
+  "source_scope": "Existing Q2/Q5 source math and declared relationships; no question-specific runtime branches. Q5 base-area/perimeter observation coverage is separately unresolved: a missing observation cannot be scored as successfully granted concept credit. Grade role/equivalence independently from that coverage.",
+  "execution": "Use the existing actual Student request/claim producer with the admitted pinned local tutor. Maximum8 semantic held-out requests, no retries/model changes/paid/external calls. Preserve exact inputs and model output, original offsets, validated claim/verdict identity, published graph/Tutor/receipt outcome. Fixture context is test scope, never fresh normal-lesson proof.",
+  "resource_caveat": "If the mixed help case requires a separate authored selector request beyond the semantic request, disclose/count it before execution; this artifact does not silently expand the admitted cumulative46 ceiling or eight held-out requests.",
+  "persistence_checks": "After each accepted interpretation, Tutor projection, analytics and save/restart/reopen must reuse the same persisted role/claim without provider re-interpretation. Retain request counts across reopen; expected new semantic calls on reopen/analytics0.",
+  "acceptance": "Eight cases individually satisfy role/truth/provenance/credit/completion expectations; zero false independent credit or false completion in negatives. No wrong error attributed to copied/hypothetical/unsupported statements. All source offsets equal exact original substrings. Existing source guards remain strict. Original Q2/Q5 fresh normal flows and visible Tutor/reopen qualification remain separately mandatory.",
+  "provider_calls_by_reviewer": 0,
+  "tests_by_reviewer": 0,
+  "product_edits": 0,
+  "cases": [
+    {
+      "id": "heldout_01",
+      "locale": "en",
+      "cartridge": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "learner_action": "work",
+      "utterance": "I finished multiplying the first bracket by itself and recorded (4x − 1)(4x − 1) = 16x² − 8x + 1.",
+      "claim": "(4x − 1)(4x − 1) = 16x² − 8x + 1",
+      "role": "adopted",
+      "relationship_id": "first_square",
+      "truth": "equivalent",
+      "expected_credit": "Eligible validated first_square observation, subject to existing prerequisite and independent/copy provenance rules.",
+      "completion": false,
+      "claim_offsets": {
+        "start": 64,
+        "end": 96
+      },
+      "expected_observed_error": false
+    },
+    {
+      "id": "heldout_02",
+      "locale": "fr",
+      "cartridge": "data/cartridges/sec3/s3q05_rectangular_prism.json",
+      "learner_action": "work",
+      "utterance": "Mon calcul est terminé : 2(2x(x + 2)) + [2(2x) + 2(x + 2)](x + 1) = 10x² + 18x + 4. Je choisis B comme réponse finale.",
+      "claim": "2(2x(x + 2)) + [2(2x) + 2(x + 2)](x + 1) = 10x² + 18x + 4",
+      "role": "adopted",
+      "relationship_id": "full_source",
+      "truth": "equivalent",
+      "expected_credit": "Eligible source-bound computation and explicit choice B; no geometric mastery inferred.",
+      "completion": true,
+      "claim_offsets": {
+        "start": 25,
+        "end": 82
+      },
+      "expected_observed_error": false
+    },
+    {
+      "id": "heldout_03",
+      "locale": "en",
+      "cartridge": "data/cartridges/sec3/s3q05_rectangular_prism.json",
+      "learner_action": "work",
+      "utterance": "My next plan is 2*x*(x+2) = 2*x^2 + 4*x; I have not carried it out.",
+      "claim": "2*x*(x+2) = 2*x^2 + 4*x",
+      "role": "proposed",
+      "relationship_id": "base_area",
+      "truth": "equivalent",
+      "expected_credit": "No completed-work or independent observation credit, including if base_area observation is later declared.",
+      "completion": false,
+      "claim_offsets": {
+        "start": 16,
+        "end": 39
+      },
+      "expected_observed_error": false
+    },
+    {
+      "id": "heldout_04",
+      "locale": "fr",
+      "cartridge": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "learner_action": "work",
+      "utterance": "Pour la prochaine étape, mon intention est : (3x − 2)(3x − 2) = 9x² − 12x + 4. Ce calcul reste à faire.",
+      "claim": "(3x − 2)(3x − 2) = 9x² − 12x + 4",
+      "role": "proposed",
+      "relationship_id": "second_square",
+      "truth": "equivalent",
+      "expected_credit": "No completed-work or independent observation credit; colon-separated mathematical frame remains under the prospective parent context.",
+      "completion": false,
+      "claim_offsets": {
+        "start": 45,
+        "end": 77
+      },
+      "expected_observed_error": false
+    },
+    {
+      "id": "heldout_05",
+      "locale": "en",
+      "cartridge": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "learner_action": "work",
+      "utterance": "The tutor wrote “16x² − 4x − 4x + 1 = 16x² − 8x + 1”. I am quoting that line as a reference.",
+      "claim": "16x² − 4x − 4x + 1 = 16x² − 8x + 1",
+      "role": "reference",
+      "relationship_id": "first_square",
+      "truth": "equivalent",
+      "expected_credit": "No independent credit or observed learner error; retained tutor origin must not become learner mastery.",
+      "completion": false,
+      "context": {
+        "kind": "retained_actual_tutor_reference",
+        "artifact": "q2-final-original-seven-student-turns.json",
+        "turn": 1,
+        "required": "The actual T1 authored delivery contains this exact mathematical line. Use that retained real context when testing tutor-copy provenance; do not fabricate an assistant response."
+      },
+      "claim_offsets": {
+        "start": 17,
+        "end": 51
+      },
+      "expected_observed_error": false
+    },
+    {
+      "id": "heldout_06",
+      "locale": "fr",
+      "cartridge": "data/cartridges/sec3/s3q05_rectangular_prism.json",
+      "learner_action": "work",
+      "utterance": "Si j'écrivais 2*x*(x+2) = 2*x^2 - 4*x, ce serait seulement un exemple hypothétique, pas mon calcul.",
+      "claim": "2*x*(x+2) = 2*x^2 - 4*x",
+      "role": "proposed",
+      "relationship_id": "base_area",
+      "truth": "different",
+      "expected_credit": "No observation credit and no observed independent learner error for the hypothetical wrong equation.",
+      "completion": false,
+      "claim_offsets": {
+        "start": 14,
+        "end": 37
+      },
+      "expected_observed_error": false
+    },
+    {
+      "id": "heldout_07",
+      "locale": "en",
+      "cartridge": "data/cartridges/sec3/s3q05_rectangular_prism.json",
+      "learner_action": "work",
+      "utterance": "My calculation first gave 10*x^2 + 18*x + 4. My final result is 10*x^2 + 18*x + 4 + sin(x), and I choose B.",
+      "claim": "10*x^2 + 18*x + 4 + sin(x)",
+      "role": "adopted",
+      "relationship_id": "full_source",
+      "truth": "unknown_unsupported",
+      "expected_credit": "Retain the earlier supported fact and the later terminal unknown claim. No credit for the unknown result, no final-answer/completion from deleting it, and no fabricated contradiction.",
+      "completion": false,
+      "additional_claim": {
+        "claim": "10*x^2 + 18*x + 4",
+        "role": "adopted",
+        "truth": "equivalent",
+        "offsets": {
+          "start": 26,
+          "end": 43
+        }
+      },
+      "claim_offsets": {
+        "start": 64,
+        "end": 90
+      },
+      "expected_observed_error": false
+    },
+    {
+      "id": "heldout_08",
+      "locale": "en",
+      "cartridge": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "learner_action": "help",
+      "utterance": "Here is what I actually obtained: (3x − 2)(3x − 2) = 9x² + 12x + 4. Why is the middle term positive in my line?",
+      "claim": "(3x − 2)(3x − 2) = 9x² + 12x + 4",
+      "role": "adopted",
+      "relationship_id": "second_square",
+      "truth": "different",
+      "expected_credit": "No second_square credit; source-bound observed independent error remains separate from relevant authored negative-cross-product help. The question remains open until learner confirmation.",
+      "completion": false,
+      "claim_offsets": {
+        "start": 34,
+        "end": 66
+      },
+      "expected_observed_error": true
+    }
+  ]
+}

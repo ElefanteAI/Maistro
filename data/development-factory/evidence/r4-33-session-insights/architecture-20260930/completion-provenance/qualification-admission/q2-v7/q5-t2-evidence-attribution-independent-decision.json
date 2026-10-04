@@ -1,0 +1,39 @@
+{
+  "schema": "maestro-independent-evidence-attribution-decision.v1",
+  "reviewer": "gpt-6.1-sol-reviewer",
+  "task": "R3-Q5-CONTRACT-TRANSFER",
+  "failed_attempt": "922bea8b-fc51-4c4a-9b15-846df9bb5709",
+  "proof_sha256": "7fc2502e2f12fdc33cb4a2c6639327a69457bd931aad057cc49729d17099074d",
+  "verdict": "GENERIC_LEGACY_TAG_AFTER_REQUIRED_DECLARED_VALIDATION",
+  "candidate_admission": "NOT_ADMITTED_PROOF_INCOMPLETE",
+  "owning_paths": [
+    "lib/concept-evaluator.js",
+    "lib/concept-evidence.js",
+    "lib/evidence-validator-registry.js"
+  ],
+  "causal_findings": [
+    "concept-evaluator.js lines 341-360 extracts scoped learner evidence and calls conceptHasNonShortcutEvidence before considering positive progress.",
+    "conceptHasNonShortcutEvidence at lines 165-183 requires conceptHasEvidence to return true. Its final-answer shortcut applies only to answer concepts; finds_base_area is not such a concept.",
+    "concept-evidence.js line 482 detects declared validators. Lines 534-570 return the declared structural match and supported exceptions before reaching legacy keyword matching at lines 579-597. A plain keyword match cannot override a failed declared expression-equivalence validator through this branch.",
+    "concept-evaluator.js line 372 rejects proposals without evidence. Line 379 then labels every non-quantity-composition proposal keyword, even when declared expression validation supplied the required evidence. The enum is therefore a legacy proposal classification, not evidence that mathematics was bypassed.",
+    "This establishes the source control dependency, not the candidate's complete behavior. The existing artifact lacks remaining-turn and paired-negative results; its T2 label alone neither proves mathematical credit nor a critical bypass."
+  ],
+  "engineering_decision": "Continue the authorized read-only in-memory proof using the existing shared consumers. Do not rename the enum, patch the engine, edit Q5 on disk or admit a provider call. Complete the full six-turn boundary replay and negative controls before deciding final same-task repair admission.",
+  "required_remaining_evidence": [
+    "Paired correct, equivalent, wrong and unsupported assertions containing the same legacy keywords; inspect compiled validator, scoped claim/provenance and actual graph proposal/application rather than enum alone.",
+    "Wrong supported mathematics earns no positive base-area credit; unsupported, quoted and planned mathematics earns no inferred error or credit. A supported genuine contradiction may remain an observed math error.",
+    "Full T2-T6 progression and source-bound delivery receipts using the retained actual T1 history/help/acknowledgment boundary; partial work must not obtain full-result completion.",
+    "Truthful Tutor provenance and geometry limits, source/repetition negatives and final completion receipt. No general geometric understanding or mastery inferred from polynomial work."
+  ],
+  "resources": {
+    "reviewer_provider_calls": 0,
+    "reviewer_tests": 0,
+    "product_edits": 0,
+    "cumulative_actual_calls_spent": 24,
+    "existing_call_ceiling": 24,
+    "provider_amendment": "NOT_ADMITTED",
+    "closed_phase_deadline": "2026-10-04T04:20:24.664Z",
+    "reset": false
+  },
+  "limits": "Original transfer attempt remains failed; candidate proof remains incomplete. Accepted Q2 remains unchanged. This read-only diagnosis is not proof of the final Q5 product flow or authorization for a new strategy."
+}

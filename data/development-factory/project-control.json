@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-04T04:23:35.234Z",
+  "updated_at": "2026-10-04T05:34:24.477Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -35,7 +35,7 @@
     "current_runtime_running": true,
     "historical_base_source_commit": "7a1e2b6fdae84fb14b5eba300f9b3e9adc3c0d00"
   },
-  "active_work": "Q5: probar la corrección de cobertura del cartucho, sin cambios de motor",
+  "active_work": "Q2/Q5: una interpretación original compartida y guardada",
   "next_task_id": "TRANSFER",
   "outcomes": [
     {
@@ -965,23 +965,22 @@
         "Q2-TUTOR",
         "Q2-REOPEN"
       ],
-      "status": "FAILED",
-      "strategy_id": "TRANSFER",
+      "status": "ACTIVE",
+      "strategy_id": "CANONICAL-CLAIM-PRODUCER",
       "resources": {
         "required": [
           "Existing isolated candidate and retained evidence",
           "Remaining subscription allowance; no renewal or extra credits"
         ],
         "budget": {
-          "max_provider_calls": 1,
-          "max_elapsed_ms": 1373856,
-          "max_cost_usd": 0,
-          "admitted": false,
-          "stage": "closed_after_actual_T2_failure",
+          "admitted": true,
+          "stage": "producer_source_controls",
           "max_attempts": 2,
-          "cumulative_call_limit": 24,
-          "already_spent_calls": 23,
-          "deadline": "2026-10-04T04:20:24.664Z",
+          "max_provider_calls": 22,
+          "max_elapsed_ms": 2700000,
+          "max_cost_usd": 0,
+          "cumulative_call_limit": 46,
+          "already_spent_calls": 24,
           "additional_credits_allowed": false
         },
         "used_runs": [
@@ -990,6 +989,20 @@
             "provider_calls": 1,
             "total_tokens": 2434,
             "scope": "ActualQ5 normal T1/T2, failedcontinuation; no qualifiedlesson."
+          },
+          {
+            "attempt_id": "ff58decc-d3e4-4212-8780-b13946d7e5eb",
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "outcome": "failed",
+            "scope": "Original-frame patch source review rejected before qualification"
+          },
+          {
+            "attempt_id": "88d9b181-9b23-4a0b-8fc3-8acd22a3b88c",
+            "outcome": "failed",
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "scope": "Existing claim semantics cannot support safe original-frame gate; restoredsource."
           }
         ]
       },
@@ -1008,24 +1021,24 @@
         }
       ],
       "evidence": [],
-      "blocker": "Q5 T2 real: trabajo correcto recibe aviso; falta vínculo matemático y ayuda accesible en el concepto activo. ACK sí se guardó.",
-      "next_action": "Probar en memoria la cobertura del cartucho en el límite real T2; última reparación2/2 solo tras revisión independiente.",
+      "blocker": "El productor confunde trabajo realizado, propuestas y referencias; sus consumidores reciben datos inconsistentes.",
+      "next_action": "Guardar una sola interpretación comprobada y demostrar Q2/Q5 reales, con variaciones nuevas y reapertura.",
       "completion_basis": null,
       "human": {
         "title": "Demostrar reutilización en una segunda pregunta",
         "outcome": "Usar el mismo motor y contrato sin añadir un parche específico para esa otra pregunta.",
         "area": "Cartucho + motor",
-        "cause_status": "Causa localizada en cartucho: consumidores de cantidades intermedias sin validación ni ayuda.",
+        "cause_status": "Productor compartido localizado y migración acotada admitida3e09477b.",
         "symptom": "Q2 por sí sola no demuestra que la solución sea reutilizable.",
-        "cause": "La reutilización aún no se ha demostrado en otra pregunta.",
-        "change": "Aplicar el mismo contrato y motor a una pregunta comparable, con su contenido propio.",
+        "cause": "El productor confunde trabajo realizado, propuestas y referencias; sus consumidores reciben datos inconsistentes.",
+        "change": "Interpretación original única, comprobación matemática exacta y registro compartido por enseñanza, progreso, Tutor y reapertura.",
         "check": "Otra pregunta funciona sin un parche de motor específico para su ID o respuesta.",
-        "next": "Probar en memoria la cobertura del cartucho en el límite real T2; última reparación2/2 solo tras revisión independiente.",
+        "next": "Guardar una sola interpretación comprobada y demostrar Q2/Q5 reales, con variaciones nuevas y reapertura.",
         "owner": "Luna",
         "blocker": null
       },
-      "factory_task_id": "R3-Q5-CONTRACT-TRANSFER",
-      "packet": "data/development-factory/packets/sdd-q5-contract-transfer.json"
+      "factory_task_id": "R4-V7-CANONICAL-CLAIM-PRODUCER",
+      "packet": "data/development-factory/packets/sdd-q2-q5-canonical-claim-producer.json"
     },
     {
       "id": "EVAL-CAL",
@@ -14259,6 +14272,58 @@
       "task_id": "R3-SOURCE-CONTRACT-TRANSFER",
       "status": "blocked",
       "scope": "Read-only intake: Q12 open-answer rejected before edits; Q5 supported target admitted, same resourcephase/cumulativeceiling."
+    },
+    {
+      "id": "Q5-CARTRIDGE-ONLY",
+      "factory_task_id": "R3-Q5-CONTRACT-TRANSFER",
+      "attempts": 1,
+      "evidence": "q2-q5-shared-claim-eligibility-admission",
+      "reason": "Source coverage cannot repair original claim eligibility.",
+      "state": "REJECTED_AFTER_ONE_FAILURE",
+      "failed_repairs": 1,
+      "maximum": 2,
+      "status": "REJECTED",
+      "preserved_entry": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q5-cartridge-only-rejection-preserved.json",
+      "task_id": "R3-Q5-CONTRACT-TRANSFER",
+      "recorded_status": "failed",
+      "disposition": "REJECTED_BY_INDEPENDENT_REVIEW_NO_RETRY",
+      "resources": {
+        "attempts": [
+          {
+            "id": "922bea8b-fc51-4c4a-9b15-846df9bb5709",
+            "status": "failed",
+            "usage": {
+              "actual_model_calls": 1,
+              "total_tokens": 2434
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "R4-V7-CLAIM-ELIGIBILITY",
+      "recorded_status": "failed",
+      "disposition": "CLOSED_AFTER_TWO_FAILURES_NO_RETRY",
+      "attempts": [
+        {
+          "id": "ff58decc-d3e4-4212-8780-b13946d7e5eb",
+          "status": "failed"
+        },
+        {
+          "id": "88d9b181-9b23-4a0b-8fc3-8acd22a3b88c",
+          "status": "failed"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-q5-shared-eligibility-attempt2-stopping-result.json",
+          "sha256": "0eee997592868a8021a3920ce9f21da40423233374447f3b266f6203c21e8127"
+        }
+      ],
+      "resources": {
+        "provider_calls": 0
+      },
+      "reason": "Existing producer output inconsistent; consumer filtering cannot repair missing original disposition. Code restoredHEAD."
     }
   ],
   "evidence": [
@@ -16649,12 +16714,21 @@
       "kind": "actual_product_evidence",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-q5-consumer-strategy-two-failures",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-q5-shared-eligibility-attempt2-stopping-result.json",
+      "sha256": "0eee997592868a8021a3920ce9f21da40423233374447f3b266f6203c21e8127",
+      "scope": "Both failed eligibility attempts, restoredsource, no provider calls",
+      "kind": "retained_failure",
+      "current_use": "DIAGNOSIS",
+      "current_use_reason": "Closes consumer-only strategy; producer migration independent3e09477b."
     }
   ],
   "ledger_anchor": {
-    "last_event_sha256": "0f76d664edad1345e4daad14afd9ce8aea10cd3a2994d1440f787374fbbbd7ec",
-    "event_count": 781,
-    "occurred_at": "2026-10-04T04:23:34.490Z"
+    "last_event_sha256": "693a992ad8f94fb11c756a0c534d3b446655fb6e7bacb9b54e95389371037140",
+    "event_count": 795,
+    "occurred_at": "2026-10-04T05:34:23.758Z"
   },
   "blockers": [
     {
@@ -16679,11 +16753,11 @@
     }
   ],
   "resources": {
-    "budget": "Fase cerrada;24/24llamadas usadas. Solo diagnóstico y prueba en memoria0llamadas; ninguna reparación o llamada adicional admitida.",
+    "budget": "22peticiones locales de calificación reservadas;24usadas/46techo acumulado. Arreglo0inferencias;0créditos/0pagadas/0externas.",
     "account_snapshot": {
-      "observed_at": "2026-10-04T01:20:30.647Z",
-      "used_percent": 56,
-      "remaining_percent": 44,
+      "observed_at": "2026-10-04T05:30:25Z",
+      "used_percent": 63,
+      "remaining_percent": 37,
       "ordinary_usage_allowed": true,
       "additional_credits": 0,
       "not_project_spend": true
@@ -17178,6 +17252,14 @@
       "evidence": "q2-semantic-role-closed",
       "closed_at": "2026-10-03T23:14:09.256Z",
       "decision": "Independent dependency escalation; no third mixed prompt or budget reset"
+    },
+    {
+      "id": "V7-CLAIM-ELIGIBILITY",
+      "state": "CLOSED_AFTER_TWO_FAILURES",
+      "failed_repairs": 2,
+      "maximum": 2,
+      "evidence": "q2-q5-consumer-strategy-two-failures",
+      "reason": "Both attempts fail existing claim semantics; no third consumer/phrase patch."
     }
   ],
   "cycle_policy": {
@@ -17204,13 +17286,13 @@
     "Read-only unchanged6117 comparison copy remains local recoverable/ignored; exact3failure receipt0b942803 and sourcebaseline identity retained. Accidental duplicate archive Git staging removed from currentindex, no projectsource/evidence deletion; no historyrewrite."
   ],
   "last_cycle": {
-    "goal": "Conservar Q2 aprobada; demostrar reutilización real antes de expandir.",
-    "verified_progress": "Q2 original7/Tutor/reinicio/reapertura aceptados yGitHub853efda. Q5fuente ycontroles mecánicos pasan, peroT2real falla; no se contabiliza lección calificada.",
-    "problems": "Q5 T2 real: trabajo correcto recibe aviso; falta vínculo matemático y ayuda accesible en el concepto activo. ACK sí se guardó.",
+    "goal": "Entregar MaestroWindows; Q2real y reutilización como puerta actual.",
+    "verified_progress": "Q2original853efda conservada y probada. Dos arreglos de consumidores retirados con evidencia0eee; revisión3e09477b localiza productor semántico.",
+    "problems": "El productor confunde trabajo realizado, propuestas y referencias; sus consumidores reciben datos inconsistentes.",
     "resources": "24 llamadas locales reales/38.342tokens acumulados. Q5:1llamada/2.434tokens,0mocks/0externas; lección detenidaT2. Coste de agentes desconocido.",
-    "performance": "Q5unarespuesta15.923ms/2.434tokens; sin estimar mejora o percentiles.",
-    "decision": "Rechazar candidataQ5actual; conservar fallo1/2. Diagnóstico independiente permite solo prueba enmemoria de cobertura antes de admitir última corrección.",
-    "next_action": "Probar en memoria la cobertura del cartucho en el límite real T2; última reparación2/2 solo tras revisión independiente."
+    "performance": "Sin mejora nueva verificada; medir falso crédito/unknowns, latencia ytokens en diálogos nuevos.",
+    "decision": "Cerrar estrategia de filtros. Migración explícita del productor/registro existente; no nueva máquina/fábrica.",
+    "next_action": "Guardar una sola interpretación comprobada y demostrar Q2/Q5 reales, con variaciones nuevas y reapertura."
   },
   "user_stories": [
     {
@@ -18660,7 +18742,7 @@
   "human": {
     "title": "MAESTRO · Q2: lección y reapertura aprobadas",
     "goal": "Un alumno y un tutor pueden instalar Maestro en Windows, aprender con él y recuperar sus sesiones.",
-    "focus": "Comprobar Q5 con el contrato de Q2, sin cambiar el motor.",
+    "focus": "Conservar Q2 aprobada y comprobar la versión sucesora con interpretación única; Q5 demuestra reutilización.",
     "progress": [
       {
         "title": "Q2 terminó de principio a fin",
@@ -18777,42 +18859,71 @@
       }
     ],
     "resources": {
-      "budget": "Fase cerrada;24/24llamadas usadas. Solo diagnóstico y prueba en memoria0llamadas; ninguna reparación o llamada adicional admitida.",
+      "budget": "22peticiones locales de calificación reservadas;24usadas/46techo acumulado. Arreglo0inferencias;0créditos/0pagadas/0externas.",
       "measured": "24 llamadas locales reales/38.342tokens acumulados. Q5:1llamada/2.434tokens,0mocks/0externas; lección detenidaT2. Coste de agentes desconocido.",
       "unknown": "Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre."
     }
   },
   "delivery_control": {
-    "objective": "Demonstrate supported Q5 reuse after independently accepted Q2",
-    "status": "Q2_NORMAL_ACCEPTED_Q5_ATTEMPT1_FAILED_REVIEW_ONLY",
-    "phase_started_at": "2026-10-04T03:50:24.664Z",
-    "phase_deadline": "2026-10-04T04:20:24.664Z",
-    "max_elapsed_ms": 1800000,
-    "max_new_actual_calls": 1,
+    "objective": "One persisted original interpretation; actualQ2/Q5 reuse",
+    "status": "PRODUCER_SOURCE_CONTROLS",
+    "source_stage_started_at": "2026-10-04T05:34:24.477Z",
+    "max_source_stage_ms": 1800000,
+    "verification_start_condition": "Source review and deterministic affected checks pass",
+    "verification_window_ms": 900000,
+    "max_new_actual_calls": 22,
     "cumulative_actual_model_calls": 24,
-    "cumulative_actual_model_call_limit": 24,
+    "cumulative_actual_model_call_limit": 46,
     "cumulative_total_tokens": 38342,
-    "known_historical_mock_calls": 14,
     "extra_credits_allowed": false,
     "failed_strategy_reset_allowed": false,
-    "previous_closed_phase": {
-      "objective": "Actual Q2 lesson and truthful Tutor/save/restart/reopen",
-      "global_started_at": "2026-10-03T22:06:36.115Z",
-      "global_deadline": "2026-10-03T23:36:36.115Z",
-      "max_elapsed_ms": 5400000,
-      "max_total_provider_calls": 41,
-      "known_mock_calls": 14,
-      "actual_model_calls": 14,
-      "max_mock_calls": 20,
-      "max_actual_model_calls": 21,
-      "new_strategy_or_budget_reset_allowed": false,
-      "admission": "User explicitly resumed COMPLETE Q2; proven dual-contract/final-assistance issue only, prior closed strategy counts retained",
-      "actual_total_tokens": 18548,
-      "status": "EXPIRED_INCOMPLETE_SOURCE_PRESERVED",
-      "final_candidate_actual_calls": 0,
-      "limit_exceeded": true,
-      "independent_review": "q2-delivery-control-independent-review",
-      "verification_reservation_enforced_in_last_cycle": false
+    "prior_phase": {
+      "objective": "Shared original-claim eligibility and actual Q2/Q5 reuse",
+      "status": "SOURCE_CONTROLS",
+      "source_stage_started_at": "2026-10-04T05:11:51.293Z",
+      "max_source_stage_ms": 300000,
+      "verification_start_condition": "controls plus independent source review pass",
+      "verification_window_ms": 900000,
+      "max_new_actual_calls": 4,
+      "cumulative_actual_model_calls": 24,
+      "cumulative_actual_model_call_limit": 28,
+      "cumulative_total_tokens": 38342,
+      "extra_credits_allowed": false,
+      "failed_strategy_reset_allowed": false,
+      "prior_phase": {
+        "objective": "Demonstrate supported Q5 reuse after independently accepted Q2",
+        "status": "Q2_NORMAL_ACCEPTED_Q5_ATTEMPT1_FAILED_REVIEW_ONLY",
+        "phase_started_at": "2026-10-04T03:50:24.664Z",
+        "phase_deadline": "2026-10-04T04:20:24.664Z",
+        "max_elapsed_ms": 1800000,
+        "max_new_actual_calls": 1,
+        "cumulative_actual_model_calls": 24,
+        "cumulative_actual_model_call_limit": 24,
+        "cumulative_total_tokens": 38342,
+        "known_historical_mock_calls": 14,
+        "extra_credits_allowed": false,
+        "failed_strategy_reset_allowed": false,
+        "previous_closed_phase": {
+          "objective": "Actual Q2 lesson and truthful Tutor/save/restart/reopen",
+          "global_started_at": "2026-10-03T22:06:36.115Z",
+          "global_deadline": "2026-10-03T23:36:36.115Z",
+          "max_elapsed_ms": 5400000,
+          "max_total_provider_calls": 41,
+          "known_mock_calls": 14,
+          "actual_model_calls": 14,
+          "max_mock_calls": 20,
+          "max_actual_model_calls": 21,
+          "new_strategy_or_budget_reset_allowed": false,
+          "admission": "User explicitly resumed COMPLETE Q2; proven dual-contract/final-assistance issue only, prior closed strategy counts retained",
+          "actual_total_tokens": 18548,
+          "status": "EXPIRED_INCOMPLETE_SOURCE_PRESERVED",
+          "final_candidate_actual_calls": 0,
+          "limit_exceeded": true,
+          "independent_review": "q2-delivery-control-independent-review",
+          "verification_reservation_enforced_in_last_cycle": false
+        }
+      },
+      "source_attempt": 2
     }
   }
 }
