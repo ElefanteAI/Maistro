@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-04T08:58:36.580Z",
+  "updated_at": "2026-10-04T09:52:10.667Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -44,7 +44,7 @@
       "scope": "ActualQ2normal acceptance retained on its exactcandidate; affected executable selection parity preserved on successor."
     }
   },
-  "active_work": "Q2 y Q5 normales: enseñanza, Tutor y reapertura aprobados. Corregir la atribución del trabajo propuesto antes de la calificación amplia.",
+  "active_work": "Q2/Q5 normales preservadas. Una corrección del contrato de entrada evita acreditar planes como trabajo realizado.",
   "next_task_id": "TRANSFER",
   "outcomes": [
     {
@@ -975,7 +975,7 @@
         "Q2-REOPEN"
       ],
       "status": "ACTIVE",
-      "strategy_id": "TEACHING-OPERATION-ADVANCEMENT",
+      "strategy_id": "EXPLICIT-COMPLETED-CALCULATION",
       "resources": {
         "required": [
           "Existing isolated candidate and retained evidence",
@@ -983,15 +983,14 @@
         ],
         "budget": {
           "admitted": true,
-          "true_attempt": 2,
-          "max_true_attempts": 2,
           "max_attempts": 1,
-          "max_provider_calls": 1,
-          "already_spent_calls": 25,
-          "cumulative_call_limit": 26,
+          "max_provider_calls": 4,
+          "already_spent_calls": 26,
+          "cumulative_call_limit": 30,
           "goal_call_ceiling": 46,
-          "controls_review_deadline": "2026-10-04T08:36:00Z",
-          "deadline": "2026-10-04T08:46:00Z",
+          "source_deadline": "2026-10-04T10:16:44.515Z",
+          "review_deadline": "2026-10-04T10:26:44.515Z",
+          "deadline": "2026-10-04T10:46:44.515Z",
           "additional_credits_allowed": false
         },
         "used_runs": [
@@ -1114,10 +1113,12 @@
         "q5-teaching-operation-actual-product-result",
         "q5-teaching-operation-actual-independent-product-review",
         "q5-teaching-operation-actual-reopen-comparison",
-        "q5-teaching-operation-actual-manifest"
+        "q5-teaching-operation-actual-manifest",
+        "explicit-work-independent-design",
+        "explicit-work-bounded-admission"
       ],
-      "blocker": "Una propuesta de trabajo todavía puede contarse como trabajo demostrado: el productor asigna adopted por defecto. Las estrategias de filtro y productor anteriores siguen cerradas2/2.",
-      "next_action": "Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación.",
+      "blocker": "La conversación libre aún puede certificar trabajo realizado sin que el alumno lo haya declarado.",
+      "next_action": "Separar conversación y cálculo realizado; verificar el mismo contrato en Q2 y Q5 hasta Tutor y reapertura.",
       "completion_basis": null,
       "human": {
         "title": "Demostrar reutilización en una segunda pregunta",
@@ -1126,14 +1127,14 @@
         "cause_status": "Enseñanza y reapertura normales comprobadas; semántica restante localizada",
         "symptom": "Una propuesta puede recibir crédito de aprendizaje sin demostrar su ejecución.",
         "cause": "El productor de afirmaciones usa adopted como valor por defecto; la intención no queda acreditada antes de validar y reportar.",
-        "change": "La corrección docente aceptada separa operaciones de enseñanza y evidencia. El siguiente cambio debe resolver la atribución, sin otra variante de los filtros fallidos.",
-        "check": "Conservar enseñanza Q2/Q5 y verificar que planes, citas y sintaxis desconocida reciben el estado correcto sin perder trabajo válido.",
-        "next": "Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación.",
+        "change": "Un campo de cálculo terminado conserva la declaración del alumno; conversación, verdad matemática y aprendizaje se registran por separado.",
+        "check": "Cálculos válidos avanzan; propuestas no reciben crédito. Ambas lecciones conservan enseñanza, Tutor y evidencia tras reinicio.",
+        "next": "Separar conversación y cálculo realizado; verificar el mismo contrato en Q2 y Q5 hasta Tutor y reapertura.",
         "owner": "Luna",
-        "blocker": "Una propuesta de trabajo todavía puede contarse como trabajo demostrado: el productor asigna adopted por defecto. Las estrategias de filtro y productor anteriores siguen cerradas2/2."
+        "blocker": "La conversación libre aún puede certificar trabajo realizado sin que el alumno lo haya declarado."
       },
-      "factory_task_id": "R3-V7-TEACHING-OPERATION-CURRENT-CLAIM",
-      "packet": "data/development-factory/packets/sdd-q5-teaching-operation-current-claim.json",
+      "factory_task_id": "R4-V7-EXPLICIT-COMPLETED-CALCULATION-EXECUTION",
+      "packet": "data/development-factory/packets/sdd-explicit-completed-calculation.json",
       "normal_scope_verification": {
         "status": "PASS",
         "acceptance_ids": [
@@ -14543,6 +14544,46 @@
         }
       ],
       "reason": "Latest unsupported same-operation claim incorrectly discarded before current-claim arbitration. Invalid zero-deltaT3 fixture and adminoverruns remain separate; second attempt corrected this exact source defect."
+    },
+    {
+      "task_id": "R4-V7-EXPLICIT-COMPLETED-CALCULATION",
+      "recorded_status": "blocked",
+      "disposition": "ADMINISTRATIVE_ADMISSION_CORRECTED_NO_SOURCE_ATTEMPT",
+      "attempts": [],
+      "resources": {
+        "provider_calls": 0,
+        "total_tokens": 0
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-q5-explicit-completed-calculation-admission.json",
+          "sha256": "d6f3b780cd83407ebb7d2d6c3411bab3d2b3fff784542546b246465294cd5ca7"
+        }
+      ],
+      "reason": "Scoped normal prerequisite was not accepted for full contract. Correct accepted-Q2 dependency and current normal evidence retained; original deadline/resource limits unchanged."
+    },
+    {
+      "task_id": "R3-V7-TEACHING-OPERATION-CURRENT-CLAIM",
+      "recorded_status": "completed",
+      "disposition": "SCOPED_NORMAL_PRODUCT_PASS_FULL_QUALIFICATION_PENDING",
+      "attempts": [
+        {
+          "id": "2c4980c6-f6c2-4c26-a41a-e2f1ca52ccaa",
+          "status": "completed"
+        }
+      ],
+      "resources": {
+        "provider_calls": 1,
+        "total_tokens": 2669,
+        "actual_overrun_ms": 223827
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q5-teaching-operation-actual-independent-product-review.json",
+          "sha256": "01c3f8478a7c053de48a8e21dc77b63328bf89779936259fb7aed026e13ee42d"
+        }
+      ],
+      "reason": "Actual normal Q5 success retained; distinct explicit input migration."
     }
   ],
   "evidence": [
@@ -17030,12 +17071,24 @@
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q5-teaching-operation-verified-github-handoff.json",
       "sha256": "2c9ec17c10955e6f3f96386226110420676debe079f698ba71e89bf0599edfd3",
       "scope": "Owned source and actual evidence exactSHA verified on private GitHub; product/release qualification remains scoped."
+    },
+    {
+      "id": "explicit-work-independent-design",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-q5-explicit-work-contract-independent-design.json",
+      "sha256": "3bb9d2da1d544ed8f9158d2ee551c2f75861749b613468c330ed29e3f880d0b4",
+      "scope": "Independent architectural decision only; explicitly learner-owned completed calculation separates truth and learning evidence. Not product qualification."
+    },
+    {
+      "id": "explicit-work-bounded-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-q5-explicit-completed-calculation-admission.json",
+      "sha256": "d6f3b780cd83407ebb7d2d6c3411bab3d2b3fff784542546b246465294cd5ca7",
+      "scope": "Single migration admission and original60min/cumulative30 limits; no verified successor source/flow yet."
     }
   ],
   "ledger_anchor": {
-    "last_event_sha256": "2769ee88a5391285a5c2f2180b4f93642c5cb94fb8e2039e54ad9ca3095da3eb",
-    "event_count": 823,
-    "occurred_at": "2026-10-04T08:59:59.445Z"
+    "last_event_sha256": "ef073a305651dcd1ed72bfdb16354f36ca72756c8ee535e4b247aa531371bbd2",
+    "event_count": 829,
+    "occurred_at": "2026-10-04T09:48:51.439Z"
   },
   "blockers": [
     {
@@ -17061,11 +17114,11 @@
     }
   ],
   "resources": {
-    "budget": "26/46 llamadas acumuladas; cero llamadas nuevas admitidas durante el cierre. Sin renovación, créditos adicionales, pagos ni envíos externos. Límites incumplidos de tiempo conservados.",
+    "budget": "26/46 llamadas acumuladas. Una migración admitida:30min fuente+10 revisión+20 recorrido; máximo4 nuevas llamadas reales/cumulativo30. Sin pagos, créditos, renovación ni envíos externos.",
     "account_snapshot": {
-      "observed_at": "2026-10-04T08:58:35.808Z",
-      "used_percent": 68,
-      "remaining_percent": 32,
+      "observed_at": "2026-10-04T09:50:20.487Z",
+      "used_percent": 69,
+      "remaining_percent": 31,
       "extra_credits_available": 0,
       "ordinary_usage_allowed": true,
       "scope": "Shared account; not project cost"
@@ -17625,8 +17678,8 @@
     "problems": "Una propuesta de trabajo todavía puede contarse como trabajo demostrado: el productor asigna adopted por defecto. Las estrategias de filtro y productor anteriores siguen cerradas2/2.",
     "resources": "26 llamadas locales reales /43.484tokens acumulados. Q5 completa:6turnos,1llamada/2.669tokens/45.990ms. Cero cambios semánticos tras reiniciar. Coste y tokens de agentes desconocidos.",
     "performance": "Q5 antes fallaba tras turno3; ahora6/6turnos útiles y recuperación exacta. Una respuesta45.990s; ninguna mejora de velocidad demostrada.",
-    "decision": "Conservar corrección docente reusable y evidencia real. No declarar TRANSFER amplio ni release; conservar sobretiempo y estrategias fallidas cerradas.",
-    "next_action": "Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación."
+    "decision": "Una migración distinta de autoridad explícita del alumno; no repetir filtros ni inferencia de intención cerrados2/2.",
+    "next_action": "Separar conversación y cálculo realizado; verificar el mismo contrato en Q2 y Q5 hasta Tutor y reapertura."
   },
   "user_stories": [
     {

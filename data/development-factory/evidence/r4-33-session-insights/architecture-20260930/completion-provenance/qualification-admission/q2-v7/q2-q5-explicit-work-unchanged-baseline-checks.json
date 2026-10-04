@@ -1,0 +1,43 @@
+{
+  "schema": "maestro.explicit-work.unchanged-baseline-checks.v1",
+  "source_commit": "6b2a3b0d939924048fa218bf833c3d8c95c9278f",
+  "runtime_sha256": "4c2bc331eec1af46da36b05773d1a1342b5c25e2fc24685f43c57ac7d1418613",
+  "scope": "Unchanged preserved baseline; failures retained, no fixture changes. Not successor qualification.",
+  "checks": [
+    {
+      "name": "verify-learner-math-assessment.js",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "7a0deb",
+        "wall_time_seconds": 0.429513,
+        "exit_code": 1,
+        "original_token_count": 121,
+        "output": "file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-learner-math-assessment.js:7\r\nconst declaration={id:route.id,source_id:'solution_routes.'+route.id+'.source_expression',source_expression:route.source_expression,\r\n                            ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'id')\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-learner-math-assessment.js:7:29\r\n\r\nNode.js v22.23.2\r\n"
+      }
+    },
+    {
+      "name": "verify-solution-completion.js",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "f3741c",
+        "wall_time_seconds": 0.5103459,
+        "exit_code": 1,
+        "original_token_count": 403,
+        "output": "1. CONTRACT\n  ok  the authored route has a valid source-equivalent contract\n  ok  default assertion projection still removes conditional and quoted mathematics\n  ok  route-only projection retains conditional math but still excludes quotations\n  ok  contract rejects empty opt-in route list\n  ok  contract rejects missing bilingual label\n  ok  contract rejects unsupported proof form\n  ok  contract rejects mismatched variables\nfile:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:108\r\n  ['wrong source relationship', value => { value.solution_routes[0].evidence_requirements[1].expected = 'x^2+1'; }, 'not equivalent'],\r\n                                                                                                      ^\r\n\r\nTypeError: Cannot set properties of undefined (setting 'expected')\r\n    at value.final_answer (file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:108:103)\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:113:5\r\n    at check (file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:35:3)\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:111:3\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.2\r\n"
+      }
+    },
+    {
+      "name": "verify-tutor-debrief.js",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "284410",
+        "wall_time_seconds": 4.9244339,
+        "exit_code": 1,
+        "original_token_count": 166,
+        "output": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: deeper scaffold replacement branch is exercised\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-tutor-debrief.js:64:32\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: false,\r\n  expected: true,\r\n  operator: '==',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n"
+      }
+    }
+  ],
+  "provider_calls": 0,
+  "observed_at": "2026-10-04T10:00:32.825Z"
+}

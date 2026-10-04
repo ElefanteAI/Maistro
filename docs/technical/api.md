@@ -484,6 +484,8 @@ Production-excluded cartridges return `404`.
 
 For a cartridge with a source-backed `problem_contract`, every chat request must include `learner_action` as `"work"` or `"help"`. The Student must choose whether the message submits work or asks for help; the server does not infer that choice from message text. An omitted action returns `400` with `error: "learner_action_required"` before session lookup or turn processing. This requirement does not change the legacy chat contract for cartridges without a `problem_contract`.
 
+For these cartridges, completed mathematical work may be entered separately as the optional `completed_calculation` string with `completed_calculation_version: 1`. The field is never populated from the dialogue, Tutor response, or answer choice. When supplied, it is validated as one complete calculation and stored separately from `message`; an empty dialogue is allowed when the calculation is non-empty. The entire field is assessed, so unsupported prefixes, tails, or rows are not silently discarded. A missing field leaves dialogue available for help and does not assert that a calculation was completed. The field is limited to 4,000 characters; malformed or unsupported versions return `400` before session processing. Cartridges without `problem_contract` retain their legacy message contract.
+
 **Request**
 ```json
 {
@@ -502,9 +504,13 @@ For a `problem_contract` cartridge, add the explicit action, for example:
   "message": "I expanded the square and got ...",
   "session_id": "session-1710765432100",
   "learner_action": "work",
+  "completed_calculation": "(4*x - 1)^2 = 16*x^2 - 8*x + 1",
+  "completed_calculation_version": 1,
   "locale": "en"
 }
 ```
+
+The dialogue and calculation can be submitted independently. For a calculation-only submission, use `"message": ""` and provide the non-empty version-1 calculation field. A clicked answer choice remains a choice selection and does not replace this calculation field.
 
 The only accepted `learner_action` values are `"work"` and `"help"`; any other value returns `400` before turn processing.
 
