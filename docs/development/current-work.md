@@ -2,7 +2,7 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-04T09:49:56.386Z; verified Q2/Q5 preserved; distinct explicit input migration admitted, no successor acceptance yet.
+> **Updated:** 2026-10-04T10:59:16.443Z; Q2/Q5 normal proofs retained; explicit-input strategy closed2/2, experimental correction rejected and isolated.
 
 ## Delivery contract
 
@@ -15,7 +15,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:3daf49c93640031b409affc5fec86a4bcff01156d527c4bb8a4a1939f7a5093e -->
+<!-- project-control-sha256:25c88226140c7d0d2af6e0988fe43a4d1050bca0a81567abf57af84fe0fefafe -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -23,8 +23,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 4/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 853efdab / runtime 5301f665; recovery 6a952afc.
-**Active work:** Q2/Q5 normales preservadas. Una corrección del contrato de entrada evita acreditar planes como trabajo realizado.
-**Next:** TRANSFER (Luna implementation owner) — Separar conversación y cálculo realizado; verificar el mismo contrato en Q2 y Q5 hasta Tutor y reapertura.
+**Active work:** Cierre verificado del intento rechazado; Q2 y Q5 normales aprobadas preservadas. Ninguna reparación ni lección nueva en ejecución.
+**Next:** TRANSFER (Sol technical integration owner) — El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas.
 
 ## Release milestone map
 
@@ -52,11 +52,11 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Recorrido normalQ2aceptado. Reutilización real y variaciones pendientes; no existe una entrega Windows calificada. Next: Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación.
+- **B-Q2-TEACH / Sol technical integration owner:** La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles. Next: El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** 26/46 llamadas acumuladas. Una migración admitida:30min fuente+10 revisión+20 recorrido; máximo4 nuevas llamadas reales/cumulativo30. Sin pagos, créditos, renovación ni envíos externos.. Account snapshot 2026-10-04T09:50:20.487Z: 69% used; no extra/reset credits. This is shared account allowance, not project spend.
-- **Measured:** 26 llamadas locales reales /43.484tokens acumulados. Q5 completa:6turnos,1llamada/2.669tokens/45.990ms. Cero cambios semánticos tras reiniciar. Coste y tokens de agentes desconocidos.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
+- **Budget:** 26/46 llamadas acumuladas; cero nuevas en los dos intentos de esta estrategia. Límite original de60min vencido10:46:44Z. Estrategia cerrada2/2; sin nuevo presupuesto, pagos, créditos, renovación ni envío externo.. Account snapshot 2026-10-04T09:50:20.487Z: 69% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Measured:** 26 llamadas locales reales /43.484 tokens acumulados. Esta estrategia:2 intentos,0 llamadas nuevas; controles finales2/3 pasan,1 lanza una excepción. Tokens y coste de agentes desconocidos.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
 
@@ -83,7 +83,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-FEEDBACK | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
 | Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
-| TRANSFER | R3, R4 | Luna implementation owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | ACTIVE | Separar conversación y cálculo realizado; verificar el mismo contrato en Q2 y Q5 hasta Tutor y reapertura. |
+| TRANSFER | R3, R4 | Sol technical integration owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | BLOCKED | El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas. |
 | EVAL-CAL | R5-96 | Sol evaluation owner | none | BLOCKED | Prepare the smallest representative labeled-review packet; request human expert judgment only for missing labels. |
 | EVAL-NOISE | R5-96 | Luna evaluation owner | EVAL-CAL | WAITING | Fix dataset, rubric, grader and settings; measure repeats before interpreting a performance gain. |
 | FREEZE | R3, R4 | Sol integration owner | TRANSFER | WAITING | Freeze only after Q2 and actual reuse pass; bind the qualification packets to that exact identity. |
@@ -147,28 +147,28 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 **Latest cycle:**
 - **Goal:** Deliver the finished Windows-English Maestro students and tutors can install and use.
-- **Verified progress:** Q2 normal aprobado conservado. Q5 normal completa6turnos con enseñanza oficial pertinente, cuatro hechos matemáticos visibles, resultadoB y Tutor/reinicio/reapertura independientes aprobados; cero diferencias de evidencia. Código y evidencia recuperables en GitHub6a952af, SHA remoto idéntico.
-- **Problems:** Una propuesta de trabajo todavía puede contarse como trabajo demostrado: el productor asigna adopted por defecto. Las estrategias de filtro y productor anteriores siguen cerradas2/2.
-- **Resources:** 26 llamadas locales reales /43.484tokens acumulados. Q5 completa:6turnos,1llamada/2.669tokens/45.990ms. Cero cambios semánticos tras reiniciar. Coste y tokens de agentes desconocidos.
-- **Performance:** Q5 antes fallaba tras turno3; ahora6/6turnos útiles y recuperación exacta. Una respuesta45.990s; ninguna mejora de velocidad demostrada.
-- **Decision:** Una migración distinta de autoridad explícita del alumno; no repetir filtros ni inferencia de intención cerrados2/2.
-- **Next action:** Separar conversación y cálculo realizado; verificar el mismo contrato en Q2 y Q5 hasta Tutor y reapertura.
+- **Verified progress:** Q2normal7turnos y Q5normal6turnos con Tutor/reinicio/reapertura reales conservadas. Nueva corrección: dos negativos pasan; ningún nuevo recorrido de producto aprobado. Recuperación exacta21archivos verificada.
+- **Problems:** La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles.
+- **Resources:** 26 llamadas locales reales /43.484 tokens acumulados. Esta estrategia:2 intentos,0 llamadas nuevas; controles finales2/3 pasan,1 lanza una excepción. Tokens y coste de agentes desconocidos.
+- **Performance:** Final frozen source:2/3 direct controls pass,1 ReferenceError. No teaching, speed or cost gain demonstrated for this rejected correction.
+- **Decision:** Close explicit-input strategy2/2. Preserve old usable normal candidate and isolated rejected source; no third repair, qualification or release claim.
+- **Next action:** El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas.
 
-**History:** 111 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 113 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** TRANSFER / R4-V7-EXPLICIT-COMPLETED-CALCULATION-EXECUTION / d63874d3; Luna sole source owner; GPT-6.1 Sol independent review.
-- **Baseline:** Preserved6b2a3b0/runtime4c2bc331; Q2original5301 and Q5normal4c2 actual proofs retained unchanged. New source isolated in .q2-explicit-work.
-- **Evidence:** Q2actual24af and Q5actual01c3 accepted normal; zero semantic reopen differences. Design3bb9; admissiond6f3; new migration NOT_YET_VERIFIED.
-- **Decisions:** Explicit learner-owned completed-calculation field supplies disposition; whole-field existing math and provenance check once; all consumers reuse. Closed lexical/model strategies remain2/2.
-- **Resources:** Prior26actual/43,484tokens; single30+10+20minute migration, source10:16:44Z/review10:26:44Z/actual10:46:44Z. 0dev inference, max4new product calls/cumulative30/global46; no additional credits.
-- **Blockers:** Narrative defaults adopted without performed-work authority. Human grader labels/signing/pristine Windows access remain unverified/unavailable separately.
-- **Next action:** One source correction and affected positive/negative controls; independent review; exact successor Q2/Q5 Student/Tutor/save/ownedrestart/reopen.
-- **Invalidation:** Input/evidence contract changes invalidate successor flow qualification specifically; original candidate proof remains valid.
+- **Task:** TRANSFER; explicit-input strategy CLOSED2/2. Final33c3f217 reviewed changes_requested by independent GPT-6.1 Sol; no source or lesson running. Sol owns technical escalation.
+- **Baseline:** Accepted Q2commit853efdab/runtime5301 and Q5commit6a952af/runtime4c2 preserved. Rejected source isolated in .q2-explicit-work/863bbc23.
+- **Evidence:** Q2actual24af/Q5actual01c3 normal proofs remain valid. Final review4eef: two negativesPASS, correct completion ReferenceError907. Closure12e472; exact recovery ZIP118eea11 has21checked raw entries.
+- **Decisions:** Do not install rejected source, retry the closed strategy, or count source controls as product qualification. Failure is implementation; remaining consumers NOT_RUN, not proved correct or architecturally impossible.
+- **Resources:** Prior26actual/43,484tokens unchanged; new strategy0calls. Original60min end10:46:44Z expired; both source/review overruns retained. Agent tokens/cost unknown; no additional credits.
+- **Blockers:** Experimental completion references record out of scope; graph choice projection and full assistance/provenance/Tutor/reopen remain unverified. Human grader labels/signing/pristine Windows access separately missing.
+- **Next action:** Preserve verified GitHub handoff and resolve technical escalation from frozen evidence before admitting another implementation. No duplicate normal lessons or renewed inference.
+- **Invalidation:** Rejected input/evidence migration did not change accepted running product. Exact successor qualification remains absent; historical150proof retained on its original identity.
 
 ## Evidence retention and conflict resolution
 
