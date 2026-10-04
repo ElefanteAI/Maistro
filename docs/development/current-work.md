@@ -12,10 +12,10 @@
 **Non-goals:** French pedagogical release, mobile release, replacement factory, unrelated architecture work, method catalogue, paid inference or added credits. Preserve bilingual shape, working transport/evaluator, frozen candidates, accepted evidence and the approved S4Q17 correction.
 **SDD authority:** Existing specifications/product contracts define acceptance. [project-control.json](../../data/development-factory/project-control.json) is this owner’s structured task/evidence source; the dashboard below is its checked projection. Factory events retain original executions/reviews. Imported evidence never invents an execution. The engineering skill owns the execution procedure.
 
-**Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
+**Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. The sole active execution checkout is `C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic`; run factory commands there. The primary checkout is a read-only checkpoint mirror. Start this board there with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:25c88226140c7d0d2af6e0988fe43a4d1050bca0a81567abf57af84fe0fefafe -->
+<!-- project-control-sha256:4b04011497934258383872ceedf13064f8080eda8f1f65ef704009a686d2a855 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
