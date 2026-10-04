@@ -1,0 +1,49 @@
+{
+  "task": "R4-Q2-AUTHORED-HELP-PRIORITY-ADMISSION",
+  "attempt_id": "3bfc887f-3f0b-4139-b00f-6afcb4ed755f",
+  "source": "lib/session-orchestrator.js",
+  "source_sha256": "C7E7050272FA0F147F48E79F3D402A98261CB3A66A1864A5E33A693AB160224B",
+  "attributed_change": [
+    "selectedHelpOwnsDelivery = learnerAction === help && selected source exists && currentOwn",
+    "clear evaluatorCorrectionClaimId and addressesClaimIds for this branch",
+    "correction branch runs only when evaluatorCorrectionClaimId exists and selectedHelpOwnsDelivery is false"
+  ],
+  "expected_invariant": "Explicit current-own help delivers the validated selected authored text and its normal exact source receipt. Independently computed math-error event/witness remain unchanged. Work or no-selected-help retain existing correction/notice behavior.",
+  "checks": [
+    {
+      "name": "verify-clarification-delivery.js",
+      "scope": "reply guard and clarification delivery controls; does not exercise new orchestrator priority branch",
+      "provider_calls": 0,
+      "result": "PASS",
+      "count": 5
+    },
+    {
+      "name": "verify-authored-teaching-selection.js",
+      "reason": "ENOENT: missing data/benchmarks/lessons/s4q17_challenger_2026-09-25T05-10-26-483Z.json",
+      "provider_calls": 0,
+      "result": "SETUP_FAILED_BEFORE_CHECKS",
+      "checks_completed": 0
+    },
+    {
+      "name": "selected-current-own-help-with-correction-claim",
+      "result": "NOTRUN",
+      "reason": "No existing deterministic orchestrator harness found that reaches this branch; no new fixture or test harness added"
+    },
+    {
+      "name": "work-and-no-selected-help-preserve-existing-correction",
+      "result": "NOTRUN",
+      "reason": "No affected existing orchestrator harness"
+    }
+  ],
+  "total_provider_calls": 0,
+  "total_mocks": 0,
+  "evidence_scope": "Source change and existing affected checks only; branch integration remains unvalidated pending independent review.",
+  "disposition": "RETAIN_SOURCE_ONLY_UNVERIFIED_BRANCH",
+  "candidate_source_sha256": "C7E7050272FA0F147F48E79F3D402A98261CB3A66A1864A5E33A693AB160224B",
+  "restored_baseline_sha256": "1713B36C54A21B00DF89CC99B37D962A3ED16D04E372C05F88B011D33C36B3BA",
+  "exact_attributed_patch": [
+    "Add: const selectedHelpOwnsDelivery = learnerAction === help && Boolean(selected) && currentOwn;",
+    "Add: if selectedHelpOwnsDelivery, delete safeOptions.evaluatorCorrectionClaimId and safeOptions.addressesClaimIds.",
+    "Change: evaluator correction branch condition to options.evaluatorCorrectionClaimId && !selectedHelpOwnsDelivery."
+  ]
+}

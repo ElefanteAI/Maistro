@@ -2,7 +2,7 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-04T00:59:40.182Z; candidata1d1889e4 probada y rechazada;3turnos reales/Tutor parcial;500 y omisión de evidencia impiden completarQ2.
+> **Updated:** 2026-10-04T01:47:51.139Z; APIretain; parser/helppriority reverted; actualbranchproof NOTRUN.
 
 ## Delivery contract
 
@@ -15,7 +15,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:358e8f65cddf964b8e8045bf36213a5e4b719b173a78841253b55df4793d09f1 -->
+<!-- project-control-sha256:0dc98f51bb4b44e9d326cb7dcb19d199a8367a5c189fe833c03be8d8f8e3eddc -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -23,8 +23,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 7a1e2b6f / runtime 1d1889e4; recovery 7a1e2b6f.
-**Active work:** Q2: prueba real detenida; candidata rechazada por dos fallos concretos
-**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa.
+**Active work:** Q2: probar entrega y evidencia juntas antes de reactivar el cambio
+**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.
 
 ## Release milestone map
 
@@ -52,10 +52,10 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Control sin acción: servidor500 por incompatibilidad respuesta/comprobante. T3: corrige el signo pero Tutor omite el error observado. Q2 y reapertura incompletos. Next: Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** NormalT3 no se evalúa. Corrección de entrega guardada/revertida: pruebas no ejecutan la rama nueva. Next: Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Ciclo90min anterior vencido y conservado. Fase independiente de verificación25min cerrada por primerfallo;2/7llamadas adicionales, acumulado16/21. Ninguna reparación nueva admitida; sin créditos adicionales.. Account snapshot 2026-10-03T18:06:07Z: 39% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Budget:** Ciclos anteriores cerrados y conservados. Corrección actual30min; máximo5llamadas adicionales desde16/21,6mocks desde14/20; sin créditos ni renovación. Fuente y modelo anteriores preservados.. Account snapshot 2026-10-04T01:20:30.647Z: 56% used; no extra/reset credits. This is shared account allowance, not project spend.
 - **Measured:** Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
@@ -142,32 +142,32 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-DELIVERY-CONTRACT | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-EXACT-BINDING | VERIFIED | Ejecutar Q2-DELIVER-COPY y verificar todos sus criterios antes de la lección real. |
 | Q2-DELIVER-COPY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo. |
 | Q2-CONTINUITY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar comparación parcial histórica; su reparación anterior está sustituida por la candidata explícita de Q2-FEEDBACK. No ejecutar otra reparación desde esta tarjeta. |
-| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa. |
+| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | READY | Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos. |
 
 **Latest cycle:**
-- **Goal:** Q2 completo y reutilizable antes de ampliar
-- **Verified progress:** T1/T3 ayudas correctas; T2 primer cuadrado y contexto de soporte visibles en Tutor. Control400 sin mutación. Ningún recorrido completo.
-- **Problems:** Control sin acción: servidor500 por incompatibilidad respuesta/comprobante. T3: corrige el signo pero Tutor omite el error observado. Q2 y reapertura incompletos.
-- **Resources:** Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos.
-- **Performance:** 3/7turnos;2/3ayudas;1/4hechos visibles;reapertura sin ejecutar. Sin drift de15archivos.
-- **Decision:** Rechazar candidata. Conservar fuente, conversación, controles y revisión. No inferir causa del500 solo por acción omitida; no nuevo parche durante fase detenida.
-- **Next action:** Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa.
+- **Goal:** Q2 útil con Tutor/save/restart/reopen.
+- **Verified progress:** API400bilingüe antesdemutación;0provider; revisiónindependienteRETAIN.
+- **Problems:** Parchefrase rechazado por pérdida de sintaxis; revertido. Prioridad de ayudaen corrección separada.
+- **Resources:** Fase30mincerrada;0actuales/0mocks. APIprobada:runtime564c3c04. EntregapropuestaNOTRUN/revertida. Tokens/costedeagentesdesconocidos.
+- **Performance:** Antesmissingaction500; ahora400y0delta. No mejora de leccióncompleta afirmada.
+- **Decision:** APIretain; parserrejected/reverted; helppriority saved/reverted pending actualbranchproof.
+- **Next action:** Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.
 
-**History:** 92 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 95 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-FEEDBACK/R4-Q2-FROZEN-ACTION-PRODUCT-VERIFICATION/1f8f52a9 FAILED; revisión independienteGPT6.1Sol. No nueva reparación admitida en la fase detenida.
-- **Baseline:** Runtime1d1889e4; base7a1e2b6+15fuentes congeladas sin drift; manifiesto817c8b42. Runtime51320c8d pertenece al falloT4 anterior. Servidor local3036/PID10392 conserva sesión parcial.
-- **Evidence:** q2-frozen-action-real-journey1528948a; controls5b890699; independentreviewba805c94. T1/T3ayuda útil,T2progreso y Tutor parcial; control400 sin mutaciónPASS. T4–T7/reinicio/reapertura no ejecutados.
-- **Blockers:** Finalización935 rechaza respuesta/comprobante incompatibles; inferencia causal de rama sin traza completa. T3corrige el signo pero no registra error observado; pérdida exacta dentro del evaluador aún no localizada.
-- **Decisions:** Candidata rechazada. No debilitar comprobante, inferir error de ecuación ajena, cambiar modelo ni declararQ2 completo desde éxito parcial. Ciclo90min y estrategias cerradas conservados.
-- **Resources:** Fase2llamadas Gemma/3749tokens;21218ms y1186ms;0mocks/externas/ediciones. Acumulado16llamadas/22297tokens y14mocks previos. Agentes/coste desconocidos.
-- **Next action:** Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa.
-- **Invalidation:** No expansión de cartuchos ni150/96 antes deQ2 completo y reutilización. Signing/pristine x64/ARM64 y entrega permanecen abiertos; evidencia anterior se conserva con su candidato.
+- **Task:** Q2-FEEDBACK / R4-Q2-AUTHORED-HELP-PRIORITY-ADMISSION.
+- **Baseline:** Frozen1d1889e4 preserved. APIpatch retained; helper restored exact3c69ba7d. Cartucho/modelo unchanged.
+- **Evidence:** q2-input-boundary-api-comparison and independent-review; unsafe-prefix-probe; disposition. Historical3turnactual/Tutorpartial retained.
+- **Decisions:** RetainAPI400bilingual/0mutation/0provider. Reject prefix-stripping after independentnegative. Consumer proposal saved/reverted; branch NOTRUN; no grammar edit.
+- **Blockers:** NormalT3 sentence not evaluated; selected authoredhelp can be replaced by genericcounterexample. No completed currentQ2/Tutor/reopen.
+- **Resources:** Same30mindeadline2026-10-04T01:47:48.257Z;0actual/0mock sofar. Historical16actual/22,297tokens. No additionalcredits; agentcostunknown.
+- **Next action:** Use retained minimal patch for actualhelp/work contrast and exactreceipt/error/Tutor comparison; reactivate only after proof. Resolve conservative mathcoverage before actualfixedseven/Tutor/restart/reopen.
+- **Invalidation:** Runtime/source differs from frozenbase afterAPIedit. Previous full/persistence proofs remain historical, not approval of currentcorrection.
 
 ## Evidence retention and conflict resolution
 

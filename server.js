@@ -91,6 +91,7 @@ import {
   productionTutorUnavailableResponse,
 } from './lib/tutor-profile.js';
 import { shapeStudentTurnResponse, shapeStudentCartridgeResponse } from './lib/student-api.js';
+import { verifyStudentDeliveryReceipt } from './lib/authored-teaching-selection.js';
 
 import { adoptedMisconceptionTrigger, misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misconception-triggers.js';
 import { shapeResponseForPlane } from './lib/turn-bundle.js';
@@ -556,7 +557,8 @@ function syntheticInput(req, cart, history = []) {
   return { sessionId: req.body.session_id, cartridgeId: cart.question_id,
     cartridgeSha256: cartridgeSourceSha256Cache.get(cart.question_id),
     authenticated: tutorTokenMatches(readTutorTokenFromRequest(req)) && isStudentResponsePlane(req) && isTestInsightsPlane(req),
-    studentId: req.body.student_id, studentLabel: req.body.student_label, message: req.body.message, history };
+    studentId: req.body.student_id, studentLabel: req.body.student_label, message: req.body.message,
+    learnerAction: req.body.learner_action, history };
 }
 
 function parseExcludedCartridgeIds(value) {
@@ -1401,6 +1403,17 @@ function findBlockedGuidedStepMatch(cart, session, message, locale = DEFAULT_LOC
   return { reply, conceptId: targetId };
 }
 
+function stageScaffoldCandidate(session, reply, conceptId, level) {
+  if (typeof reply !== 'string' || !reply.trim() || !conceptId) return reply;
+  const pending = Array.isArray(session.__pendingScaffoldCandidates)
+    ? session.__pendingScaffoldCandidates : [];
+  const candidate = { reply, conceptId, level: Math.max(1, Math.min(3, Number(level) || 1)) };
+  if (!pending.some(item => item.reply === candidate.reply
+    && item.conceptId === candidate.conceptId && item.level === candidate.level)) pending.push(candidate);
+  session.__pendingScaffoldCandidates = pending;
+  return reply;
+}
+
 function tutorReplyLooksLikePraise(reply) {
   const text = String(reply || '').toLowerCase();
   return /\b(correct|well done|spot on|successfully|great job|exactly right|you(?:'ve| have) got it|your steps are)\b/.test(text);
@@ -1636,6 +1649,16 @@ function resolveSessionOpening(cart, locale) {
 }
 
 function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, options = {}) {
+  const candidateOptions = { ...options };
+  const reply = buildLocalTutorReplyDraft(cart, session, message, locale, candidateOptions);
+  if (candidateOptions.scaffoldCandidate) {
+    stageScaffoldCandidate(session, reply, candidateOptions.scaffoldCandidate.conceptId,
+      candidateOptions.scaffoldCandidate.level);
+  }
+  return reply;
+}
+
+function buildLocalTutorReplyDraft(cart, session, message, locale = DEFAULT_LOCALE, options = {}) {
   const fr = locale === 'fr';
   const progressed = Boolean(options.progressed);
   const scaffoldTier = Number(options.scaffoldTier) || 0;
@@ -1896,7 +1919,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   if (soundsStuck) {
     const tier = idleScaffoldTier(session, conceptId, Math.max(scaffoldTier, stuckCount));
     if (focusOnlyPrompt && tier < 3) {
-      recordScaffoldInsight(session, conceptId, Math.max(1, tier));
+      options.scaffoldCandidate = { conceptId, level: Math.max(1, tier) };
       return [
         COPY.noWorries,
         COPY.workingOn(visibleConceptFocus),
@@ -1905,7 +1928,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].filter(Boolean).join('\n\n');
     }
     if (tier <= 1) {
-      recordScaffoldInsight(session, conceptId, 1);
+      options.scaffoldCandidate = { conceptId, level: 1 };
       const tierReply = composeTierScaffoldReply(cart, conceptId, locale, {
         tier,
         prefix: [COPY.noWorries, COPY.workingOn(visibleConceptFocus)].join('\n\n'),
@@ -1919,7 +1942,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].join('\n\n');
     }
     if (tier === 2 && anchors.novice_scaffold && isOpeningConcept(cart, conceptId)) {
-      recordScaffoldInsight(session, conceptId, 2);
+      options.scaffoldCandidate = { conceptId, level: 2 };
       const ns = anchors.novice_scaffold;
       return [
         t(ns.opening) || COPY.noviceFallbackOpen,
@@ -1928,7 +1951,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].join('\n\n');
     }
     if (tier === 2) {
-      recordScaffoldInsight(session, conceptId, 2);
+      options.scaffoldCandidate = { conceptId, level: 2 };
       const microQ = fr
         ? 'Quelle est la toute première ligne que tu peux écrire — une proportion ou une valeur?'
         : 'What is the very first line you can write — one proportion or one value?';
@@ -1939,7 +1962,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
         microQ,
       ].join('\n\n');
     }
-    recordScaffoldInsight(session, conceptId, 3);
+    options.scaffoldCandidate = { conceptId, level: 3 };
     if (tierThreeOperation) return tierThreeOperation;
     const walk = tierThreeExplanation || COPY.restateRelationship;
     return [
@@ -1951,7 +1974,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
 
   if (messageWantsGuidedStep(message) && recoveryScaffold) {
     const tier = idleScaffoldTier(session, conceptId, scaffoldTier);
-    recordScaffoldInsight(session, conceptId, Math.max(1, tier));
+    options.scaffoldCandidate = { conceptId, level: Math.max(1, tier) };
     if (focusOnlyPrompt && tier < 3) {
       return [
         COPY.noWorries,
@@ -2014,7 +2037,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   if (recoveryScaffold) {
     const tier = idleScaffoldTier(session, conceptId, scaffoldTier);
     if (focusOnlyPrompt && tier < 3) {
-      recordScaffoldInsight(session, conceptId, Math.max(1, tier));
+      options.scaffoldCandidate = { conceptId, level: Math.max(1, tier) };
       return [
         COPY.workingOn(visibleConceptFocus),
         focusedHint,
@@ -2022,7 +2045,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].filter(Boolean).join('\n\n');
     }
     if (tier >= 3) {
-      recordScaffoldInsight(session, conceptId, 3);
+      options.scaffoldCandidate = { conceptId, level: 3 };
       if (tierThreeOperation) return tierThreeOperation;
       const walk = tierThreeExplanation || COPY.restateRelationship;
       return [
@@ -2032,7 +2055,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].join('\n\n');
     }
     if (tier === 2) {
-      recordScaffoldInsight(session, conceptId, 2);
+      options.scaffoldCandidate = { conceptId, level: 2 };
       const microQ = fr
         ? 'Quelle est la toute première ligne que tu peux écrire — une proportion ou une valeur?'
         : 'What is the very first line you can write — one proportion or one value?';
@@ -2043,7 +2066,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
         microQ,
       ].join('\n\n');
     }
-    recordScaffoldInsight(session, conceptId, 1);
+    options.scaffoldCandidate = { conceptId, level: 1 };
     const tierReply = composeTierScaffoldReply(cart, conceptId, locale, {
       tier: 1,
       prefix: COPY.workingOn(visibleConceptFocus),
@@ -2498,7 +2521,7 @@ function runPostAdvanceInterceptorsForTurn({
 
 	  const wrongToolMatch = findWrongProportionToolMatch(cart, session, message, locale);
   if (wrongToolMatch && !isRepeatedTutorReply(session, wrongToolMatch.reply)) {
-    recordScaffoldInsight(session, wrongToolMatch.conceptId, 1);
+    stageScaffoldCandidate(session, wrongToolMatch.reply, wrongToolMatch.conceptId, 1);
     return {
       reply: wrongToolMatch.reply,
       mode: 'local-fallback',
@@ -2511,7 +2534,6 @@ function runPostAdvanceInterceptorsForTurn({
 
   const guidedStepMatch = findBlockedGuidedStepMatch(cart, session, message, locale);
   if (guidedStepMatch) {
-    recordScaffoldInsight(session, guidedStepMatch.conceptId, 1);
     return {
       reply: guidedStepMatch.reply,
       mode: 'local-fallback',
@@ -2532,7 +2554,7 @@ function finalizeProportionRepliesForTurn({
   if (computeMatch) {
     const computeGate = gateDeterministicReply(session, computeMatch.conceptId, computeMatch.reply);
     if (computeGate.allow) {
-      recordScaffoldInsight(session, computeMatch.conceptId, 1);
+      stageScaffoldCandidate(session, computeGate.reply, computeMatch.conceptId, 1);
       return finalizeReply(computeGate.reply, 'local-fallback', {
         coachedStepId: computeMatch.conceptId,
         pedagogy_source: 'cartridge',
@@ -2545,7 +2567,8 @@ function finalizeProportionRepliesForTurn({
   const templateGate = gateDeterministicReply(session, templateMatch.conceptId, templateMatch.reply);
   const forcedTemplate = Boolean(cart?.concepts?.[templateMatch.conceptId]?.force_cartridge_template);
   if (!templateGate.allow && !forcedTemplate) return null;
-  recordScaffoldInsight(session, templateMatch.conceptId, 1);
+  stageScaffoldCandidate(session, templateGate.allow ? templateGate.reply : templateMatch.reply,
+    templateMatch.conceptId, 1);
   return finalizeReply(templateGate.allow ? templateGate.reply : templateMatch.reply, 'local-fallback', {
     coachedStepId: templateMatch.conceptId,
     pedagogy_source: 'cartridge',
@@ -2553,6 +2576,10 @@ function finalizeProportionRepliesForTurn({
 }
 
 const CHAT_TURN_ERRORS = {
+  learner_action_required: {
+    en: 'Choose “Send work” or “Ask for help” before sending this message.',
+    fr: 'Choisis « Envoyer mon travail » ou « Demander de l’aide » avant d’envoyer ce message.',
+  },
   tutor_turn_failed: {
     en: 'The tutor could not finish this reply. Your earlier progress is saved. Please try again.',
     fr: 'Le tuteur n’a pas pu terminer cette réponse. Tes progrès précédents sont conservés. Réessaie.',
@@ -2601,17 +2628,30 @@ app.post('/api/chat', async (req, res) => {
       session_id = 'default',
       student_id = null,
       student_label = null,
+      learner_action,
     } = req.body || {};
     if (!cartridge_id || !message) {
       return res.status(400).json({ error: 'cartridge_id and message required' });
     }
+    if (learner_action !== undefined && !['work', 'help'].includes(learner_action)) {
+      return res.status(400).json({ error: 'learner_action must be work or help' });
+    }
 
     locale = resolveLocaleOrSend400(req, res);
     if (!locale) return;
-    if (rejectProductionTutorUnavailable(req, res, locale)) return;
-
     const cart = getProductionCartridge(cartridge_id);
     if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
+    if (cart.problem_contract && learner_action === undefined) {
+      return res.status(400).json({
+        error: 'learner_action_required',
+        message: pick(CHAT_TURN_ERRORS.learner_action_required, locale).value,
+        required: 'learner_action',
+        allowed: ['work', 'help'],
+        meta: { locale },
+      });
+    }
+    if (rejectProductionTutorUnavailable(req, res, locale)) return;
+
     const key = sessionKey(session_id, cartridge_id);
     if (activeChatTurns.has(key)) return sendChatTurnError(res, locale, 'turn_in_progress', 409);
     const committedSession = getSession(session_id, cartridge_id);
@@ -2643,6 +2683,7 @@ app.post('/api/chat', async (req, res) => {
     const [targetIdAtTurnStart] = getNextBlockedConcept(cart, session);
     session._idleStuckCounted = false;
     const turnGraphDelta = [];
+    const turnRequestId = randomBytes(16).toString('hex');
     let serializedResponse = null;
     const stagedResponse = {
       json(payload) {
@@ -2658,7 +2699,8 @@ app.post('/api/chat', async (req, res) => {
       cart,
       session,
       message,
-      turnRequestId: randomBytes(16).toString('hex'),
+      learnerAction: learner_action ?? null,
+      turnRequestId,
       locale,
       sessionId: session_id,
       cartridgeId: cartridge_id,
@@ -2672,6 +2714,7 @@ app.post('/api/chat', async (req, res) => {
       },
       deps: {
         getNextBlockedConcept,
+        findBlockedGuidedStepMatch,
         buildLocalTutorReply,
         enforcePreMasteryCompletionBoundary,
         redactPreMasteryLeakage,
@@ -2699,6 +2742,7 @@ app.post('/api/chat', async (req, res) => {
         findDirectClarificationReply,
         buildMcPickRepair,
         recordEngagementInsight,
+        recordScaffoldInsight,
         isPromptInjection,
         buildIdleAwareLocalFallback,
         conceptRecoveryScaffold,
@@ -2718,6 +2762,16 @@ app.post('/api/chat', async (req, res) => {
       },
     });
     if (typeof serializedResponse !== 'string') throw new Error('Chat turn did not emit a response');
+    if (cart.problem_contract) {
+      let stagedPayload;
+      try { stagedPayload = JSON.parse(serializedResponse); } catch { throw new Error('student_delivery_unverified'); }
+      const deliveryText = stagedPayload?.response;
+      if (!verifyStudentDeliveryReceipt(session._studentDeliveryReceipt, {
+        cart, session, message, requestId: turnRequestId, turn: session.analytics?.turns,
+        text: deliveryText, phase: 'published',
+      })) throw new Error('student_delivery_unverified');
+      delete session._studentDeliveryReceipt;
+    }
     if (getExistingSession(session_id, cartridge_id) !== committedSession) {
       return sendChatTurnError(res, locale, 'session_changed', 409);
     }

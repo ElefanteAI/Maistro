@@ -1,0 +1,90 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-AUTHORED-HELP-PRIORITY-ADMISSION",
+    "title": "Preserve relevant authored help while independently recording mathematical error",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R4-Q2-DELIVERY-ROLE-AND-TURN-COMMIT-ADMISSION"
+    ],
+    "acceptance_criteria": [
+      "Explicit help with independently selected validated source delivers that source using its exact receipt, while observed mathematical error/source/turn/witness remains unchanged.",
+      "No evaluatorCorrectionClaimId or addressesClaimIds is attached merely because authored teaching is delivered; work-only correction and unknown/no-selected-help guards unchanged.",
+      "Retained T3 and held-out coefficients show useful help and separate truthful error; quoted/unsupported inputs remain unassessed; independent review required.",
+      "Actual Student and Tutor delivery must agree; no Q2 completion from scoped controls."
+    ],
+    "baseline_paths": [
+      "lib/session-orchestrator.js",
+      "lib/authored-teaching-selection.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-input-boundary-disposition.json"
+    ],
+    "allowed_paths": [
+      "lib/session-orchestrator.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//",
+      "data/development-factory/events.jsonl",
+      "data/development-factory/project-control.json",
+      "data/development-factory/project-dashboard.html",
+      "docs/development/current-work.md",
+      "data/development-factory/packets/sdd-q2-authored-help-priority.json"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "sol-integration-owner",
+        "luna-implementation-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling",
+        "ollama"
+      ],
+      "data_scope": "Distinct independently established consumer ownership defect. No grammar repair. Preserve rejected prefix strategy and prior cycles. Same global deadline 2026-10-04T01:47:48.257Z, no budget reset; remaining 5 actual/6 mocks maximum, no paid/external requests. Sole Luna owner.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 5,
+        "max_elapsed_ms": 544476,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "1d1889e42a8eb4092777623b54b23696aef6664ca981a6a11d48cefd1f220da1",
+      "cartridge_sha256": "23de1030b2037b1243274324602fb1647e82c100d8cf8807552c117bd2dc8682",
+      "cartridge_version": "7.0.0",
+      "locale": "en",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "tutor_profile": "local",
+      "reasoning_effort": "none"
+    },
+    "expected_evidence": [
+      "Source comparison and affected positive/negative checks",
+      "Independent definite review and actual delivery evidence"
+    ],
+    "review_policy": {
+      "criteria_version": "q2-existing-original-seven-plus-input-boundaries-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "First consequential regression stops; no silent grammar repair or new budget.",
+    "resume_point": "Minimal finalizer priority rule, independent affected controls; retain only evidence-supported improvement."
+  }
+}

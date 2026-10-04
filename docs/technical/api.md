@@ -482,6 +482,8 @@ Send a student message and receive a Socratic tutoring response.
 
 Production-excluded cartridges return `404`.
 
+For a cartridge with a source-backed `problem_contract`, every chat request must include `learner_action` as `"work"` or `"help"`. The Student must choose whether the message submits work or asks for help; the server does not infer that choice from message text. An omitted action returns `400` with `error: "learner_action_required"` before session lookup or turn processing. This requirement does not change the legacy chat contract for cartridges without a `problem_contract`.
+
 **Request**
 ```json
 {
@@ -491,6 +493,20 @@ Production-excluded cartridges return `404`.
   "locale": "en"
 }
 ```
+
+For a `problem_contract` cartridge, add the explicit action, for example:
+
+```json
+{
+  "cartridge_id": "s3q02",
+  "message": "I expanded the square and got ...",
+  "session_id": "session-1710765432100",
+  "learner_action": "work",
+  "locale": "en"
+}
+```
+
+The only accepted `learner_action` values are `"work"` and `"help"`; any other value returns `400` before turn processing.
 
 **Response**
 ```json

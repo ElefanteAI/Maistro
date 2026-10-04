@@ -1,0 +1,67 @@
+{
+  "schema": "maestro.q2-input-boundary-api-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol independent source and retained comparison review",
+  "verdict": "RETAIN_SCOPED_API_BOUNDARY_FIX",
+  "compared_runtime": "564c3c042b246b32a244676ac11d82b780441cbc2a7a5828ac871fcd025d0232",
+  "source_sha256": {
+    "server.js": "2019f4ddde21bc0fedb67cd043b0f2faa15f9873dc5c149a1df04a09100becef",
+    "docs/technical/api.md": "82e2705834fedbf1f610b5f7f659e6f6faa16db3cb5039109dad70a43d27c45"
+  },
+  "evidence": {
+    "path": "q2-input-boundary-api-comparison.json",
+    "sha256": "3e8834860bab03562ad40d42ba4361bd094a9f6d9e7b608554f82983354494c6"
+  },
+  "findings": [
+    {
+      "criterion": "Reject missing action before evaluation or session mutation",
+      "status": "PASS_SOURCE_AND_ACTUAL",
+      "source": "server.js:2644 required-action check follows locale/cartridge resolution and precedes getSession, development admission, turn locking, cloning and runChatTurn.",
+      "actual": "Original omitted-action linear-equation input returns400, learner_action_required, explicit allowed actions and bilingual actionable guidance."
+    },
+    {
+      "criterion": "Zero semantic changes",
+      "status": "PASS_RETAINED_ACTUAL",
+      "actual": "New session remains absent before and after. Existing UI-seeded session retains zero events, unchanged concepts/completion/concerns/debrief; semantic_differences=[] and tutor_debrief_changed=false."
+    },
+    {
+      "criterion": "English/French guidance and locale",
+      "status": "PASS_SOURCE_AND_ACTUAL",
+      "source": "server.js:2579 bilingual CHAT_TURN_ERRORS and pick(...,locale).",
+      "actual": "English and French missing-action requests each return400 with corresponding guidance and matching meta.locale."
+    },
+    {
+      "criterion": "Unknown enum",
+      "status": "PASS_RETAINED_ACTUAL",
+      "actual": "Unknown value returns400. Existing allowlist check remains before session lookup."
+    },
+    {
+      "criterion": "Legacy missing action",
+      "status": "PASS_STATIC_COMPATIBILITY",
+      "source": "New rejection requires cart.problem_contract. Cartridges without it retain missing-action fallthrough; no V6 runtime interaction executed by reviewer."
+    },
+    {
+      "criterion": "Declared work/help",
+      "status": "PASS_STATIC_DISPATCH",
+      "source": "Existing allowlist accepts both. New missing-action branch does not execute for either; learnerAction is passed unchanged to runChatTurn. New full lesson remains pending."
+    },
+    {
+      "criterion": "API contract",
+      "status": "PASS_SOURCE",
+      "source": "docs/technical/api.md:485 documents required work/help for problem_contract and legacy exception, with request example."
+    }
+  ],
+  "resource_evidence": {
+    "provider_requests_since_repair_start": 0,
+    "review_provider_calls": 0,
+    "review_tests": 0,
+    "source_edits": 0
+  },
+  "scope_limits": [
+    "This accepts the attributable API fix only.",
+    "No repeated unknown500, new retries, fixture weakening or provider calls.",
+    "T3 grammar/helper change not reviewed or accepted in this artifact.",
+    "Q2 normal lesson, teaching/Tutor/restart/reopen acceptance remains pending.",
+    "Existing baseline verifier failures and closed strategies remain historical and unchanged."
+  ],
+  "disposition": "Retain server/API change. The absent-action request now exits at the existing ownership precondition instead of entering mathematical evaluation or conflicting delivery metadata. This is no product-completion or release-readiness claim."
+}
