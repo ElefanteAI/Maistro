@@ -15,14 +15,14 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:ee1b984b09f92f8b1a53471d40658a3ca3079533d7b665de245654c15a888ebc -->
+<!-- project-control-sha256:470521e7efb82d40a52b808cd3ffe533bf7c296d60fb2e707acdf27f45d4e9ab -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 4/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 853efdab / runtime 5301f665; recovery 853efdab.
+**Candidate:** 853efdab / runtime 5301f665; recovery 6a952afc.
 **Active work:** Q2 y Q5 normales: enseñanza, Tutor y reapertura aprobados. Corregir la atribución del trabajo propuesto antes de la calificación amplia.
 **Next:** TRANSFER (Luna implementation owner) — Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación.
 
@@ -147,7 +147,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 **Latest cycle:**
 - **Goal:** Deliver the finished Windows-English Maestro students and tutors can install and use.
-- **Verified progress:** Q2 normal aprobado conservado. Q5 normal completa6turnos con enseñanza oficial pertinente, cuatro hechos matemáticos visibles, resultadoB y Tutor/reinicio/reapertura independientes aprobados; cero diferencias de evidencia.
+- **Verified progress:** Q2 normal aprobado conservado. Q5 normal completa6turnos con enseñanza oficial pertinente, cuatro hechos matemáticos visibles, resultadoB y Tutor/reinicio/reapertura independientes aprobados; cero diferencias de evidencia. Código y evidencia recuperables en GitHub6a952af, SHA remoto idéntico.
 - **Problems:** Una propuesta de trabajo todavía puede contarse como trabajo demostrado: el productor asigna adopted por defecto. Las estrategias de filtro y productor anteriores siguen cerradas2/2.
 - **Resources:** 26 llamadas locales reales /43.484tokens acumulados. Q5 completa:6turnos,1llamada/2.669tokens/45.990ms. Cero cambios semánticos tras reiniciar. Coste y tokens de agentes desconocidos.
 - **Performance:** Q5 antes fallaba tras turno3; ahora6/6turnos útiles y recuperación exacta. Una respuesta45.990s; ninguna mejora de velocidad demostrada.
@@ -167,7 +167,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 - **Decisions:** Conservar separación reusable de operaciones docentes y evidencia. Última conclusión por fuente se arbitra antes de filtrar;24controles afectados PASS_SCOPE. Cobertura/alias/filtros/productor previos cerrados2/2; no repetir. Planes no calificados; no declarar TRANSFER amplio ni release.
 - **Resources:** 26/46llamadas reales,43.484tokens; Q5actual1llamada/2.669tokens/45.990ms. Sobretiempos33.544s y223.827s retenidos; sin llamadas/reintentos extra. Cuenta68%usada/32%restante, créditos0; coste/tokens de agentes desconocidos.
 - **Blockers:** Primer límite interno: learner-math-assessment asigna adopted por defecto a trabajo planeado. Falta solución distinta justificada por revisión; no otra variante de estrategias cerradas. También personas/calibración humana,150/96 exactos, firma y máquinas limpias.
-- **Next action:** Cerrar copia GitHub verificada del resultado; después resolver únicamente la atribución de trabajo propuesto mediante nueva decisión causal revisada. No repetir Q2/Q5 normales sin invalidación ni ampliar cartuchos.
+- **Next action:** GitHub6a952af verificado; resolver únicamente la atribución de trabajo propuesto mediante nueva decisión causal revisada. No repetir Q2/Q5 normales sin invalidación ni ampliar cartuchos.
 - **Invalidation:** Q2normal válida para runtime5301; sucesor4c2 cuenta con paridad ejecutable afectadaQ2 y Q5real completo. No extender esas pruebas a todas las personas o al release; nuevos cambios exigen solo comprobaciones específicamente invalidadas.
 
 ## Evidence retention and conflict resolution
