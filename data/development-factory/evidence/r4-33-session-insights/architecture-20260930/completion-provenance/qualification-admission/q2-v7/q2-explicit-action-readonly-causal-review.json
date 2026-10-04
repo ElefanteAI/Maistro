@@ -1,0 +1,123 @@
+{
+  "schema": "maestro.q2-explicit-action-readonly-causal-review.v1",
+  "recorded_at": "2026-10-04T00:11:40.672Z",
+  "jira_task": "Q2-FEEDBACK",
+  "factory_task": "R4-Q2-EXPLICIT-LEARNER-ACTION-DELIVERY",
+  "reviewer": "GPT-6.1 Sol independent read-only reviewer",
+  "verdict": "SERVER_AUTHORITY_CORRECTION_INSPECTED_ACTUAL_DELIVERY_UNVERIFIED",
+  "source_manifest": {
+    "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-explicit-final-candidate-recovery.json",
+    "sha256": "817c8b424cf37de7956bb9571a9e4bd2369b2230873415cdadbb9f9ce757d307",
+    "matched_working_and_frozen_files": 15
+  },
+  "retained_failure": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-isolated-scope-actual-t4-failure.json",
+  "finding": "The change genuinely alters server authority: declared work bypasses scope inference, binds no_current_inquiry, removes model interpretation from publication, and prevents inspected fallback and analytics paths from inventing a question.",
+  "inspected_consumers": [
+    {
+      "path": "lib/session-orchestrator.js",
+      "lines": [
+        1164,
+        1181,
+        1301,
+        1353,
+        1953,
+        1960,
+        1974
+      ]
+    },
+    {
+      "path": "lib/session-analytics.js",
+      "lines": [
+        397,
+        402,
+        440
+      ]
+    },
+    {
+      "path": "server.js",
+      "lines": [
+        2632,
+        2689
+      ]
+    }
+  ],
+  "remaining_boundary": "Useful booklet continuation can still be unavailable; helpful source selection can still choose no relevant support. T5–T7, visible Tutor and save/restart/reopen on this source remain unrun.",
+  "causal_comparison": {
+    "fixed": "Same model/settings/rubric, authentic preT4 chronology and identical retained T4 ACK+second-square message; source edits forbidden.",
+    "baseline": "Retained isolated T4 creates a false current question and blocks continuation.",
+    "candidate_action": "Send work",
+    "required": [
+      {
+        "metric": "New question origins or model inquiry interpretations",
+        "expected": 0,
+        "status": "UNVERIFIED"
+      },
+      {
+        "metric": "Prior concern genuinely acknowledged as resolved",
+        "expected": true,
+        "status": "UNVERIFIED"
+      },
+      {
+        "metric": "Correct second-square result and original turn preserved",
+        "expected": true,
+        "status": "UNVERIFIED"
+      },
+      {
+        "metric": "Relevant next booklet multiplication guidance delivered",
+        "expected": true,
+        "status": "UNVERIFIED"
+      },
+      {
+        "metric": "Unavailable-support notices, provider failures or truncation",
+        "expected": 0,
+        "status": "UNVERIFIED"
+      }
+    ],
+    "reject": "Any failed condition rejects the candidate; no forced acknowledgment or favorable-proxy substitution."
+  },
+  "lesson_measurements": [
+    {
+      "metric": "Actual original lesson turns",
+      "required": 7,
+      "observed": 0
+    },
+    {
+      "metric": "Useful correct explanations at the three planned help requests",
+      "required": 3,
+      "observed": 0
+    },
+    {
+      "metric": "Visible Tutor progress/result facts with source and original turn",
+      "required": 4,
+      "observed": null
+    },
+    {
+      "metric": "False math errors or unsupported mastery/causal-success claims",
+      "required": 0,
+      "observed": null
+    },
+    {
+      "metric": "Semantic differences after save/restart/reopen",
+      "required": 0,
+      "observed": null
+    }
+  ],
+  "required_negatives": [
+    "Unknown action rejected before mutation",
+    "Missing action does not become invented work/help",
+    "Work without ACK preserves prior concern",
+    "Mixed help/work preserves both mathematics and question",
+    "Unsupported math stays unassessed"
+  ],
+  "resources": {
+    "provider_calls": 0,
+    "external_calls": 0,
+    "new_source_edits": 0,
+    "engineering_tokens_and_cost": "UNKNOWN"
+  },
+  "limits": [
+    "Read-only causal review is not final runtime qualification or a completed Q2",
+    "Previous global execution cap expired; this review does not restart it",
+    "Original failed attempt and all acceptance obligations stay retained"
+  ]
+}
