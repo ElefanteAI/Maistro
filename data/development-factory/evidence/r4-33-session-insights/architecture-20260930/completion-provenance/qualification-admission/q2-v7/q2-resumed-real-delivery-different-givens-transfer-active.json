@@ -1,0 +1,99 @@
+{
+  "schema": "q2-resumed-real-delivery-different-givens-active.v1",
+  "created_at": "2026-10-04T02:20:51.092Z",
+  "working_directory": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/",
+  "helper_sha256": "9863337257c0fdd129f7ab108283ba73ebd2fc9c61375fac34f621396c2dcc30",
+  "q12_sha256": "84565e2ebdadc5837692c9e11da92fd8caffd56e4bc2cd8e9927698ac4c0fc2e",
+  "declaration": {
+    "validation_index": 0,
+    "validation_type": "expression_equivalence",
+    "expected": "25x^2 - 10x + 1",
+    "variables": [
+      "x"
+    ],
+    "source_id": "concepts.expands_second_square.evidence_validations.0.expected",
+    "route_added": false
+  },
+  "scope": "Direct existing helper capability only; no live S3Q12 integration claimed.",
+  "resources": {
+    "provider_calls": 0,
+    "model_calls": 0,
+    "mock_calls": 0
+  },
+  "results": [
+    {
+      "id": "same_source_correct",
+      "message": "I got (5x-1)(5x-1) = 25x^2 - 10x + 1",
+      "expected": "validated",
+      "claims": [
+        {
+          "raw_span": "25x^2 - 10x + 1",
+          "raw_start": 21,
+          "raw_end": 36,
+          "offsets_match": true,
+          "assessment": "validated",
+          "ownership": "whole_result",
+          "source_id": "concepts.expands_second_square.evidence_validations.0.expected",
+          "source_expression": "25x^2 - 10x + 1",
+          "source_sha256": "8dcb377a74d9c0b00770a3fdbf98ce832a69cdde4a685bfa4e2be657b2331f33",
+          "math_verdict_status": "supported"
+        }
+      ],
+      "observed_errors": []
+    },
+    {
+      "id": "different_givens_wrong_sign",
+      "message": "I got (5x-1)(5x-1) = 25x^2 + 10x + 1",
+      "expected": "contradicted",
+      "claims": [
+        {
+          "raw_span": "25x^2 + 10x + 1",
+          "raw_start": 21,
+          "raw_end": 36,
+          "offsets_match": true,
+          "assessment": "contradicted",
+          "ownership": "whole_result",
+          "source_id": "concepts.expands_second_square.evidence_validations.0.expected",
+          "source_expression": "25x^2 - 10x + 1",
+          "source_sha256": "8dcb377a74d9c0b00770a3fdbf98ce832a69cdde4a685bfa4e2be657b2331f33",
+          "math_verdict_status": "supported"
+        }
+      ],
+      "observed_errors": [
+        "3ed28e12ae66d44931c09de1e551b50c61bd075e1e6403f8ba005c29a3b7f8fe"
+      ]
+    },
+    {
+      "id": "unknown_prefix",
+      "message": "q I found (5x-1)(5x-1) = 25x^2 + 10x + 1",
+      "expected": "unknown",
+      "claims": [
+        {
+          "raw_span": "25x^2 + 10x + 1",
+          "raw_start": 25,
+          "raw_end": 40,
+          "offsets_match": true,
+          "assessment": "unknown",
+          "ownership": "unbound",
+          "source_id": "concepts.expands_second_square.evidence_validations.0.expected",
+          "source_expression": "25x^2 - 10x + 1",
+          "source_sha256": "8dcb377a74d9c0b00770a3fdbf98ce832a69cdde4a685bfa4e2be657b2331f33",
+          "math_verdict_status": "supported"
+        },
+        {
+          "raw_span": "found (5x-1)(5x-1)",
+          "raw_start": 4,
+          "raw_end": 22,
+          "offsets_match": true,
+          "assessment": "unknown",
+          "ownership": "unbound",
+          "source_id": "concepts.expands_second_square.evidence_validations.0.expected",
+          "source_expression": "25x^2 - 10x + 1",
+          "source_sha256": "8dcb377a74d9c0b00770a3fdbf98ce832a69cdde4a685bfa4e2be657b2331f33",
+          "math_verdict_status": "unknown"
+        }
+      ],
+      "observed_errors": []
+    }
+  ]
+}

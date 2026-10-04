@@ -1,0 +1,20 @@
+{
+  "schema": "maestro.reporting-causal-admission.v1",
+  "utc": "2026-10-04T02:06:51.428Z",
+  "reviewer": "GPT-6.1 Sol",
+  "verdict": "ADMIT_ANALYTICS_ONLY",
+  "requirement": "R4 truthful source/turn/support evidence",
+  "observed_failure": "Relationship second_square ID looked up as solutionroute; false source_changed_unconfirmed; counterexample falls through to completionlabel.",
+  "first_divergence": "claim relationship ID serializes route_id; canonical source_id survives; analytics resolves wrong identity.",
+  "hypothesis": "Resolve exact canonical source path to its named route only, compare sourcehash; label evaluator_verified_contradiction as correction before routecompletionlabel.",
+  "scope": [
+    "lib/session-analytics.js"
+  ],
+  "stopping_checks": [
+    "current canonical relationshipsource",
+    "wrong/missing/changed paths/hashes unconfirmed",
+    "counterexample label distinct from completion",
+    "no completion/help/claimlink regression"
+  ],
+  "limit": "One analytics-only change, zero provider calls for deterministic comparison, same remaining actualpool4."
+}

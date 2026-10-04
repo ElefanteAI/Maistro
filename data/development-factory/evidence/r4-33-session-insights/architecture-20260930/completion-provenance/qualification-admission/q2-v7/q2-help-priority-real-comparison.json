@@ -1,0 +1,99 @@
+{
+  "schema": "maestro.actual-help-work-comparison.v1",
+  "utc": "2026-10-04T02:02:15.554Z",
+  "runtime_sha256": "7283b51a0711f480137357e48c6f77e71a5e67ae4dada461a413e4476c36e71d",
+  "session_id": "q2-help-priority-real-1791079088560",
+  "inputs": [
+    {
+      "turn": 1,
+      "action": "work",
+      "message": "(4x − 1)(4x − 1) = 16x² − 8x + 1."
+    },
+    {
+      "turn": 2,
+      "action": "help",
+      "message": "(3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+    },
+    {
+      "turn": 3,
+      "action": "work",
+      "message": "(3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+    }
+  ],
+  "student_help": {
+    "turn": 2,
+    "type": "teaching_support",
+    "concept_id": "expands_second_square",
+    "source_id": "completion.concern.authored_selection",
+    "authored_source_id": "concepts.expands_second_square.formula_explanation",
+    "delivered_support_fact": {
+      "schema": "maestro.delivered-support-fact.v1",
+      "source_id": "concepts.expands_second_square.formula_explanation",
+      "role": "formula_explanation",
+      "source_path": "concepts.expands_second_square.formula_explanation",
+      "source_sha256": "7d600e104c6c87f6a3eca405b8399ac74db0fe94714cbc385cc6e512723fe69d",
+      "catalog_sha256": "b9ce96ad40ab8e220c04f6350dbab4c5e0851ac672bee01a0e13810ffe7f083c",
+      "concept_id": "expands_second_square",
+      "locale": "en",
+      "text": "The repeated product (3x − 2)(3x − 2) gives 9x² − 6x − 6x + 4 = 9x² − 12x + 4.",
+      "text_sha256": "b794fd9eb7541e95b45c1eaf6ef8e474aaba56db48844eb584242c56c1d99130",
+      "turn": 2,
+      "binding_sha256": "6d3b3ae10c7c7b7e32136de5a49e273fa0e08504c03033d761d0bb6354904dcf"
+    },
+    "content_sha256": "b794fd9eb7541e95b45c1eaf6ef8e474aaba56db48844eb584242c56c1d99130"
+  },
+  "help_error": {
+    "turn": 2,
+    "type": "observed_math_error",
+    "source_id": "solution_routes.verified_result.source_expression",
+    "claim_id": "0777bae04d77b38b0f8cc9e80ab579695ee0ba32bf9a23c93d2ca9790f44503a",
+    "route_id": "second_square",
+    "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+    "raw_start": 19,
+    "raw_end": 32,
+    "reason": "computed_source_mismatch",
+    "witness": {
+      "variable_values": {
+        "x": 1
+      },
+      "claimed_value": 25,
+      "source_value": 1
+    }
+  },
+  "work_support": {
+    "turn": 3,
+    "type": "teaching_support",
+    "source_id": "solution_routes.verified_result.source_expression",
+    "claim_id": "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7",
+    "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+    "source_role": "evaluator_verified_contradiction",
+    "source_payload_sha256": "9b7c1b64f5dfc288f2af483322874d34dd4da1a0e1e5d4c7b2f3ed725aebf466",
+    "content_sha256": "5c639f40d044844f3e5f8f55daa4dbf95c0de765878ce011c92de43db031a4ed",
+    "relation_status": "evaluator_verified",
+    "addresses_claim_ids": [
+      "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7"
+    ]
+  },
+  "work_error": {
+    "turn": 3,
+    "type": "observed_math_error",
+    "source_id": "solution_routes.verified_result.source_expression",
+    "claim_id": "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7",
+    "route_id": "second_square",
+    "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+    "raw_start": 19,
+    "raw_end": 32,
+    "reason": "computed_source_mismatch",
+    "witness": {
+      "variable_values": {
+        "x": 1
+      },
+      "claimed_value": 25,
+      "source_value": 1
+    }
+  },
+  "help_concern_still_pending": true,
+  "session_complete": false,
+  "unresolved_new_reporting_observation": "Tutor attribution source_changed_unconfirmed for relationship second_square; needs independent source-binding diagnosis.",
+  "actual_model_calls": 1
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "q2-original-seven-t6-continuation-causal-trace.v1",
+  "created_at": "2026-10-04T02:39:18.485Z",
+  "working_directory": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/",
+  "scope": "Read-only source diagnosis plus an in-memory one-condition comparison; no product edits or provider calls.",
+  "resources": {
+    "provider_calls": 0,
+    "model_calls": 0,
+    "mock_calls": 0
+  },
+  "runtime": {
+    "session_id": "q2-original-seven-verified-1791080756772",
+    "runtime_sha256": "7b33908b",
+    "failed_turn": 6,
+    "global_session_complete": false,
+    "student_input": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+    "tutor_output": "I cannot verify a source-backed response to this message right now. Please try again."
+  },
+  "active_inputs": {
+    "tutor_export": {
+      "path": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-original-seven-t6-failure-tutor-export.json",
+      "sha256": "29d684f8e8edd975ad6a9be47c005d9ae9fb1d7a7c7a9113443da7820bf1618a"
+    },
+    "resume_state": {
+      "path": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-original-seven-t6-failure-resume-state.json",
+      "sha256": "897e689dc653353dfed5138e160a5bf30e3af1e96292cf3b0f8ba5e0e19576e4"
+    },
+    "source": {
+      "path": "lib/authored-teaching-selection.js",
+      "sha256": "9047c25c027ddd96ca0c9b80997ad629e91f4d2625e6e9adbece3eab298a2254"
+    },
+    "raw_cart": {
+      "path": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "sha256": "23de1030b2037b1243274324602fb1647e82c100d8cf8807552c117bd2dc8682",
+      "compiled_route_ids": [
+        "verified_result"
+      ]
+    }
+  },
+  "anchor": {
+    "thread_id": "learner.open_concern:5",
+    "confirmation": {
+      "turn": 6,
+      "basis": "explicit_learner_confirmation",
+      "delivery_turn": 5
+    },
+    "delivery": {
+      "turn": 5,
+      "outer_source_id": "completion.concern.authored_selection",
+      "authored_source_id": "problem_contract.transformations.items.multiply_trinomials.teaching_support",
+      "final_text": "Work one term from the first factor at a time and check that it meets all three terms.",
+      "content_sha256": "8fc677d540c25dde55f4e4d4eda09e3c18f68931db3e337376a8de76db1cdfde"
+    },
+    "matching_event": {
+      "turn": 5,
+      "type": "teaching_support",
+      "outer_source_id": "completion.concern.authored_selection",
+      "authored_source_id": "problem_contract.transformations.items.multiply_trinomials.teaching_support",
+      "content_sha256": "8fc677d540c25dde55f4e4d4eda09e3c18f68931db3e337376a8de76db1cdfde",
+      "delivered_fact_source_id": "problem_contract.transformations.items.multiply_trinomials.teaching_support",
+      "delivered_fact_role": "transformation_help",
+      "serialized_event_sha256": "5628933ec04f56ea0b51630235084b3810c907cac60d85a203b247c4ef88d7ea"
+    },
+    "matching_assistant_history": {
+      "turn": 5,
+      "text": "Work one term from the first factor at a time and check that it meets all three terms.",
+      "text_sha256": "8fc677d540c25dde55f4e4d4eda09e3c18f68931db3e337376a8de76db1cdfde"
+    },
+    "checks": {
+      "exact_catalog_authored_source": true,
+      "exact_history_text": true,
+      "exact_content_hash": true,
+      "confirmed_ack_turn": 6
+    }
+  },
+  "first_divergence": {
+    "file": "lib/authored-teaching-selection.js",
+    "line": 456,
+    "code": "if (event?.type !== 'teaching_support' || String(event.source_id || '').startsWith('completion.') || Number(event.turn) >= turn) continue;",
+    "reason": "The T5 event has source_id completion.concern.authored_selection. This prefix filter skips it before reading its exact authored_source_id, although the authored source resolves to a current transformation_help catalog entry and the history/hash checks match. No continuation anchor is recorded; failure occurs before guard/repetition."
+  },
+  "in_memory_single_condition_comparison": {
+    "change": "Remove only the blanket completion-prefix filter from the second event scan; retain teaching-support type, prior-turn boundary, catalog source-ID resolution, assistant-history text match, event/content hash binding, sequence validation, final guard, and repetition checks.",
+    "selected_source_id": "problem_contract.transformations.items.full_source.teaching_support",
+    "selected_text": "Group the x³, x², and x terms separately before adding their coefficients.",
+    "source_role": "transformation_help",
+    "anchored": true,
+    "guard": {
+      "allow": true,
+      "failures": []
+    },
+    "is_repeated": false,
+    "ineffective_repeat_reason": null,
+    "learning_credit_changed": false,
+    "provider_calls": 0
+  },
+  "rejection_precedes_guard": true
+}

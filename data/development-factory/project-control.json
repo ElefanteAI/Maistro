@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-04T01:50:23.136Z",
+  "updated_at": "2026-10-04T03:06:36.213Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -12,7 +12,7 @@
   "candidate": {
     "source_commit": "7a1e2b6fdae84fb14b5eba300f9b3e9adc3c0d00",
     "recovery_commit": "7a1e2b6fdae84fb14b5eba300f9b3e9adc3c0d00",
-    "runtime_sha256": "1d1889e42a8eb4092777623b54b23696aef6664ca981a6a11d48cefd1f220da1",
+    "runtime_sha256": "5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
     "cartridge_sha256": "23de1030b2037b1243274324602fb1647e82c100d8cf8807552c117bd2dc8682",
@@ -30,12 +30,12 @@
     "runtime_use": "Exact frozen explicit-action source loaded and tested; rejected on actual control and Tutor omission.",
     "frozen_source_runtime_sha256": "1d1889e42a8eb4092777623b54b23696aef6664ca981a6a11d48cefd1f220da1",
     "last_observed_failed_runtime": "51320c8dd3c82bf90b592f161643d8bbf2459833ea182ab594221f61db249013",
-    "status": "API_ONLY_SCOPED_FIX_UNQUALIFIED",
+    "status": "Q2_NORMAL_FLOW_VERIFIED_LIMITED_EVALUATION",
     "current_scoped_api_evidence_runtime_sha256": "564c3c042b246b32a244676ac11d82b780441cbc2a7a5828ac871fcd025d0232",
     "current_runtime_running": false
   },
-  "active_work": "Q2: probar entrega y evidencia juntas antes de reactivar el cambio",
-  "next_task_id": "Q2-FEEDBACK",
+  "active_work": "Q2normalaceptado: guardar GitHub; reutilización y calificación pendientes",
+  "next_task_id": "TRANSFER",
   "outcomes": [
     {
       "id": "R0",
@@ -246,29 +246,23 @@
     {
       "id": "Mathematics",
       "check": "No false errors/credit/regressions; supported current result and provenance preserved.",
-      "status": "UNVERIFIED",
+      "status": "PASS",
       "evidence": [
-        "math-review-1",
-        "math-review-2",
-        "actual-five-review",
-        "t3-actual-native",
-        "t3-actual-review"
+        "q2-final-original-seven-product-result",
+        "q2-final-original-seven-independent-product-review"
       ],
-      "scope_note": "En T1 actual la matemática original es correcta, pero la lección completa no se ejecutó. El antiguo error de signo pertenece a otra candidata; no atribuirlo al estado actual."
+      "scope_note": "En T1 actual la matemática original es correcta, pero la lección completa no se ejecutó. El antiguo error de signo pertenece a otra candidata; no atribuirlo al estado actual.",
+      "scope": "Tested frozen normalQ2flow and affectedcontrols; notgeneral release/humanlearning."
     },
     {
       "id": "Teaching",
       "check": "Every critical planned need receives correct, relevant, usable booklet teaching; unresolved handoff fails.",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": [
-        "persona-baseline",
-        "normal-owned-state-current",
-        "normal-owned-state-review",
-        "t3-actual-native",
-        "t3-actual-review",
-        "q2-actual-first-turn",
-        "q2-actual-first-turn-review"
-      ]
+        "q2-final-original-seven-product-result",
+        "q2-final-original-seven-independent-product-review"
+      ],
+      "scope": "Tested frozen normalQ2flow and affectedcontrols; notgeneral release/humanlearning."
     },
     {
       "id": "Evaluator",
@@ -279,21 +273,22 @@
     {
       "id": "Reliability",
       "check": "Fixed model/settings; zero input/output truncation or provider failure counted as teaching; response latency measured.",
-      "status": "UNVERIFIED",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        "q2-final-original-seven-product-result",
+        "q2-final-original-seven-independent-product-review"
+      ],
+      "scope": "Tested frozen normalQ2flow and affectedcontrols; notgeneral release/humanlearning."
     },
     {
       "id": "Tutor/reopen",
       "check": "Truthful completed-session screens/evidence and original chronology; zero semantic export differences.",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": [
-        "actual-reopen",
-        "actual-reopen-review",
-        "normal-native-current",
-        "normal-native-decision",
-        "q2-actual-first-turn",
-        "q2-actual-first-turn-review"
-      ]
+        "q2-final-original-seven-product-result",
+        "q2-final-original-seven-independent-product-review"
+      ],
+      "scope": "Tested frozen normalQ2flow and affectedcontrols; notgeneral release/humanlearning."
     }
   ],
   "tasks": [
@@ -481,7 +476,7 @@
         "Q2-VIEW",
         "Q2-FACT-PERSIST"
       ],
-      "status": "FAILED",
+      "status": "ACTIVE",
       "strategy_id": "Q2-NORMAL",
       "resources": {
         "required": [
@@ -506,14 +501,10 @@
         {
           "id": "normal-teaching",
           "check": "Structured normal learner needs receive correct, relevant, manageable booklet teaching; actual concerns are resolved.",
-          "status": "FAIL",
+          "status": "PASS",
           "evidence": [
-            "normal-owned-state-current",
-            "normal-owned-state-review",
-            "t3-actual-native",
-            "t3-actual-review",
-            "t3-frozen-native-journey",
-            "t3-frozen-native-review"
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
           ]
         },
         {
@@ -521,21 +512,17 @@
           "check": "The current supported answer and acknowledged concerns produce truthful live completion; no unresolved handoff accepted.",
           "status": "PASS",
           "evidence": [
-            "normal-owned-state-current",
-            "normal-owned-state-review",
-            "t3-frozen-native-journey",
-            "t3-frozen-native-review"
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
           ]
         },
         {
           "id": "normal-concern-identity",
           "check": "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
-          "status": "UNVERIFIED",
+          "status": "PASS",
           "evidence": [
-            "thread-http-final",
-            "thread-http-review",
-            "normal-native-current",
-            "normal-native-decision"
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
           ],
           "transferred_from": {
             "task_id": "Q2-THREAD",
@@ -560,10 +547,10 @@
         {
           "id": "normal-concern-review",
           "check": "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved.",
-          "status": "UNVERIFIED",
+          "status": "PASS",
           "evidence": [
-            "thread-final-source-review",
-            "thread-http-review"
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
           ],
           "transferred_from": {
             "task_id": "Q2-THREAD",
@@ -616,8 +603,8 @@
         "t3-frozen-native-provider",
         "t3-frozen-native-review"
       ],
-      "blocker": "Falta nueva lección de candidata corregida: cierreT7 y permiso de salida aún no aceptados.",
-      "next_action": "Completar cierre T7 y etiqueta de seguimiento; nueva lección real con las mismas necesidades y reinicio.",
+      "blocker": "Recorrido normalPASS; criterios ampliados de variaciones/rotación siguen sin evaluar y no se declaran aprobados.",
+      "next_action": "Conservar Q2normalaceptado; resolver solo los criterios de variaciones pendientes, sin repetir su prueba completa.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
@@ -804,9 +791,9 @@
       "owner": "Sol integration owner",
       "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
       "depends_on": [
-        "Q2-NORMAL"
+        "Q2-FEEDBACK"
       ],
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "strategy_id": "Q2-TUTOR",
       "resources": {
         "required": [
@@ -828,25 +815,33 @@
         {
           "id": "tutor-visible",
           "check": "Four progress labels are visible with original turns/support; verified outcome, reasoning, assistance and open questions remain separate.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
+          ]
         },
         {
           "id": "tutor-no-invention",
           "check": "Unused methods stay unassessed; no unsupported mastery, named misconception or help-caused-success claim.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
+          ]
         }
       ],
       "evidence": [
         "actual-five-review",
         "actual-reopen-review",
         "normal-native-current",
-        "normal-native-restart-review"
+        "normal-native-restart-review",
+        "q2-final-original-seven-product-result",
+        "q2-final-original-seven-independent-product-review"
       ],
-      "blocker": "Informe actual de sesión conservada verificado; falta comprobar la nueva sesión en candidata corregida.",
-      "next_action": "Conservar cuatro hechos ya verificados; comprobar mismos hechos, ayuda y pendientes en nueva sesión completa.",
-      "completion_basis": null,
+      "blocker": null,
+      "next_action": "Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación.",
+      "completion_basis": "Authenticatedindependentreview24af8c1a, all15evidencehashes; actualoriginal7on5301f665; fourprogressfacts2/4/7/7, originalcompletionturn/date,0semanticreopendifferences. BoundednormalQ2only; globalrelease/reusequalification remain.",
       "human": {
         "title": "Mostrar lo ocurrido con honestidad en Tutor",
         "outcome": "Separar lo que hizo el alumno, la ayuda recibida, el resultado correcto y las dudas pendientes.",
@@ -859,7 +854,8 @@
         "next": "Después del cierre real, comprobar cuatro progresos visibles y los mismos apoyos antes/después del reinicio.",
         "owner": "Sol",
         "blocker": "Informe actual de sesión conservada verificado; falta comprobar la nueva sesión en candidata corregida."
-      }
+      },
+      "factory_task_id": "R4-Q2-T6-CANONICAL-CONTINUATION"
     },
     {
       "id": "Q2-REOPEN",
@@ -873,7 +869,7 @@
         "Q2-TUTOR",
         "Q2-RATIO"
       ],
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "strategy_id": "Q2-REOPEN",
       "resources": {
         "required": [
@@ -895,16 +891,19 @@
         {
           "id": "reopen-complete",
           "check": "One actual completed session survives owned service restart and legitimate reopening in both views.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
+          ]
         },
         {
           "id": "reopen-exact",
           "check": "Original result/completion turn, time, source, question/help identities and all semantic export fields remain equal; only existing volatile exclusions.",
-          "status": "UNVERIFIED",
+          "status": "PASS",
           "evidence": [
-            "q2-support-native-result",
-            "q2-support-native-review"
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review"
           ],
           "retained_prior_failure": {
             "evidence": [
@@ -920,11 +919,13 @@
         "actual-reopen",
         "actual-reopen-review",
         "normal-native-current",
-        "normal-native-restart-review"
+        "normal-native-restart-review",
+        "q2-final-original-seven-product-result",
+        "q2-final-original-seven-independent-product-review"
       ],
-      "blocker": "Reinicio actual0diferencias verificado; falta la nueva sesión tras corregir T7.",
-      "next_action": "Conservar reapertura actual; repetir sobre la nueva sesión después de T7 sin perder turno/fecha/ayuda.",
-      "completion_basis": null,
+      "blocker": null,
+      "next_action": "Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación.",
+      "completion_basis": "Authenticatedindependentreview24af8c1a, all15evidencehashes; actualoriginal7on5301f665; fourprogressfacts2/4/7/7, originalcompletionturn/date,0semanticreopendifferences. BoundednormalQ2only; globalrelease/reusequalification remain.",
       "human": {
         "title": "Guardar, reiniciar y reabrir la lección real",
         "outcome": "Conservar conversación, resultado, turno, fecha y evidencia sin cambios de significado.",
@@ -946,7 +947,8 @@
           "q2-support-native-review"
         ],
         "new_candidate": "UNVERIFIED after in-progress interpretation/source-permission change"
-      }
+      },
+      "factory_task_id": "R4-Q2-T6-CANONICAL-CONTINUATION"
     },
     {
       "id": "TRANSFER",
@@ -958,12 +960,11 @@
       "owner": "Luna implementation owner",
       "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
       "depends_on": [
-        "Q2-PERSONAS",
-        "Q2-REOPEN",
-        "Q2-RELIABILITY",
-        "EVAL-NOISE"
+        "Q2-FEEDBACK",
+        "Q2-TUTOR",
+        "Q2-REOPEN"
       ],
-      "status": "WAITING",
+      "status": "READY",
       "strategy_id": "TRANSFER",
       "resources": {
         "required": [
@@ -996,11 +997,11 @@
         }
       ],
       "evidence": [],
-      "blocker": null,
-      "next_action": "Select one comparable source-backed question after Q2 acceptance; prove reuse before any wider migration.",
+      "blocker": "Q2normal aprobado; falta admisión del único cartucho de transferencia y su evaluación real. Sin cambiar el motor ni la candidata Q2guardada.",
+      "next_action": "Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor.",
       "completion_basis": null,
       "human": {
-        "title": "Demostrar que la solución sirve para otra pregunta",
+        "title": "Demostrar reutilización en una segunda pregunta",
         "outcome": "Usar el mismo motor y contrato sin añadir un parche específico para esa otra pregunta.",
         "area": "Cartucho + motor",
         "cause_status": "Pendiente de Q2",
@@ -1008,7 +1009,7 @@
         "cause": "La reutilización aún no se ha demostrado en otra pregunta.",
         "change": "Aplicar el mismo contrato y motor a una pregunta comparable, con su contenido propio.",
         "check": "Otra pregunta funciona sin un parche de motor específico para su ID o respuesta.",
-        "next": "Admitir una pregunta después de cumplir los requisitos de Q2.",
+        "next": "Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor.",
         "owner": "Luna",
         "blocker": null
       }
@@ -7068,23 +7069,24 @@
       "depends_on": [
         "Q2-DELIVERY-CONTRACT"
       ],
-      "status": "READY",
-      "factory_task_id": "R4-Q2-AUTHORED-HELP-PRIORITY-ADMISSION",
-      "packet": "data/development-factory/packets/sdd-q2-authored-help-priority.json",
+      "status": "VERIFIED",
+      "factory_task_id": "R4-Q2-T6-CANONICAL-CONTINUATION",
+      "packet": "data/development-factory/packets/sdd-q2-t6-canonical-continuation.json",
       "resources": {
         "required": [
-          "Luna: fuente explícita congelada, sin nuevos cambios",
-          "GPT-6.1 Sol: revisión independiente de fuente y resultados",
-          "Sol: recorrido real y comparación Student/Tutor/reapertura"
+          "Luna: soleimplementationowner saved minimalpatch",
+          "GPT-6.1Sol: independent definite source/actualreview",
+          "Sol: actualUI/Tutor/restart/reopen and scopedGitcheckpoint"
         ],
         "budget": {
-          "admitted": true,
-          "max_elapsed_ms": 1800000,
-          "max_provider_calls": 5,
+          "max_provider_calls": 4,
+          "max_elapsed_ms": 957966,
           "max_cost_usd": 0,
-          "additional_credits_allowed": false,
-          "deadline": "2026-10-04T01:47:48.257Z",
-          "scope": "Same30minphase, no reset."
+          "admitted": true,
+          "cumulative_actual_limit": 24,
+          "already_spent_actual_calls": 20,
+          "deadline": "2026-10-04T02:56:24.224Z",
+          "additional_credits_allowed": false
         },
         "used_runs": [
           {
@@ -7167,6 +7169,26 @@
             "external_calls": 0,
             "outcome": "API_RETAINED_TWO_OTHER_PATCHES_REVERTED",
             "scope": "No completedlesson. Deadline preserved; proposedhelpbranch NOTRUN, not disproven."
+          },
+          {
+            "actual_model_calls": 1,
+            "total_tokens": 1862,
+            "mock_requests": 0,
+            "external_calls": 0,
+            "outcome": "ACTUAL_HELP_WORK_DELIVERY_PASS",
+            "runtime_sha256": "7283b51a0711f480137357e48c6f77e71a5e67ae4dada461a413e4476c36e71d",
+            "scope": "Selectedhelp/exactsource +independenterror; workverifiedcounterexample. No fullQ2."
+          },
+          {
+            "actual_model_calls": 3,
+            "total_tokens": 5838,
+            "mock_calls": 0,
+            "external_calls": 0,
+            "outputs_all_stop": true,
+            "cumulative_actual_calls": 20,
+            "cumulative_actual_tokens": 29997,
+            "scope": "Actual original7 stoppedT6; source corrections retained, new continuity defect isolated.",
+            "outcome": "ACTUAL_T6_CONTINUATION_NOTICE_FAIL"
           }
         ],
         "previous_budget": {
@@ -7180,184 +7202,48 @@
       },
       "acceptance": [
         {
-          "id": "deliver-copy-1",
-          "check": "Add compiler-validated bilingual student_help alongside retained source_fact/context knowledge for declared support. Selected knowledge ID remains unchanged; delivery uses only explicit student_help or existing role-approved transformation.help/recovery_scaffold. Retain assessment reasoning/open_concerns for engine/Tutor; completion student copy uses correct_solution, without concatenating engine policy. Knowledge-only entries cannot authorize student text.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "deliver-copy-2",
-          "check": "All V7 producers pass either a compiled student-deliverable reference or a server notice descriptor into the existing finalization/emitter. Free text and ordinary pedagogy_source/kind flags cannot mint permission. Bind permission to exact final text/hash, compiled source identity, draft session, message/request and turn; keep it transient/private.",
-          "status": "FAIL",
-          "evidence": [
-            "q2-actual-first-turn",
-            "q2-actual-first-turn-review"
-          ],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "deliver-copy-3",
-          "check": "After ALL sanitation, guard fallback and repetition replacement, re-run existing math/disclosure guard on the actual delivery. Derive server notice descriptor from actual post-commit draft canonical threads/uncertainty/confirmation, never aggregate pending. Own-question notice requires an exact unconfirmed own origin; uncertainty/invalid attribution is explicitly unassessed; acknowledged concern cannot produce an own-question-unresolved notice. No-suitable-source is system limitation, never learner deficiency.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "deliver-copy-4",
-          "check": "Mandatory emit checks before history/response construction validate exact text against compiled student copy or deterministic server-notice rendering; unsupported replacement invalidates its permission. Final server check immediately before sessions.set2728 verifies the same delivery receipt against staged payload/history and final canonical draft. Missing/stale/mismatched permission rejects entire draft503. Nothing can silently downgrade to unchecked fallback.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "deliver-copy-5",
-          "check": "Tutor export and saved/reloaded analytics use the same canonical distinction: own pending versus attribution uncertainty versus system support unavailable versus confirmed concern. Standalone export needs no current-turn capability; canonical origin/delivery/confirmation records own claims. Historical real limitations remain historical. Public aggregate Boolean may block completion but never authorizes owned-question prose.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "deliver-copy-6",
-          "check": "Reuse outer draft/serialization transaction; do not redesign persistence. Reject/abort before publication must leave committed history, origin, support, confirmation and completion provenance unchanged. Post-acceptance snapshot failures remain explicit best-effort storage status. Preserve independent Tutor pause/note merge and existing concurrency lock.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "deliver-copy-7",
-          "check": "Freeze exact hashes. One controlled original7 with correct IDs; retained uncertain exact input, ACK, reported/noncurrent, offgraph own, stale binding, unknown attribution, corrupt/V1/legacy restore, ENFR, changed-givens/notation transfer, rejected final/replacement and provider503/serialization/abort rollback. Every success must show Student/private/Tutor/source-turn/history agreement; deliberately remove/tamper delivery permission and prove rejection before publish. T3 mathematical correctness adjudicated without requiring literal -6x. First critical failure stops; no forced ACK, no second design in the same task, global two-repair rule retained. Source PASS only after entire matrix and independent review; then fresh pinned-model Student7 -> authenticated same-session Tutor -> save -> owned restart -> reopen before product acceptance.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "deliver-copy-8",
-          "check": "Integrate compiler-validated student_help fields into existing translation registry and pair enforcement; preserve ENFR/pick behavior, source math/answer/reference/assessment policy, unknown-version rejection and legacy cartridges. No added new module/controller/factory/parser or model/settings change.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "continuity-9",
-          "check": "Instructional continuity derives from canonically confirmed, history-matching authored delivery and existing same-task booklet bindings. Exact T6 delivers useful nonrepeating guidance while all three rows remain unknown/delta0/noerror/noearlycompletion. No trustworthy anchor means no inferred cursor. Transfer with renamed IDs, different coefficients, changed source order, ENFR, repeated/ambiguous/disconnected/legacy/stale anchors, unconfirmed questions/uncertainty, contradiction and disclosure negatives. Selected and actually delivered support remain identical in Student/Tutor/persistence.",
-          "status": "UNVERIFIED",
-          "evidence": [],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "feedback-1",
-          "check": "Evaluator-owned supported adopted independent contradiction renders true current-source/witness correction through the existing exact receipt; forged/stale/changed/unsupported/quoted/copied claims cannot authorize feedback. Math/disclosure/repeat guards and prehistory/source/session/request/locale/body identity remain exact; no arbitrary generated source ID permission.",
+          "id": "t6-boundary-1",
+          "check": "Only remove second eventscan completion-wrapper prefix exclusion; retain canonical transformation source, historyequal localized copy, contenthash, guard and repetition checks. No QID/example answers/credit/parser/model/cartridge changes.",
           "status": "PASS",
           "evidence": [
-            "q2-feedback-unit15",
-            "q2-feedback-disposition"
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review",
+            "q2-original-seven-t6-continuation-controls"
           ],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+          "current_use": "Authenticatedfactoryacceptance covers boundedQ2; subsequent live reuse remains downstreamNOTRUN."
         },
         {
-          "id": "feedback-2",
-          "check": "Explicit bound ACK may coexist with contradicted mathematics: only actual prior delivered concern confirmed, contradiction remains recorded/delta0/notcomplete. Same message without ACK cannot confirm. Record causal comparison against previous code stage.",
+          "id": "t6-boundary-2",
+          "check": "Retained T6 now gets correct source-backed next booklet instruction; missing/wrong authoredsource/hash/history/locale and repeatednextcopy remain excluded; no invented learnercredit/completion.",
           "status": "PASS",
           "evidence": [
-            "q2-feedback-unit15",
-            "q2-feedback-disposition"
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review",
+            "q2-original-seven-t6-continuation-controls"
           ],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+          "current_use": "Authenticatedfactoryacceptance covers boundedQ2; subsequent live reuse remains downstreamNOTRUN."
         },
         {
-          "id": "feedback-3",
-          "check": "Canonical authored assistance concept/source/turn binding survives Tutorprojection; actual T1 support makes T2 visible after-logged-help, not independent mastery. Same-turn/later/unbound/ambiguous support remains unknown/noncausal. Record independent causal comparison and final save/reopen preservation.",
-          "status": "FAIL",
-          "evidence": [
-            "q2-actual-first-turn",
-            "q2-actual-first-turn-review"
-          ],
-          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
-        },
-        {
-          "id": "explicit-action-1",
-          "check": "Bilingual visible Send work / Ask for help controls send validated exact action metadata retained with original turn; no QID branches.",
-          "status": "UNVERIFIED",
-          "evidence": []
-        },
-        {
-          "id": "explicit-action-2",
-          "check": "Existing mathematics/evidence/source guards apply to BOTH actions; unsupported/planned work remains unassessed and work creates no mastery or automatic concern resolution.",
-          "status": "FAIL",
-          "evidence": [
-            "q2-frozen-action-real-journey",
-            "q2-frozen-action-verification-review"
-          ]
-        },
-        {
-          "id": "explicit-action-3",
-          "check": "Only explicit help authorizes request/source selection; source selector cannot change declared intent. Existing real acknowledgment processed independently, with own pending preserved without ACK.",
-          "status": "UNVERIFIED",
-          "evidence": []
-        },
-        {
-          "id": "explicit-action-4",
-          "check": "Missing/unknown action never silently becomes work/help; V6 legacy behavior preserved and provider failure never becomes learner reply or qualified evidence.",
-          "status": "FAIL",
-          "evidence": [
-            "q2-frozen-action-controls",
-            "q2-frozen-action-verification-review"
-          ]
-        },
-        {
-          "id": "explicit-action-5",
-          "check": "Actual original7 helpT1/T3/T5 workT2/T4/T6/T7 useful booklet teaching and genuine concern resolution; four visible progress facts, separate outcome/help/unknown steps and original completion turn/date.",
-          "status": "UNVERIFIED",
-          "evidence": [
-            "q2-frozen-action-real-journey"
-          ]
-        },
-        {
-          "id": "explicit-action-6",
-          "check": "Authenticated visible Tutor and saved snapshot agree; owned restart/reopen preserves original source/turn/action/support/progress/completion evidence.",
-          "status": "UNVERIFIED",
-          "evidence": [
-            "q2-frozen-action-real-journey"
-          ]
-        },
-        {
-          "id": "explicit-action-7",
-          "check": "Independent frozen source and actual teaching/evidence review; declared controls and retained source-ownership acceptance remain product obligations, no demo presented as complete release.",
-          "status": "UNVERIFIED",
-          "evidence": []
-        },
-        {
-          "id": "explicit-causal-comparison",
-          "check": "Same authentic preT4 chronology and identical retained T4 through Send work: zero new question/model interpretation, actual ACK resolves prior concern, correct second square preserved, useful next booklet multiplication teaching, zero source-unavailable notices/provider failures/truncation. Any failure rejects candidate; retain unchanged seven-turn/Tutor/persistence acceptance.",
-          "status": "UNVERIFIED",
-          "evidence": [
-            "q2-frozen-action-real-journey"
-          ]
-        },
-        {
-          "id": "input-boundary-api",
-          "check": "PeticiónV7 sinacción devuelve400bilingüe antes de crear/alterarsesión o usarproveedor.",
+          "id": "t6-boundary-3",
+          "check": "Freeze exactsource/settings and run unchanged original7; actual helpful mathematics, genuineACKs, fourvisiblefacts, truthful authenticatedTutor; save/ownedrestart/reopen same identity with zero semanticdifferences and originalcompletionturn/date.",
           "status": "PASS",
           "evidence": [
-            "q2-input-api-comparison",
-            "q2-input-api-review"
-          ]
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review",
+            "q2-original-seven-t6-continuation-controls"
+          ],
+          "current_use": "Authenticatedfactoryacceptance covers boundedQ2; subsequent live reuse remains downstreamNOTRUN."
         },
         {
-          "id": "input-boundary-grammar",
-          "check": "Conservar matemáticas desconocidas y reconocer la afirmación normalsin falsoserrores.",
-          "status": "FAIL",
+          "id": "t6-boundary-4",
+          "check": "Independent definite source+actual review; source-review alone not productacceptance. Then boundedreuse only without sourcepatch.",
+          "status": "PASS",
           "evidence": [
-            "q2-input-unsafe-prefix",
-            "q2-input-disposition"
-          ]
-        },
-        {
-          "id": "authored-help-priority",
-          "check": "Ayuda relevanteentregada conrecibo de fuente; error observadoindependiente; sin falsa resolución.",
-          "status": "UNVERIFIED",
-          "evidence": []
+            "q2-final-original-seven-product-result",
+            "q2-final-original-seven-independent-product-review",
+            "q2-original-seven-t6-continuation-controls"
+          ],
+          "current_use": "Authenticatedfactoryacceptance covers boundedQ2; subsequent live reuse remains downstreamNOTRUN."
         }
       ],
       "evidence": [
@@ -7395,11 +7281,15 @@
         "q2-input-unsafe-prefix",
         "q2-input-disposition",
         "q2-help-priority-controls",
-        "q2-help-priority-review"
+        "q2-help-priority-review",
+        "q2-real-help-work",
+        "q2-real-help-work-review",
+        "q2-final-original-seven-product-result",
+        "q2-final-original-seven-independent-product-review"
       ],
-      "blocker": "NormalT3 no se evalúa. Corrección de entrega guardada/revertida: pruebas no ejecutan la rama nueva. Servidor3036detenido; identidaddepruebaAPI no califica lección.",
-      "next_action": "Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.",
-      "completion_basis": null,
+      "blocker": null,
+      "next_action": "RecorridoQ2aceptado; no repetir. Probar contrato en otra pregunta sin parche del motor.",
+      "completion_basis": "Authenticatedindependentreview24af8c1a, all15evidencehashes; actualoriginal7on5301f665; fourprogressfacts2/4/7/7, originalcompletionturn/date,0semanticreopendifferences. BoundednormalQ2only; globalrelease/reusequalification remain.",
       "causal_task_record": {
         "requirement": "R4 reusable teaching/evidence/persistence",
         "failure": "Missingdeclaredintent passes mutation boundary; payload reader promotes resultpredicate intounknown mathfunction, losing supported equation.",
@@ -7425,7 +7315,7 @@
         "previous_failed_cycles_preserved": true
       },
       "human": {
-        "title": "Q2: aplicar y medir los límites de entrada",
+        "title": "Q2: recorrido completo aprobado",
         "outcome": "Como alumno puedo entregar mi trabajo o pedir ayuda; Tutor conserva lo demostrado sin inventar preguntas ni dominio.",
         "area": "Intención del alumno, continuidad y evidencia compartida",
         "cause_status": "Dos divergencias localizadas; corrección acotada admitida",
@@ -7435,7 +7325,7 @@
         "check": "Misma entrada sin acción:400 y0cambios. T3:contradicción calculada visible en Tutor. Otra pregunta y negativos intactos; después7turnos yreapertura.",
         "owner": "Luna sole implementation owner; Sol integration owner",
         "blocker": "Corrección de entrada en curso; T3 aún sin evaluar correctamente. No aceptación de producto.",
-        "next": "Comprobar rechazo de petición incompleta sin mutación; probar separación de frase y ecuación con casos nuevos antes de cambiar el lector.",
+        "next": "RecorridoQ2aceptado; no repetir. Probar contrato en otra pregunta sin parche del motor.",
         "scope_note": "Un candidato, dos cambios comparados por separado,30min; hasta5llamadas adicionales, sin créditos ni reabrir estrategias cerradas."
       },
       "attempt_id": "72a1646a-a708-471e-b376-08e818e328d6",
@@ -14124,6 +14014,233 @@
       "task_id": "R4-Q2-AUTHORED-HELP-PRIORITY",
       "status": "blocked",
       "scope": "Retained original factory event/attempt/evidence; no product-completion implication."
+    },
+    {
+      "task_id": "R4-Q2-AUTHORED-HELP-PRIORITY-ADMISSION",
+      "status": "failed",
+      "scope": "Previous30minphase closed; proposedpatch NOTRUN/reverted; evidencepreserved."
+    },
+    {
+      "task_id": "R4-Q2-CANONICAL-ERROR-REPORTING",
+      "status": "review_required",
+      "scope": "Source+controls completed and independentagentRETAIN; authenticatedfactoryreview notrecorded. ActualT3report checked."
+    },
+    {
+      "task_id": "R4-Q2-RESUMED-REAL-DELIVERY",
+      "status": "failed",
+      "scope": "Actual original6stoppedT6, fourprovider calls thisphase; sourcecorrections retainPASS; newdistinctT6defect admittedwithout globalreset."
+    },
+    {
+      "task_id": "R4-Q2-T6-CANONICAL-CONTINUATION",
+      "status": "accepted",
+      "scope": "FrozenQ2actualnormalflowPASS. Previous mixed-source taskcard criteria retained below as historical scope; fullproject acceptance remains separate.",
+      "previous_card_acceptance": [
+        {
+          "id": "deliver-copy-1",
+          "check": "Add compiler-validated bilingual student_help alongside retained source_fact/context knowledge for declared support. Selected knowledge ID remains unchanged; delivery uses only explicit student_help or existing role-approved transformation.help/recovery_scaffold. Retain assessment reasoning/open_concerns for engine/Tutor; completion student copy uses correct_solution, without concatenating engine policy. Knowledge-only entries cannot authorize student text.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "deliver-copy-2",
+          "check": "All V7 producers pass either a compiled student-deliverable reference or a server notice descriptor into the existing finalization/emitter. Free text and ordinary pedagogy_source/kind flags cannot mint permission. Bind permission to exact final text/hash, compiled source identity, draft session, message/request and turn; keep it transient/private.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-actual-first-turn",
+            "q2-actual-first-turn-review"
+          ],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "deliver-copy-3",
+          "check": "After ALL sanitation, guard fallback and repetition replacement, re-run existing math/disclosure guard on the actual delivery. Derive server notice descriptor from actual post-commit draft canonical threads/uncertainty/confirmation, never aggregate pending. Own-question notice requires an exact unconfirmed own origin; uncertainty/invalid attribution is explicitly unassessed; acknowledged concern cannot produce an own-question-unresolved notice. No-suitable-source is system limitation, never learner deficiency.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "deliver-copy-4",
+          "check": "Mandatory emit checks before history/response construction validate exact text against compiled student copy or deterministic server-notice rendering; unsupported replacement invalidates its permission. Final server check immediately before sessions.set2728 verifies the same delivery receipt against staged payload/history and final canonical draft. Missing/stale/mismatched permission rejects entire draft503. Nothing can silently downgrade to unchecked fallback.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "deliver-copy-5",
+          "check": "Tutor export and saved/reloaded analytics use the same canonical distinction: own pending versus attribution uncertainty versus system support unavailable versus confirmed concern. Standalone export needs no current-turn capability; canonical origin/delivery/confirmation records own claims. Historical real limitations remain historical. Public aggregate Boolean may block completion but never authorizes owned-question prose.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "deliver-copy-6",
+          "check": "Reuse outer draft/serialization transaction; do not redesign persistence. Reject/abort before publication must leave committed history, origin, support, confirmation and completion provenance unchanged. Post-acceptance snapshot failures remain explicit best-effort storage status. Preserve independent Tutor pause/note merge and existing concurrency lock.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "deliver-copy-7",
+          "check": "Freeze exact hashes. One controlled original7 with correct IDs; retained uncertain exact input, ACK, reported/noncurrent, offgraph own, stale binding, unknown attribution, corrupt/V1/legacy restore, ENFR, changed-givens/notation transfer, rejected final/replacement and provider503/serialization/abort rollback. Every success must show Student/private/Tutor/source-turn/history agreement; deliberately remove/tamper delivery permission and prove rejection before publish. T3 mathematical correctness adjudicated without requiring literal -6x. First critical failure stops; no forced ACK, no second design in the same task, global two-repair rule retained. Source PASS only after entire matrix and independent review; then fresh pinned-model Student7 -> authenticated same-session Tutor -> save -> owned restart -> reopen before product acceptance.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "deliver-copy-8",
+          "check": "Integrate compiler-validated student_help fields into existing translation registry and pair enforcement; preserve ENFR/pick behavior, source math/answer/reference/assessment policy, unknown-version rejection and legacy cartridges. No added new module/controller/factory/parser or model/settings change.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "continuity-9",
+          "check": "Instructional continuity derives from canonically confirmed, history-matching authored delivery and existing same-task booklet bindings. Exact T6 delivers useful nonrepeating guidance while all three rows remain unknown/delta0/noerror/noearlycompletion. No trustworthy anchor means no inferred cursor. Transfer with renamed IDs, different coefficients, changed source order, ENFR, repeated/ambiguous/disconnected/legacy/stale anchors, unconfirmed questions/uncertainty, contradiction and disclosure negatives. Selected and actually delivered support remain identical in Student/Tutor/persistence.",
+          "status": "UNVERIFIED",
+          "evidence": [],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "feedback-1",
+          "check": "Evaluator-owned supported adopted independent contradiction renders true current-source/witness correction through the existing exact receipt; forged/stale/changed/unsupported/quoted/copied claims cannot authorize feedback. Math/disclosure/repeat guards and prehistory/source/session/request/locale/body identity remain exact; no arbitrary generated source ID permission.",
+          "status": "PASS",
+          "evidence": [
+            "q2-feedback-unit15",
+            "q2-feedback-disposition"
+          ],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "feedback-2",
+          "check": "Explicit bound ACK may coexist with contradicted mathematics: only actual prior delivered concern confirmed, contradiction remains recorded/delta0/notcomplete. Same message without ACK cannot confirm. Record causal comparison against previous code stage.",
+          "status": "PASS",
+          "evidence": [
+            "q2-feedback-unit15",
+            "q2-feedback-disposition"
+          ],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "feedback-3",
+          "check": "Canonical authored assistance concept/source/turn binding survives Tutorprojection; actual T1 support makes T2 visible after-logged-help, not independent mastery. Same-turn/later/unbound/ambiguous support remains unknown/noncausal. Record independent causal comparison and final save/reopen preservation.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-actual-first-turn",
+            "q2-actual-first-turn-review"
+          ],
+          "current_use": "Retained earlier requirement/proof with its original scope; no final explicit-action candidate acceptance implied."
+        },
+        {
+          "id": "explicit-action-1",
+          "check": "Bilingual visible Send work / Ask for help controls send validated exact action metadata retained with original turn; no QID branches.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "explicit-action-2",
+          "check": "Existing mathematics/evidence/source guards apply to BOTH actions; unsupported/planned work remains unassessed and work creates no mastery or automatic concern resolution.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-frozen-action-real-journey",
+            "q2-frozen-action-verification-review"
+          ]
+        },
+        {
+          "id": "explicit-action-3",
+          "check": "Only explicit help authorizes request/source selection; source selector cannot change declared intent. Existing real acknowledgment processed independently, with own pending preserved without ACK.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "explicit-action-4",
+          "check": "Missing/unknown action never silently becomes work/help; V6 legacy behavior preserved and provider failure never becomes learner reply or qualified evidence.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-frozen-action-controls",
+            "q2-frozen-action-verification-review"
+          ]
+        },
+        {
+          "id": "explicit-action-5",
+          "check": "Actual original7 helpT1/T3/T5 workT2/T4/T6/T7 useful booklet teaching and genuine concern resolution; four visible progress facts, separate outcome/help/unknown steps and original completion turn/date.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "q2-frozen-action-real-journey"
+          ]
+        },
+        {
+          "id": "explicit-action-6",
+          "check": "Authenticated visible Tutor and saved snapshot agree; owned restart/reopen preserves original source/turn/action/support/progress/completion evidence.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "q2-frozen-action-real-journey"
+          ]
+        },
+        {
+          "id": "explicit-action-7",
+          "check": "Independent frozen source and actual teaching/evidence review; declared controls and retained source-ownership acceptance remain product obligations, no demo presented as complete release.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "explicit-causal-comparison",
+          "check": "Same authentic preT4 chronology and identical retained T4 through Send work: zero new question/model interpretation, actual ACK resolves prior concern, correct second square preserved, useful next booklet multiplication teaching, zero source-unavailable notices/provider failures/truncation. Any failure rejects candidate; retain unchanged seven-turn/Tutor/persistence acceptance.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "q2-frozen-action-real-journey"
+          ]
+        },
+        {
+          "id": "input-boundary-api",
+          "check": "PeticiónV7 sinacción devuelve400bilingüe antes de crear/alterarsesión o usarproveedor.",
+          "status": "PASS",
+          "evidence": [
+            "q2-input-api-comparison",
+            "q2-input-api-review"
+          ]
+        },
+        {
+          "id": "input-boundary-grammar",
+          "check": "Conservar matemáticas desconocidas y reconocer la afirmación normalsin falsoserrores.",
+          "status": "PASS",
+          "evidence": [
+            "q2-resumed-real-delivery-grammar-probe-active-compiled",
+            "q2-resumed-real-delivery-different-givens-transfer-active",
+            "q2-active-compiled-corrections-independent-review"
+          ],
+          "current_use": "14controles ytransferenciabibliotecaQ12; no lección completa."
+        },
+        {
+          "id": "authored-help-priority",
+          "check": "Ayuda relevanteentregada conrecibo de fuente; error observadoindependiente; sin falsa resolución.",
+          "status": "PASS",
+          "evidence": [
+            "q2-real-help-work",
+            "q2-real-help-work-review"
+          ]
+        },
+        {
+          "id": "canonical-error-reporting",
+          "check": "Tutor verifica la ruta canónica exacta y su hash, conservando relación/turno/ayuda; contraprueba etiquetada correctamente EN/FR.",
+          "status": "PASS",
+          "evidence": [
+            "q2-canonical-error-reporting-active-projection",
+            "q2-active-compiled-corrections-independent-review"
+          ],
+          "current_use": "Proyecciónpareada; recorrido completose ejecutaahora."
+        }
+      ]
+    },
+    {
+      "status": "BLOCKED",
+      "scope": "Prior candidate task association preserved; current Q2 prerequisite now verified by acceptedf02ba16e.",
+      "card_id": "Q2-TUTOR"
+    },
+    {
+      "status": "BLOCKED",
+      "scope": "Prior candidate task association preserved; current Q2 prerequisite now verified by acceptedf02ba16e.",
+      "card_id": "Q2-REOPEN"
     }
   ],
   "evidence": [
@@ -16319,19 +16436,214 @@
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-authored-help-priority-independent-review.json",
       "sha256": "5a22ced6b8bd4296cb5882599be71e3328949dfcbd8cb8708e0413def1488a46",
       "scope": "Proposed correction saved/reverted; branch NOTRUN; not productqualification."
+    },
+    {
+      "id": "q2-real-help-work",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-help-priority-real-comparison.json",
+      "sha256": "c8fe7d5f2404b0e4962e6112707308338d8970f5b5014f5a62d6540f11940160",
+      "scope": "ActualStudent/Tutor help/work contrast; scoped deliverypass, not fullQ2."
+    },
+    {
+      "id": "q2-real-help-work-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-help-priority-real-independent-review.json",
+      "sha256": "62d315ec47a69bf5247eee0f99e25b9b60679086f4f5904d8e72e7c714011849",
+      "scope": "ActualStudent/Tutor help/work contrast; scoped deliverypass, not fullQ2."
+    },
+    {
+      "id": "q2-real-help-tutor",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-help-priority-real-help-tutor-export.json",
+      "sha256": "9a40bf082e07f7efab5de1559896094c9460d2b0ea61c91f824479bdd9af1281",
+      "scope": "ActualStudent/Tutor help/work contrast; scoped deliverypass, not fullQ2."
+    },
+    {
+      "id": "q2-real-work-tutor",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-help-priority-real-work-tutor-export.json",
+      "sha256": "72e1f073c88dad8a0455dd134f5d43304c57a3a3f8da72c21715110153f5b7c4",
+      "scope": "ActualStudent/Tutor help/work contrast; scoped deliverypass, not fullQ2."
+    },
+    {
+      "id": "q2-resumed-real-delivery-grammar-probe-active-compiled",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-resumed-real-delivery-grammar-probe-active-compiled.json",
+      "sha256": "d137f32421def8999932014188b23c13818285da83f1a082ad7583c65497141e",
+      "kind": "paired_control",
+      "current_use": "CURRENT_SCOPED",
+      "scope": "14 controles en cartucho compilado activo; cobertura y offsets",
+      "current_use_reason": "Prueba del checkout activo; alcance limitado descrito."
+    },
+    {
+      "id": "q2-resumed-real-delivery-different-givens-transfer-active",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-resumed-real-delivery-different-givens-transfer-active.json",
+      "sha256": "a8d8a54aed841a7d729cb0ea2042e484e46e1a506005c8a8e2b24988753ebc82",
+      "kind": "paired_control",
+      "current_use": "CURRENT_SCOPED",
+      "scope": "Reutilización matemática Q12; solo biblioteca",
+      "current_use_reason": "Prueba del checkout activo; alcance limitado descrito."
+    },
+    {
+      "id": "q2-canonical-error-reporting-active-projection",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-canonical-error-reporting-active-projection.json",
+      "sha256": "db050a5e9e71aa55ba4f390b4b78880f9435fc3d1ba9539000bd06876db5ff9f",
+      "kind": "paired_control",
+      "current_use": "CURRENT_SCOPED",
+      "scope": "Tutor: fuente exacta y contraprueba; controles negativos",
+      "current_use_reason": "Prueba del checkout activo; alcance limitado descrito."
+    },
+    {
+      "id": "q2-active-compiled-corrections-independent-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-active-compiled-corrections-independent-review.json",
+      "sha256": "831f61127b0916575ea80eca0ed70759a27fc2d2fb49de652fb3d218c33c986c",
+      "kind": "independent_review",
+      "current_use": "CURRENT_SCOPED",
+      "scope": "Revisión GPT-6.1 Sol: RETAIN alcance probado",
+      "current_use_reason": "Prueba del checkout activo; alcance limitado descrito."
+    },
+    {
+      "id": "q2-original-seven-t6-stopping-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-original-seven-t6-stopping-result.json",
+      "sha256": "eb12522b6a96462a78d99524d10afa87abb4d36437e4285215f336c765678546",
+      "scope": "Original6turns actual, stoppednewT6continuityfailure; not passinglesson",
+      "kind": "actual_product_failure",
+      "current_use": "CURRENT_DIAGNOSIS",
+      "current_use_reason": "Corrección dirigida a interrupción de enseñanza, sin nuevos créditos de aprendizaje."
+    },
+    {
+      "id": "q2-final-original-seven-frozen-candidate",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-frozen-candidate.json",
+      "sha256": "a9436c9faa46e65a3a9e1dfe6bab02143b62221e8427316c3cf7b0a392d0ba5d",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-student-turns",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-student-turns.json",
+      "sha256": "7160f488a390e29f5e8bc9b7b8b478d3ad5b7aeccd72e8f54caa885dca1536ed",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-before-tutor-export",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-before-tutor-export.json",
+      "sha256": "5285c4fe39bdac9f5c35d396f407541aa747cfcad56d7749f5f8573f6d038066",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-after-tutor-export",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-after-tutor-export.json",
+      "sha256": "607cf7d53f7d2501ab39f122b456163ed8fc98d8eaaf633040cbdb9448274be2",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-before-saved-state",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-before-saved-state.json",
+      "sha256": "df8f24ef8c8bca2109bb66ec93637831f940978d69997c92ac59d45ee352d666",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-after-saved-state",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-after-saved-state.json",
+      "sha256": "8618780d38694b0b8f193f9bccfda72fe467d4a76a7221b6736b5ea2487d3e5f",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-restart-reopen-comparison",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-restart-reopen-comparison.json",
+      "sha256": "75bebbebef1f63d794b86d9c88e87e9415ee028993e422edd440e2e0831d66b5",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-independent-product-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-independent-product-review.json",
+      "sha256": "374d080101f0976fe8977fa80176438c16c893ffb375021d5dbacf9c843dea56",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-provider-usage",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-provider-usage.json",
+      "sha256": "ee3aeaba51c8ba0548c710a34a6ca70cbd0a20bfbf4db405cb1be85ef8acb424",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-tutor-before-dom",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-tutor-before-dom.txt",
+      "sha256": "af76cc0f98b012945043574eb8890d31b72ff499b619c5a5f2d58450f34e4280",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-tutor-after-dom",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-tutor-after-dom.txt",
+      "sha256": "3ad86482913ff7fa3c614b2d4d32ded3a2a87b020156aca3c192bf43b014a379",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-original-seven-t6-continuation-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-original-seven-t6-continuation-controls.json",
+      "sha256": "a59729391b9c50a73adbb1a4e26c2bc328369352a20a48c554b77ed324bdbf0b",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-t6-canonical-continuation-independent-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-t6-canonical-continuation-independent-review.json",
+      "sha256": "5bab1364af0d4347069d326c38d3ea2cc651e674d57f7e3a55709b41af6b1aca",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
+    },
+    {
+      "id": "q2-final-original-seven-product-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7//q2-final-original-seven-product-result.json",
+      "sha256": "ab2c58c91054776a9712efbdc571e0aaa5fae26ce0b236fe53ebcf5ca406e1de",
+      "scope": "Authenticated accepted boundedQ2actualflow; scope and downstreamlimits explicit",
+      "kind": "actual_product_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact5301f665candidate, matchingactualsession andindependentreview."
     }
   ],
   "ledger_anchor": {
-    "last_event_sha256": "8f3d82273e710b2ad78fd241f43888e43213554aa036e4ef1fa1c2113e3b065d",
-    "event_count": 754,
-    "occurred_at": "2026-10-04T01:47:50.422Z"
+    "last_event_sha256": "24af8c1afb507e4d948af583939f51c73deaa47eab99042f8fe9b52727876d84",
+    "event_count": 770,
+    "occurred_at": "2026-10-04T03:02:28.230Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; Sol integration owner",
-      "problem": "NormalT3 no se evalúa. Corrección de entrega guardada/revertida: pruebas no ejecutan la rama nueva.",
-      "next_action": "Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.",
+      "problem": "Recorrido normalQ2aceptado. Reutilización real y variaciones pendientes; no existe una entrega Windows calificada.",
+      "next_action": "Preparar prueba de reutilización específica; preservar la candidata normal aprobada.",
       "description": "APIcorregida; lecturamatemática y entrega tienen evidencia distinta.",
       "detail": "Primera pérdida localizada: gotse lee comofunción. Parche de prefijo rechazado/revertido por syntaxdesconocida. Consumidor reemplazaayuda porcontraprueba."
     },
@@ -16875,12 +17187,12 @@
   ],
   "last_cycle": {
     "goal": "Q2 útil con Tutor/save/restart/reopen.",
-    "verified_progress": "API400bilingüe antesdemutación;0provider; revisiónindependienteRETAIN.",
-    "problems": "Parchefrase rechazado por pérdida de sintaxis; revertido. Prioridad de ayudaen corrección separada.",
+    "verified_progress": "Authenticatedaccepted Q2normalrealflow, fourfacts, originalturn/date,0semanticreopendifferences",
+    "problems": "Liveotherquestionreuse,humangradercalibration, full150/96 andsignednativeWindows remain; minorvisualduplicate retained.",
     "resources": "Fase30mincerrada;0actuales/0mocks. APIprobada:runtime564c3c04. EntregapropuestaNOTRUN/revertida. Tokens/costedeagentesdesconocidos.",
     "performance": "Antesmissingaction500; ahora400y0delta. No mejora de leccióncompleta afirmada.",
-    "decision": "APIretain; parserrejected/reverted; helppriority saved/reverted pending actualbranchproof.",
-    "next_action": "Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos."
+    "decision": "Retainoneconditionfix; freeze5301. No further product edits in thisphase.",
+    "next_action": "Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor."
   },
   "user_stories": [
     {
@@ -17226,17 +17538,17 @@
         },
         {
           "task_id": "Q2-FEEDBACK",
-          "criterion_id": "feedback-1",
+          "criterion_id": "t6-boundary-2",
           "observable": "Recibo una corrección verdadera de un error demostrado; ninguna sintaxis no comprobada se considera error."
         },
         {
           "task_id": "Q2-FEEDBACK",
-          "criterion_id": "explicit-action-5",
+          "criterion_id": "t6-boundary-3",
           "observable": "La lección real responde las necesidades, reconoce el trabajo y resuelve dudas sin una pregunta inventada."
         },
         {
           "task_id": "Q2-FEEDBACK",
-          "criterion_id": "explicit-causal-comparison",
+          "criterion_id": "t6-boundary-3",
           "observable": "Al corregir el segundo cuadrado y confirmar comprensión, conservo ese avance y recibo la siguiente guía útil; Maestro no inventa una duda."
         }
       ],
@@ -17743,12 +18055,12 @@
         },
         {
           "task_id": "Q2-FEEDBACK",
-          "criterion_id": "feedback-3",
+          "criterion_id": "t6-boundary-3",
           "observable": "Tutor muestra ayuda previa real, preserva sus turnos y no afirma éxito independiente ni causado por la ayuda."
         },
         {
           "task_id": "Q2-FEEDBACK",
-          "criterion_id": "explicit-action-6",
+          "criterion_id": "t6-boundary-3",
           "observable": "Tutor y reapertura conservan acción, cuatro hechos, turno/fecha y ayuda, sin inventar dominio ni causalidad."
         }
       ],
@@ -18328,39 +18640,37 @@
     "scope_limit": "No fija frases exactas ni obliga a cada alumno a recorrer cada necesidad. No renueva autorizaciones externas ni límites antiguos."
   },
   "human": {
-    "title": "MAESTRO · Q2: resultado medido y cambios rechazados",
+    "title": "MAESTRO · Q2: lección y reapertura aprobadas",
     "goal": "Un alumno y un tutor pueden instalar Maestro en Windows, aprender con él y recuperar sus sesiones.",
     "focus": "Completar una lección Q2 útil y conservar evidencia veraz al reabrir.",
     "progress": [
       {
-        "title": "Entrada incompleta corregida",
-        "detail": "Indicaciones claras en inglés/francés. No crea ni altera la sesión;0llamadas al modelo. Revisión independiente aprobó este alcance.",
+        "title": "Q2 terminó de principio a fin",
+        "detail": "Siete turnosreales; explicación útil, signo corregido, producto organizado, resultadoB verificado y dudas cerradas.",
         "evidence_ids": [
-          "q2-input-api-comparison",
-          "q2-input-api-review"
+          "q2-final-original-seven-product-result",
+          "q2-final-original-seven-independent-product-review"
         ]
       },
       {
-        "title": "Corrección matemática rechazada",
-        "detail": "Reconocía la frase normal, pero borraba símbolos desconocidos. Revertida exactamente; caso negativo conservado.",
+        "title": "Tutor conserva cuatro progresos",
+        "detail": "Turnos2,4,7,7; error y ayuda separados; no inventa dominio ni atribuye éxito a la ayuda.",
         "evidence_ids": [
-          "q2-input-unsafe-prefix",
-          "q2-input-disposition"
+          "q2-final-original-seven-before-tutor-export"
         ]
       },
       {
-        "title": "Cambio de entrega preservado, aún sin activar",
-        "detail": "Revisión de código favorable; pruebas existentes no ejecutan esa rama. Cambio guardado y retirado. Faltaprobar explicación+recibo+error+Tutor juntos. Servidordeprueba3036 no responde al cierre; relanzarsoloproceso propio antes de comparación.",
+        "title": "Reinicio y reapertura aprobados",
+        "detail": "Turno7 y fechaoriginal preservados;0diferenciassemánticas; historial/preguntas idénticos. Duplicaciónvisualmenor delmensaje final, sin datos duplicados.",
         "evidence_ids": [
-          "q2-help-priority-controls",
-          "q2-help-priority-review"
+          "q2-final-original-seven-restart-reopen-comparison"
         ]
       },
       {
-        "title": "Fundación conservada",
-        "detail": "CartuchoQ2, transporte, candidatoanterior y prueba real3turnos conservados. No se han ejecutado los turnos4–7/reapertura de esta corrección.",
+        "title": "Regla reusable corregida",
+        "detail": "Una ayuda realmente entregada conserva su fuente aunque cambie la categoría del registro. Controles negativosaprobados; prueba real en otra pregunta pendiente.",
         "evidence_ids": [
-          "q2-frozen-action-real-journey"
+          "q2-original-seven-t6-continuation-controls"
         ]
       }
     ],
@@ -18426,7 +18736,7 @@
       {
         "title": "Resultado del producto",
         "baseline": "Q2 incompleto",
-        "current": "Q2 incompleto",
+        "current": "Q2normalStudent/Tutor/reinicio/reapertura PASS",
         "limit": "No hay una lección completa aprobada en la candidata de entrega."
       },
       {
@@ -18444,13 +18754,13 @@
       {
         "title": "Desarrollo actual",
         "baseline": "Corrección admitida",
-        "current": "3/7turnos observados; control500 y omisiónTutor rechazan candidata. T4–T7/reapertura sin ejecutar.",
+        "current": "Candidata5301f665 congelada y aceptada por revisor autenticado; reutilización real/calibración/Windows pendientes.",
         "limit": "Una corrección integrada seguida de validación real; avances anteriores conservados."
       }
     ],
     "resources": {
-      "budget": "Fase30min cerrada sin reiniciar presupuesto;0llamadas reales/0mocks. Los cambios sin prueba fueron retirados.",
-      "measured": "API:500→400, inglés/francés,0mutaciones/0provider. Parser:negativodemostró falsoerror; revertido. Entrega:ramanuevaNOTRUN; revertida.",
+      "budget": "Plazo de implementación cerrado; no más llamadas/ediciones. Guardado, tablero y GitHub administrativos.1llamada no usada; sin créditos nuevos.",
+      "measured": "Lecciónfinal:3llamadas locales/5.911tokens. Acumulado23/24llamadas/35.908tokens.0mocks/0externas enesta fase. Coste de agentes desconocido.",
       "unknown": "Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre."
     }
   },

@@ -49,6 +49,7 @@ export const TRANSLATABLE_FIELDS = [
   'problem_contract.learner_questions.items[].question',
   'problem_contract.learner_questions.items[].context',
   'problem_contract.learner_questions.items[].source_fact',
+  'problem_contract.learner_questions.items[].student_help',
   'problem_contract.assessment.correct_solution',
   'problem_contract.assessment.reasoning',
   'problem_contract.assessment.help',

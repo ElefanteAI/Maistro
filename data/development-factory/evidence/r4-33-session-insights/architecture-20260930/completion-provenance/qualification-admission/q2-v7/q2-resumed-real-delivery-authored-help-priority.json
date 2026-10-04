@@ -1,0 +1,17 @@
+{
+  "task": "R4-Q2-RESUMED-REAL-DELIVERY",
+  "attempt_id": "88e02da2-51f9-4d22-81f9-6aef95371a3d",
+  "source": "lib/session-orchestrator.js",
+  "baseline_sha256": "1713B36C54A21B00DF89CC99B37D962A3ED16D04E372C05F88B011D33C36B3BA",
+  "candidate_sha256": "C7E7050272FA0F147F48E79F3D402A98261CB3A66A1864A5E33A693AB160224B",
+  "exact_patch": [
+    "const selectedHelpOwnsDelivery = learnerAction === 'help' && Boolean(selected) && currentOwn;",
+    "if selectedHelpOwnsDelivery, delete safeOptions.evaluatorCorrectionClaimId and safeOptions.addressesClaimIds;",
+    "correction precedence runs only when options.evaluatorCorrectionClaimId && !selectedHelpOwnsDelivery"
+  ],
+  "invariant": "For explicit help with a validated source selected for a current-own inquiry, deliver the authored source and mint its ordinary exact receipt. Preserve the independently computed math-error event/witness unchanged. Work, no-selected help, and non-current inquiries keep existing correction behavior.",
+  "checks": "NOT_RUN by Luna; root will run actual HTTP/UI help-versus-work comparison",
+  "provider_calls": 0,
+  "historical_tests_rerun": 0,
+  "boundary": "Do not change learner-math-assessment.js until independent Sol admission."
+}

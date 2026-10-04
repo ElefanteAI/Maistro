@@ -2,7 +2,7 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-04T01:47:51.139Z; APIretain; parser/helppriority reverted; actualbranchproof NOTRUN.
+> **Updated:** 2026-10-04T03:09:39.215Z; Q2 actual seven-turn/Tutor/restart/reopen accepted; runtime5301 frozen; live reuse next.
 
 ## Delivery contract
 
@@ -15,16 +15,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:0dc98f51bb4b44e9d326cb7dcb19d199a8367a5c189fe833c03be8d8f8e3eddc -->
+<!-- project-control-sha256:721c8db5514fe4212d8847505b09a3d4d5664c5a2ec5e47888e049d28377a88b -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
-**State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 7a1e2b6f / runtime 1d1889e4; recovery 7a1e2b6f.
-**Active work:** Q2: probar entrega y evidencia juntas antes de reactivar el cambio
-**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.
+**State:** 2/9 scoped outcomes PASS; 4/5 Q2 gates PASS. These counts are not release readiness.
+**Candidate:** 7a1e2b6f / runtime 5301f665; recovery 7a1e2b6f.
+**Active work:** Q2normalaceptado: guardar GitHub; reutilización y calificación pendientes
+**Next:** TRANSFER (Luna implementation owner) — Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor.
 
 ## Release milestone map
 
@@ -44,15 +44,15 @@
 
 | Gate | GREEN criterion | Current |
 |---|---|---|
-| Mathematics | No false errors/credit/regressions; supported current result and provenance preserved. | UNVERIFIED |
-| Teaching | Every critical planned need receives correct, relevant, usable booklet teaching; unresolved handoff fails. | FAIL |
+| Mathematics | No false errors/credit/regressions; supported current result and provenance preserved. | PASS |
+| Teaching | Every critical planned need receives correct, relevant, usable booklet teaching; unresolved handoff fails. | PASS |
 | Evaluator | Representative grader agrees with human judgments; repeated identical outputs have stable justified verdicts. | UNVERIFIED |
-| Reliability | Fixed model/settings; zero input/output truncation or provider failure counted as teaching; response latency measured. | UNVERIFIED |
-| Tutor/reopen | Truthful completed-session screens/evidence and original chronology; zero semantic export differences. | FAIL |
+| Reliability | Fixed model/settings; zero input/output truncation or provider failure counted as teaching; response latency measured. | PASS |
+| Tutor/reopen | Truthful completed-session screens/evidence and original chronology; zero semantic export differences. | PASS |
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** NormalT3 no se evalúa. Corrección de entrega guardada/revertida: pruebas no ejecutan la rama nueva. Next: Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Recorrido normalQ2aceptado. Reutilización real y variaciones pendientes; no existe una entrega Windows calificada. Next: Preparar prueba de reutilización específica; preservar la candidata normal aprobada.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Ciclos anteriores cerrados y conservados. Corrección actual30min; máximo5llamadas adicionales desde16/21,6mocks desde14/20; sin créditos ni renovación. Fuente y modelo anteriores preservados.. Account snapshot 2026-10-04T01:20:30.647Z: 56% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -77,12 +77,12 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 |---|---|---|---|---|---|
 | TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
 | Q2-MATH | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
-| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW, Q2-FACT-PERSIST | FAILED | Completar cierre T7 y etiqueta de seguimiento; nueva lección real con las mismas necesidades y reinicio. |
+| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW, Q2-FACT-PERSIST | ACTIVE | Conservar Q2normalaceptado; resolver solo los criterios de variaciones pendientes, sin repetir su prueba completa. |
 | Q2-PERSONAS | R4 | Luna evaluation owner | Q2-NORMAL | WAITING | Use retained normal/novice failures for diagnosis and new independent variations for transfer. |
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
-| Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | BLOCKED | Conservar cuatro hechos ya verificados; comprobar mismos hechos, ayuda y pendientes en nueva sesión completa. |
-| Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | BLOCKED | Conservar reapertura actual; repetir sobre la nueva sesión después de T7 sin perder turno/fecha/ayuda. |
-| TRANSFER | R3, R4 | Luna implementation owner | Q2-PERSONAS, Q2-REOPEN, Q2-RELIABILITY, EVAL-NOISE | WAITING | Select one comparable source-backed question after Q2 acceptance; prove reuse before any wider migration. |
+| Q2-TUTOR | R4 | Sol integration owner | Q2-FEEDBACK | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
+| Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
+| TRANSFER | R3, R4 | Luna implementation owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | READY | Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor. |
 | EVAL-CAL | R5-96 | Sol evaluation owner | none | BLOCKED | Prepare the smallest representative labeled-review packet; request human expert judgment only for missing labels. |
 | EVAL-NOISE | R5-96 | Luna evaluation owner | EVAL-CAL | WAITING | Fix dataset, rubric, grader and settings; measure repeats before interpreting a performance gain. |
 | FREEZE | R3, R4 | Sol integration owner | TRANSFER | WAITING | Freeze only after Q2 and actual reuse pass; bind the qualification packets to that exact identity. |
@@ -142,32 +142,32 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-DELIVERY-CONTRACT | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-EXACT-BINDING | VERIFIED | Ejecutar Q2-DELIVER-COPY y verificar todos sus criterios antes de la lección real. |
 | Q2-DELIVER-COPY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo. |
 | Q2-CONTINUITY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar comparación parcial histórica; su reparación anterior está sustituida por la candidata explícita de Q2-FEEDBACK. No ejecutar otra reparación desde esta tarjeta. |
-| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | READY | Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos. |
+| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | VERIFIED | RecorridoQ2aceptado; no repetir. Probar contrato en otra pregunta sin parche del motor. |
 
 **Latest cycle:**
 - **Goal:** Q2 útil con Tutor/save/restart/reopen.
-- **Verified progress:** API400bilingüe antesdemutación;0provider; revisiónindependienteRETAIN.
-- **Problems:** Parchefrase rechazado por pérdida de sintaxis; revertido. Prioridad de ayudaen corrección separada.
+- **Verified progress:** Authenticatedaccepted Q2normalrealflow, fourfacts, originalturn/date,0semanticreopendifferences
+- **Problems:** Liveotherquestionreuse,humangradercalibration, full150/96 andsignednativeWindows remain; minorvisualduplicate retained.
 - **Resources:** Fase30mincerrada;0actuales/0mocks. APIprobada:runtime564c3c04. EntregapropuestaNOTRUN/revertida. Tokens/costedeagentesdesconocidos.
 - **Performance:** Antesmissingaction500; ahora400y0delta. No mejora de leccióncompleta afirmada.
-- **Decision:** APIretain; parserrejected/reverted; helppriority saved/reverted pending actualbranchproof.
-- **Next action:** Probar el cambio guardado con un turno real: matemáticas contradichas+Askforhelp, y controlSendwork; verificar texto/recibo/error/Tutor juntos antes de repetir7turnos.
+- **Decision:** Retainoneconditionfix; freeze5301. No further product edits in thisphase.
+- **Next action:** Verificar fuente deQ12 y aplicar el mismo contrato de forma reversible; demostrar ayuda/evidencia/cierre/reapertura sin parche del motor.
 
-**History:** 95 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 101 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-FEEDBACK / R4-Q2-AUTHORED-HELP-PRIORITY-ADMISSION.
-- **Baseline:** Frozen1d1889e4 preserved. APIpatch retained; helper restored exact3c69ba7d. Cartucho/modelo unchanged.
-- **Evidence:** q2-input-boundary-api-comparison and independent-review; unsafe-prefix-probe; disposition. Historical3turnactual/Tutorpartial retained.
-- **Decisions:** RetainAPI400bilingual/0mutation/0provider. Reject prefix-stripping after independentnegative. Consumer proposal saved/reverted; branch NOTRUN; no grammar edit.
-- **Blockers:** NormalT3 sentence not evaluated; selected authoredhelp can be replaced by genericcounterexample. No completed currentQ2/Tutor/reopen.
-- **Resources:** Same30mindeadline2026-10-04T01:47:48.257Z;0actual/0mock sofar. Historical16actual/22,297tokens. No additionalcredits; agentcostunknown.
-- **Next action:** Use retained minimal patch for actualhelp/work contrast and exactreceipt/error/Tutor comparison; reactivate only after proof. Resolve conservative mathcoverage before actualfixedseven/Tutor/restart/reopen.
-- **Invalidation:** Runtime/source differs from frozenbase afterAPIedit. Previous full/persistence proofs remain historical, not approval of currentcorrection.
+- **Task:** Q2-FEEDBACK/TUTOR/REOPEN accepted by authenticated GPT-6.1 Sol review24af8c1a. Next tracked taskTRANSFER; admission pending.
+- **Baseline:** Exact runtime5301f665 frozen; app6.12.0/Q2schema7.0.0; rawQ2SHA23de1030; model/settings unchanged. Source recovery delta against16a2f5ce saved.
+- **Evidence:** Finaloriginalseven fullStudent/Tutor/snapshots/providerusage, ownedrestart/reopen comparison and independent review; authenticatedledgeracceptance all15hashes.
+- **Decisions:** Retain source-backed continuity one-condition correction; Q2normal actualflowPASS. Earlier failures and unsafeprefixrevert preserved. No architecture/parser/model changes.
+- **Blockers:** Live same-contract otherquestion reuse NOTRUN; broaderpersona/rotation checks and human grader calibration pending; full150/96/signednativeWindows qualification open.
+- **Resources:** Finalrun3actual/5911tokens; cumulative23/24actual/35908tokens. Previousdeadline2026-10-04T02:56:24.224Z ended; no more implementation/providercalls thisphase. Agentcost unknown.
+- **Next action:** Save exactsource/evidence/checkpoint toGitHub; then admit source-grounded Q12 reuse without enginepatch and preserve Q2candidate.
+- **Invalidation:** Source/model/settings edit invalidates exactcandidate qualification; accepted Q2flow remains scoped to5301. Reopen duplicate finalcopy is minorUIdefect, no extraevents/credit.
 
 ## Evidence retention and conflict resolution
 

@@ -971,9 +971,16 @@
       .composer {
         margin-top: 12px;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-columns: minmax(0, 1fr) auto auto auto;
         gap: 10px;
         align-items: stretch;
+      }
+
+      .chat-action-hint {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
       }
 
       textarea {
@@ -3221,9 +3228,11 @@
             <div id="affordance-row" class="affordance-row"></div>
             <div class="composer">
               <textarea id="message-input"></textarea>
-              <button id="send-btn" class="action"></button>
+              <button id="send-btn" class="action" type="button"></button>
+              <button id="ask-help-btn" class="action secondary" type="button"></button>
               <button id="reset-btn" class="action secondary"></button>
             </div>
+            <div class="chat-action-hint" id="chat-action-hint"></div>
           </section>
         </div>
       </main>
@@ -4301,7 +4310,7 @@
           : t('main_panel.choice_submission_letter', { letter });
 
         els.messageInput.value = submission;
-        await sendMessage();
+        await sendMessage('work');
       }
 
       function renderMath(el) {
@@ -4602,7 +4611,7 @@
           btn.addEventListener('click', () => {
             if (!item.payload || state.paused || state.tutorView || state.sending || state.questionLoading) return;
             els.messageInput.value = item.payload;
-            sendMessage();
+            sendMessage('help');
           });
           els.affordanceRow.appendChild(btn);
         }
@@ -5055,6 +5064,9 @@
         setAttr('#affordance-row', 'aria-label', t('main_panel.affordance_label'));
         const sendBtn = document.getElementById('send-btn');
         if (sendBtn) sendBtn.textContent = t('main_panel.chat_send');
+        const askHelpBtn = document.getElementById('ask-help-btn');
+        if (askHelpBtn) askHelpBtn.textContent = t('main_panel.chat_ask_help');
+        set('#chat-action-hint', t('main_panel.chat_action_hint'));
         set('#reset-btn', t('main_panel.chat_reset'));
         set('#status-mode', t('session_bar.status_engine_checking'));
         set('#status-health', t('session_bar.status_library_checking'));
@@ -5387,7 +5399,7 @@
         }
       }
 
-      async function sendMessage() {
+      async function sendMessage(learnerAction = 'work') {
         const draft = els.messageInput.value;
         const text = els.messageInput.value.trim();
         if (!text || !state.currentId) return;
@@ -5412,6 +5424,7 @@
               student_id: state.studentId,
               student_label: state.studentLabel,
               message: text,
+              learner_action: learnerAction,
             }),
           });
 
@@ -5494,7 +5507,8 @@
         await startQuestion(state.currentId, { forceNew: true, sessionId: freshSessionId });
       }
 
-      els.sendBtn.addEventListener('click', sendMessage);
+      els.sendBtn.addEventListener('click', () => sendMessage('work'));
+      document.getElementById('ask-help-btn')?.addEventListener('click', () => sendMessage('help'));
       els.resetBtn.addEventListener('click', resetCurrent);
       els.messageInput.addEventListener('keydown', event => {
         if (event.key === 'Enter' && !event.shiftKey) {
@@ -5619,6 +5633,8 @@
         (debrief.graph_progress || []).forEach(item => {
           const status = item.support_status === 'progress_origin_unverified'
             ? t('tutor_lens.debrief_graph_progress_origin_unknown')
+            : item.support_status === 'progress_prior_support_unknown'
+              ? t('tutor_lens.debrief_graph_progress_support_unknown')
             : item.support_status === 'progress_after_logged_support'
               ? t('tutor_lens.debrief_graph_progress_after_support')
               : t('tutor_lens.debrief_graph_progress_without_support');
@@ -5834,6 +5850,8 @@
         }
         const interactionDisabled = state.paused || state.tutorView || state.sending || state.questionLoading;
         if (els.sendBtn) els.sendBtn.disabled = interactionDisabled;
+        const askHelpBtn = document.getElementById('ask-help-btn');
+        if (askHelpBtn) askHelpBtn.disabled = interactionDisabled;
         if (els.resetBtn) els.resetBtn.disabled = interactionDisabled;
         if (els.messageInput) els.messageInput.disabled = interactionDisabled;
         els.affordanceRow?.querySelectorAll('button').forEach(button => { button.disabled = interactionDisabled; });
@@ -5936,6 +5954,8 @@
           (current.graph_progress || []).forEach(item => {
             const status = item.support_status === 'progress_origin_unverified'
               ? t('tutor_lens.debrief_graph_progress_origin_unknown')
+              : item.support_status === 'progress_prior_support_unknown'
+                ? t('tutor_lens.debrief_graph_progress_support_unknown')
               : item.support_status === 'progress_after_logged_support'
                 ? t('tutor_lens.debrief_graph_progress_after_support')
                 : t('tutor_lens.debrief_graph_progress_without_support');

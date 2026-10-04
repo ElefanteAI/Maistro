@@ -1,0 +1,143 @@
+{
+  "schema": "q2-canonical-error-reporting-projection.v1",
+  "created_at": "2026-10-04T02:22:55.429Z",
+  "working_directory": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/",
+  "source": {
+    "file": "lib/session-analytics.js",
+    "before_sha256": "23746ecfa4de8238171af0dd7c000bf164bd025964686d8cbbb98a594e0e5900",
+    "after_sha256": "b170ee5b5a3cfe4345d3a7c0ca648504046ebbaa67addecd8f40eda5f7e85ad1",
+    "change": "Anchored source-id route binding; bilingual label for evaluator_verified_contradiction via pick."
+  },
+  "resources": {
+    "provider_calls": 0,
+    "model_calls": 0,
+    "mock_calls": 0
+  },
+  "input": {
+    "artifact": "q2-help-priority-real-comparison.json",
+    "session_id": "q2-help-priority-real-1791079088560",
+    "actual_model_calls": 1,
+    "raw_cart_sha256": "23de1030b2037b1243274324602fb1647e82c100d8cf8807552c117bd2dc8682",
+    "compiled_route_ids": [
+      "verified_result"
+    ],
+    "events": [
+      {
+        "turn": 2,
+        "type": "observed_math_error",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "claim_id": "0777bae04d77b38b0f8cc9e80ab579695ee0ba32bf9a23c93d2ca9790f44503a",
+        "route_id": "second_square",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "raw_start": 19,
+        "raw_end": 32,
+        "reason": "computed_source_mismatch",
+        "witness": {
+          "variable_values": {
+            "x": 1
+          },
+          "claimed_value": 25,
+          "source_value": 1
+        }
+      },
+      {
+        "turn": 3,
+        "type": "teaching_support",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "claim_id": "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "source_role": "evaluator_verified_contradiction",
+        "source_payload_sha256": "9b7c1b64f5dfc288f2af483322874d34dd4da1a0e1e5d4c7b2f3ed725aebf466",
+        "content_sha256": "5c639f40d044844f3e5f8f55daa4dbf95c0de765878ce011c92de43db031a4ed",
+        "relation_status": "evaluator_verified",
+        "addresses_claim_ids": [
+          "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7"
+        ]
+      },
+      {
+        "turn": 3,
+        "type": "observed_math_error",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "claim_id": "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7",
+        "route_id": "second_square",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "raw_start": 19,
+        "raw_end": 32,
+        "reason": "computed_source_mismatch",
+        "witness": {
+          "variable_values": {
+            "x": 1
+          },
+          "claimed_value": 25,
+          "source_value": 1
+        }
+      }
+    ]
+  },
+  "before": {
+    "errors": [
+      {
+        "claim_id": "0777bae04d77b38b0f8cc9e80ab579695ee0ba32bf9a23c93d2ca9790f44503a",
+        "route_id": "second_square",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "attribution_status": "source_changed_unconfirmed",
+        "assistance_status": "not_linked"
+      },
+      {
+        "claim_id": "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7",
+        "route_id": "second_square",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "attribution_status": "source_changed_unconfirmed",
+        "assistance_status": "delivered"
+      }
+    ],
+    "support_label": "Verified expanded result and matching choice",
+    "session_complete": false
+  },
+  "after": {
+    "errors": [
+      {
+        "claim_id": "0777bae04d77b38b0f8cc9e80ab579695ee0ba32bf9a23c93d2ca9790f44503a",
+        "route_id": "second_square",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "attribution_status": "source_current",
+        "assistance_status": "not_linked"
+      },
+      {
+        "claim_id": "7822c588a870dec9c02d54501bc3a189208c8b1b66798c05a459f62a8acefeb7",
+        "route_id": "second_square",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "attribution_status": "source_current",
+        "assistance_status": "delivered"
+      }
+    ],
+    "support_label_en": "Computed counterexample verified",
+    "support_label_fr": "Contre-exemple calculé vérifié",
+    "session_complete": false
+  },
+  "changed_projection_paths": {
+    "en": [
+      "support[0].description",
+      "observed_math_errors[0].attribution_status",
+      "observed_math_errors[1].attribution_status"
+    ],
+    "fr": [
+      "support[0].description",
+      "observed_math_errors[0].attribution_status",
+      "observed_math_errors[1].attribution_status"
+    ]
+  },
+  "events_unchanged": true,
+  "source_binding_controls": {
+    "exact_named_path_and_hash": "source_current",
+    "wrong_path": "source_changed_unconfirmed",
+    "wrong_field": "source_changed_unconfirmed",
+    "missing_source": "source_changed_unconfirmed",
+    "changed_hash": "source_changed_unconfirmed"
+  },
+  "syntax_check": "node --check lib/session-analytics.js passed"
+}
