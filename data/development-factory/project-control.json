@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-04T00:32:35.057Z",
+  "updated_at": "2026-10-04T00:59:40.182Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -12,7 +12,7 @@
   "candidate": {
     "source_commit": "7a1e2b6fdae84fb14b5eba300f9b3e9adc3c0d00",
     "recovery_commit": "7a1e2b6fdae84fb14b5eba300f9b3e9adc3c0d00",
-    "runtime_sha256": "51320c8dd3c82bf90b592f161643d8bbf2459833ea182ab594221f61db249013",
+    "runtime_sha256": "1d1889e42a8eb4092777623b54b23696aef6664ca981a6a11d48cefd1f220da1",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
     "cartridge_sha256": "23de1030b2037b1243274324602fb1647e82c100d8cf8807552c117bd2dc8682",
@@ -20,17 +20,18 @@
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
-    "state": "FROZEN_SOURCE_UNVERIFIED; runtime51320c8d es última observación fallida, no esta fuente nueva.",
-    "working_tree_state": "Explicit learner-action source frozen23:40:35.764Z; all15 working-source/copy hashes match. No loaded runtime for this source; old3036 server stopped.",
-    "working_tree": "Explicit learner-action source frozen23:40:35.764Z; all15 working-source/copy hashes match. No loaded runtime for this source; old3036 server stopped.",
-    "github_checkpoint_commit": "dbab7a1dd908065afc178b8cc1b950c2969b6532",
+    "state": "FROZEN_TESTED_REJECTED_NOT_RELEASE_READY",
+    "working_tree_state": "All15 source/frozen hashes match. Three actual Student turns and authenticated partial Tutor observed; missing-action500 and omitted T3 diagnostic block acceptance.",
+    "working_tree": "All15 source/frozen hashes match. Three actual Student turns and authenticated partial Tutor observed; missing-action500 and omitted T3 diagnostic block acceptance.",
+    "github_checkpoint_commit": "d289fbec8285c619d0800d33e4f70cecdd2f3c62",
     "current_evidence_manifest": "q2-explicit-source-recovery",
     "source_manifest_sha256": "817c8b424cf37de7956bb9571a9e4bd2369b2230873415cdadbb9f9ce757d307",
     "source_commit_use": "Base for the frozen fifteen-file overlay, not a tested exact-source commit",
-    "runtime_use": "Last observed failed isolated runtime51320c8d; not the new explicit-action source",
-    "frozen_source_runtime_sha256": null
+    "runtime_use": "Exact frozen explicit-action source loaded and tested; rejected on actual control and Tutor omission.",
+    "frozen_source_runtime_sha256": "1d1889e42a8eb4092777623b54b23696aef6664ca981a6a11d48cefd1f220da1",
+    "last_observed_failed_runtime": "51320c8dd3c82bf90b592f161643d8bbf2459833ea182ab594221f61db249013"
   },
-  "active_work": "Q2-FEEDBACK: verificación pendiente de la candidata guardada, sin otra reparación.",
+  "active_work": "Q2: prueba real detenida; candidata rechazada por dos fallos concretos",
   "next_task_id": "Q2-FEEDBACK",
   "outcomes": [
     {
@@ -7065,8 +7066,8 @@
         "Q2-DELIVERY-CONTRACT"
       ],
       "status": "FAILED",
-      "factory_task_id": "R4-Q2-EXPLICIT-LEARNER-ACTION-DELIVERY",
-      "packet": "data/development-factory/packets/sdd-q2-explicit-learner-action-delivery.json",
+      "factory_task_id": "R4-Q2-FROZEN-ACTION-PRODUCT-VERIFICATION",
+      "packet": "data/development-factory/packets/sdd-q2-frozen-action-product-verification.json",
       "resources": {
         "required": [
           "Luna: fuente explícita congelada, sin nuevos cambios",
@@ -7074,12 +7075,11 @@
           "Sol: recorrido real y comparación Student/Tutor/reapertura"
         ],
         "budget": {
-          "admitted": false,
-          "max_elapsed_ms": 5400000,
-          "max_provider_calls": 41,
+          "admitted": true,
+          "max_elapsed_ms": 1500000,
+          "max_provider_calls": 7,
           "max_cost_usd": 0,
-          "additional_credits_allowed": false,
-          "state": "EXPIRED_NO_BUDGET_RESET"
+          "additional_credits_allowed": false
         },
         "used_runs": [
           {
@@ -7143,8 +7143,27 @@
             "cost_usd": 0,
             "outcome": "FAIL_FIRST_ACTUAL_TURN",
             "scope": "Actual stopped20:10:29Z before global deadline; elapsed_ms includes later administrative closure, exceeding local600000 by519859. No T2–T7/reopen."
+          },
+          {
+            "scope": "Frozen explicit-action actual verification; failed90mincycle unchanged",
+            "elapsed_ms": 587876,
+            "max_elapsed_ms": 1500000,
+            "actual_model_calls": 2,
+            "total_tokens": 3749,
+            "mock_requests": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "outcome": "REJECTED_CANDIDATE_STOPPED_VERIFICATION"
           }
-        ]
+        ],
+        "previous_budget": {
+          "admitted": false,
+          "max_elapsed_ms": 5400000,
+          "max_provider_calls": 41,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false,
+          "state": "EXPIRED_NO_BUDGET_RESET"
+        }
       },
       "acceptance": [
         {
@@ -7252,8 +7271,11 @@
         {
           "id": "explicit-action-2",
           "check": "Existing mathematics/evidence/source guards apply to BOTH actions; unsupported/planned work remains unassessed and work creates no mastery or automatic concern resolution.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "FAIL",
+          "evidence": [
+            "q2-frozen-action-real-journey",
+            "q2-frozen-action-verification-review"
+          ]
         },
         {
           "id": "explicit-action-3",
@@ -7264,20 +7286,27 @@
         {
           "id": "explicit-action-4",
           "check": "Missing/unknown action never silently becomes work/help; V6 legacy behavior preserved and provider failure never becomes learner reply or qualified evidence.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "FAIL",
+          "evidence": [
+            "q2-frozen-action-controls",
+            "q2-frozen-action-verification-review"
+          ]
         },
         {
           "id": "explicit-action-5",
           "check": "Actual original7 helpT1/T3/T5 workT2/T4/T6/T7 useful booklet teaching and genuine concern resolution; four visible progress facts, separate outcome/help/unknown steps and original completion turn/date.",
           "status": "UNVERIFIED",
-          "evidence": []
+          "evidence": [
+            "q2-frozen-action-real-journey"
+          ]
         },
         {
           "id": "explicit-action-6",
           "check": "Authenticated visible Tutor and saved snapshot agree; owned restart/reopen preserves original source/turn/action/support/progress/completion evidence.",
           "status": "UNVERIFIED",
-          "evidence": []
+          "evidence": [
+            "q2-frozen-action-real-journey"
+          ]
         },
         {
           "id": "explicit-action-7",
@@ -7289,7 +7318,9 @@
           "id": "explicit-causal-comparison",
           "check": "Same authentic preT4 chronology and identical retained T4 through Send work: zero new question/model interpretation, actual ACK resolves prior concern, correct second square preserved, useful next booklet multiplication teaching, zero source-unavailable notices/provider failures/truncation. Any failure rejects candidate; retain unchanged seven-turn/Tutor/persistence acceptance.",
           "status": "UNVERIFIED",
-          "evidence": []
+          "evidence": [
+            "q2-frozen-action-real-journey"
+          ]
         }
       ],
       "evidence": [
@@ -7317,10 +7348,14 @@
         "q2-explicit-source-recovery",
         "q2-explicit-final-disposition",
         "q2-explicit-action-causal-readonly-review",
-        "q2-delivery-control-independent-review"
+        "q2-delivery-control-independent-review",
+        "q2-frozen-verification-admission",
+        "q2-frozen-action-real-journey",
+        "q2-frozen-action-controls",
+        "q2-frozen-action-verification-review"
       ],
-      "blocker": "La fuente explícita está congelada y sus 15copias coinciden, pero no tiene controles negativos ejecutados, revisión final ni recorrido real. El intento terminó incompleto al vencer su límite global.",
-      "next_action": "Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación.",
+      "blocker": "Control sin acción: servidor500 por incompatibilidad respuesta/comprobante. T3: corrige el signo pero Tutor omite el error observado. Q2 y reapertura incompletos.",
+      "next_action": "Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa.",
       "completion_basis": null,
       "causal_task_record": {
         "requirement": "R4 actual Q2 teaching, truthful evidence and persistence",
@@ -7355,20 +7390,20 @@
         "result": "INCOMPLETE_FROZEN_SOURCE_UNVERIFIED"
       },
       "human": {
-        "title": "Q2: demostrar la lección en la candidata guardada",
+        "title": "Q2: prueba real falló; dos causas pendientes",
         "outcome": "Como alumno puedo entregar mi trabajo o pedir ayuda; Tutor conserva lo demostrado sin inventar preguntas ni dominio.",
         "area": "Intención del alumno, continuidad y evidencia compartida",
-        "cause_status": "Fallo causal retenido y cambio de servidor revisado; resultado real todavía sin comprobar",
+        "cause_status": "Error de entrega localizado; omisión del error matemático confirmada, origen exacto por trazar",
         "symptom": "Un cálculo correcto acompañado de una confirmación se convirtió en una pregunta pendiente que bloqueó la lección.",
-        "cause": "El modelo podía convertir una interpretación no comprobada en estado oficial del alumno.",
-        "change": "Trabajo declarado evita la clasificación del modelo; ayuda selecciona material del cuadernillo. La revisión confirma cambio de servidor, no una lección completada.",
-        "check": "Mismo T4: 0 dudas inventadas, confirmación real, cálculo conservado y siguiente guía útil. Lección: 7 turnos, 3 ayudas correctas, 4 hechos en Tutor y 0 diferencias al reabrir.",
+        "cause": "El finalizador puede cambiar la respuesta conservando la autorización de otra respuesta. Separadamente, la corrección del signo no aparece como evidencia observada en Tutor.",
+        "change": "Ningún cambio nuevo de producto. Prueba de candidata congelada y revisión independiente: rechazo confirmado.",
+        "check": "Control400 sin mutación PASS; entrada sin acción500 FAIL; T1–T3 observados, T4–T7/reinicio sin ejecutar.",
         "owner": "Luna sole implementation owner; Sol integration owner",
-        "blocker": "Faltan controles afectados y conversación real de esta fuente; la revisión de código no prueba enseñanza útil.",
-        "next": "Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación.",
-        "scope_note": "Una candidata congelada. Solo comprobar la lección, controles afectados, Tutor y reapertura; toda nueva edición necesita el fallo real y una disposición causal independiente."
+        "blocker": "Control sin acción: servidor500 por incompatibilidad respuesta/comprobante. T3: corrige el signo pero Tutor omite el error observado. Q2 y reapertura incompletos.",
+        "next": "Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa.",
+        "scope_note": "Solo verificar esta fuente:25min, máximo7llamadas adicionales,0mocks/externas/ediciones. Primerfallo cierra fase; ciclo90min anterior conservado."
       },
-      "attempt_id": "f049d1ac-b78d-4a71-b36b-afa6fd8b2b4f",
+      "attempt_id": "1f8f52a9-eb7c-4521-b9c4-f0ed185ef45a",
       "started_at": "2026-10-03T22:06:36.115Z",
       "deadline": "2026-10-03T23:36:36.115Z",
       "strategy_id": "q2-explicit-learner-action",
@@ -7424,17 +7459,17 @@
         {
           "metric": "Actual original lesson turns",
           "required": 7,
-          "observed": 0
+          "observed": 3
         },
         {
           "metric": "Useful correct explanations at the three planned help requests",
           "required": 3,
-          "observed": 0
+          "observed": 2
         },
         {
           "metric": "Visible Tutor progress/result facts with source and original turn",
           "required": 4,
-          "observed": null
+          "observed": 1
         },
         {
           "metric": "False math errors or unsupported mastery/causal-success claims",
@@ -7448,16 +7483,32 @@
         }
       ],
       "readonly_review": {
-        "evidence": "q2-explicit-action-causal-readonly-review",
-        "status": "INSPECTED_NOT_PRODUCT_ACCEPTED",
-        "reviewer": "GPT-6.1 Sol independent read-only reviewer"
+        "evidence": "q2-frozen-action-verification-review",
+        "status": "REJECTED_CANDIDATE_STOPPED_VERIFICATION",
+        "reviewer": "GPT-6.1 Sol independent read-only reviewer",
+        "ledger_review_authentication": "Artifact independently supplied; no authenticated review.recorded event claimed"
       },
       "delivery_decision": {
-        "evidence": "q2-delivery-control-independent-review",
-        "implementation": "CLOSED_PENDING_FROZEN_CANDIDATE_DISPOSITION",
-        "next_eligible_work": "UNCHANGED_FULL_PRODUCT_VERIFICATION",
+        "evidence": "q2-frozen-action-verification-review",
+        "implementation": "CANDIDATE_REJECTED_EXISTING_SOURCE_PRESERVED",
+        "next_eligible_work": "Bounded existing finalizer composition correction; separate existing evaluator omission diagnosis. No implementation admitted in stopped verification phase.",
         "new_architecture_or_factory_work": "NOT_ADMITTED",
         "acceptance_weakened": false
+      },
+      "verification_phase": {
+        "started_at": "2026-10-04T00:43:30.398Z",
+        "deadline": "2026-10-04T01:08:30.398Z",
+        "cumulative_actual_before": 14,
+        "new_actual_calls": 2,
+        "new_mock_calls": 0,
+        "source_edits_allowed": false,
+        "closed_strategy_counts_preserved": true,
+        "finished_at": "2026-10-04T00:53:18.274Z",
+        "result": "REJECTED_CANDIDATE_STOPPED_VERIFICATION",
+        "total_tokens": 3749,
+        "elapsed_until_stop_ms": 587876,
+        "cumulative_actual_calls": 16,
+        "frozen_source_drift": 0
       }
     }
   ],
@@ -13964,6 +14015,12 @@
         "external_calls": 0
       },
       "next_action": "Closed; declared learner action authority admitted independently."
+    },
+    {
+      "task_id": "R4-Q2-EXPLICIT-LEARNER-ACTION-DELIVERY",
+      "attempt_id": "f049d1ac-b78d-4a71-b36b-afa6fd8b2b4f",
+      "status": "failed",
+      "current_use": "Historical closed90minimplementation attempt; current candidate verification only"
     }
   ],
   "evidence": [
@@ -16099,21 +16156,45 @@
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-delivery-control-independent-review.json",
       "sha256": "de476f2a3a5663391c00fdadb1b289dc01b82aa0d0fd0784ab5642ec0d733be2",
       "current_use": "CURRENT observed delivery-control failure and frozen-candidate disposition; no product acceptance"
+    },
+    {
+      "id": "q2-frozen-verification-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-frozen-verification-admission.json",
+      "sha256": "b5a852b7d9cf24708b3508fa6c98b90c2ab59ef10a737f53ef99903351352f5b",
+      "current_use": "CURRENT admitted verification only, no new repair"
+    },
+    {
+      "id": "q2-frozen-action-real-journey",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-frozen-action-real-journey.json",
+      "sha256": "1528948ad77aaf2713754c0d047b923fc04cab3ad7295b113be6e064038b3235",
+      "current_use": "CURRENT frozen runtime1d1889e4 failed verification; no completed Q2 or release acceptance"
+    },
+    {
+      "id": "q2-frozen-action-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-frozen-action-zero-inference-controls.json",
+      "sha256": "5b890699db995945d8bc80a02297bc1331081b027f2bf5e01dd15442b559c1f7",
+      "current_use": "CURRENT frozen runtime1d1889e4 failed verification; no completed Q2 or release acceptance"
+    },
+    {
+      "id": "q2-frozen-action-verification-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-frozen-action-verification-independent-review.json",
+      "sha256": "ba805c94026c523179482bdd0ffc73b1aa8178f3c259710394795596814aaf1f",
+      "current_use": "CURRENT frozen runtime1d1889e4 failed verification; no completed Q2 or release acceptance"
     }
   ],
   "ledger_anchor": {
-    "last_event_sha256": "4bd91ecd7b5125f167b413a5d02ac1fed9d1940ef93d58c2fcb264570e90f9a7",
-    "event_count": 737,
-    "occurred_at": "2026-10-03T23:40:39.647Z"
+    "last_event_sha256": "fdc9f1ac9060e7bfcc28d2ebb6cd6df85aeec325ed723246229fc5f04a33d56f",
+    "event_count": 742,
+    "occurred_at": "2026-10-04T00:58:09.854Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; Sol integration owner",
-      "problem": "Faltan controles afectados y conversación real de esta fuente; la revisión de código no prueba enseñanza útil.",
-      "next_action": "Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación.",
-      "description": "Declarar trabajo/ayuda sin conceder al modelo autoridad para inventar una pregunta.",
-      "detail": "T2 aislado pasó; T4 comparable falló. Decisión independiente admitió la corrección explícita; la candidata final sigue sin verificar."
+      "problem": "Control sin acción: servidor500 por incompatibilidad respuesta/comprobante. T3: corrige el signo pero Tutor omite el error observado. Q2 y reapertura incompletos.",
+      "next_action": "Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa.",
+      "description": "Respuesta y su validación deben coincidir; la ayuda no debe borrar matemáticas ofrecidas.",
+      "detail": "Revisión independiente confirma rechazo. Primera pérdida exacta T3 dentro del evaluador aún sin localizar; no atribuir500 solo a ausencia de acción."
     },
     {
       "id": "B-HUMAN",
@@ -16129,7 +16210,7 @@
     }
   ],
   "resources": {
-    "budget": "Una intervención compartida: máximo90min/20mocks/21solicitudes al modelo final; sin créditos nuevos ni reinicios de presupuesto. Límite vencido; desarrollo detenido. El próximo resultado debe ser verificación, sin reiniciar una estrategia cerrada.",
+    "budget": "Ciclo90min anterior vencido y conservado. Fase independiente de verificación25min cerrada por primerfallo;2/7llamadas adicionales, acumulado16/21. Ninguna reparación nueva admitida; sin créditos adicionales.",
     "account_snapshot": {
       "measured_at_utc": "2026-10-03T18:06:07Z",
       "used_percent": 39,
@@ -16140,7 +16221,7 @@
       "observed_at": "2026-10-03T18:06:07Z",
       "current_use": "Historical account snapshot; current remaining quota unknown, not a task budget or project spend"
     },
-    "measured": "14llamadas al tutorGemma local:18.548tokens;14mocks;0externas. Tokens/coste de agentes de desarrollo desconocidos. Fuente explícita sin llamadas.",
+    "measured": "Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos.",
     "unknowns": "Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre.",
     "goal_counter": {
       "observed_at": "2026-10-03T15:37:50.000Z",
@@ -16414,6 +16495,16 @@
       "cost_usd": "UNKNOWN_ENGINEERING",
       "scope": "22:06–23:36UTC shared intervention exceeded by source/closure; explicit final source0calls. Not additive with earlier per-attempt receipts.",
       "evidence": "q2-explicit-final-disposition"
+    },
+    {
+      "task_id": "R4-Q2-FROZEN-ACTION-PRODUCT-VERIFICATION",
+      "attempt_id": "1f8f52a9-eb7c-4521-b9c4-f0ed185ef45a",
+      "actual_model_calls": 2,
+      "total_tokens": 3749,
+      "mock_requests": 0,
+      "external_calls": 0,
+      "elapsed_ms": 587876,
+      "scope": "Frozen runtime1d1889e4 actual verification only, stoppedfirstfailure"
     }
   ],
   "performance": [
@@ -16432,7 +16523,7 @@
     {
       "metric": "Actual Q2 lesson closure",
       "baseline": "Retained personas failed",
-      "current": "Runtime anterior51320c8d: T2PASS, T4FAIL; ninguna lección completa. Fuente explícita actual: cero llamadas y recorrido sin ejecutar.",
+      "current": "Runtime1d1889e4:3/7turnos observados,2 ayudas útiles,1 progreso visible. Control500 y omisiónT3 rechazan candidata; cierre/reapertura sin ejecutar.",
       "noise_and_limits": "Éxitos parciales se conservan con su identidad; no califican la nueva fuente. Faltan Student7/Tutor/reinicio/reapertura."
     },
     {
@@ -16444,13 +16535,13 @@
     {
       "metric": "Response speed",
       "baseline": "Historical b4/150 median1688ms,p955497ms",
-      "current": "Nueva candidata sin medir; no hay comparación de velocidad equivalente.",
+      "current": "Dos respuestas del modelo:21.218ms y1.186ms. Sin muestra comparable para declarar mejora o percentiles.",
       "noise_and_limits": "No extrapolar percentiles o mejora desde turnos parciales de otras candidatas."
     },
     {
       "metric": "Cost",
       "baseline": "Historical free learner $0 reported; Tutor/Codex cost unknown",
-      "current": "Intervención actual:14llamadas al tutor local/18548tokens;14mocks;0externas. Agentes/factura desconocidos.",
+      "current": "Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos.",
       "noise_and_limits": "No paid learner calls or extra-credit purchase; tokens and dollars are separate."
     }
   ],
@@ -16647,12 +16738,12 @@
   ],
   "last_cycle": {
     "goal": "Q2 completo y reutilizable antes de ampliar",
-    "verified_progress": "Revisión independiente identifica fallo de control de entrega: implementación pasó el límite y nueva fuente tuvo0pruebas reales. La fuente y toda evidencia permanecen recuperables; Q2 no avanzó.",
-    "problems": "Se protegieron requisitos en el papel, pero no la ventana de verificación completa. No existe aceptación del producto sobre la candidata actual.",
-    "resources": "Esta revisión:0llamadas al tutor/0externas/0ediciones de fuente. Intervención anterior14llamadas locales/18548tokens; consumo de agentes desconocido.",
-    "performance": "Candidata actual:0/7turnos reales;0/3ayudas verificadas;4hechos Tutor y0diferencias de reapertura aún sin medir.",
-    "decision": "Cerrar ediciones de la candidata. Próxima ejecución elegible: criterio completo sin editar; después demostrar reutilización sin parche específico. No rediseño de fábrica ni rebaja de criterios.",
-    "next_action": "Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación."
+    "verified_progress": "T1/T3 ayudas correctas; T2 primer cuadrado y contexto de soporte visibles en Tutor. Control400 sin mutación. Ningún recorrido completo.",
+    "problems": "Control sin acción: servidor500 por incompatibilidad respuesta/comprobante. T3: corrige el signo pero Tutor omite el error observado. Q2 y reapertura incompletos.",
+    "resources": "Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos.",
+    "performance": "3/7turnos;2/3ayudas;1/4hechos visibles;reapertura sin ejecutar. Sin drift de15archivos.",
+    "decision": "Rechazar candidata. Conservar fuente, conversación, controles y revisión. No inferir causa del500 solo por acción omitida; no nuevo parche durante fase detenida.",
+    "next_action": "Luna: corregir la composición de respuesta y comprobante en el finalizador existente; verificar la misma entrada sin atribuirle un error matemático. Luego localizar la pérdida del error de signo T3 antes de repetir la lección completa."
   },
   "user_stories": [
     {
@@ -18100,69 +18191,39 @@
     "scope_limit": "No fija frases exactas ni obliga a cada alumno a recorrer cada necesidad. No renueva autorizaciones externas ni límites antiguos."
   },
   "human": {
-    "title": "MAESTRO · Q2 pendiente de verificación",
+    "title": "MAESTRO · Q2: candidata probada y rechazada",
     "goal": "Un alumno y un tutor pueden instalar Maestro en Windows, aprender con él y recuperar sus sesiones.",
     "focus": "Completar una lección Q2 útil y conservar evidencia veraz al reabrir.",
     "progress": [
       {
-        "title": "Lo útil conservado",
-        "detail": "Una sesión anterior conserva cuatro hechos visibles en Tutor, ayuda y fuente, turno/fecha original y guardado/reinicio/reapertura sin diferencias. No fue una lección Q2 completa aprobada.",
+        "title": "Lo que funcionó en esta prueba",
+        "detail": "Tres turnos reales: ayuda para empezar, primer cuadrado correcto y explicación correcta del signo. Tutor conserva el primer resultado y su ayuda. La lección quedó incompleta.",
+        "evidence_ids": [
+          "q2-frozen-action-real-journey"
+        ]
+      },
+      {
+        "title": "Fallo localizado en el motor",
+        "detail": "Una entrada sin acción devolvió500. El finalizador puede sustituir la respuesta y conservar el comprobante de otra; la protección la rechaza. Entrada y acción están combinadas: no se atribuye el fallo solo al botón ausente.",
+        "evidence_ids": [
+          "q2-frozen-action-controls",
+          "q2-frozen-action-verification-review"
+        ]
+      },
+      {
+        "title": "Tutor omite una observación real",
+        "detail": "El alumno ofreció un resultado con signo incorrecto. Maestro mostró la expansión correcta, pero Tutor no registró ese error. El punto exacto de pérdida dentro del evaluador sigue pendiente.",
+        "evidence_ids": [
+          "q2-frozen-action-real-journey",
+          "q2-frozen-action-verification-review"
+        ]
+      },
+      {
+        "title": "Base útil anterior, conservada",
+        "detail": "Una sesión anterior conserva cuatro hechos en Tutor y reinicio/reapertura sin diferencias. Pertenece a otra candidata y no aprueba esta lecciónQ2.",
         "evidence_ids": [
           "q2-support-native-result",
           "q2-support-native-review"
-        ]
-      },
-      {
-        "title": "T3 no es el fallo principal comprobado",
-        "detail": "La explicación de signos fue matemáticamente correcta en evidencia anterior y en el replay actual. La prueba exigía una frase literal que no era el criterio matemático.",
-        "evidence_ids": [
-          "t3-frozen-native-review",
-          "q2-exact-binding-review"
-        ]
-      },
-      {
-        "title": "Error del proceso de desarrollo",
-        "detail": "T5 fue señalado como fallo del producto, pero la prueba enviaba un ID incompleto. Parchear sin revisar el transcript produjo trabajo innecesario.",
-        "evidence_ids": [
-          "q2-t5-invalid-harness-source",
-          "q2-exact-binding-review"
-        ]
-      },
-      {
-        "title": "Mejora parcial comprobada",
-        "detail": "La prueba controlada de T6 ya ofrece la siguiente guía del cuadernillo sin inventar dominio. Faltan conversación completa, variaciones y comprobación real con Tutor/reapertura.",
-        "evidence_ids": [
-          "q2-continuity-discriminant"
-        ]
-      },
-      {
-        "title": "Q2 sigue sin completar",
-        "detail": "T2 pasó; T4 volvió a fallar. Nueva interfaz trabajo/ayuda congelada, sin prueba real. No se cuentan controles estáticos como producto.",
-        "evidence_ids": [
-          "q2-isolated-t4-failure",
-          "q2-explicit-action-independent"
-        ]
-      },
-      {
-        "title": "Qué se conserva y qué no demuestra",
-        "detail": "Controles parciales de fuente, contexto y cambio de idioma pasan. No prueban una lección real ni toda la matriz; la candidata sigue sin calificar.",
-        "evidence_ids": [
-          "q2-final-source-freeze",
-          "q2-final-source-reject"
-        ]
-      },
-      {
-        "title": "Revisión nueva: qué cambia realmente",
-        "detail": "El servidor deja de pedir al modelo que clasifique el trabajo declarado. Sigue faltando demostrar enseñanza útil; el siguiente control compara el mismo T4, no una respuesta elegida para pasar.",
-        "evidence_ids": [
-          "q2-explicit-action-causal-readonly-review"
-        ]
-      },
-      {
-        "title": "Por qué la corrección no llegó a entrega",
-        "detail": "El último cambio empezó con menos de9minrestantes y terminó fuera del límite; tuvo0pruebas reales. La revisión atribuye esto al control de ejecución, sin declarar inútil toda la base técnica.",
-        "evidence_ids": [
-          "q2-delivery-control-independent-review"
         ]
       }
     ],
@@ -18246,13 +18307,13 @@
       {
         "title": "Desarrollo actual",
         "baseline": "Corrección admitida",
-        "current": "T2 anteriorPASS; T4FAIL. Nueva fuente explícita congelada, cero pruebas reales.",
+        "current": "3/7turnos observados; control500 y omisiónTutor rechazan candidata. T4–T7/reapertura sin ejecutar.",
         "limit": "Una corrección integrada seguida de validación real; avances anteriores conservados."
       }
     ],
     "resources": {
-      "budget": "Una intervención compartida: máximo90min/20mocks/21solicitudes al modelo final; sin créditos nuevos ni reinicios de presupuesto.",
-      "measured": "14llamadas al tutorGemma local:18.548tokens;14mocks;0externas. Tokens/coste de agentes de desarrollo desconocidos. Fuente explícita sin llamadas.",
+      "budget": "Ciclo90min anterior vencido y conservado. Fase independiente de verificación25min cerrada por primerfallo;2/7llamadas adicionales, acumulado16/21. Ninguna reparación nueva admitida; sin créditos adicionales.",
+      "measured": "Acumulado observado:16llamadas locales/22.297tokens;14mocks anteriores;0externas. Esta prueba:2llamadas/3.749tokens,0mocks,0ediciones. Tokens/coste de agentes desconocidos.",
       "unknown": "Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre."
     }
   },

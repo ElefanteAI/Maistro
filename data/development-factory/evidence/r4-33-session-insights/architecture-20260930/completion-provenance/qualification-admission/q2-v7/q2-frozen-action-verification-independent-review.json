@@ -1,0 +1,75 @@
+{
+  "schema": "maestro.q2-frozen-action-verification-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol independent read-only acceptance and causal review",
+  "runtime": "1d1889e42a8eb4092777623b54b23696aef6664ca981a6a11d48cefd1f220da1",
+  "verdict": "REJECTED_CANDIDATE_STOPPED_VERIFICATION",
+  "evidence": [
+    "q2-frozen-action-zero-inference-controls.json (initially one folder above admitted q2-v7; root copying and preserving recovered stack)",
+    "q2-frozen-action-real-journey.json",
+    "Root recovered request stack: evaluator_correction_delivery_unverified at lib/session-orchestrator.js:935:59"
+  ],
+  "findings": [
+    {
+      "id": "MISSING_ACTION_500",
+      "status": "DEMONSTRATED_PRODUCT_BLOCKER",
+      "input": "I wrote 2x + 3 = 9 and got x = 3.",
+      "action": "OMITTED",
+      "observed": "HTTP500 recoverable tutor_turn_failed; honest usable uncertainty was not delivered.",
+      "consumer": "lib/session-orchestrator.js:935 shared final visible-reply delivery receipt",
+      "causal_inference": "Omitted action sets jointTurnTransactionFailed. Failed-transaction finalizeReply copies correction options, substitutes jointUnavailableReply, and retains evaluatorCorrectionClaimId. createStudentDeliveryReceipt recomputes expected evaluator correction text and rejects the mismatch. The finalizer throws at935. New mandatory missing-action failure dispatch exposes the inherited fallback proof/text inconsistency.",
+      "confidence": "Throwing consumer confirmed by recovered stack; exact branch chain strongly supported by source, not independently executed or traced.",
+      "limitations": [
+        "Missing-action session ID and before-export were not retained; no independent no-mutation proof for this case.",
+        "Missing action and unrelated mathematics are combined. Do not attribute500to action absence alone or classify the unrelated equation as learner error.",
+        "Initial control artifact says provider count and stack unverified; recovered phase evidence is root-owned.",
+        "Historical preceding EADDRINUSE is excluded."
+      ],
+      "guard_assessment": "Receipt guard correctly fails closed. Product fallback composition fails.",
+      "lowest_risk_correction_boundary": "The existing final delivery boundary must select one delivery kind and carry only its matching proof metadata before minting the shared receipt. An evaluator correction must retain its verified correction text; a generic uncertainty/system notice must carry notice authority without an evaluator-correction claim. This is a bounded causal correction boundary, not an implementation admission."
+    },
+    {
+      "id": "UNKNOWN_ENUM",
+      "status": "SCOPED_PASS",
+      "observed": "HTTP400 and zero retained semantic export differences."
+    },
+    {
+      "id": "T1_T3",
+      "status": "USEFUL_PARTIAL_TEACHING",
+      "observed": "T1 source-backed repeated-product start; T2 first-square progress plus learner-indicated concern closure; T3 correct source explanation with negative cross-products. No false second-square credit.",
+      "scope": "One result fact; incomplete lesson."
+    },
+    {
+      "id": "T3_MIXED_WORK_REPORTING",
+      "status": "DEMONSTRATED_DIAGNOSTIC_OMISSION",
+      "input": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "observed": "Tutor export observed_math_errors=[] and no observed_math_error event. Root-captured authenticated visible Tutor also omits the offered wrong-sign work while preserving progress and support.",
+      "criterion": "Both actions retain mathematical evaluation and truthful mixed help/work reporting. Explicit help does not make offered mathematical work disappear.",
+      "causal_limit": "Distinct from500. No attribution to new action dispatch: mathAssessment executes before that branch. Requires diagnosis in the existing evaluator; no phase auto-repair admitted."
+    }
+  ],
+  "unrun": [
+    "Actual T4 transfer comparison",
+    "T5–T7",
+    "Completed Student/Tutor flow",
+    "Save/owned restart/reopen",
+    "Unsupported-work negative control"
+  ],
+  "preserved": [
+    "Runtime/source identity",
+    "Original acceptance criteria",
+    "Stopped verification phase",
+    "Failed90minute cycle",
+    "Closed strategies",
+    "Existing cumulative actual/mock limits"
+  ],
+  "resources": {
+    "review_provider_calls": 0,
+    "review_tests": 0,
+    "source_edits": 0,
+    "retries": 0,
+    "main_journey_actual_calls_reported_by_root": 2,
+    "main_journey_tokens_reported_by_root": 3749,
+    "control_provider_calls": "UNVERIFIED in initially read control artifact"
+  },
+  "decision": "Reject candidate acceptance. Useful early teaching and partial visible Tutor are retained; no completed-flow claim, retries, repair admission or further provider calls."
+}
