@@ -1,0 +1,37 @@
+diff --git a/lib/cartridge-compiler.js b/lib/cartridge-compiler.js
+index 1b3fc37..b37fa12 100644
+--- a/lib/cartridge-compiler.js
++++ b/lib/cartridge-compiler.js
+@@ -224,6 +224,7 @@ export function normalizeProblemContractV7(cartridge, source = 'cartridge') {
+       'learner_question_student_help', `problem_contract.learner_questions.items.${item.id}.student_help`,
+       item.student_help);
+   }
++  const projectedRecoveryScaffolds = new Map();
+   for (const item of contract.transformations.items) {
+     if (item.origin !== 'source_solution' && item.origin !== 'booklet') continue;
+     const conceptBindings = (contract.learning_objectives.observations || []).filter(observation => {
+@@ -231,12 +232,24 @@ export function normalizeProblemContractV7(cartridge, source = 'cartridge') {
+       return Array.isArray(ids) && ids.includes(item.id) && ids.at(-1) === observation.transformation_id
+         && Object.hasOwn(concepts, observation.concept_id);
+     });
++    const bootstrapBindings = conceptBindings.filter(binding => !concepts[binding.concept_id].recovery_scaffold);
++    if (bootstrapBindings.length > 1) fail(source, `ambiguous recovery-scaffold observation binding for transformation ${item.id}`);
++    if (bootstrapBindings.length === 1) {
++      const conceptId = bootstrapBindings[0].concept_id;
++      if (projectedRecoveryScaffolds.has(conceptId)) fail(source, `ambiguous recovery-scaffold source for concept ${conceptId}`);
++      projectedRecoveryScaffolds.set(conceptId, item);
++    }
+     addStudentCopy(`problem_contract.transformations.items.${item.id}.teaching_support`,
+       'transformation_help', `problem_contract.transformations.items.${item.id}.help`, item.help,
+       conceptBindings.length === 1 ? conceptBindings[0].concept_id : null);
+   }
++  for (const [conceptId, item] of projectedRecoveryScaffolds) {
++    addStudentCopy(`concepts.${conceptId}.recovery_scaffold`, 'recovery_scaffold',
++      `problem_contract.transformations.items.${item.id}.help`, item.help, conceptId);
++  }
+   for (const [conceptId, concept] of Object.entries(concepts)) {
+     for (const field of ['recovery_scaffold', 'formula_explanation']) {
++      if (field === 'recovery_scaffold' && projectedRecoveryScaffolds.has(conceptId)) continue;
+       addStudentCopy(`concepts.${conceptId}.${field}`, field,
+         `concepts.${conceptId}.${field}`, concept[field], conceptId);
+     }

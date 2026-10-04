@@ -1,0 +1,55 @@
+{
+  "schema": "maestro-q5-compiler-bootstrap-projection-controls.v1",
+  "task": "R3-V7-COMPILER-BOOTSTRAP-PROJECTION",
+  "attempt_id": "9a42dd90-a6c5-4f8b-b3d3-2d46366a3267",
+  "admission_sha256": "5ef3455a5828d605a8563f8fe904b52722d9cbe9863376ed96685870a455ddb9",
+  "source_path": "lib/cartridge-compiler.js",
+  "source_sha256": "9a38ae4bba36b683d1f0dc48444423bbdecda64c03b0078ac478f4d323434cf8",
+  "baseline_source_sha256": "9eb34d56bef12e840000a3e55712d83cea9bb59a0260a5dd270793dc7921b968",
+  "diff_artifact": "q5-compiler-bootstrap-projection-source.diff",
+  "provider_calls": 0,
+  "mock_calls": 0,
+  "live_calls": 0,
+  "source_window": "Live-start deadline 2026-10-04T07:01:52Z passed before controls review; no live call was started.",
+  "change": "For a unique official transformation observation whose concept lacks recovery_scaffold, compiler emits a recovery_scaffold catalog alias keyed/source_id concepts.<concept>.recovery_scaffold, with source_path kept at problem_contract.transformations.items.<id>.help. Existing transformation_help entry remains. Ambiguous projected source bindings fail compilation. Existing concept scaffolds are not replaced.",
+  "controls": [
+    {
+      "case": "Q2 baseline compile",
+      "result": "PASS",
+      "student_copy_catalog_count": 23,
+      "transformation_help_recovery_aliases": 0
+    },
+    {
+      "case": "Q5 compile and exact source-copy resolution",
+      "result": "PASS",
+      "student_copy_catalog_count": 30,
+      "aliases": [
+        {
+          "id": "concepts.computes_surface_area.recovery_scaffold",
+          "source_id": "concepts.computes_surface_area.recovery_scaffold",
+          "role": "recovery_scaffold",
+          "source_path": "problem_contract.transformations.items.full_source.help",
+          "source_sha256": "4c9e16e43868c202404338af4a8479e6338cc86911b959002bdad305e6e1cbc7"
+        },
+        {
+          "id": "concepts.identifies_answer.recovery_scaffold",
+          "source_id": "concepts.identifies_answer.recovery_scaffold",
+          "role": "recovery_scaffold",
+          "source_path": "problem_contract.transformations.items.matching_choice.help",
+          "source_sha256": "40a2a1856f9bd81fde01736bf6b741fd1396472182d0a307cbdd73f840ea2e94"
+        }
+      ]
+    },
+    {
+      "case": "Compiler syntax and JSON parsing",
+      "result": "PASS"
+    }
+  ],
+  "not_run": [
+    "T3/T4/T5 connected selector sequencing and final delivery receipts",
+    "Ambiguous/missing-reference compilation negatives",
+    "French fallback and unsupported-contract version controls",
+    "Actual Student/Tutor/save/restart/reopen"
+  ],
+  "qualification": "Catalog lookup and source binding are unit-level evidence only. No actual teaching or successful continuation claim."
+}

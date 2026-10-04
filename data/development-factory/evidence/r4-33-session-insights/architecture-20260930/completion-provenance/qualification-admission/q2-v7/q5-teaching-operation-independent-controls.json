@@ -1,0 +1,199 @@
+{
+  "schema": "maestro.independent-operation-controls.v1",
+  "recorded_at_utc": "2026-10-04T08:24:15.079Z",
+  "source_hashes": {
+    "lib/authored-teaching-selection.js": "e002d7c8a42f4fd20fed0ab1cdfdbdc634be59d3d1cec34819910d8fa7aafc12",
+    "lib/session-orchestrator.js": "8c36313c70d64078c9747c3e305e7855795e1f437e398be8ebbb01ebe08dc250",
+    "data/cartridges/sec3/s3q05_rectangular_prism.json": "225b4618ce28a66f57b682d3b3ec4767b9214d3bcc3593104037b659763e8f97"
+  },
+  "provider_calls": 0,
+  "mock_provider_calls": 0,
+  "product_source_edits": 0,
+  "checks": [
+    {
+      "case": "T3",
+      "pass": true,
+      "source": "problem_contract.transformations.items.double_bases.teaching_support",
+      "visible": "The top and bottom are two equal bases. Double the base area you found, keeping the x² term and the x term separate.",
+      "precommit": true,
+      "published": true,
+      "assessment": [
+        {
+          "id": "base_perimeter",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "validated",
+          "syntax": "supported",
+          "raw": "6*x + 4"
+        }
+      ],
+      "graph_unchanged": true
+    },
+    {
+      "case": "T4",
+      "pass": true,
+      "source": "problem_contract.transformations.items.lateral_product.teaching_support",
+      "visible": "Make four products: 6x·x, 6x·1, 4·x, and 4·1. Then combine the two x terms.",
+      "precommit": true,
+      "published": true,
+      "assessment": [
+        {
+          "id": "double_bases",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "validated",
+          "syntax": "supported",
+          "raw": "4*x^2 + 8*x"
+        }
+      ],
+      "graph_unchanged": true
+    },
+    {
+      "case": "T5",
+      "pass": true,
+      "source": "problem_contract.transformations.items.full_source.teaching_support",
+      "visible": "Distribute (6x + 4) across (x + 1), then add 4x² + 8x from the two bases. Combine like powers only after expanding.",
+      "precommit": true,
+      "published": true,
+      "assessment": [
+        {
+          "id": "lateral_product",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "validated",
+          "syntax": "supported",
+          "raw": "6*x^2 + 10*x + 4"
+        }
+      ],
+      "graph_unchanged": true
+    },
+    {
+      "case": "wrong",
+      "pass": true,
+      "selection": null,
+      "assessment": [
+        {
+          "id": "double_bases",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "contradicted",
+          "syntax": "supported",
+          "raw": "4*x^2+7*x"
+        }
+      ],
+      "errors": [
+        "8d80fdca703c3c7d7e1834e6b3d17ccbc2d16ea84acee03768eabd9ee09cc528"
+      ]
+    },
+    {
+      "case": "unknown",
+      "pass": true,
+      "selection": null,
+      "assessment": [
+        {
+          "id": "double_bases",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "raw": "4*x^2+8*x+sin(x)"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "quoted",
+      "pass": true,
+      "selection": null,
+      "assessment": [
+        {
+          "id": "double_bases",
+          "role": "reference",
+          "provenance": "independent",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "raw": "4*x^2+8*x\""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "unknown_after_prior_history",
+      "pass": true,
+      "selection": null,
+      "assessment": [
+        {
+          "id": "verified_result",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "raw": "sin(x)"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "mixed_valid_then_unknown_same_turn",
+      "pass": false,
+      "selection": "problem_contract.transformations.items.lateral_product.teaching_support",
+      "assessment": [
+        {
+          "id": "double_bases",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "validated",
+          "syntax": "supported",
+          "raw": "4*x^2+8*x"
+        },
+        {
+          "id": "double_bases",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "raw": "sin(x)"
+        }
+      ],
+      "limit": "A later unknown assertion about the same operation must not invent verified operation advancement."
+    },
+    {
+      "case": "copied_teacher_equation",
+      "pass": true,
+      "assessment": [
+        {
+          "id": "double_bases",
+          "role": "adopted",
+          "provenance": "tutor_supplied",
+          "assessment": "validated",
+          "syntax": "supported",
+          "raw": "4*x^2+8*x"
+        }
+      ],
+      "selection": null
+    },
+    {
+      "case": "planned_baseline_gap",
+      "pass": true,
+      "qualified": false,
+      "selection": "problem_contract.transformations.items.lateral_product.teaching_support",
+      "assessment": [
+        {
+          "id": "double_bases",
+          "role": "adopted",
+          "provenance": "independent",
+          "assessment": "validated",
+          "syntax": "supported",
+          "raw": "4*x^2+8*x"
+        }
+      ],
+      "limit": "Existing adopted-role/credit defect explicitly unqualified; no new selector credit writes."
+    }
+  ],
+  "result": "FAIL",
+  "limits": [
+    "Synthetic real-assessor/selector/prepareVisibleReply/receipt pipeline, not full runChatTurn or actual UI.",
+    "Completion delegate identity for noncompletion teaching text; no completion qualification.",
+    "Renamed-ID/changed-givens and Q2 branch remain pending if a prior critical negative fails."
+  ]
+}

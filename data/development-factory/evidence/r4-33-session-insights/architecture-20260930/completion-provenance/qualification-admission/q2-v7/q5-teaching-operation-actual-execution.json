@@ -1,0 +1,116 @@
+{
+  "task": "R3-V7-TEACHING-OPERATION-CURRENT-CLAIM",
+  "attempt_id": "2c4980c6-f6c2-4c26-a41a-e2f1ca52ccaa",
+  "status": "ACTUAL_NORMAL_LESSON_REOPENED_AWAITING_FINAL_REVIEW",
+  "session_id": "q5-current-claim-normal-1791103022560",
+  "started_at": "2026-10-04T08:38:02.525Z",
+  "deadline": "2026-10-04T08:46:00Z",
+  "runtime_sha256": "4c2bc331eec1af46da36b05773d1a1342b5c25e2fc24685f43c57ac7d1418613",
+  "source": {
+    "selector": "655869376a11c3ab72d0aefeb505c203f6b023976cb98bd41962093acf6eedfc",
+    "orchestrator": "8c36313c70d64078c9747c3e305e7855795e1f437e398be8ebbb01ebe08dc250",
+    "cartridge": "225b4618ce28a66f57b682d3b3ec4767b9214d3bcc3593104037b659763e8f97"
+  },
+  "source_admission": {
+    "file": "q5-teaching-operation-attempt2-independent-source-review.json",
+    "sha256": "c9c1fd7c0fcfe0a6a5c8e0f9102d553a1681d8b36a2c83eb6090caaae3d85359"
+  },
+  "source_gate_overrun_ms": 33544,
+  "owned_server_pid": 22800,
+  "prior_calls": 25,
+  "prior_tokens": 40815,
+  "max_new_calls": 1,
+  "global_ceiling": 46,
+  "semantic_limit": "Planned-role gap UNQUALIFIED; normal teaching diagnostic only",
+  "observed_turns": [
+    {
+      "turn": 1,
+      "observed_at": "2026-10-04T08:40:01.920Z",
+      "action": "help"
+    },
+    {
+      "turn": 2,
+      "observed_at": "2026-10-04T08:40:36.628Z",
+      "action": "work"
+    },
+    {
+      "turn": 3,
+      "observed_at": "2026-10-04T08:41:01.407Z",
+      "action": "work"
+    },
+    {
+      "turn": 4,
+      "observed_at": "2026-10-04T08:41:19.617Z",
+      "action": "work"
+    },
+    {
+      "turn": 5,
+      "observed_at": "2026-10-04T08:41:41.698Z",
+      "action": "work"
+    },
+    {
+      "turn": 6,
+      "observed_at": "2026-10-04T08:42:17.739Z",
+      "action": "work"
+    }
+  ],
+  "finished_observation_at": "2026-10-04T08:49:43.827Z",
+  "resource_usage": {
+    "schema": "maestro-observed-provider-usage/v1",
+    "session_id": "q5-current-claim-normal-1791103022560",
+    "provider": "ollama",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "provider_calls": 1,
+    "actual_model_calls": 1,
+    "input_tokens": 2648,
+    "output_tokens": 21,
+    "total_tokens": 2669,
+    "latency_ms": 45990,
+    "finish_reason": "stop",
+    "external_calls": 0,
+    "mock_calls": 0,
+    "truncation_observed": false,
+    "provider_failures": 0,
+    "cumulative_calls": 26,
+    "cumulative_tokens": 43484,
+    "billed_cost": "UNKNOWN",
+    "agent_tokens": "UNKNOWN"
+  },
+  "server_pid_after": 22172,
+  "reopen_comparison": {
+    "schema": "maestro-actual-restart-reopen/v1",
+    "observed_at": "2026-10-04T08:49:43.827Z",
+    "session_id": "q5-current-claim-normal-1791103022560",
+    "runtime_contract_sha256": "4c2bc331eec1af46da36b05773d1a1342b5c25e2fc24685f43c57ac7d1418613",
+    "server_pid_before": 22800,
+    "server_pid_after": 22172,
+    "completed_at_before": "2026-10-04T08:41:41.932Z",
+    "completed_at_after": "2026-10-04T08:41:41.932Z",
+    "semantic_fields": [
+      "completed_at",
+      "session_complete",
+      "open_concern_pending",
+      "solution_completion",
+      "concept_states",
+      "concept_states_summary",
+      "mastery_summary",
+      "modes_summary",
+      "events"
+    ],
+    "semantic_differences": [],
+    "resume_differences": [],
+    "history_messages_before": 13,
+    "history_messages_after": 13,
+    "deadline": "2026-10-04T08:46:00Z",
+    "deadline_met": false,
+    "infrastructure_incident": "Browser navigated before restarted server was ready. New tab reopened same authorized localhost session after readiness; no learner retries or model calls.",
+    "visible_student_complete": true,
+    "visible_tutor_complete": true,
+    "visible_duplicate_completion_notice": true,
+    "qualified_scope": "NORMAL_DIAGNOSTIC_ONLY",
+    "verdict": "PASS_SCOPED",
+    "observation_predicate_correction": "Initial case-sensitive includes Complete gave false; actual DOM Activity complete at turn6 and Solution verified are present."
+  },
+  "actual_deadline_met": false
+}

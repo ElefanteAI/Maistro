@@ -1,0 +1,34 @@
+{
+  "schema": "maestro.q5-source-coverage-normal-diagnostic-independent-source-review.v1",
+  "reviewer": "gpt-6.1-sol-independent",
+  "task": "R3-Q5-SOURCE-COVERAGE-NORMAL-DIAGNOSTIC",
+  "attempt": "single_admitted_attempt",
+  "verdict": "STOP_BEFORE_LIVE_CALL_NO_SOURCE_ADMISSION",
+  "clock_verified": "2026-10-04T06:27:18Z",
+  "required_source_review_end": "2026-10-04T06:26:00Z",
+  "diagnostic_absolute_end": "2026-10-04T06:33:00Z",
+  "stopping_reason": "Source controls plus independent review did not finish by the explicit admission deadline. Fewer than the reserved seven minutes remained for actual Student/Tutor/save/owned-restart/reopen. Time elapsed is not approval to extend that reservation.",
+  "source": {
+    "path": "data/cartridges/sec3/s3q05_rectangular_prism.json",
+    "sha256": "f21e4337426ebb1d7f620e12bb0ac112598fec6d665a3377748fc31cad226b60",
+    "observations_verified": [
+      "finds_base_area -> base_area, support base_area only, expression_equivalence",
+      "finds_base_perimeter -> base_perimeter, support base_perimeter only, expression_equivalence",
+      "computes_surface_area -> full_source, support full_source only, expression_equivalence",
+      "identifies_answer -> matching_choice, choice_match"
+    ],
+    "localized_support": "Base-area and base-perimeter recovery_scaffold are EN/FR source-faithful pairs. computes_surface_area.recovery_scaffold is absent.",
+    "frozen_engine_and_q2": "git diff --stat for the five restored producer runtime paths and Q2 cartridge is empty. No successor engine qualification asserted."
+  },
+  "retained_controls": {
+    "artifact": "q5-source-coverage-normal-diagnostic-control-output.json",
+    "sha256": "bb3b4e7e51242e868d534e8bafd7f970ee8ff6cc05d06b54e96f89e2e10005bf",
+    "supported_findings": "Graph replay advances base area/perimeter, leaves partial doubled-base/lateral expressions without full-area credit, and validates final full-result plus B. Wrong-sign, unsupported-function and quoted equation do not propose base-area credit.",
+    "known_failure": "Planned correct equation still proposes base-area credit. This is the disclosed unresolved semantic eligibility gap; it is not a passing negative control.",
+    "limits": "Control artifact shows graph/mathematical replay, not full runChatTurn/source delivery/HTTP transaction/Tutor/save/reopen. Generic keyword delta labels follow mathematical validators and are not themselves a bypass finding."
+  },
+  "delivery_limitation": "Reachable unanchored work continuation at computes_surface_area needs source-backed support; its legacy recovery_scaffold is absent. An earlier legacy formula/recovery receipt may not anchor the transformation-only continuation. Full useful six-turn delivery is therefore still unproved, even with correct observation coverage. No actual failure beyond the retained original Q5 T2 is claimed for this candidate.",
+  "activity": {"provider_calls": 0, "tests": 0, "source_edits": 0},
+  "resources": "Prior24 calls remain spent; no additional help request authorized by this review. Original ended producer stage, both failed attempts, diagnostic deadlines and cumulative46 ceiling remain recorded without reset.",
+  "disposition": "Retain exact source/control/checkpoint evidence as unfinished partial diagnostic. Do not report actual Q5 completion, full TRANSFER/semantic-negative/release PASS, or silently extend the seven-minute stopping check. Accepted frozen Q2 remains preserved."
+}

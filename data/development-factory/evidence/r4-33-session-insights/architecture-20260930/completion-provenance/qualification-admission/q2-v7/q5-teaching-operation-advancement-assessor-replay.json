@@ -1,0 +1,128 @@
+{
+  "concepts": {
+    "understands_goal": true,
+    "finds_base_area": true,
+    "finds_base_perimeter": true,
+    "computes_surface_area": true,
+    "identifies_answer": true
+  },
+  "sequence": [
+    {
+      "turn": 2,
+      "active": "finds_base_area",
+      "before": [
+        "finds_base_area:BLOCKED->LIT:keyword"
+      ],
+      "states": {
+        "understands_goal": "LIT",
+        "finds_base_area": "LIT",
+        "finds_base_perimeter": "BLOCKED",
+        "computes_surface_area": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "completion": false
+    },
+    {
+      "turn": 3,
+      "active": "finds_base_perimeter",
+      "before": [
+        "finds_base_perimeter:BLOCKED->LIT:keyword"
+      ],
+      "states": {
+        "understands_goal": "LIT",
+        "finds_base_area": "LIT",
+        "finds_base_perimeter": "LIT",
+        "computes_surface_area": "BLOCKED",
+        "identifies_answer": "UNLIT"
+      },
+      "completion": false
+    },
+    {
+      "turn": 4,
+      "active": "computes_surface_area",
+      "before": [],
+      "states": {
+        "understands_goal": "LIT",
+        "finds_base_area": "LIT",
+        "finds_base_perimeter": "LIT",
+        "computes_surface_area": "BLOCKED",
+        "identifies_answer": "UNLIT"
+      },
+      "completion": false
+    },
+    {
+      "turn": 5,
+      "active": "computes_surface_area",
+      "before": [],
+      "states": {
+        "understands_goal": "LIT",
+        "finds_base_area": "LIT",
+        "finds_base_perimeter": "LIT",
+        "computes_surface_area": "BLOCKED",
+        "identifies_answer": "UNLIT"
+      },
+      "completion": false
+    },
+    {
+      "turn": 6,
+      "active": "computes_surface_area",
+      "before": [
+        "computes_surface_area:BLOCKED->LIT:keyword",
+        "identifies_answer:UNLIT->PENDING:keyword_deferred",
+        "identifies_answer:BLOCKED->LIT:pending_evidence"
+      ],
+      "states": {
+        "understands_goal": "LIT",
+        "finds_base_area": "LIT",
+        "finds_base_perimeter": "LIT",
+        "computes_surface_area": "LIT",
+        "identifies_answer": "LIT"
+      },
+      "completion": true
+    }
+  ],
+  "checks": [
+    {
+      "message": "2*x*(x+2) = 2*x^2 + 4*x.",
+      "moveClass": "productive",
+      "conceptHasEvidence": true,
+      "proposal": [
+        {
+          "id": "finds_base_area",
+          "to": "LIT",
+          "source": "keyword"
+        }
+      ]
+    },
+    {
+      "message": "2*x*(x+2) = 2*x^2 - 4*x.",
+      "moveClass": "productive",
+      "conceptHasEvidence": false,
+      "proposal": []
+    },
+    {
+      "message": "sin(x) = 2*x^2 + 4*x.",
+      "moveClass": "productive",
+      "conceptHasEvidence": false,
+      "proposal": []
+    },
+    {
+      "message": "\"2*x*(x+2) = 2*x^2 + 4*x\"",
+      "moveClass": "productive",
+      "conceptHasEvidence": false,
+      "proposal": []
+    },
+    {
+      "message": "I plan to use 2*x*(x+2) = 2*x^2 + 4*x.",
+      "moveClass": "productive",
+      "conceptHasEvidence": true,
+      "proposal": [
+        {
+          "id": "finds_base_area",
+          "to": "LIT",
+          "source": "keyword"
+        }
+      ]
+    }
+  ]
+}

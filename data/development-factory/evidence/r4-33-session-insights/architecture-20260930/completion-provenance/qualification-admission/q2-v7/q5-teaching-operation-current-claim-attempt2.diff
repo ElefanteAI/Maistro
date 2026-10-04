@@ -1,0 +1,33 @@
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.selector.js" b/lib/authored-teaching-selection.js
+index d5bdb57..b92977f 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.selector.js"
++++ b/lib/authored-teaching-selection.js
+@@ -410,13 +410,23 @@ export function selectConnectedInstructionalContinuation({ cart, session, locale
+   const transformations = contract.transformations?.items || [];
+   const official = transformations.filter(item => item?.origin === 'source_solution');
+   const relationships = new Map((contract.mathematical_problem?.relationships || [])
+     .map(item => [item.id, item]));
+-  const currentClaims = mathAssessment?.turn === turn && !(mathAssessment.observed_errors || []).length
+-    ? (mathAssessment.claims || []).filter(claim => claim?.role === 'adopted'
+-      && claim.provenance === 'independent' && claim.ownership === 'relationship'
+-      && claim.syntax === 'supported' && claim.assessment === 'validated'
+-      && typeof claim.declaration_id === 'string') : [];
++  const latestClaimByIdentity = new Map();
++  for (const claim of mathAssessment?.turn === turn ? mathAssessment.claims || [] : []) {
++    if (claim?.role !== 'adopted' || typeof claim.declaration_id !== 'string') continue;
++    const identity = JSON.stringify([claim.declaration_id, claim.source_id || claim.canonical_source_id,
++      claim.source_sha256, claim.relationship_source_reference]);
++    const previous = latestClaimByIdentity.get(identity);
++    if (!previous || Number(claim.raw_start) > Number(previous.raw_start)
++      || (Number(claim.raw_start) === Number(previous.raw_start) && Number(claim.raw_end) > Number(previous.raw_end))) {
++      latestClaimByIdentity.set(identity, claim);
++    }
++  }
++  const currentClaims = !(mathAssessment?.observed_errors || []).length
++    ? [...latestClaimByIdentity.values()].filter(claim => claim.provenance === 'independent'
++      && claim.ownership === 'relationship' && claim.syntax === 'supported'
++      && claim.assessment === 'validated') : [];
+   const orderedOperation = currentClaims.map(claim => {
+     const relationship = relationships.get(claim.declaration_id);
+     if (!relationship || relationship.origin !== 'source_solution'
+       || claim.relationship_input !== relationship.input

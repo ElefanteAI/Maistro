@@ -1,0 +1,54 @@
+{
+  "schema": "maestro.canonical-producer-independent-source-review.v1",
+  "reviewer": "gpt-6.1-sol-independent",
+  "attempt_id": "6a45daf4-3fa0-4072-8d8f-ddbaf7e7229f",
+  "verdict": "REJECT_SOURCE_ADMISSION",
+  "source_sha256": {
+    "lib/learner-math-assessment.js": "868215b83a6ba4ff57e7552c593accc18c1f2ad98753c467878c2681618d79d5",
+    "lib/session-orchestrator.js": "f845e8ec7a63f010a644a6df912b779d06e39c9211cb601485dfcdd6bafa3fe0",
+    "lib/concept-evaluator.js": "a5bfbc416ad78a99f9c448b0b18364124dd2bf6968825493f7a8a463093a6777",
+    "lib/solution-completion.js": "8ce5ed47e77a1dbe401f05c64e00baa7001f6e82916df77be3c579d25cd835f1",
+    "lib/session-analytics.js": "4bd1859a570c61d5561267b6a083dde4f784245e18dafd728df982be1d2e9f2b"
+  },
+  "controls": {
+    "artifact": "q2-q5-canonical-producer-attempt1-controls.json",
+    "sha256": "5f81db0c12aca8f1c8f605a0fcc5f3d933253877936c339769f363037c55519c",
+    "scope": "Isolated deterministic supplied-proposal claim validation, receipt reconstruction and sanitizer checks. No actual provider, full graph, HTTP transaction, Tutor or persistence/reopen flow.",
+    "accepted_findings": "Q2 natural T2/T4 selected output spans can be mathematically validated; T3 wrong sign can be contradicted; Q5 planned equation can remain mathematically equivalent with unknown learner assessment; original spans and raw receipt input are preserved; invented relationship rejected. These are bounded source controls, not semantic-model/product qualification."
+  },
+  "critical_findings": [
+    {
+      "id": "schema_valid_unbound_rejected_by_producer",
+      "path": "lib/session-orchestrator.js",
+      "lines": "canonicalClaimProducerSchema125-129; produceCanonicalClaimInterpretations199-206",
+      "finding": "Schema and instructions permit __UNBOUND__, but post-response allowed IDs omit __UNBOUND__ whenever candidate_relationship_ids is nonempty. All ordinary Q2/Q5 route candidates have nonempty source relationship lists. An honest unknown/unbound proposal therefore throws canonical_claim_interpretation_binding_invalid instead of publishing retained unknown evidence.",
+      "control_evidence": "Supplied Q2 T2 and T4 controls explicitly assign extra extracted spans unknown/unbound, but exercise applyLearnerMathClaimInterpretations directly rather than this producer validator. Their PASS does not cover the failing integration branch.",
+      "required_check": "Actual producer response validation accepts an exact schema-valid unknown/unbound candidate without granting credit; mismatched IDs/source/spans and invented relationships still reject atomically."
+    },
+    {
+      "id": "unknown_latest_owner_disappears_before_completion_veto",
+      "path": "lib/solution-completion.js",
+      "lines": "completeResultWitness142-146; assessSolutionCompletion870-877; acceptedSolutionCompletion992+",
+      "finding": "completeResultWitness filters candidates to adopted bound whole results before selecting the latest owner. Unknown-role or __UNBOUND__ terminal evidence produces no owner and returns null. Completion then continues to an older valid history witness, and persisted receipt checking treats null as absence of adverse evidence. The new interpreter's legitimate unknown fallback can therefore bypass the latest-unknown veto even though raw input is retained.",
+      "required_check": "Retain a valid prior source-result event/receipt, then a newer explicitly terminal unknown/unbound result plus B. Unknown claim remains persisted/unassessed and prevents fresh or replayed completion from laundering the older result. Proposed/reference claims must not be misreported as mathematical errors."
+    },
+    {
+      "id": "choice_observation_mistakenly_requires_a_polynomial_relationship_claim",
+      "path": "lib/concept-evaluator.js",
+      "lines": "applyOrchestratorAdvancement828-842; canonicalObservationClaimAllows157+",
+      "finding": "The canonical mathematical-claim gate applies to every observation, including evidence_type choice_match. Original Q2 T7's sole final polynomial claim is bound to full_source to produce a whole_result completion witness; identifies_answer separately requires matching_choice. With that supplied interpretation its answer concept proposal is removed despite valid explicit B. A single claim cannot select both IDs, and choosing matching_choice instead does not provide source_result ownership needed for completion.",
+      "control_evidence": "T7 supplied control proves only final full_source claim and receipt reconstruction. The artifact explicitly lists full concept graph advancement/reconciliation NOT RUN.",
+      "required_check": "Full original T7 graph and completion with one canonical full_source polynomial interpretation plus existing independent explicit B evidence preserves the fourth visible fact. Choice remains subject to the existing source/choice/precondition checks, without inventing a second math claim or weakening equivalent-result eligibility."
+    }
+  ],
+  "additional_unverified_boundaries": [
+    "Original syntax/input pairing must not let an unsupported equation side become validated merely by selecting a supported output span and a source relationship; retained controls do not cover unknown input-side claims.",
+    "The fixed360 output-token cap must handle actual multi-claim turns, especially original T6. No complete provider output or deterministic full-response validation for that turn is retained.",
+    "Provider JSON/schema/binding failures propagate before committed-session publication, consistent with existing staged HTTP rollback. Full actual atomicity control was not run; successful provider usage preceding a malformed response must remain counted even when the draft is discarded.",
+    "Persisted events retain role/source/message/span hashes through sanitizer and replay is model-free in source. Full history reconciliation, Tutor projection, save/restart/reopen and semantic-model quality remain unexecuted."
+  ],
+  "heldout": "Eight independent synthetic cases remain withheld from implementation owner because source admission failed. Evaluator qualification remains UNVERIFIED, not human-calibrated.",
+  "resource_status": "No provider calls used by source review; cumulative24 spent remains unchanged. Explicit cumulative46 ceiling and existing sourcewindow unchanged. No retry, deadline, model/settings or external/paid admission added by this review.",
+  "review_activity": {"source_edits": 0, "tests": 0, "provider_calls": 0},
+  "disposition": "Do not run actual qualification on this frozen candidate. Preserve this attempt and its exact source/controls; any final repair stays within the admitted producer migration and unchanged recorded bounds. Old Q2 accepted frozen proof remains preserved; no successor PASS."
+}

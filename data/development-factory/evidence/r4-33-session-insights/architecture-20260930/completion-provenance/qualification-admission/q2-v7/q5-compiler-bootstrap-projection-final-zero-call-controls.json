@@ -1,0 +1,53 @@
+{
+  "schema": "maestro-q5-compiler-bootstrap-projection-final-controls.v1",
+  "attempt_id": "9a42dd90-a6c5-4f8b-b3d3-2d46366a3267",
+  "source_path": "lib/cartridge-compiler.js",
+  "source_sha256": "9a38ae4bba36b683d1f0dc48444423bbdecda64c03b0078ac478f4d323434cf8",
+  "provider_calls": 0,
+  "mock_calls": 0,
+  "live_calls": 0,
+  "controls": [
+    {
+      "case": "Exact Q2 catalog comparison with baseline HEAD 82bc2a9255175ecfa884f06f3b5e6769a4a30c59",
+      "result": "PASS",
+      "baseline_count": 23,
+      "current_count": 23,
+      "deep_equal": true
+    },
+    {
+      "case": "Q5 compiled bootstrap alias is selectable from authored catalog",
+      "result": "PASS",
+      "catalog_entries": 30,
+      "alias_id": "concepts.computes_surface_area.recovery_scaffold",
+      "role": "recovery_scaffold",
+      "alias_text_sha256": "73229bc5667f8a7a45d664c8f56c13af4b15ca9c4eb927db9afae41c48e26419"
+    },
+    {
+      "case": "Delivery receipt precommit/published binding",
+      "result": "PASS_SYNTHETIC_IN_MEMORY",
+      "precommit": true,
+      "published": true,
+      "wrong_text_rejected": true,
+      "wrong_turn_rejected": true
+    },
+    {
+      "case": "Connected next selection after synthetic bootstrap delivery",
+      "result": "NOT_ANCHORED",
+      "candidate_id": null
+    },
+    {
+      "case": "Actual retained T3/T4/T5 selector and receipts",
+      "result": "NOT_VERIFIED",
+      "reason": "Retained actual T3 was source-unavailable notice; retained history has no qualifying transformation_help anchor; T4/T5 did not occur."
+    },
+    {
+      "case": "Missing/ambiguous source, locale fallback, unsupported-contract negatives",
+      "result": "NOT_RUN"
+    }
+  ],
+  "limitations": [
+    "Receipt lifecycle checks used an in-memory session clone and do not establish actual Student/Tutor delivery.",
+    "No integrated T3/T4/T5 continuation claim.",
+    "No live start; source control/live-start cutoff elapsed."
+  ]
+}

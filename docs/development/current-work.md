@@ -2,7 +2,7 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-04T05:39:25Z; Q2 aprobada853efda preservada; productor único admitido3e09477b/6a45daf4; filtros cerrados2/2, ninguna llamada nueva.
+> **Updated:** 2026-10-04T08:57:26.608Z; Q2normal853efda preservada. Q5normal runtime4c2bc331:6turnos, Tutor/reinicio/reapertura independientesPASS;0diferencias de evidencia. 26llamadas/43.484tokens. Atribución de planes pendiente; sobretiempos retenidos.
 
 ## Delivery contract
 
@@ -15,7 +15,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:0fd3ba397292baa740c914c67fcdccbf5c81b3cb89d219b750ac2fbb61d5cccb -->
+<!-- project-control-sha256:ee1b984b09f92f8b1a53471d40658a3ca3079533d7b665de245654c15a888ebc -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -23,8 +23,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 4/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 853efdab / runtime 5301f665; recovery 853efdab.
-**Active work:** Q2/Q5: una interpretación original compartida y guardada
-**Next:** TRANSFER (Luna implementation owner) — Guardar una sola interpretación comprobada y demostrar Q2/Q5 reales, con variaciones nuevas y reapertura.
+**Active work:** Q2 y Q5 normales: enseñanza, Tutor y reapertura aprobados. Corregir la atribución del trabajo propuesto antes de la calificación amplia.
+**Next:** TRANSFER (Luna implementation owner) — Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación.
 
 ## Release milestone map
 
@@ -52,11 +52,11 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Recorrido normalQ2aceptado. Reutilización real y variaciones pendientes; no existe una entrega Windows calificada. Next: Completar Q5 con Tutor y reapertura; conservar Q2 aprobada.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Recorrido normalQ2aceptado. Reutilización real y variaciones pendientes; no existe una entrega Windows calificada. Next: Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** 22peticiones locales de calificación reservadas;24usadas/46techo acumulado. Arreglo0inferencias;0créditos/0pagadas/0externas.. Account snapshot 2026-10-04T05:30:25Z: 63% used; no extra/reset credits. This is shared account allowance, not project spend.
-- **Measured:** 24 llamadas locales reales/38.342tokens acumulados. Q5:1llamada/2.434tokens,0mocks/0externas; lección detenidaT2. Coste de agentes desconocido.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
+- **Budget:** 26/46 llamadas acumuladas; cero llamadas nuevas admitidas durante el cierre. Sin renovación, créditos adicionales, pagos ni envíos externos. Límites incumplidos de tiempo conservados.. Account snapshot 2026-10-04T08:58:35.808Z: 68% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Measured:** 26 llamadas locales reales /43.484tokens acumulados. Q5 completa:6turnos,1llamada/2.669tokens/45.990ms. Cero cambios semánticos tras reiniciar. Coste y tokens de agentes desconocidos.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
 
@@ -67,7 +67,8 @@
 | Actual Q2 lesson closure | Retained personas failed | 7/7 actual turns;4 visible progress facts; independent authenticated Tutor/restart/reopen acceptance. | One normal Q2 lesson; broader personas and human grader calibration pending. No inferred learning or Windows readiness. |
 | Grader validity/variance | Human calibration and repeat noise unknown | Unknown; tasks EVAL-CAL/EVAL-NOISE | AI independent review cannot substitute human labels; no invented precision. |
 | Response speed | Historical b4/150 median1688ms,p955497ms | Final Q2 model responses12,838ms /1,145ms /1,675ms. | Three responses, no comparable percentile or credible speed-gain claim. |
-| Cost | Historical free learner $0 reported; Tutor/Codex cost unknown | 23 actual local calls/35,908 tokens cumulative; final Q2 run3calls/5,911tokens;14 historical mocks separately,0external. Agent billed cost unknown. | No paid learner calls or extra-credit purchase; tokens and dollars are separate. |
+| Cost | Historical free learner $0 reported; Tutor/Codex cost unknown | 26 llamadas locales reales /43.484tokens acumulados. Q5 completa:6turnos,1llamada/2.669tokens/45.990ms. Cero cambios semánticos tras reiniciar. Coste y tokens de agentes desconocidos. | No paid learner calls or extra-credit purchase; tokens and dollars are separate. |
+| Actual reusable lesson closure | Q5sourcecoverage:3turns, no completion, repeated aid rejected | Q5currentclaim:6turns,4mathematical facts,resultB,truthfulTutor,restart/reopen0semanticdifferences | One actual normal diagnostic independently reviewed; planned-work semantic gate, wider personas and human gradercalibration pending. |
 
 ### Task board
 
@@ -82,7 +83,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-FEEDBACK | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
 | Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | VERIFIED | Prueba real actualaprobada: conservar evidencia; no repetir sin invalidación. |
-| TRANSFER | R3, R4 | Luna implementation owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | ACTIVE | Guardar una sola interpretación comprobada y demostrar Q2/Q5 reales, con variaciones nuevas y reapertura. |
+| TRANSFER | R3, R4 | Luna implementation owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | ACTIVE | Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación. |
 | EVAL-CAL | R5-96 | Sol evaluation owner | none | BLOCKED | Prepare the smallest representative labeled-review packet; request human expert judgment only for missing labels. |
 | EVAL-NOISE | R5-96 | Luna evaluation owner | EVAL-CAL | WAITING | Fix dataset, rubric, grader and settings; measure repeats before interpreting a performance gain. |
 | FREEZE | R3, R4 | Sol integration owner | TRANSFER | WAITING | Freeze only after Q2 and actual reuse pass; bind the qualification packets to that exact identity. |
@@ -145,29 +146,29 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | VERIFIED | RecorridoQ2aceptado; no repetir. Probar contrato en otra pregunta sin parche del motor. |
 
 **Latest cycle:**
-- **Goal:** Entregar MaestroWindows; Q2real y reutilización como puerta actual.
-- **Verified progress:** Q2original853efda conservada y probada. Dos arreglos de consumidores retirados con evidencia0eee; revisión3e09477b localiza productor semántico.
-- **Problems:** El productor confunde trabajo realizado, propuestas y referencias; sus consumidores reciben datos inconsistentes.
-- **Resources:** 24 llamadas locales reales/38.342tokens acumulados. Q5:1llamada/2.434tokens,0mocks/0externas; lección detenidaT2. Coste de agentes desconocido.
-- **Performance:** Sin mejora nueva verificada; medir falso crédito/unknowns, latencia ytokens en diálogos nuevos.
-- **Decision:** Cerrar estrategia de filtros. Migración explícita del productor/registro existente; no nueva máquina/fábrica.
-- **Next action:** Guardar una sola interpretación comprobada y demostrar Q2/Q5 reales, con variaciones nuevas y reapertura.
+- **Goal:** Deliver the finished Windows-English Maestro students and tutors can install and use.
+- **Verified progress:** Q2 normal aprobado conservado. Q5 normal completa6turnos con enseñanza oficial pertinente, cuatro hechos matemáticos visibles, resultadoB y Tutor/reinicio/reapertura independientes aprobados; cero diferencias de evidencia.
+- **Problems:** Una propuesta de trabajo todavía puede contarse como trabajo demostrado: el productor asigna adopted por defecto. Las estrategias de filtro y productor anteriores siguen cerradas2/2.
+- **Resources:** 26 llamadas locales reales /43.484tokens acumulados. Q5 completa:6turnos,1llamada/2.669tokens/45.990ms. Cero cambios semánticos tras reiniciar. Coste y tokens de agentes desconocidos.
+- **Performance:** Q5 antes fallaba tras turno3; ahora6/6turnos útiles y recuperación exacta. Una respuesta45.990s; ninguna mejora de velocidad demostrada.
+- **Decision:** Conservar corrección docente reusable y evidencia real. No declarar TRANSFER amplio ni release; conservar sobretiempo y estrategias fallidas cerradas.
+- **Next action:** Resolver la atribución del trabajo propuesto antes de ampliar o calificar. Conservar Q2 y Q5 normales aprobadas; no repetirlas sin invalidación.
 
-**History:** 104 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 109 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** TRANSFER / R4-V7-CANONICAL-CLAIM-PRODUCER attempt1 6a45daf4; Luna único dueño; revisión independiente3e09477b.
-- **Baseline:** Q2aceptada853efda/runtime5301 intacta en Git; sucesora requiere prueba real nueva. Modelo/ajustes fijos.
-- **Evidence:** Q2original7/Tutor/reinicio/reapertura aceptados24af. Q5T2real falló; controles aislados no prueban entrega. Prueba completa de intención NOT_RUN, no PASS.
-- **Decision:** Solo cartucho rechazado1vez; filtros de consumidores cerrados2/2 y restaurados. Interpretación original comprobada/persistida por el productor existente; coberturaQ5 como cambio separado.
-- **Resources:** 24llamadas/38.342tokens usados;22nuevas reservadas/techo46. Fuente30min/0inferencias desde05:34:24Z;15min verificación después de controles/revisión. Cuenta63%usada/37%restante05:30:25Z; coste de agentes desconocido.
-- **Blockers:** Contexto perdido antes de evaluar algunas afirmaciones; Q5 sin validación/ayuda del paso activo. Firmas/pruebas nativas pendientes.
-- **Next action:** Controles/revisión; Q2siete yQ5seis Student/Tutor/reinicio/reapertura en sucesora exacta.
-- **Invalidation:** Cambio de motor exige calificación nueva; prueba original queda válida para5301.
+- **Task:** TRANSFER: normalQ5 aprobado; atribución de planes pendiente. Intento2c4980c6 terminó observación; revisión01c3f847. Luna única implementadora, Sol integra/revisa.
+- **Baseline:** Q2exacta853efdabb3cc0f1991628ccc54bc51de3ff4bbbb/runtime5301f665 conservada. Sucesor congelado runtime4c2bc331; selector65586937, orquestador8c36313c, Q5cartridge225b4618. Motor matemático/compilador sin cambios.
+- **Evidence:** Q2original7/Tutor/reinicio/reapertura PASS retenido. Q5normal6/6, cuatro hechos matemáticos, resultadoB y Tutor visibles; reinicio22800→22172 conserva turno6/08:41:41.932Z,9campos y3resume idénticos,13mensajes. Revisión independiente01c3f847, manifiesto actual.
+- **Decisions:** Conservar separación reusable de operaciones docentes y evidencia. Última conclusión por fuente se arbitra antes de filtrar;24controles afectados PASS_SCOPE. Cobertura/alias/filtros/productor previos cerrados2/2; no repetir. Planes no calificados; no declarar TRANSFER amplio ni release.
+- **Resources:** 26/46llamadas reales,43.484tokens; Q5actual1llamada/2.669tokens/45.990ms. Sobretiempos33.544s y223.827s retenidos; sin llamadas/reintentos extra. Cuenta68%usada/32%restante, créditos0; coste/tokens de agentes desconocidos.
+- **Blockers:** Primer límite interno: learner-math-assessment asigna adopted por defecto a trabajo planeado. Falta solución distinta justificada por revisión; no otra variante de estrategias cerradas. También personas/calibración humana,150/96 exactos, firma y máquinas limpias.
+- **Next action:** Cerrar copia GitHub verificada del resultado; después resolver únicamente la atribución de trabajo propuesto mediante nueva decisión causal revisada. No repetir Q2/Q5 normales sin invalidación ni ampliar cartuchos.
+- **Invalidation:** Q2normal válida para runtime5301; sucesor4c2 cuenta con paridad ejecutable afectadaQ2 y Q5real completo. No extender esas pruebas a todas las personas o al release; nuevos cambios exigen solo comprobaciones específicamente invalidadas.
 
 ## Evidence retention and conflict resolution
 

@@ -88,11 +88,10 @@
     const field = (dl,label,value) => { dl.append(node('dt',label),node('dd',value)); };
     const criterion = id => p.q2_acceptance.find(c=>c.id===id)?.status;
     const summary = root.querySelector('#maestro-current-summary');
-    const q2Done = p.stage_states.q2.status === 'VERIFIED';
     root.querySelector('#maestro-product-status').textContent = byId.get('DELIVERY')?.status==='VERIFIED' ? 'Entrega comprobada' : 'Maestro todavía no está listo para entregar';
-    field(summary,'Prioridad actual',q2Done ? 'Q2 comprobada. Continuar con la siguiente tarea admitida.' : 'Terminar Q2: enseñar bien, resolver las dudas y conservar la sesión.');
-    field(summary,'Qué sí funciona',criterion('Mathematics')==='PASS' ? 'La corrección matemática de Q2 pasa sus comprobaciones. Esto no demuestra una lección completa.' : 'La matemática de Q2 aún necesita comprobación.');
-    field(summary,'Qué falta',q2Done ? 'Reutilización, calificación y entrega según las tareas pendientes.' : 'Una lección completa con enseñanza útil, Tutor honesto y reapertura sin diferencias.');
+    field(summary,'Prioridad actual',p.human?.focus || p.active_work);
+    field(summary,'Qué sí funciona',(p.human?.progress || []).map(item=>item.title).join(' · ') || 'Consultar la evidencia de las tareas.');
+    field(summary,'Qué falta',p.last_cycle?.problems || 'Consultar los criterios pendientes.');
     field(summary,'Siguiente tarea',names(p.next_task_id)+' · '+(state[byId.get(p.next_task_id)?.status]||'Estado desconocido'));
     if(p.next_task_id==='Q2-CONCERN') field(summary,'Fallo que se busca corregir','El alumno confirmó una aclaración, pero quedaron cuatro dudas abiertas. Hay que vincular la respuesta y la confirmación a la duda correspondiente.');
     if(p.next_task_id==='Q2-CONCERN') field(summary,'Cómo sabremos que funciona','Cerrar únicamente la duda atendida, conservar las demás y demostrarlo después en una lección real.');

@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {compileCartridge} from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/cartridge-compiler.js';
+import {selectConnectedInstructionalContinuation,resolveStudentDeliveryCopy,createStudentDeliveryReceipt,verifyStudentDeliveryReceipt} from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/authored-teaching-selection.js';
+import {ineffectiveRepeatReason} from 'file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/lib/scaffold-escalation.js';
+const root='C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic';
+const dir=new URL('.',import.meta.url);
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
+const raw=read(root+'/data/cartridges/sec3/s3q05_rectangular_prism.json');
+const cart=compileCartridge(raw);
+const retained=read(new URL('q5-source-coverage-normal-partial-before-saved-state.json',dir));
+const source=fs.readFileSync(root+'/lib/session-orchestrator.js','utf8');
+const start=source.indexOf('      const [nextBookletConcept] = deps.getNextBlockedConcept(cart, session);');
+const end=source.indexOf('\n    } else {',start);
+if(start<0||end<0)throw new Error('frozen branch not located');
+const branch=source.slice(start,end);
+const execute=new Function('deps','cart','session','locale','nextSessionTurn','turnRequestId','message','projectedPending','selectConnectedInstructionalContinuation','resolveStudentDeliveryCopy','jointTurnTransaction','renderStudentDeliveryNotice',`let visible, visibleMode;const safeOptions={};${branch}\nreturn {visible,visibleMode,safeOptions};`);
+const messages=['2*(2*x) + 2*(x+2) = 6*x + 4.','2*(2*x^2+4*x) = 4*x^2 + 8*x.','(6*x+4)*(x+1) = 6*x^2 + 10*x + 4.'];
+const session={history:structuredClone(retained.resume_state.history).slice(0,4),questionThreads:structuredClone(retained.resume_state.questionThreads),analytics:{turns:2,events:structuredClone(retained.events).filter(e=>Number(e.turn)<3)}};
+const checks=[];
+for(let i=0;i<3;i++){
+ const turn=i+3,message=messages[i],requestId='independent-fallback-'+turn;
+ const result=execute({getNextBlockedConcept:()=>['computes_surface_area']},cart,session,'en',s=>s.analytics.turns+1,requestId,message,false,selectConnectedInstructionalContinuation,resolveStudentDeliveryCopy,{inquiryScope:'no_current_inquiry'},()=>{throw new Error('unexpected notice');});
+ const sourceId=result.safeOptions.studentDeliverySourceId;
+ if(i===0)session.analytics.events.push(...structuredClone(retained.events).filter(e=>e.type==='concept_lit'&&Number(e.turn)===3));
+ const finalizerRepeatReason=ineffectiveRepeatReason(session,result.visible,{graphAdvanced:i===0,depthChanged:false,recapRequested:false,openConcernPending:false});
+ const receipt=createStudentDeliveryReceipt({cart,sourceId,text:result.visible,locale:'en',session,message,requestId,turn});
+ const precommit=verifyStudentDeliveryReceipt(receipt,{cart,session,message,requestId,turn,text:result.visible});
+ session.history.push({role:'user',content:message},{role:'assistant',content:result.visible});session.analytics.turns=turn;
+ const published=verifyStudentDeliveryReceipt(receipt,{cart,session,message,requestId,turn,text:result.visible,phase:'published'});
+ const repeated=i>0&&session.history.at(-3)?.content===result.visible;
+ checks.push({case:'exact frozen orchestrator fallback T'+turn,sourceId,text:result.visible,role:receipt?.source?.role,source_path:receipt?.source?.source_path,precommit,published,repeated_prior_reply:repeated,finalizer_repeat_reason:finalizerRepeatReason,pass:precommit&&published&&sourceId==='concepts.computes_surface_area.recovery_scaffold'&&!finalizerRepeatReason});
+}
+const reject=(name,mutate)=>{const clone=structuredClone(raw);mutate(clone);try{compileCartridge(clone);checks.push({case:name,pass:false});}catch(e){checks.push({case:name,pass:true,error:String(e.message)});}};
+reject('missing transformation reference',c=>{const o=c.problem_contract.learning_objectives.observations.find(x=>x.concept_id==='computes_surface_area');o.transformation_id='missing_reference';o.support_transformation_ids=['missing_reference'];});
+reject('ambiguous missing-scaffold observations',c=>c.problem_contract.learning_objectives.observations.push(structuredClone(c.problem_contract.learning_objectives.observations.find(x=>x.concept_id==='computes_surface_area'))));
+reject('missing French official help',c=>{delete c.problem_contract.transformations.items.find(x=>x.id==='full_source').help.fr;});
+reject('unsupported cartridge version',c=>{c.cartridge_version='8.0.0';});
+const french=resolveStudentDeliveryCopy(cart,'concepts.computes_surface_area.recovery_scaffold','fr');checks.push({case:'French exact official help',pass:french.text===raw.problem_contract.transformations.items.find(x=>x.id==='full_source').help.fr,text:french.text});
+const receipt=createStudentDeliveryReceipt({cart,sourceId:'concepts.computes_surface_area.recovery_scaffold',text:checks[0].text,locale:'en',session,message:'probe',requestId:'tamper',turn:6});
+const altered={...cart,student_copy_catalog:cart.student_copy_catalog.map(x=>x.id==='concepts.computes_surface_area.recovery_scaffold'?{...x,source_path:'invented.path'}:x)};
+checks.push({case:'changed real source path rejected',pass:!verifyStudentDeliveryReceipt(receipt,{cart:altered,session,message:'probe',requestId:'tamper',turn:6,text:checks[0].text})});
+const result={schema:'maestro.independent-residual-controls.v1',reviewed_at_utc:new Date().toISOString(),compiler_sha256:crypto.createHash('sha256').update(fs.readFileSync(root+'/lib/cartridge-compiler.js')).digest('hex'),orchestrator_branch_sha256:crypto.createHash('sha256').update(branch).digest('hex'),scope:'Exact extracted frozen orchestrator no-current-inquiry/pending-false branch and existing receipt consumers. Synthetic stages, not full runChatTurn or actual product proof.',provider_calls:0,mock_calls:0,checks,result:checks.every(c=>c.pass)?'PASS_SCOPED':'FAIL'};
+fs.writeFileSync(new URL('q5-compiler-bootstrap-independent-residual-controls.json',dir),JSON.stringify(result,null,2)+'\n');
+process.stdout.write(JSON.stringify(result,null,2));
+

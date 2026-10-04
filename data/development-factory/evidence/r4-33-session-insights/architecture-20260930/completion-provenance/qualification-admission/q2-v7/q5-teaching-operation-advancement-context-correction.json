@@ -1,0 +1,50 @@
+{
+  "schema": "q5-teaching-operation-context-correction.v1",
+  "attempt_id": "4e6649de-8bf8-489b-b2f7-3fb7fafdace6",
+  "captured_at_utc": "2026-10-04T08:18:20.3353802Z",
+  "frozen_source_hashes": {
+    "cartridge": "225b4618ce28a66f57b682d3b3ec4767b9214d3bcc3593104037b659763e8f97",
+    "orchestrator": "8c36313c70d64078c9747c3e305e7855795e1f437e398be8ebbb01ebe08dc250",
+    "selector": "e002d7c8a42f4fd20fed0ab1cdfdbdc634be59d3d1cec34819910d8fa7aafc12"
+  },
+  "supersedes_probe_context_only": "q5-teaching-operation-advancement-owner-attempt1-stopping.json",
+  "old_probe": "synthetic in-memory zero-delta finalizer case; not retained actual T3",
+  "retained_actual": {
+    "lit_before": 2,
+    "actual_tutor_reply": "I cannot verify a source-backed response to this message right now. Please try again.",
+    "concept_event": "concept_lit/finds_base_perimeter/source_turn=3",
+    "message": "2*(2*x) + 2*(x+2) = 6*x + 4.",
+    "session": "q5-source-coverage-normal-1791095945220",
+    "selected_candidate_source": "problem_contract.transformations.items.double_bases.teaching_support",
+    "lit_after": 3,
+    "turn": 3,
+    "actual_prior_tutor_turns": [
+      "T1: A_total = 2(base area) + (base perimeter) × height; dimensions 2x by (x+2), height (x+1)",
+      "T2: Add all four sides of the rectangular base: 2(2x) + 2(x + 2). Expand the second term, then combine the x terms."
+    ],
+    "delta": 1
+  },
+  "review_binding": {
+    "sha256": "efa7e8b9a8886bddb0b0ee3b6f3c7fd6f89a96c714c1ba34470c0e7d25e0e677",
+    "artifact": "q5-teaching-operation-attempt1-independent-causal-review.json"
+  },
+  "retained_actual_state_artifact": {
+    "path": "q5-source-coverage-normal-partial-after-saved-state.json",
+    "sha256": "4086c6757b8c33dbc776c32cc1992d378626be29d34e82bd67f8026c1be99864"
+  },
+  "retained_actual_tutor_artifact": {
+    "path": "q5-source-coverage-normal-partial-tutor-export.json",
+    "sha256": "9f3108e1355e11a967e6bbb19bc3e738390b19d3f9abb0c3d4b72fb9bd754b21"
+  },
+  "provider_calls": 0,
+  "mock_calls": 0,
+  "product_verdict": "The earlier zero-delta shortening does not reproduce actual T3 (actual delta is 1). Preserve the historical UI failure as sourcecoverage failure on the earlier runtime, but do not attribute it to the candidate zero-delta branch from that synthetic probe.",
+  "remaining_controls": {
+    "q2_retained_acceptance": "REUSE_EXISTING_ACCEPTED_PROOF",
+    "planned_credit_gap": "UNCHANGED_NOT_QUALIFIED",
+    "t3_t5_currentcandidate_fullfinalizer": "NOT_RUN_BY_OWNER",
+    "partialwholecredit": "NOT_RUN_BY_OWNER",
+    "wrong_unknown_copied": "NOT_RUN_BY_OWNER",
+    "history_hash_renamed_id_changed_givens": "NOT_RUN_BY_OWNER"
+  }
+}

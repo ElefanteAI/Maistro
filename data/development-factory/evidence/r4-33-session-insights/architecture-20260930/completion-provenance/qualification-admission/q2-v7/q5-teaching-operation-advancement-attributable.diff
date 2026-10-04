@@ -1,0 +1,196 @@
+
+===== lib/authored-teaching-selection.js vs q2-explicit-final-frozen-lib__authored-teaching-selection.js =====
+
+diff --git "a/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-explicit-final-frozen-lib__authored-teaching-selection.js" "b/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.selector.js"
+index 4f1cd6e..d5bdb57 100644
+--- "a/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-explicit-final-frozen-lib__authored-teaching-selection.js"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.selector.js"
+@@ -398,7 +398,7 @@ function boundInstructionalSequence(cart, transformationId) {
+  * absence of an instructional cursor, for which the caller keeps bootstrap.
+  */
+ export function selectConnectedInstructionalContinuation({ cart, session, locale = DEFAULT_LOCALE,
+-  turn, requestId, message, projectedPending, activeStepId = null } = {}) {
++  turn, requestId, message, projectedPending, activeStepId = null, mathAssessment = null } = {}) {
+   if (!cart?.problem_contract || projectedPending !== false
+     || session?.questionThreads?.schema !== 'maestro.question-threads.v1') {
+     return { anchored: false, candidate: null };
+@@ -406,6 +406,47 @@ export function selectConnectedInstructionalContinuation({ cart, session, locale
+   const catalog = cart.student_copy_catalog || [];
+   const entries = new Map(catalog.map(entry => [entry.id, entry]));
+   const events = session.analytics?.events || [];
++  const contract = cart.problem_contract;
++  const transformations = contract.transformations?.items || [];
++  const official = transformations.filter(item => item?.origin === 'source_solution');
++  const relationships = new Map((contract.mathematical_problem?.relationships || [])
++    .map(item => [item.id, item]));
++  const currentClaims = mathAssessment?.turn === turn && !(mathAssessment.observed_errors || []).length
++    ? (mathAssessment.claims || []).filter(claim => claim?.role === 'adopted'
++      && claim.provenance === 'independent' && claim.ownership === 'relationship'
++      && claim.syntax === 'supported' && claim.assessment === 'validated'
++      && typeof claim.declaration_id === 'string') : [];
++  const orderedOperation = currentClaims.map(claim => {
++    const relationship = relationships.get(claim.declaration_id);
++    if (!relationship || relationship.origin !== 'source_solution'
++      || claim.relationship_input !== relationship.input
++      || claim.relationship_source_reference !== relationship.source_reference) return null;
++    const matching = official.map((item, index) => ({ item, index }))
++      .filter(({ item }) => item.relationship_id === relationship.id);
++    if (matching.length !== 1) return null;
++    const { index } = matching[0];
++    const next = official[index + 1];
++    const nextRelationship = next && relationships.get(next.relationship_id);
++    if (!next || !nextRelationship || nextRelationship.origin !== 'source_solution'
++      || (relationship.role !== 'teaching_operation'
++        && nextRelationship.role !== 'teaching_operation')) return null;
++    return { next, index };
++  }).filter(Boolean).sort((a, b) => a.index - b.index).at(-1);
++  if (orderedOperation) {
++    const item = orderedOperation.next;
++    const sourceId = `problem_contract.transformations.items.${item.id}.teaching_support`;
++    const entry = entries.get(sourceId);
++    if (!entry || entry.role !== 'transformation_help') return { anchored: true, candidate: null };
++    const context = { cart, session, locale, studentMessage: String(message || ''), activeStepId,
++      deliveredSourceIds: new Set(events.filter(event => event?.type === 'teaching_support')
++        .flatMap(event => [event.source_id, event.authored_source_id]).filter(Boolean)),
++      deliveredAuthored: new Set((session.history || []).filter(historyItem => historyItem?.role === 'assistant')
++        .map(historyItem => replyFingerprint(historyItem.content)).filter(Boolean)) };
++    const result = [];
++    addCandidate(result, new Set(), { id: sourceId, text: localized(entry.text, locale),
++      conceptId: entry.concept_id, kind: entry.role }, context);
++    return { anchored: true, candidate: result[0] || null };
++  }
+   const currentStage = session.pendingQuestionThreadConfirmation;
+   const anchors = [];
+   const isRealCopyAtTurn = (sourceId, sourceTurn, finalText, expectedHash = null) => {
+@@ -453,8 +494,7 @@ export function selectConnectedInstructionalContinuation({ cart, session, locale
+     }
+   }
+   for (const event of events) {
+-    if (event?.type !== 'teaching_support' || String(event.source_id || '').startsWith('completion.')
+-      || Number(event.turn) >= turn) continue;
++    if (event?.type !== 'teaching_support' || Number(event.turn) >= turn) continue;
+     const sourceId = event.authored_source_id || event.source_id;
+     const transformationId = entries.get(sourceId)?.id?.match(
+       /^problem_contract\.transformations\.items\.([^.]+)\.teaching_support$/u)?.[1];
+
+===== lib/session-orchestrator.js vs q2-explicit-final-frozen-lib__session-orchestrator.js =====
+
+diff --git "a/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-explicit-final-frozen-lib__session-orchestrator.js" "b/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.orchestrator.js"
+index 5dcbe12..ec4c97b 100644
+--- "a/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-explicit-final-frozen-lib__session-orchestrator.js"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.orchestrator.js"
+@@ -1175,6 +1175,7 @@ export async function runChatTurn(ctx) {
+       nextSessionTurn(session), locale);
+     const exactVerifiedClose = jointTurnTransaction.inquiryScope === 'no_current_inquiry'
+       && options.kind === 'solution_close' && projectedPending === false && Boolean(currentProofView);
++    const selectedHelpOwnsDelivery = learnerAction === 'help' && Boolean(selected) && currentOwn;
+     const safeOptions = { ...options, usage: options.usage || jointTurnUsage,
+       ...(canonicalInterpretation ? { inquiryInterpretation: canonicalInterpretation } : {}),
+       ...(questionTurnDisposition ? { questionTurnDisposition } : {}) };
+@@ -1184,7 +1185,11 @@ export async function runChatTurn(ctx) {
+     }
+     let visible = jointUnavailableReply;
+     let visibleMode = 'clarification';
+-    if (options.evaluatorCorrectionClaimId) {
++    if (selectedHelpOwnsDelivery) {
++      delete safeOptions.evaluatorCorrectionClaimId;
++      delete safeOptions.addressesClaimIds;
++    }
++    if (options.evaluatorCorrectionClaimId && !selectedHelpOwnsDelivery) {
+       visible = reply;
+       safeOptions.evaluatorCorrectionClaimId = options.evaluatorCorrectionClaimId;
+       safeOptions.addressesClaimIds = [options.evaluatorCorrectionClaimId];
+@@ -1230,7 +1235,7 @@ export async function runChatTurn(ctx) {
+       const [nextBookletConcept] = deps.getNextBlockedConcept(cart, session);
+       const continuation = selectConnectedInstructionalContinuation({ cart, session, locale,
+         turn: nextSessionTurn(session), requestId: turnRequestId, message, projectedPending,
+-        activeStepId: nextBookletConcept });
++        activeStepId: nextBookletConcept, mathAssessment });
+       const bootstrapSourceId = !continuation.anchored && nextBookletConcept
+         ? `concepts.${nextBookletConcept}.recovery_scaffold` : null;
+       const bootstrapSource = bootstrapSourceId
+
+===== data/cartridges/sec3/s3q05_rectangular_prism.json vs q5-source-coverage-normal-f21-candidate.json =====
+
+diff --git "a/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-source-coverage-normal-f21-candidate.json" "b/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.cartridge.json"
+index 4411e1d..f9f9827 100644
+--- "a/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-source-coverage-normal-f21-candidate.json"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q5-teaching-operation-advancement-candidate.cartridge.json"
+@@ -685,6 +685,28 @@
+             "x"
+           ]
+         },
++        {
++          "id": "double_bases",
++          "input": "2*(2*x^2+4*x)",
++          "output": "4*x^2+8*x",
++          "source_reference": "solution: double the area of the two congruent bases",
++          "origin": "source_solution",
++          "role": "teaching_operation",
++          "variables": [
++            "x"
++          ]
++        },
++        {
++          "id": "lateral_product",
++          "input": "(6*x+4)*(x+1)",
++          "output": "6*x^2+10*x+4",
++          "source_reference": "solution: expand the lateral-area product",
++          "origin": "source_solution",
++          "role": "teaching_operation",
++          "variables": [
++            "x"
++          ]
++        },
+         {
+           "id": "surface_area_components",
+           "input": "2*(2*x*(x+2))+(2*(2*x)+2*(x+2))*(x+1)",
+@@ -824,6 +846,48 @@
+             "fr": "Le périmètre de la base est 2(2x) + 2(x + 2). Distribue le 2 du deuxième terme avant de regrouper."
+           }
+         },
++        {
++          "id": "double_bases",
++          "relationship_id": "double_bases",
++          "origin": "source_solution",
++          "before": {
++            "en": "2(2x² + 4x)",
++            "fr": "2(2x² + 4x)"
++          },
++          "after": {
++            "en": "4x² + 8x",
++            "fr": "4x² + 8x"
++          },
++          "justification": {
++            "en": "The two bases have the same area, so multiply the base area by 2.",
++            "fr": "Les deux bases ont la même aire; multiplie donc l’aire de la base par 2."
++          },
++          "help": {
++            "en": "The top and bottom are two equal bases. Double the base area you found, keeping the x² term and the x term separate.",
++            "fr": "Le dessus et le dessous sont deux bases égales. Double l’aire de la base trouvée en gardant séparés le terme en x² et le terme en x."
++          }
++        },
++        {
++          "id": "lateral_product",
++          "relationship_id": "lateral_product",
++          "origin": "source_solution",
++          "before": {
++            "en": "(6x + 4)(x + 1)",
++            "fr": "(6x + 4)(x + 1)"
++          },
++          "after": {
++            "en": "6x² + 10x + 4",
++            "fr": "6x² + 10x + 4"
++          },
++          "justification": {
++            "en": "Distribute both terms in the perimeter across the height and combine like terms.",
++            "fr": "Distribue les deux termes du périmètre par la hauteur et regroupe les termes semblables."
++          },
++          "help": {
++            "en": "Make four products: 6x·x, 6x·1, 4·x, and 4·1. Then combine the two x terms.",
++            "fr": "Écris les quatre produits : 6x·x, 6x·1, 4·x et 4·1. Regroupe ensuite les deux termes en x."
++          }
++        },
+         {
+           "id": "full_source",
+           "relationship_id": "full_source",

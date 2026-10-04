@@ -1,0 +1,54 @@
+{
+  "schema": "maestro-q5-teaching-operation-advancement-stopping.v1",
+  "attempt_id": "4e6649de-8bf8-489b-b2f7-3fb7fafdace6",
+  "admission": "c5f8b66f",
+  "source_frozen_at": "2026-10-04T08:04:27Z",
+  "source_hashes": {
+    "lib/authored-teaching-selection.js": "e002d7c8a42f4fd20fed0ab1cdfdbdc634be59d3d1cec34819910d8fa7aafc12",
+    "lib/session-orchestrator.js": "8c36313c70d64078c9747c3e305e7855795e1f437e398be8ebbb01ebe08dc250",
+    "data/cartridges/sec3/s3q05_rectangular_prism.json": "225b4618ce28a66f57b682d3b3ec4767b9214d3bcc3593104037b659763e8f97"
+  },
+  "provider_calls": 0,
+  "mock_calls": 0,
+  "live_calls": 0,
+  "synthetic_in_memory": true,
+  "controls": [
+    {
+      "turn": 3,
+      "validated_current_claim": "base_perimeter",
+      "selected_source_id": "problem_contract.transformations.items.double_bases.teaching_support",
+      "selector_result": "PASS",
+      "prepareVisibleReply_text": "The top and bottom are two equal bases.",
+      "selected_source_text": "The top and bottom are two equal bases. Double the base area you found, keeping the x² term and the x term separate.",
+      "finalizer_result": "FAIL",
+      "receipt_precommit": false,
+      "receipt_published": false,
+      "reason": "prepareVisibleReply changed selected source text; finalized text no longer matches source-bound receipt."
+    },
+    {
+      "turn": 4,
+      "validated_current_claim": "double_bases",
+      "selected_source_id": "problem_contract.transformations.items.lateral_product.teaching_support",
+      "finalizer_text_matches": true,
+      "receipt_precommit": true,
+      "receipt_published": true,
+      "qualification": "NOT_COUNTED_AFTER_T3_STOP"
+    },
+    {
+      "turn": 5,
+      "validated_current_claim": "lateral_product",
+      "selected_source_id": "problem_contract.transformations.items.full_source.teaching_support",
+      "finalizer_text_matches": true,
+      "receipt_precommit": true,
+      "receipt_published": true,
+      "qualification": "NOT_COUNTED_AFTER_T3_STOP"
+    }
+  ],
+  "graph_credit": "No selector writes observed; in-memory graph state unchanged in this probe.",
+  "limitations": [
+    "No actual Student/Tutor or provider run.",
+    "The sequential probe continued through T4/T5 after T3 receipt failure; their observations are retained but not accepted as qualifying controls.",
+    "Q2 parity, negative-copy/provenance, renamed-ID transfer, and actual flow were not run after the first material failure.",
+    "Source attempt stops here; no follow-up patch."
+  ]
+}

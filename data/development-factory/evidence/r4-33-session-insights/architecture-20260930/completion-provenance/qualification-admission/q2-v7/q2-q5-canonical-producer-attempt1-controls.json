@@ -1,0 +1,76 @@
+{
+  "schema": "maestro.canonical-claim-producer-attempt-controls.v1",
+  "task_id": "R4-V7-CANONICAL-CLAIM-PRODUCER",
+  "attempt_id": "6a45daf4-3fa0-4072-8d8f-ddbaf7e7229f",
+  "checkout": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
+  "scope": "Source-only deterministic validation. No live provider, browser, database, or actual learner flow was run.",
+  "runtime_source_sha256": {
+    "lib/learner-math-assessment.js": "868215b83a6ba4ff57e7552c593accc18c1f2ad98753c467878c2681618d79d5",
+    "lib/session-orchestrator.js": "f845e8ec7a63f010a644a6df912b779d06e39c9211cb601485dfcdd6bafa3fe0",
+    "lib/concept-evaluator.js": "a5bfbc416ad78a99f9c448b0b18364124dd2bf6968825493f7a8a463093a6777",
+    "lib/solution-completion.js": "8ce5ed47e77a1dbe401f05c64e00baa7001f6e82916df77be3c579d25cd835f1",
+    "lib/session-analytics.js": "4bd1859a570c61d5561267b6a083dde4f784245e18dafd728df982be1d2e9f2b"
+  },
+  "deterministic_controls": [
+    {
+      "input": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+      "proposal": "The extracted 16x² − 8x + 1 span was bound to source solution_routes.verified_result.source_expression, relationship first_square, role adopted. The other extracted span was assigned unknown/unbound for this isolated validator control.",
+      "result": "PASS: first-square claim assessed validated/equivalent with exact source span 111..124."
+    },
+    {
+      "input": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "proposal": "The extracted 9x² + 12x + 4 span was bound to source solution_routes.verified_result.source_expression, relationship second_square, role adopted.",
+      "result": "PASS: computed contradicted/different against the declared second-square output; exact source span 47..60."
+    },
+    {
+      "input": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+      "proposal": "The 9x² − 12x + 4 span was bound to second_square/adopted; the other extracted −6x span was unknown/unbound for this isolated control.",
+      "result": "PASS: second-square claim assessed validated/equivalent with exact source span 77..90."
+    },
+    {
+      "input": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+      "proposal": "The final polynomial span was bound to full_source/adopted.",
+      "result": "PASS: validated/equivalent, ownership whole_result, result_scope complete_solution. In-memory receipt passed acceptedSolutionCompletion after reconstructing the role from a persisted learner_math_claim event; the insight snapshot sanitizer retained the event’s source/message/span binding fields."
+    },
+    {
+      "input": "I plan to use 2*x*(x+2) = 2*x^2 + 4*x.",
+      "proposal": "The right-side span was bound to Q5 base_area/proposed.",
+      "result": "PASS: mathematical relation remains equivalent while learner assessment is unknown; plan receives no adopted credit. Exact span 26..37."
+    },
+    {
+      "input": "Each of the previous controls with an invented relationship_id.",
+      "proposal": "Existing source/claim IDs and spans retained, relationship_id changed to invented.",
+      "result": "PASS: every invented relationship was rejected by the validator."
+    }
+  ],
+  "validation": {
+    "commands": [
+      "node --check lib/learner-math-assessment.js",
+      "node --check lib/session-orchestrator.js",
+      "node --check lib/concept-evaluator.js",
+      "node --check lib/solution-completion.js",
+      "node --check lib/session-analytics.js",
+      "git diff --check -- <five owned modules>"
+    ],
+    "result": "PASS",
+    "provider_calls": 0,
+    "mock_inference_calls": 0,
+    "paid_or_external_calls": 0,
+    "actual_student_flows": 0
+  },
+  "normal_flow_request_estimate_from_retained_inputs": {
+    "basis": "Deterministic parser claim counts for retained journey inputs; not measured runtime usage.",
+    "q2": { "producer_turns": [2, 3, 4, 6, 7], "producer_calls": 5, "authored_help_selector_turns": [1, 3, 5], "selector_calls": 3, "total_calls": 8 },
+    "q5": { "producer_turns": [2, 3, 4, 5, 6], "producer_calls": 5, "authored_help_selector_turns": [1], "selector_calls": 1, "total_calls": 6 },
+    "combined_expected_calls": 14,
+    "heldout_budget_remaining_before_qualification": 8,
+    "qualification_calls_used": 0
+  },
+  "not_run": [
+    "Provider semantic-role quality and held-out completed/planned/hypothetical/reference/retracted controls.",
+    "Quoted, copied, unsupported syntax, unknown function/tail, bilingual paraphrase and adverse later-claim semantic controls.",
+    "Full concept graph advancement/reconciliation with authentic transaction failure behavior.",
+    "Actual Q2 seven, Q5 six, authenticated Tutor export, save/restart/reopen, and final native-flow acceptance."
+  ],
+  "qualification_status": "NOT QUALIFIED; independent review and actual fixed-model flows remain required."
+}
