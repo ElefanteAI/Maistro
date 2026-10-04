@@ -15,7 +15,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:f68de6754728771298acda9cd52d9810e3c4123c221d0de519d7c1cddf2d762e -->
+<!-- project-control-sha256:d980299b7643095520c4696ac44b9ea4ee739da06486db2b36c98ee3ae67d488 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -145,12 +145,12 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación. |
 
 **Latest cycle:**
-- **Goal:** Q2 completo con enseñanza útil y evidencia fiel
-- **Verified progress:** Revisión independiente confirma que trabajo/ayuda cambió los consumidores del servidor;15archivos coinciden con su copia congelada. Ninguna nueva lección completada.
-- **Problems:** Faltan controles afectados y conversación real de esta fuente; la revisión de código no prueba enseñanza útil.
+- **Goal:** Q2 completo y reutilizable antes de ampliar
+- **Verified progress:** Revisión independiente identifica fallo de control de entrega: implementación pasó el límite y nueva fuente tuvo0pruebas reales. La fuente y toda evidencia permanecen recuperables; Q2 no avanzó.
+- **Problems:** Se protegieron requisitos en el papel, pero no la ventana de verificación completa. No existe aceptación del producto sobre la candidata actual.
 - **Resources:** Esta revisión:0llamadas al tutor/0externas/0ediciones de fuente. Intervención anterior14llamadas locales/18548tokens; consumo de agentes desconocido.
 - **Performance:** Candidata actual:0/7turnos reales;0/3ayudas verificadas;4hechos Tutor y0diferencias de reapertura aún sin medir.
-- **Decision:** Conservar una candidata y una comparación causal refutable. Revisión estática no concede aceptación del producto ni reinicia el límite vencido.
+- **Decision:** Cerrar ediciones de la candidata. Próxima ejecución elegible: criterio completo sin editar; después demostrar reutilización sin parche específico. No rediseño de fábrica ni rebaja de criterios.
 - **Next action:** Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación.
 
 **History:** 91 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.

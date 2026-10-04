@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-04T00:11:40.672Z",
+  "updated_at": "2026-10-04T00:32:35.057Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -7316,7 +7316,8 @@
         "q2-explicit-action-independent",
         "q2-explicit-source-recovery",
         "q2-explicit-final-disposition",
-        "q2-explicit-action-causal-readonly-review"
+        "q2-explicit-action-causal-readonly-review",
+        "q2-delivery-control-independent-review"
       ],
       "blocker": "La fuente explícita está congelada y sus 15copias coinciden, pero no tiene controles negativos ejecutados, revisión final ni recorrido real. El intento terminó incompleto al vencer su límite global.",
       "next_action": "Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación.",
@@ -7365,7 +7366,7 @@
         "owner": "Luna sole implementation owner; Sol integration owner",
         "blocker": "Faltan controles afectados y conversación real de esta fuente; la revisión de código no prueba enseñanza útil.",
         "next": "Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación.",
-        "scope_note": "Verificar los15archivos congelados y el recorrido Q2. Sin editar cartucho, motor, modelo, criterios ni fábrica durante la comparación."
+        "scope_note": "Una candidata congelada. Solo comprobar la lección, controles afectados, Tutor y reapertura; toda nueva edición necesita el fallo real y una disposición causal independiente."
       },
       "attempt_id": "f049d1ac-b78d-4a71-b36b-afa6fd8b2b4f",
       "started_at": "2026-10-03T22:06:36.115Z",
@@ -7450,6 +7451,13 @@
         "evidence": "q2-explicit-action-causal-readonly-review",
         "status": "INSPECTED_NOT_PRODUCT_ACCEPTED",
         "reviewer": "GPT-6.1 Sol independent read-only reviewer"
+      },
+      "delivery_decision": {
+        "evidence": "q2-delivery-control-independent-review",
+        "implementation": "CLOSED_PENDING_FROZEN_CANDIDATE_DISPOSITION",
+        "next_eligible_work": "UNCHANGED_FULL_PRODUCT_VERIFICATION",
+        "new_architecture_or_factory_work": "NOT_ADMITTED",
+        "acceptance_weakened": false
       }
     }
   ],
@@ -16085,6 +16093,12 @@
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-explicit-action-readonly-causal-review.json",
       "sha256": "73e8b67dd3e51b53a1ef5e43f09f93239449d84ca666992475521977cbefc713",
       "current_use": "CURRENT independent code trace and exact refutable candidate comparison; actual metrics unverified"
+    },
+    {
+      "id": "q2-delivery-control-independent-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-delivery-control-independent-review.json",
+      "sha256": "de476f2a3a5663391c00fdadb1b289dc01b82aa0d0fd0784ab5642ec0d733be2",
+      "current_use": "CURRENT observed delivery-control failure and frozen-candidate disposition; no product acceptance"
     }
   ],
   "ledger_anchor": {
@@ -16632,12 +16646,12 @@
     "Read-only unchanged6117 comparison copy remains local recoverable/ignored; exact3failure receipt0b942803 and sourcebaseline identity retained. Accidental duplicate archive Git staging removed from currentindex, no projectsource/evidence deletion; no historyrewrite."
   ],
   "last_cycle": {
-    "goal": "Q2 completo con enseñanza útil y evidencia fiel",
-    "verified_progress": "Revisión independiente confirma que trabajo/ayuda cambió los consumidores del servidor;15archivos coinciden con su copia congelada. Ninguna nueva lección completada.",
-    "problems": "Faltan controles afectados y conversación real de esta fuente; la revisión de código no prueba enseñanza útil.",
+    "goal": "Q2 completo y reutilizable antes de ampliar",
+    "verified_progress": "Revisión independiente identifica fallo de control de entrega: implementación pasó el límite y nueva fuente tuvo0pruebas reales. La fuente y toda evidencia permanecen recuperables; Q2 no avanzó.",
+    "problems": "Se protegieron requisitos en el papel, pero no la ventana de verificación completa. No existe aceptación del producto sobre la candidata actual.",
     "resources": "Esta revisión:0llamadas al tutor/0externas/0ediciones de fuente. Intervención anterior14llamadas locales/18548tokens; consumo de agentes desconocido.",
     "performance": "Candidata actual:0/7turnos reales;0/3ayudas verificadas;4hechos Tutor y0diferencias de reapertura aún sin medir.",
-    "decision": "Conservar una candidata y una comparación causal refutable. Revisión estática no concede aceptación del producto ni reinicia el límite vencido.",
+    "decision": "Cerrar ediciones de la candidata. Próxima ejecución elegible: criterio completo sin editar; después demostrar reutilización sin parche específico. No rediseño de fábrica ni rebaja de criterios.",
     "next_action": "Comprobar controles afectados; reproducir T1–T3 y comparar T4 idéntico con la evidencia fallida. Si pasa, continuar T5–T7 → Tutor → guardar/reiniciar/reabrir. Sin editar fuente durante comparación."
   },
   "user_stories": [
@@ -18143,6 +18157,13 @@
         "evidence_ids": [
           "q2-explicit-action-causal-readonly-review"
         ]
+      },
+      {
+        "title": "Por qué la corrección no llegó a entrega",
+        "detail": "El último cambio empezó con menos de9minrestantes y terminó fuera del límite; tuvo0pruebas reales. La revisión atribuye esto al control de ejecución, sin declarar inútil toda la base técnica.",
+        "evidence_ids": [
+          "q2-delivery-control-independent-review"
+        ]
       }
     ],
     "decisions": [
@@ -18250,6 +18271,8 @@
     "actual_total_tokens": 18548,
     "status": "EXPIRED_INCOMPLETE_SOURCE_PRESERVED",
     "final_candidate_actual_calls": 0,
-    "limit_exceeded": true
+    "limit_exceeded": true,
+    "independent_review": "q2-delivery-control-independent-review",
+    "verification_reservation_enforced_in_last_cycle": false
   }
 }
