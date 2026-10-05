@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-05T13:09:52.245Z",
+  "updated_at": "2026-10-05T13:46:55.144Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -51,10 +51,26 @@
       "exact_byte_archive": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-q5-explicit-work-final-exact-recovery.zip",
       "exact_byte_archive_sha256": "118eea112a115716e62db38762a8f374580231e41081a75adaee911712c7ce95",
       "source_files_verified": 11
+    },
+    "personal_evaluation": {
+      "runtime": "7f1588dccbbf17d56930d03dd69140dc4d5a8006349057b756145dda2e3e4f89",
+      "base": "853efdabb3cc0f1991628ccc54bc51de3ff4bbbb",
+      "source_manifest": {
+        "lib/session-orchestrator.js": {
+          "sha256": "f98f4645af3714dab7997afb5b108feef22ff0fdd86fc1617b96fa0547627363",
+          "recovery_snapshot": "data/development-factory/evidence/q2-partial-work-delivery/first-help-tested-session-orchestrator-F98F4645.js"
+        },
+        "lib/authored-teaching-selection.js": {
+          "sha256": "133d799f09984f530f3986658f1be236de1fc050f1657ab0aac9f517d333738c",
+          "recovery_snapshot": "data/development-factory/evidence/q2-partial-work-delivery/first-help-tested-authored-teaching-selection-133D799F.js"
+        }
+      },
+      "status": "TESTABLE_FIRST_HELP_ONLY",
+      "url": "http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005c"
     }
   },
-  "active_work": "Q2-LOCAL-TEST-READY — corregir solo contexto de ayuda inicial en preview; paquete de trabajo parcial conserva CLOSED2/2",
-  "next_task_id": "Q2-LOCAL-TEST-READY",
+  "active_work": "Q2-LOCAL-TEST-READY VERIFIED first-help only; corrected local preview available for personal evaluation",
+  "next_task_id": "Q2-USER-MANUAL-TEST",
   "outcomes": [
     {
       "id": "R0",
@@ -7918,26 +7934,23 @@
       ],
       "owner": "Luna bounded implementation; Codex integration and actual verification",
       "depends_on": [],
-      "status": "ACTIVE",
+      "status": "VERIFIED",
       "strategy_id": "FIRST-HELP-SELECTOR-MISSING-VERIFIED-LESSON-CONTEXT",
       "acceptance": [
         {
           "id": "local-service",
-          "check": "Existing accepted Q2 preview serves 127.0.0.1:3014 with local Ollama/Gemma4; runtime SHA-256 5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187.",
+          "check": "Corrected accepted-base Q2 preview serves 127.0.0.1:3014 with local Ollama/Gemma4; tested runtime SHA-256 7f1588dccbbf17d56930d03dd69140dc4d5a8006349057b756145dda2e3e4f89. Exact tested source replacements are in the result manifest.",
           "status": "PASS",
           "evidence": [
-            "q2-local-preview-readiness"
+            "q2-first-help-result-20261005"
           ]
         },
         {
           "id": "actual-help",
           "check": "One fresh Student help request receives relevant first-square teaching; Tutor records help without claiming understanding or progress.",
-          "status": "FAIL",
+          "status": "PASS",
           "evidence": [
-            "q2-local-preview-student",
-            "q2-local-preview-tutor",
-            "q2-local-preview-screen",
-            "q2-local-preview-activation-20261005"
+            "q2-first-help-result-20261005"
           ]
         },
         {
@@ -7945,7 +7958,7 @@
           "check": "A separate fresh Student Q2 session is open with controls enabled.",
           "status": "PASS",
           "evidence": [
-            "q2-local-preview-user-session"
+            "q2-first-help-result-20261005"
           ]
         }
       ],
@@ -7956,10 +7969,11 @@
         "q2-local-preview-screen",
         "q2-local-preview-user-session",
         "q2-local-preview-activation-20261005",
-        "q2-first-help-diagnosis-20261005"
+        "q2-first-help-diagnosis-20261005",
+        "q2-first-help-result-20261005"
       ],
-      "blocker": "Primer turno real de ayuda recibió aviso no verificable; selección no declara paso activo ni trabajo comprobado. Causa específica del rechazo raw no retenida.",
-      "next_action": "Aplicar un único contexto de estado al selector y probar ayuda inicial real; mantener guards y conservar fallo.",
+      "blocker": null,
+      "next_action": "Abrir la sesión personal corregida para probar Q2; conservar los criterios pendientes de continuidad y calificación.",
       "resources": {
         "required": [
           "Existing Q2 checkout",
@@ -7981,9 +7995,23 @@
           "paid_or_external_inference": 0,
           "max_implementation_ms": 900000,
           "max_failed_repairs_on_strategy": 2
+        },
+        "measured_first_help_result": {
+          "new_local_provider_calls": 2,
+          "prompt_tokens": 4173,
+          "completion_tokens": 38,
+          "total_tokens": 4211,
+          "external_provider_calls": 0,
+          "paid_inference_calls": 0,
+          "development_agent_tokens": null,
+          "latency_comparable_measurement": null,
+          "implementation_admission_to_last_source_write_ms": 929064.6037597656,
+          "implementation_window_overrun": true,
+          "implementation_elapsed_scope": "Wall time from admission record to final file write; not pure coding time",
+          "worker_interrupted_at_limit": true
         }
       },
-      "completion_basis": "Local preview availability and authenticated Tutor observation are recorded. The observed help reply fails relevance for a fresh session; this card is FAILED and is not a teaching or release pass.",
+      "completion_basis": "Two actual initial-help requests delivered useful source math; authenticated Tutor assistance without learning credit; actual restart/reopen retained14 semantic fields. Scoped local availability only.",
       "causal_task_record": {
         "schema": "maestro.q2-first-help-diagnosis.v1",
         "recorded_at": "2026-10-05T13:09:52.229Z",
@@ -8035,18 +8063,18 @@
         "no_budget_reset_of_prior_package": true
       },
       "human": {
-        "title": "Q2 ya abre y responde localmente",
-        "outcome": "Puedes escribir preguntas o trabajo matemático desde una sesión nueva.",
+        "title": "Q2 disponible para tu prueba local",
+        "outcome": "Ayuda inicial correcta comprobada con2peticiones. Tutor y reapertura preservan ayuda sin inventar aprendizaje.",
         "area": "Q2 manual",
-        "cause_status": "Omisión de contexto comprobada; rechazo específico aún desconocido",
+        "cause_status": "Corrección de contexto comprobada en dos solicitudes reales",
         "symptom": "Ayuda inicial bloqueada en el primer turno",
         "cause": "help selection request provides authored catalog and conversation but omits active booklet step and verified learning state",
-        "change": "Arranque local explícito; mismo cartucho y motor.",
-        "check": "Affected deterministic checks then actual retained wording + different initial-help wording; pertinent first-step explanation; Tutor assistance only, no credit/resolution inference; save/restart/reopen unchanged evidence",
-        "next": "Aplicar un único contexto de estado al selector y probar ayuda inicial real; mantener guards y conservar fallo."
+        "change": "El selector recibe el paso activo del cuadernillo y el trabajo validado; conserva el cartucho y las reglas de verificación.",
+        "check": "Student/Tutor/save/restart/reopen:14 campos sin diferencias",
+        "next": "Abrir la sesión personal corregida para probar Q2; conservar los criterios pendientes de continuidad y calificación."
       },
       "observed_ui_limit": "After Tutor access was enabled, automated Student-toggle clicks did not restore input. Reloading the normal session URL restored Student View with enabled controls. Toggle cause remains unverified.",
-      "product_result": "FAIL"
+      "product_result": "PASS_FIRST_HELP_ONLY"
     },
     {
       "id": "Q2-USER-MANUAL-TEST",
@@ -8073,10 +8101,11 @@
       "evidence": [
         "q2-local-preview-readiness",
         "q2-user-manual-failure",
-        "q2-local-preview-activation-20261005"
+        "q2-local-preview-activation-20261005",
+        "q2-first-help-result-20261005"
       ],
       "blocker": null,
-      "next_action": "El usuario puede continuar la prueba personal en http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005b; Q2-PARTIAL-WORK-DELIVERY sigue bloqueada y no se reanuda reparación.",
+      "next_action": "Probar la sesión personal nueva en http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005c; registrar cada observación antes de otra corrección.",
       "resources": {
         "required": [
           "User test of the already-running local preview"
@@ -8090,7 +8119,7 @@
       "completion_basis": "Manual observations retained: two delivered starting-help turns and two source-unavailable notices. This verifies observation only; the lesson failed.",
       "human": {
         "title": "Tu prueba de Q2",
-        "outcome": "El servidor local está disponible para una prueba personal. En el ensayo de activación, la ayuda inicial falló: asumió trabajo previo inexistente. Tutor mostró 0 aprendizaje validado, 0% y 1 turno; esto no califica la enseñanza.",
+        "outcome": "La ayuda inicial ya funciona en dos peticiones reales. Vista local para tu evaluación; continuidad completa y Windows siguen pendientes.",
         "area": "Q2",
         "next": "Prueba la sesión Student vacía en la URL registrada y conserva el turno exacto si aparece otro fallo."
       },
@@ -17924,6 +17953,15 @@
       "kind": "causal_diagnosis",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "R4 help source-selection correction; exact earlier rejection cause UNKNOWN"
+    },
+    {
+      "id": "q2-first-help-result-20261005",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/first-help-result-20261005.json",
+      "sha256": "19300f54525e5f5f54cdcfb37f423f5b1c9fe3984a6f3828a90b1e6f71e791d8",
+      "scope": "Two actual first-help requests and single help-turn Student/Tutor/save/restart/reopen; not full lesson or release",
+      "kind": "actual_product_verification",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Confirms local initial-help improvement and personal test availability"
     }
   ],
   "ledger_anchor": {

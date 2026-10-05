@@ -2,9 +2,9 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-05; current personal preview first-help failure admits one bounded selector-context correction. Partial-work strategies remain closed.
+> **Updated:** 2026-10-05; corrected personal preview first help passed two real requests and actual Student/Tutor/save/restart/reopen. Scope remains first help only.
 
-> **Current user test — 2026-10-04:** Q2 is running at http://127.0.0.1:3013/?q=s3q02&session_id=q2-user-test-20261004 in the preserved `q2` checkout, using local Ollama/Gemma4. One actual starting-help request passed; matching authenticated Tutor export records assistance without understanding/mastery credit. Readiness evidence: `data/development-factory/evidence/q2-local-preview-ready-20261004.json`. No product source changed for this startup. Q2-LOCAL-TEST-READY and Q2-USER-MANUAL-TEST are recorded in project-control.json; Q1 is deferred by the current Q2-only user scope. The rendered dashboard has not been refreshed: the existing ledger reader fails evidence_hash_mismatch, and the checkpoint writer correctly refuses unreconciled ledger state. This affects tracking projection, not the running Q2 preview. Retained qualification and release gates are unchanged.
+> **Retained earlier user test — 2026-10-04:** Q2 is running at http://127.0.0.1:3013/?q=s3q02&session_id=q2-user-test-20261004 in the preserved `q2` checkout, using local Ollama/Gemma4. One actual starting-help request passed; matching authenticated Tutor export records assistance without understanding/mastery credit. Readiness evidence: `data/development-factory/evidence/q2-local-preview-ready-20261004.json`. No product source changed for this startup. Q2-LOCAL-TEST-READY and Q2-USER-MANUAL-TEST are recorded in project-control.json; Q1 is deferred by the current Q2-only user scope. The rendered dashboard has not been refreshed: the existing ledger reader fails evidence_hash_mismatch, and the checkpoint writer correctly refuses unreconciled ledger state. This affects tracking projection, not the running Q2 preview. Retained qualification and release gates are unchanged.
 
 ## Delivery contract
 
@@ -27,8 +27,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 3/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 853efdab / runtime 5301f665; recovery 6a952afc.
-**Active work:** Q2-LOCAL-TEST-READY — first-help context correction; actual user first turn failed.
-**Next:** Deliver relevant first-step help for the retained initial request with truthful Tutor evidence; exact selector/final disposition retained.
+**Active work:** Q2-LOCAL-TEST-READY VERIFIED first-help only; personal evaluation available on runtime7f1588dc.
+**Next:** Personal Q2 test at http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005c. Wider continuity, full Q2 and Windows criteria remain open.
 
 ## Release milestone map
 
@@ -167,7 +167,9 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **CURRENT personal test (2026-10-05):** On clean accepted853 preview3014, actual first help `I'm stuck` failed with source-unavailable (1,766 tokens; 0 credit/support). Separate fresh starting-help request assumed nonexistent prior work. Independent reviewer admitted one shared selector-context correction only: active booklet step/source and verified work (including none), with retained selection diagnostics. Owner Luna; maximum2 new local calls; no external/paid calls; preserve all guards. Next: actual useful initial help, authenticated Tutor assistance only, save/restart/reopen. Raw previous rejection cause UNKNOWN. Existing pending/explicit-work CLOSED2/2 unchanged. Evidence: `data/development-factory/evidence/q2-partial-work-delivery/first-help-diagnosis-20261005.json`.
+- **LATEST verified product result (2026-10-05):** Q2 initial help passed actual `I'm stuck` and independent initial-help variation. Runtime `7f1588dccbbf17d56930d03dd69140dc4d5a8006349057b756145dda2e3e4f89`, base853efdab plus the exact two source replacements retained in `first-help-result-20261005.json`. Tutor shows assistance turn1 and0learning/progress, with no inferred mastery/resolution. Real save/restart/reopen PID18900→3760:0differences in14 semantic fields, Student history and original source/turn preserved. Independent read-only review PASS first-help only.2local calls/4,211tokens; no external/paid inference; agent tokens and comparable latency unknown. Implementation15minute window exceeded; worker stopped, completed source preserved and parent integrated/verified without another repair. Original base/candidate archives, accepted7turn proof, dirty3013runtime and CLOSED2/2 remain intact. Personal session: http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005c. This is not Q2/R4/150/96/Windows qualification. Existing pending package stays closed.
+
+- **Retained first-help failure and admission (2026-10-05; superseded by result above):** On clean accepted853 preview3014, actual first help `I'm stuck` failed with source-unavailable (1,766 tokens; 0 credit/support). Separate fresh starting-help request assumed nonexistent prior work. Independent reviewer admitted one shared selector-context correction only: active booklet step/source and verified work (including none), with retained selection diagnostics. Owner Luna; maximum2 new local calls; no external/paid calls; preserve all guards. Next: actual useful initial help, authenticated Tutor assistance only, save/restart/reopen. Raw previous rejection cause UNKNOWN. Existing pending/explicit-work CLOSED2/2 unchanged. Evidence: `data/development-factory/evidence/q2-partial-work-delivery/first-help-diagnosis-20261005.json`.
 
 - **Requirement:** `R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT`; final goal remains `MAESTRO-WIN-EN-RELEASE`.
 - **Accepted proof:** source `853efdabb3cc0f1991628ccc54bc51de3ff4bbbb`, runtime `5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187`, scoped actual seven-turn Q2 Student/Tutor/save/restart/reopen. Do not broaden this evidence to Windows release acceptance.

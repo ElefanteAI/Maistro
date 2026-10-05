@@ -1,0 +1,159 @@
+{
+  "schema": "maestro.q2-first-help-result.v1",
+  "recorded_at": "2026-10-05T13:46:55.127Z",
+  "task_id": "Q2-LOCAL-TEST-READY",
+  "result": "PASS_FIRST_HELP_ONLY",
+  "product_capability": "Initial Q2 help now delivered correctly; assistance preserved in Student/Tutor across actual restart",
+  "base_candidate": "853efdabb3cc0f1991628ccc54bc51de3ff4bbbb",
+  "tested_runtime": "7f1588dccbbf17d56930d03dd69140dc4d5a8006349057b756145dda2e3e4f89",
+  "source_manifest": {
+    "lib/session-orchestrator.js": {
+      "sha256": "f98f4645af3714dab7997afb5b108feef22ff0fdd86fc1617b96fa0547627363",
+      "recovery_snapshot": "data/development-factory/evidence/q2-partial-work-delivery/first-help-tested-session-orchestrator-F98F4645.js"
+    },
+    "lib/authored-teaching-selection.js": {
+      "sha256": "133d799f09984f530f3986658f1be236de1fc050f1657ab0aac9f517d333738c",
+      "recovery_snapshot": "data/development-factory/evidence/q2-partial-work-delivery/first-help-tested-authored-teaching-selection-133D799F.js"
+    }
+  },
+  "active_checkout_is_different_recovery_source": true,
+  "provider": "ollama",
+  "model": "gemma4:e2b-it-qat",
+  "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+  "settings_unchanged": {
+    "temperature": 0.4,
+    "max_tokens": 360,
+    "response_format": "strict selection_id schema"
+  },
+  "cases": [
+    {
+      "id": "q2-help-context-proof-20261005",
+      "input": "I'm stuck",
+      "reply": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+      "total_tokens": 2100
+    },
+    {
+      "id": "q2-help-context-heldout-20261005",
+      "input": "This is all new to me. Could you show me how to begin?",
+      "reply": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+      "total_tokens": 2111
+    }
+  ],
+  "tutor": {
+    "assistance_turn": 1,
+    "demonstrated_learning": 0,
+    "graph_progress_percent": 0,
+    "mastery_claim": false,
+    "concern_confirmed": false,
+    "source_id": "concepts.expands_first_square.formula_explanation",
+    "source_sha256": "028eb5354b448926b49af699f92f261b28f6e227f3b1137e2ef1a9643837216c"
+  },
+  "actual_reopen": {
+    "schema": "maestro.q2-first-help-reopen.v1",
+    "runtime": "7f1588dccbbf17d56930d03dd69140dc4d5a8006349057b756145dda2e3e4f89",
+    "actual_restart": {
+      "before_pid": 18900,
+      "after_pid": 3760
+    },
+    "compared_fields": [
+      "session_id",
+      "cartridge_id",
+      "completed_at",
+      "session_complete",
+      "open_concern_pending",
+      "events",
+      "concept_states",
+      "mastery_summary",
+      "analytics.tutor_debrief",
+      "analytics.mastery",
+      "analytics.turns",
+      "analytics.usage_totals",
+      "resume_state.history",
+      "resume_state.questionThreads"
+    ],
+    "semantic_differences": [],
+    "retained_original_help_turn": 1,
+    "retained_source_id": "concepts.expands_first_square.formula_explanation",
+    "understanding_not_confirmed": true,
+    "question_open": true,
+    "completion": false,
+    "scope": "one-help-turn Student to authenticated Tutor to persisted save to real process restart and reopen; not completed lesson qualification"
+  },
+  "independent_review": {
+    "role": "Astra read-only fallback; GPT-6.1 Sol unavailable in exposed collaboration overrides",
+    "reviewer": "q2_pending_delivery_review",
+    "decision": "PASS first-help only",
+    "findings": [
+      "Correct relevant first-square explanation for both real requests",
+      "Source/turn retained in actual Student and authenticated Tutor",
+      "No learning/mastery/concern-resolution inferred",
+      "Zero semantic differences in14 compared fields after real process restart"
+    ],
+    "nonblocking_limitation": "Trace receipt_source_id reads wrong property and remains null; actual delivered_support_fact proves source identity. Raw selector whitespace not retained; strict parsed JSON and protocol/no_support/final stage retained."
+  },
+  "resources": {
+    "new_local_provider_calls": 2,
+    "prompt_tokens": 4173,
+    "completion_tokens": 38,
+    "total_tokens": 4211,
+    "external_provider_calls": 0,
+    "paid_inference_calls": 0,
+    "development_agent_tokens": null,
+    "latency_comparable_measurement": null,
+    "implementation_admission_to_last_source_write_ms": 929064.6037597656,
+    "implementation_window_overrun": true,
+    "implementation_elapsed_scope": "Wall time from admission record to final file write; not pure coding time",
+    "worker_interrupted_at_limit": true
+  },
+  "launch": {
+    "folder": "C:/Users/PC-02/Documents/Maistro/q2/.accepted-preview-853efdab",
+    "entry": "npm start",
+    "port": 3014,
+    "current_pid": 3760,
+    "url": "http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005c",
+    "provider_settings_in_ignored_env": true,
+    "first_help_evaluation_only": true,
+    "personal_session_visible": {
+      "session_id": "q2-personal-20261005c",
+      "question": "s3q02",
+      "step": "1/5 Expands first square",
+      "input_controls_enabled": true,
+      "provider_calls": 0,
+      "evidence": "data/development-factory/evidence/q2-partial-work-delivery/first-help-personal-ready-20261005.txt"
+    }
+  },
+  "not_qualified": [
+    "whole Q2 teaching and continuity",
+    "R4 whole-product teaching",
+    "150 interactions on this runtime",
+    "96 lessons",
+    "signed and pristine Windows artifacts"
+  ],
+  "preservation": {
+    "accepted_base_853_and_old_proof": true,
+    "experimental_3013_untouched": true,
+    "ollama_service_untouched": true,
+    "original_personal_session_retained": true,
+    "partial_work_strategy_closed_2_of_2": true,
+    "related_dirty_changes_retained": true
+  },
+  "next_observable_result": "User can test Q2 from a new personal Student session on corrected local preview; keep wider Q2/qualification criteria open",
+  "repository_preflight": {
+    "version_check": "PASS",
+    "locale_shape": "PASS 47 cartridges, 0 issues; no French-complete assertion",
+    "documentation_policy": "FAIL 8 issues",
+    "baseline_documentation_findings": {
+      "missing_resume_fields": [
+        "Task",
+        "Baseline",
+        "Evidence",
+        "Decisions",
+        "Blockers",
+        "Invalidation"
+      ],
+      "exceeds_200_lines": true,
+      "missing_expected_french_fact": true
+    },
+    "disposition": "Existing checkpoint-policy failures retained; local first-help result remains scoped. No unrelated documentation migration admitted."
+  }
+}
