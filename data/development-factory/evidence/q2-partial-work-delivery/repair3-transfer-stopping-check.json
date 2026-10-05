@@ -1,0 +1,67 @@
+{
+  "requirement_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT",
+  "task_id": "Q2-PARTIAL-WORK-DELIVERY",
+  "record_type": "paused_proposal_transfer_stopping_check",
+  "accepted": false,
+  "observed_at": "2026-10-04",
+  "accepted_baseline": {
+    "source_commit": "853efdabb3cc0f1991628ccc54bc51de3ff4bbbb",
+    "runtime_sha256": "5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187",
+    "scope": "accepted actual seven-turn Q2 Student/Tutor/save/restart/reopen proof only"
+  },
+  "unaccepted_runtime_sha256": "8029ab78dc39ec53cbae66b1b0ea8161eb51c13d5b5d527020f037a5e699cf63",
+  "proposed_source": {
+    "repo_head": "853efdabb3cc0f1991628ccc54bc51de3ff4bbbb",
+    "session_orchestrator_sha256": "E2D8B5A85B931AE9802A978069F84CC755FC977C4FF17B78A02D737EDB45C593",
+    "authored_teaching_selection_sha256": "C3FEB102FFBCA54262640A3ADC04D99D3EF0F14CCD92AB908DF586F94F48EB0C",
+    "status": "preserved dirty proposal; neither hash is acceptance evidence"
+  },
+  "review_failures": [
+    {
+      "id": "clarification_receipt_missing",
+      "source": "q2/lib/session-orchestrator.js:createFinalizeReply; q2/lib/authored-teaching-selection.js:createStudentDeliveryReceipt",
+      "finding": "The proposed unknown-span reply sets pedagogy_source=clarification, but createStudentDeliveryReceipt has no clarification receipt form. Finalization cannot mint an exact receipt and substitutes source_unavailable.",
+      "state": "unresolved"
+    },
+    {
+      "id": "work_branch_preempts_exact_verified_close",
+      "source": "q2/lib/session-orchestrator.js:1235-1280",
+      "finding": "The generic learnerAction === 'work' branch runs before exactVerifiedClose in finalizeReply and may preempt the exact verified-close path.",
+      "state": "unresolved"
+    }
+  ],
+  "checks_executed": [
+    {
+      "check": "node --check lib/session-orchestrator.js",
+      "result": "passed before final proposed edits; not a current syntax result"
+    },
+    {
+      "check": "node scripts/verify-authored-teaching-selection.js",
+      "result": "did not start: missing fixture data/benchmarks/lessons/s4q17_challenger_2026-09-25T05-10-26-483Z.json"
+    },
+    {
+      "check": "read-only receipt and branch-order inspection",
+      "result": "confirmed both independent review findings; no product call or actual stopping sequence performed"
+    }
+  ],
+  "last_observable_result": "No compatible receipt can be issued for the proposed clarification; generic work routing appears before exactVerifiedClose.",
+  "next_observable_result": "A new executor resolves the receipt and branch-order boundaries, passes affected deterministic typed-routing/receipt/close negatives, then runs the real Student/Tutor/save/restart/reopen stopping sequence.",
+  "evidence_scope": "Proposal transfer only. Retained repair2 actual failure evidence and accepted seven-turn proof remain separately scoped and unchanged.",
+  "resources": {
+    "new_provider_operations_during_handoff": 0,
+    "new_product_calls_during_handoff": 0,
+    "baseline_provider_operations": 4,
+    "repair1_tokens": 6250,
+    "repair2_tokens": 4035,
+    "zero_generation_keepalive_operations": 1,
+    "aggregate_operations": "unknown",
+    "agent_tokens": "unknown",
+    "original_25_minute_overrun": true,
+    "budget_renewed": false
+  },
+  "preservation": {
+    "runtime_checkout_dirty_changes": "preserve all; no product edits or reverts in this transfer",
+    "recovery_branch_commit": "1b02d4eb69bd6a3fb448faec8001331bdf122db7",
+    "approved_preview_archive": "preserve; do not activate or use as proof for the proposed repair"
+  }
+}
