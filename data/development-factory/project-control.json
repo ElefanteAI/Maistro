@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-04T11:01:15.001Z",
+  "updated_at": "2026-10-05T02:24:53.975Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -53,8 +53,8 @@
       "source_files_verified": 11
     }
   },
-  "active_work": "Cierre verificado del intento rechazado; Q2 y Q5 normales aprobadas preservadas. Ninguna reparación ni lección nueva en ejecución.",
-  "next_task_id": "TRANSFER",
+  "active_work": "Q2-PARTIAL-WORK-DELIVERY BLOCKED after one actual supported-work consumer failure; preserve rejected source/evidence; independent read-only causal review only, no new repair admitted.",
+  "next_task_id": "Q2-PARTIAL-WORK-DELIVERY",
   "outcomes": [
     {
       "id": "R0",
@@ -276,12 +276,14 @@
     {
       "id": "Teaching",
       "check": "Every critical planned need receives correct, relevant, usable booklet teaching; unresolved handoff fails.",
-      "status": "PASS",
+      "status": "FAIL",
       "evidence": [
         "q2-final-original-seven-product-result",
-        "q2-final-original-seven-independent-product-review"
+        "q2-final-original-seven-independent-product-review",
+        "q2-partial-repair4-check"
       ],
-      "scope": "Tested frozen normalQ2flow and affectedcontrols; notgeneral release/humanlearning."
+      "scope": "Tested frozen normalQ2flow and affectedcontrols; notgeneral release/humanlearning.",
+      "current_failure": "The supported first-square equality was treated as unassessed notation in the one actual current-source run. This failure does not overwrite the narrowly accepted historical seven-turn proof."
     },
     {
       "id": "Evaluator",
@@ -2932,8 +2934,8 @@
       "factory_task_id": "R4-Q2-TUTOR-CHECK-TRUTH",
       "packet": "data/development-factory/packets/sdd-q2-tutor-check-truth.json",
       "attempt_id": "9b0df256-aeba-47cd-9d37-94be0d1fe58e",
-      "started_at": "2026-10-03T04:06:05.910Z",
-      "deadline": "2026-10-03T04:31:05.910Z",
+      "started_at": "2026-10-03T04:06:05.91Z",
+      "deadline": "2026-10-03T04:31:05.91Z",
       "phase_executions": [
         {
           "phase": "source_attempt1",
@@ -2956,8 +2958,8 @@
           "phase": "source_attempt2",
           "factory_task_id": "R4-Q2-TUTOR-CHECK-TRUTH",
           "attempt_id": "9b0df256-aeba-47cd-9d37-94be0d1fe58e",
-          "started_at": "2026-10-03T04:06:05.910Z",
-          "deadline": "2026-10-03T04:31:05.910Z",
+          "started_at": "2026-10-03T04:06:05.91Z",
+          "deadline": "2026-10-03T04:31:05.91Z",
           "status": "REJECTED_REVERTED",
           "provider_calls": 4,
           "provider_class": "MOCK",
@@ -2998,8 +3000,8 @@
       "factory_task_id": "R4-Q2-SEMANTIC-FACT-ASSISTANCE",
       "packet": "data/development-factory/packets/sdd-q2-semantic-fact-assistance.json",
       "attempt_id": "349d302b-5249-4e0c-9367-902ab60d6a23",
-      "started_at": "2026-10-03T04:29:48.090Z",
-      "deadline": "2026-10-03T04:54:48.090Z",
+      "started_at": "2026-10-03T04:29:48.09Z",
+      "deadline": "2026-10-03T04:54:48.09Z",
       "resources": {
         "required": [
           "Decisión independiente07fa77d7; fuente anterior restaurada",
@@ -4603,8 +4605,8 @@
         "blocker": "Paquete incompleto: contrastes y comparación de estrategias sin verificar; no admitió código."
       },
       "attempt_id": "033a1326-b25d-40d8-9dc2-f8601582dfcc",
-      "started_at": "2026-10-03T09:59:40.780Z",
-      "deadline": "2026-10-03T10:09:40.780Z"
+      "started_at": "2026-10-03T09:59:40.78Z",
+      "deadline": "2026-10-03T10:09:40.78Z"
     },
     {
       "id": "Q2-CORE-DECISION",
@@ -4683,8 +4685,8 @@
         "blocker": null
       },
       "attempt_id": "8c06a5aa-7f54-41b5-ae85-58ebbb6f3262",
-      "started_at": "2026-10-03T09:59:40.780Z",
-      "deadline": "2026-10-03T10:09:40.780Z"
+      "started_at": "2026-10-03T09:59:40.78Z",
+      "deadline": "2026-10-03T10:09:40.78Z"
     },
     {
       "id": "Q2-CORE",
@@ -4904,8 +4906,8 @@
         "blocker": null
       },
       "attempt_id": "28fc5138-2e43-4e86-b7be-0f7b48526638",
-      "started_at": "2026-10-03T09:59:40.780Z",
-      "deadline": "2026-10-03T10:09:40.780Z"
+      "started_at": "2026-10-03T09:59:40.78Z",
+      "deadline": "2026-10-03T10:09:40.78Z"
     },
     {
       "id": "Q2-EVIDENCE-RECOVERY",
@@ -7680,6 +7682,491 @@
           "q2-frozen-action-controls",
           "q2-frozen-action-verification-review"
         ]
+      }
+    },
+    {
+      "id": "Q1-TRANSFER",
+      "title": "Prove the source-order and prerequisite rule on Secondary 3 Question 1",
+      "outcomes": [
+        "R3",
+        "R4"
+      ],
+      "owner": "Sol cartridge and integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-FEEDBACK",
+        "Q2-TUTOR",
+        "Q2-REOPEN"
+      ],
+      "status": "WAITING",
+      "strategy_id": "Q1-STATISTIC-DEPENDENCY-TRANSFER",
+      "factory_task_id": "R3-Q1-CARTRIDGE-TRANSFER-20261004",
+      "packet": "data/development-factory/packets/sdd-r3-q1-transfer-normal-20261004.json",
+      "acceptance": [
+        {
+          "id": "source-route",
+          "check": "Exact booklet and official solution match; keep all Q1 mathematics, official route, answer D, concept_order and solution_path unchanged.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "independent-deps",
+          "check": "Only actual mathematical prerequisites gate evidence; independent statistics remain independent, mean/median needs the total, and final D still requires all four checks.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "normal-reopen",
+          "check": "One normal synthetic Student lesson on the exact modified cartridge and unchanged runtime, truthful Tutor evidence, save/restart/reopen and independent review pass.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "superseded-before-execution",
+          "check": "The dependency-only task was superseded before any attempt or product edit; retain its ready event and packet as history.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [],
+      "blocker": "Superseded before execution by the user direction to reauthor the complete Q1 cartridge from booklet and official solution. No product attempt or edit was made under this narrow task; its packet and ready ledger event remain historical.",
+      "next_action": "No further work on this narrow task; continue under Q1-CARTRIDGE-REAUTHOR.",
+      "resources": {
+        "required": [
+          "Exact booklet and solution; current accepted Q2 Student/Tutor/reopen evidence",
+          "One fixed normal synthetic Student lesson through the current engine",
+          "Free-tier remote test only; no local Gemma/Qwen, paid model, retries, renewal or added credits"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 14,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false,
+          "status": "ONE_NORMAL_Q1_PILOT"
+        },
+        "used_runs": []
+      },
+      "completion_basis": null,
+      "causal_task_record": {
+        "requirement": "Reusable source-grounded cartridge and evidence behavior (R3/R4)",
+        "observed_failure": "Q1 copies the official order into depends_on: mode gates the sum, sum/median gates IQR, and IQR gates range although those statistics are independent.",
+        "hypothesis": "The existing graph unlocker treats depends_on as real evidence prerequisites and concept_order as the visible teaching order. Correcting only the false dependency edges will preserve the official sequence while allowing a learner question or valid work on an independent statistic to be addressed and assessed without unrelated prior credit.",
+        "bounded_edit": "data/cartridges/sec3/s3q01_statistics_distribution.json only; no engine, evaluator, prompt, fixture, schema or other-question edits.",
+        "stopping_check": "Compiler plus dynamic positive/negative graph controls; then one normal current-runtime Student/Tutor/save/restart/reopen lesson and independent review. Any source, math, engine, provider, Tutor or persistence failure stops this experiment.",
+        "resource_limit": "One attempt; at most14 free provider calls; max20min; ; no paid/local model, retry, renewal or extra credits."
+      },
+      "human": {
+        "title": "Q1: estadísticas verificadas sin confundir orden con dependencia",
+        "outcome": "Como estudiante, sigo la revisión ordenada del cuadernillo y puedo preguntar o demostrar una estadística sin recibir crédito por cálculos que no hice.",
+        "area": "Cartucho: ruta de fuente y dependencias matemáticas",
+        "cause_status": "Hipótesis verificable; pendiente de prueba",
+        "symptom": "Comprobar la moda desbloquea la suma; completar rango espera el IQR.",
+        "cause": "El cartucho usa una secuencia de presentación como si cada estadística fuera requisito matemático de la siguiente.",
+        "change": "Mantener la ruta oficial y separar sus prerrequisitos reales en el mismo grafo.",
+        "check": "El motor habilita estadística independiente; media requiere suma; solo las cuatro comprobaciones habilitan la respuesta final. Después una lección real reabierta.",
+        "next": "Cambio acotado, controles pareados y una lección normal."
+      }
+    },
+    {
+      "id": "Q1-CARTRIDGE-REAUTHOR",
+      "title": "Correct Q1 from the booklet, including the shared rule that evaluates mean versus median",
+      "outcomes": [
+        "R3",
+        "R4"
+      ],
+      "owner": "Sol cartridge and integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-FEEDBACK",
+        "Q2-TUTOR",
+        "Q2-REOPEN"
+      ],
+      "status": "DEFERRED",
+      "strategy_id": "Q1-SOURCE-GROUNDED-CARTRIDGE-REAUTHOR",
+      "factory_task_id": "R3-Q1-ROOT-CAUSE-REAUTHOR-20261004",
+      "packet": "data/development-factory/packets/sdd-r3-q1-root-cause-reauthor-20261004.json",
+      "acceptance": [
+        {
+          "id": "source-match",
+          "check": "Booklet p.13 and official-solution Q1 match; exact data, four statements, calculations, and answer D are fingerprinted.",
+          "status": "PASS",
+          "evidence": [
+            "q1-source-reconciliation"
+          ]
+        },
+        {
+          "id": "root-cause",
+          "check": "The shared engine rejects an explicitly false mean=15.6 / median=15 / same claim instead of lighting B.",
+          "status": "FAIL",
+          "evidence": [
+            "q1-shared-comparison-baseline"
+          ]
+        },
+        {
+          "id": "whole-cartridge",
+          "check": "Q1 teaches the connected A-D source route in bilingual content; true dependencies and evidence are separate; unsupported claims and phrase-only progress are removed.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "exact-transfer",
+          "check": "Exact positive/negative checks and a held-out quantity pair pass through the shared validator; unsupported, quoted, hypothetical, and contradictory claims do not become evidence.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "student-tutor-reopen",
+          "check": "One actual normal synthetic Student lesson is useful and source-faithful; authenticated Tutor evidence and saved/reopened chronology match.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "independent-review",
+          "check": "GPT-6.1 Sol accepts the exact cartridge, deterministic transfer, actual Student/Tutor artifacts, and reopen comparison.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q1-source-reconciliation",
+        "q1-shared-comparison-baseline"
+      ],
+      "blocker": "Q1 deterministic correction and shared Solar-student / Longcat-Tutor role checks pass locally. The one-case manifest generator still emits a retired schema that the current admission validator rejects; no run was claimed and no provider/model request has occurred.",
+      "next_action": "Align the generated one-case authorization with current purpose, 14 Student-request limit and structured data scope; verify it and the isolated launcher locally, then perform the single admitted Student→Tutor→save/reopen lesson.",
+      "resources": {
+        "required": [
+          "Booklet p.13 and official-solution Q1 with fingerprints",
+          "Reusable typed quantity comparison validation",
+          "One bounded normal Student lesson plus authenticated Tutor and restart/reopen evidence",
+          "Independent GPT-6.1 Sol review of exact hashes"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 14,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false,
+          "status": "ONE_NORMAL_Q1_PILOT_AFTER_LOCAL_GREEN"
+        },
+        "used_runs": []
+      },
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R3/R4: source-grounded transferable Q1 lesson with mathematically truthful progress and final D only after all four statement checks.",
+        "observed_failure": "Both “mean=15.6, median=15; different” and the explicitly contradictory “...same” produce checks_mean_median BLOCKED->LIT from keyword evidence.",
+        "shared_rule": "quantity_claims validates each expected numeric value, but has no declared relation between those values; legacy keyword evidence can light the concept despite a contradictory relationship.",
+        "causal_hypothesis": "One generic quantity_comparison contract, bound to source values and an explicit relation, will distinguish supported equality/inequality assertions and leave unsupported forms unassessed across different labels and values.",
+        "bounded_edit_scope": [
+          "lib/quantity-comparison-evidence.js",
+          "lib/evidence-validator-registry.js",
+          "lib/cartridge-compiler.js",
+          "data/cartridges/sec3/s3q01_statistics_distribution.json",
+          "scripts/verify-quantity-comparison-evidence.js",
+          "docs/technical/cartridges.md",
+          "authorized Q1 evidence and dashboard paths",
+          "scripts/hermes-config.mjs",
+          "scripts/nous-request-meter.mjs",
+          "scripts/freeze-hermes-development.mjs",
+          "scripts/verify-hermes-harness.js",
+          "scripts/start-hermes-development.py",
+          "lib/development-model-roles.js",
+          "lib/hermes-development.js"
+        ],
+        "stopping_check": "Compiler; exact correct/false relation; wrong values; answer-only; quoted and hypothetical claims; unsupported syntax; held-out labels/values; then one authorized normal lesson, Tutor, save, restart, reopen, independent Sol review. No provider call before deterministic pass.",
+        "resource_limit": "One admitted attempt; 14 free model calls maximum for one normal lesson; 20 minutes; $0; zero paid/local models, retries, renewal, or extra credits. Calls so far: 0.",
+        "attempts_used": 0,
+        "diagnostic_failure_count": 1,
+        "execution_blocker": {
+          "requirement": "Run the one admitted normal Q1 lesson with Solar as synthetic learner and Longcat as MAESTRO tutor.",
+          "observed_failure": "After the exact Solar-student / Longcat-Tutor role map and pin loader passed local checks, inspection showed freeze-hermes-development emits purpose=diagnostic, data_scope as a string, and no requested_limits. claimHermesRunAuthorization requires purpose=single_activity_validation, the 14-request policy and structured sends/excludes. The isolated launcher also rejects that structured scope. No run was claimed and no provider/model request occurred.",
+          "shared_rule": "The manifest producer, authorization validator and isolated server do not consume one current single-activity contract; a generated manifest can be self-inconsistent and fail only at execution.",
+          "causal_hypothesis": "Generate the exact existing single_activity_validation fields and have the isolated launcher validate the same structured data scope. A local generated-manifest check will fail before authorization claim if either contract drifts.",
+          "bounded_edit_scope": [
+            "scripts/hermes-config.mjs",
+            "scripts/nous-request-meter.mjs",
+            "scripts/freeze-hermes-development.mjs",
+            "scripts/verify-hermes-harness.js",
+            "scripts/start-hermes-development.py",
+            "lib/development-model-roles.js",
+            "lib/hermes-development.js"
+          ],
+          "stopping_check": "Hermes harness passes; Q1 role identity reads Solar/student and Longcat/Tutor from the exact candidate. Only then run one normal lesson under the admitted 14-call, 20-minute, $0 cap.",
+          "resource_limit": "No provider calls before role verification. Existing task attempt remains 1/1; live lesson remains at most 14 provider requests, 20 minutes, $0, no retry or extra credits."
+        }
+      },
+      "human": {
+        "title": "Q1: corregir la afirmación matemática y demostrar transferencia",
+        "outcome": "Como alumno, reviso A-D con las matemáticas del cuadernillo; MAESTRO valida lo que afirmo, y Tutor muestra solo el progreso y la ayuda que realmente ocurrieron.",
+        "area": "SEC3 Q1 + regla compartida de comparación cuantitativa",
+        "cause_status": "Fallo reproducido antes de editar; causa compartida delimitada",
+        "symptom": "El motor marca B verificado incluso cuando el alumno afirma que 15.6 y 15 son iguales.",
+        "cause": "El validador comprueba los dos números por separado, pero el cartucho no declara la relación que B pregunta; una palabra clave puede cerrar el concepto pese a la contradicción.",
+        "change": "Añadir una relación cuantitativa declarativa y reusable al motor; Q1 declara media ≠ mediana y conecta esa prueba con el recorrido A-D.",
+        "check": "El caso falso no avanza; el verdadero sí; un par con otros nombres/números transfiere; valores incorrectos, citas, hipótesis y sintaxis no soportada no avanzan; después Student-Tutor-reopen real.",
+        "next": "Prueba local del validador y del cartucho reescrito; la lección remota solo si quedan verdes."
+      },
+      "deferred_reason": "Latest user scope is Q2 manual testing only; Q1 work and evidence are retained."
+    },
+    {
+      "id": "Q2-LOCAL-TEST-READY",
+      "title": "Q2 lista para probar: servidor local y respuesta comprobada",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Codex integration owner",
+      "depends_on": [],
+      "status": "VERIFIED",
+      "strategy_id": "Q2-LOCAL-PREVIEW-STARTUP",
+      "acceptance": [
+        {
+          "id": "local-service",
+          "check": "Existing Q2 checkout serves port3013 with local Ollama/Gemma4 and exact runtime identity.",
+          "status": "PASS",
+          "evidence": [
+            "q2-local-preview-readiness"
+          ]
+        },
+        {
+          "id": "actual-help",
+          "check": "One fresh Student help request receives relevant first-square teaching; Tutor records help without claiming understanding or progress.",
+          "status": "PASS",
+          "evidence": [
+            "q2-local-preview-student",
+            "q2-local-preview-tutor",
+            "q2-local-preview-screen"
+          ]
+        },
+        {
+          "id": "user-ready",
+          "check": "A separate fresh Student Q2 session is open with controls enabled.",
+          "status": "PASS",
+          "evidence": [
+            "q2-local-preview-user-session"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-local-preview-readiness",
+        "q2-local-preview-student",
+        "q2-local-preview-tutor",
+        "q2-local-preview-screen",
+        "q2-local-preview-user-session"
+      ],
+      "blocker": null,
+      "next_action": "Usuario prueba Q2 en la sesión nueva; registrar el turno exacto si aparece un fallo.",
+      "resources": {
+        "required": [
+          "Existing Q2 checkout",
+          "Installed local Gemma4/Ollama",
+          "One actual Student help turn"
+        ],
+        "budget": {
+          "max_provider_calls": 2,
+          "max_elapsed_ms": 900000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          "q2-local-preview-readiness"
+        ]
+      },
+      "completion_basis": "Live Student reply, matching authenticated Tutor export and fresh enabled user screen, all retained with hashes.",
+      "causal_task_record": {
+        "release_requirement": "R4: usable Q2 Student/Tutor preview for direct user testing.",
+        "observed_failure": "All earlier Q2 preview ports had no running listener.",
+        "causal_hypothesis": "The immediate availability failure is a stopped preview; starting existing code with the local request profile restores Q2 without a product patch.",
+        "bounded_edit_scope": [
+          "Runtime process/environment only; project tracking/evidence"
+        ],
+        "stopping_check": "Correct actual local Q2 help reply and a fresh enabled user session.",
+        "resource_limit": "At most2 local provider operations,15 minutes,$0; no source or release-candidate changes."
+      },
+      "human": {
+        "title": "Q2 ya abre y responde localmente",
+        "outcome": "Puedes escribir preguntas o trabajo matemático desde una sesión nueva.",
+        "area": "Q2 manual",
+        "cause_status": "Comprobado",
+        "symptom": "La página anterior no tenía servidor en ejecución.",
+        "cause": "El proceso de vista previa estaba detenido.",
+        "change": "Arranque local explícito; mismo cartucho y motor.",
+        "check": "Respuesta útil de primer paso y reporte Tutor sin crédito inventado.",
+        "next": "Abrir Q2 y probar."
+      },
+      "observed_ui_limit": "After Tutor access was enabled, automated Student-toggle clicks did not restore input. Reloading the normal session URL restored Student View with enabled controls. Toggle cause remains unverified."
+    },
+    {
+      "id": "Q2-USER-MANUAL-TEST",
+      "title": "Probar Q2 como alumno y revisar Tutor",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "User; Codex handles demonstrated defects",
+      "depends_on": [
+        "Q2-LOCAL-TEST-READY"
+      ],
+      "status": "VERIFIED",
+      "strategy_id": "Q2-USER-MANUAL-TEST",
+      "acceptance": [
+        {
+          "id": "user-observation",
+          "check": "User tests the local Q2 Student/Tutor flow; actual observations are retained before any repair decision.",
+          "status": "PASS",
+          "evidence": [
+            "q2-user-manual-failure"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-local-preview-readiness",
+        "q2-user-manual-failure"
+      ],
+      "blocker": null,
+      "next_action": "Diagnose the turn3 shared guard and delivery boundary using the retained four-turn case.",
+      "resources": {
+        "required": [
+          "User test of the already-running local preview"
+        ],
+        "budget": {
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "completion_basis": "Manual observations retained: two delivered starting-help turns and two source-unavailable notices. This verifies observation only; the lesson failed.",
+      "human": {
+        "title": "Tu prueba de Q2",
+        "outcome": "Tu prueba encontró un bloqueo real: el trabajo parcial y la ayuda posterior reciben avisos en vez de enseñanza.",
+        "area": "Q2",
+        "next": "Usa la sesión nueva; conserva los turnos del fallo si aparece."
+      },
+      "product_result": "FAIL"
+    },
+    {
+      "id": "Q2-PARTIAL-WORK-DELIVERY",
+      "title": "Q2: enseñar después de trabajo parcial sin bloquear la respuesta",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna bounded implementation owner; Codex integration owner",
+      "depends_on": [
+        "Q2-USER-MANUAL-TEST"
+      ],
+      "status": "BLOCKED",
+      "strategy_id": "CURRENT-TURN-TYPED-DISPOSITION-OWNS-RESPONSE-AND-RECEIPT",
+      "acceptance": [
+        {
+          "id": "partial-work-continuation",
+          "check": "Retained manual sequence receives useful source-grounded support after partial work and a renewed help request; Tutor preserves original turns and reports help without unearned learning credit.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-user-manual-failure",
+            "q2-partial-repair4-check"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-user-manual-failure",
+        "q2-partial-causal-trace",
+        "q2-partial-repair1-actual",
+        "q2-partial-repair2-pre-orchestrator",
+        "q2-partial-repair2-pre-authored",
+        "q2-partial-repair4-check",
+        "q2-partial-repair4-session-export",
+        "q2-partial-repair4-student-dom"
+      ],
+      "blocker": "Actual run on q2-user-test-20261004 delivered the unknown-span clarification and authored turn-2 formula help, but the supported equality at turn3 was rendered as unassessed notation while the first-square concept advanced. Authenticated session_export records student_work_disposition_unavailable turn3 but only exports turn/type. disposition, source_owner, assessed_claims and provenance are absent, so currentWorkDisposition assessment filtering versus empty authored assistance catalog remains unresolved. Current disk session JSON predates this run; no Tutor/reopen acceptance.",
+      "next_action": "Independent read-only causal review of the exact turn-3 event and any retained assessment/catalog inputs. The current session_export cannot discriminate; do not infer a cause or admit another implementation/provider call in this close. T3 disposition, unsupported negative, Tutor truth and post-run save/reopen remain unproved.",
+      "resources": {
+        "required": [
+          "Retained four-turn user failure",
+          "Unchanged Ollama/Gemma4 model and settings",
+          "Full API guard diagnostics",
+          "Affected deterministic verification",
+          "Actual Student/Tutor/reopen evidence",
+          "Independent review"
+        ],
+        "budget": {
+          "max_provider_calls": 2,
+          "max_elapsed_ms": 1500000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false,
+          "max_failed_repairs_on_strategy": 2
+        },
+        "used_runs": [
+          "q2-user-manual-failure",
+          "q2-partial-repair4-live-stopped"
+        ],
+        "measurement": {
+          "baseline_provider_operations": 4,
+          "repair1_actual_tokens": 6250,
+          "repair2_actual_tokens": 4035,
+          "zero_generation_keepalive_operations": 1,
+          "exact_total_provider_operations": null,
+          "development_tokens": null,
+          "external_inference_calls": 0,
+          "cost_usd": 0,
+          "initial_admission_at": "2026-10-05T00:10:30Z",
+          "initial_elapsed_budget_ms": 1500000,
+          "elapsed_budget_overrun": true,
+          "overrun_reason": "Independent actual teaching rejection and final bounded repair2 exceeded the original25minute window; same task and strategy retained, no reset.",
+          "repair4_actual_provider_calls": 1,
+          "repair4_student_messages": 3,
+          "repair4_tokens": "UNKNOWN_NOT_EXPOSED",
+          "budget_renewed": false
+        }
+      },
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: effective teaching and truthful Tutor evidence in actual Q2 use",
+        "observed_failure": "An explicit current-work turn has no_current_inquiry, but unresolved earlier help keeps projectedPending=true; finalizer skips source-connected work delivery and substitutes a generic notice. Content guard/repetition errors occur after this veto.",
+        "causal_hypothesis": "Prior unresolved questions are a separate reporting state, not a veto on bounded source-connected teaching for explicit current work. Permitting the bound work continuation while keeping prior concerns unresolved removes the turn3 failure without inferred intent or mastery.",
+        "bounded_edit_scope": [
+          "q2/lib/session-orchestrator.js",
+          "q2/lib/authored-teaching-selection.js only if diagnosed boundary requires it",
+          "One affected deterministic verifier"
+        ],
+        "stopping_check": "Exact4turn user sequence + held-out partialwork receive relevant, nonrepeating, source-grounded teaching; unsupported syntax unverified, wrong math not accepted, pending concerns retained; actual Student/Tutor save/restart/reopen preserves evidence.",
+        "resource_limit": "One coherent shared correction, max12 local model operations,25minutes active work,$0 external inference. Two failed repairs close this strategy across renamed tasks.",
+        "owning_code_path": "q2/lib/session-orchestrator.js:finalizeReply source-connected continuation branch; q2/lib/authored-teaching-selection.js only as required"
+      },
+      "human": {
+        "title": "El alumno responde parcialmente y Maestro debe seguir enseñando",
+        "outcome": "Una respuesta incompleta permite ayuda útil; no debe dejar la conversación en un aviso repetido.",
+        "area": "Motor → entrega",
+        "cause_status": "Causa confirmada; reparación1 rechazada en la pantalla",
+        "symptom": "Aviso de respuesta no verificable en dos turnos",
+        "cause": "El cierre de dudas anteriores gobierna indebidamente la respuesta al trabajo actual. Las salidas parciales no corrigieron ese dueño común.",
+        "next": "Decisión técnica mínima sobre la autoridad final de respuesta y su informe."
+      },
+      "independent_review": {
+        "owner": "q2_pending_delivery_review (fixed Astra role; preferred GPT-6.1 Sol not exposed in collaboration overrides)",
+        "status": "CODE_BLOCKERS_CONFIRMED_BY_ACTUAL_PRODUCT; DIFFERENT_DESIGN_DECISION_PENDING",
+        "scope": "Bounded read-only causal and consequential result review"
+      },
+      "failed_repairs": 2,
+      "current_attempt": 3,
+      "resume_assignment": {
+        "requirement_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT",
+        "scope": "Current-turn typed disposition owns permitted response, exact receipt, and truthful event; pending questions own concern status and closure only.",
+        "supplied_evidence": "q2-repair2-ui-20261005 actual saved session, exact source backups, diffs, screenshots, and retained repair2 failure.",
+        "allowed_files": [
+          "q2/lib/session-orchestrator.js",
+          "q2/lib/authored-teaching-selection.js only if required",
+          "existing assigned evidence files"
+        ],
+        "acceptance_check": "Affected deterministic typed-routing/evidence negatives pass, then actual Student/Tutor/save/restart/reopen stopping check passes; no proxy completion.",
+        "stop_condition": "If same blockage repeats without new evidence or a different decision, pause, checkpoint, preserve and hand off.",
+        "assigned_at": "2026-10-05",
+        "user_resume_scope": "This Q2 intervention only; historical stop remains recorded."
+      },
+      "user_stop": {
+        "requested_at": "2026-10-05T01:21:34.2354593Z",
+        "state": "STOPPED_BY_USER",
+        "new_implementation_started": false,
+        "instruction": "No further development, provider calls or verification until user resumes."
       }
     }
   ],
@@ -12362,8 +12849,8 @@
           "blocker": "Permiso de enseñanza para alumno todavía no implementado ni verificado en una lección real."
         },
         "attempt_id": "a56ba16c-231d-4fa1-9530-dfd641451d87",
-        "started_at": "2026-10-03T16:15:17.120Z",
-        "deadline": "2026-10-03T16:40:17.120Z",
+        "started_at": "2026-10-03T16:15:17.12Z",
+        "deadline": "2026-10-03T16:40:17.12Z",
         "strategy_id": "mandatory-compiled-student-delivery-permission",
         "repair_context": {
           "strategy_id": "mandatory-compiled-student-delivery-permission",
@@ -12979,8 +13466,8 @@
           "next": "Comprobar feedback verdadero; ACK separado; Tutor con ayuda previa. Después matriz completa y Q2real→Tutor→guardar→reiniciar→reabrir."
         },
         "attempt_id": "f5b1323f-9f97-4838-8d78-46446e3f5dab",
-        "started_at": "2026-10-03T18:31:21.150Z",
-        "deadline": "2026-10-03T18:56:21.150Z",
+        "started_at": "2026-10-03T18:31:21.15Z",
+        "deadline": "2026-10-03T18:56:21.15Z",
         "strategy_id": "verified-evaluator-proof-feedback-authority",
         "repair_context": {
           "strategy_id": "verified-evaluator-proof-feedback-authority",
@@ -14440,7 +14927,18 @@
     {
       "task_id": "R3-SOURCE-CONTRACT-TRANSFER",
       "status": "blocked",
-      "scope": "Read-only intake: Q12 open-answer rejected before edits; Q5 supported target admitted, same resourcephase/cumulativeceiling."
+      "scope": "Read-only intake ended; no Q12 edit or provider run. Full transfer criteria remain unmet.",
+      "resources": {
+        "product_provider_calls": 0,
+        "external_calls": 0,
+        "product_edits": 0,
+        "product_model_tokens": 0,
+        "engineering_tokens": "unknown",
+        "cost_usd": 0
+      },
+      "evidence": [
+        "q12-readonly-intake-reconciled"
+      ]
     },
     {
       "id": "Q5-CARTRIDGE-ONLY",
@@ -14681,6 +15179,25 @@
         }
       ],
       "reason": "La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles."
+    },
+    {
+      "task_id": "R3-Q1-SOURCE-REAUTHOR-20261004",
+      "recorded_status": "blocked",
+      "disposition": "BLOCKED_BEFORE_ATTEMPT_FALSE_RELATION_ACCEPTED",
+      "attempts": [],
+      "resources": {
+        "provider_calls": 0,
+        "external_calls": 0,
+        "product_model_tokens": 0,
+        "cost_usd": 0
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r3-q1-reauthor/shared-comparison-false-positive-baseline.json",
+          "sha256": "35b2a7d89d76d2d60fef00e590f1f0c754cf93f8ff47a703d4d7c3eab6dc2da8"
+        }
+      ],
+      "reason": "Original cartridge-only scope cannot meet its truthful-evidence criterion. A shared-engine gap was proven before any product edit; the same Jira Q1 outcome continues under the amended root-cause packet."
     }
   ],
   "evidence": [
@@ -17217,22 +17734,145 @@
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-q5-primary-checkpoint-route-recovery.json",
       "sha256": "0ded455c865fc00b3839052dcdb9b53644255d6433505fbad202c368c509457e",
       "scope": "Recovery/routing only: original dirty primary checkpoint preserved; obsolete05:39 admission replaced by read-only latest mirror."
+    },
+    {
+      "id": "q1-source-reconciliation",
+      "path": "data/development-factory/evidence/r3-q1-reauthor/source-grounded-q1-reconciliation.json",
+      "sha256": "9e4db8d69ad2ef5fc423eadf916946723024b002ac5c4c54c06a8aa9a994e23b",
+      "scope": "Printed page 13 and official-solution Question 1 reconciled; establishes the source facts only."
+    },
+    {
+      "id": "q1-shared-comparison-baseline",
+      "path": "data/development-factory/evidence/r3-q1-reauthor/shared-comparison-false-positive-baseline.json",
+      "sha256": "35b2a7d89d76d2d60fef00e590f1f0c754cf93f8ff47a703d4d7c3eab6dc2da8",
+      "scope": "Pre-edit executable reproduction: both true and false mean-median relation accepted."
+    },
+    {
+      "id": "q12-readonly-intake-reconciled",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/r3-source-transfer-readonly-intake-reconciliation-20261004.json",
+      "sha256": "f5d782d544f79e6eb7686e8a4178b54070cd0285ebcb26f72cd74cd012b22c28",
+      "scope": "The old transfer execution is reconciled as completed read-only intake; Q12 product acceptance remains unmet and no migration is approved."
+    },
+    {
+      "id": "q2-local-preview-readiness",
+      "path": "data/development-factory/evidence/q2-local-preview-ready-20261004.json",
+      "sha256": "ac0cb5efe3e5fca323cccb8c137ffcee5151c52ed8592bfbdba386b6cb27ea27",
+      "scope": "Current local Q2 manual-preview readiness only; no full lesson or release acceptance."
+    },
+    {
+      "id": "q2-local-preview-student",
+      "path": "data/development-factory/evidence/q2-local-preview-ready-20261004.student.txt",
+      "sha256": "228c7e3a0f6f1e10a0e979f76c6cdae24d1d04379c906da8853c6847214390bd",
+      "scope": "Current local Q2 manual-preview readiness only; no full lesson or release acceptance."
+    },
+    {
+      "id": "q2-local-preview-tutor",
+      "path": "data/development-factory/evidence/q2-local-preview-ready-20261004.tutor.json",
+      "sha256": "2c40bead9ec9b4b6f057bbedd1f6a8d350d79a926c491376c99846153ca5d502",
+      "scope": "Current local Q2 manual-preview readiness only; no full lesson or release acceptance."
+    },
+    {
+      "id": "q2-local-preview-screen",
+      "path": "data/development-factory/evidence/q2-local-preview-ready-20261004.png",
+      "sha256": "0733cd1ae7c8de34a99465ffaf9dc896d5c1ce75d814efabf7bc42283e2a50ff",
+      "scope": "Current local Q2 manual-preview readiness only; no full lesson or release acceptance."
+    },
+    {
+      "id": "q2-local-preview-user-session",
+      "path": "data/development-factory/evidence/q2-local-preview-ready-20261004.user-ready.txt",
+      "sha256": "7d1ecc1780732bb30325fc1bdbe8a3e948d679128a78d900f86a715809947504",
+      "scope": "Current local Q2 manual-preview readiness only; no full lesson or release acceptance."
+    },
+    {
+      "id": "q2-user-manual-failure",
+      "path": "data/development-factory/evidence/q2-user-manual-failure-20261004.json",
+      "sha256": "97d68d25b740d2ebfab5ec390299e35d202c2f69b9cd06650e121f05ea52fc51",
+      "scope": "Actual four-turn local user Q2 failure; no qualified-lesson or release acceptance"
+    },
+    {
+      "id": "q2-partial-causal-trace",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/causal-branch-trace.json",
+      "sha256": "6daad6b116f46074d97967a0d00aeef8e06ce1c71892541ce25bd0b08ff1d85e",
+      "scope": "Zero-provider exact boundary trace; diagnosis only"
+    },
+    {
+      "id": "q2-partial-repair1-actual",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair1-actual-saved-session.json",
+      "sha256": "337e137a21a92c0095a36eb3664a1c5682e651474f309ebd5c5a9ca29fc5aead",
+      "scope": "Actual four-turn Student trial; availability improved, teaching independently rejected"
+    },
+    {
+      "id": "q2-partial-repair2-pre-orchestrator",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair2-pre-edit-session-orchestrator.js",
+      "sha256": "7cd2de34d743f13958bcc832680ee1a84f3a4f75d6eda62972cba2bc72632bc8",
+      "scope": "Exact repair2 baseline and rollback identity"
+    },
+    {
+      "id": "q2-partial-repair2-pre-authored",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair2-pre-edit-authored-teaching-selection.js",
+      "sha256": "d116120dcb9542a902ad837209b59e5b0ed3af5923748b55e05be808da477d14",
+      "scope": "Exact repair2 baseline and rollback identity"
+    },
+    {
+      "id": "q2-partial-repair4-check",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair4-consumer-boundary-check.json",
+      "sha256": "bcf0b424022ba1ad5ffa2fc04661fb92aa93032d11e73fa42710e00d15a44069",
+      "scope": "Current-source deterministic checks and one stopped actual Student sequence; supported work misrouted; authenticated export summary lacks causal fields.",
+      "kind": "actual_failure_evidence",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Records the exact failure and unverified acceptance dimensions; not a pass or tutor journey."
+    },
+    {
+      "id": "q2-partial-repair4-session-export",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair4-session-export-api.json",
+      "sha256": "d336f6cc0736404b457056324732e092bb25fc2a426a0ba043fb2e0cd48a6134",
+      "scope": "Authenticated read-only export for q2-user-test-20261004; 3 turns; disposition-unavailable event at turn3; summary omits transcript and event payload details.",
+      "kind": "actual_read_only_export",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Confirms current session summary and evidence limits, not delivery text."
+    },
+    {
+      "id": "q2-partial-repair4-student-dom",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair4-student-dom-transcript.txt",
+      "sha256": "9db52c019d5580d8460bf2e6fd9b71c7562994d9228e39b8e50b2cb44e47bf5b",
+      "scope": "Visible Student DOM transcript excerpt from the one actual stopped sequence; no Tutor View.",
+      "kind": "actual_student_dom_observation",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact visible delivery sequence and failure only."
+    },
+    {
+      "id": "q2-partial-repair4-rejected-orchestrator",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair4-rejected-session-orchestrator-9D3B41F5.js",
+      "sha256": "9d3b41f54231e321576e202b88a9db02b34086f78c9fc45a24616c82995cecca",
+      "scope": "Exact-byte preserved rejected session-orchestrator.js at source SHA-256 9D3B41F5...",
+      "kind": "rejected_source_snapshot",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Preserves rejected implementation; do not treat as accepted source."
+    },
+    {
+      "id": "q2-partial-repair4-rejected-authored",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/repair4-rejected-authored-teaching-selection-8CD6BC8E.js",
+      "sha256": "8cd6bc8e9e3eb2763d862d1046fa6346f688219bc713f06e6c90381e711db006",
+      "scope": "Exact-byte preserved rejected authored-teaching-selection.js at source SHA-256 8CD6BC8E...",
+      "kind": "rejected_source_snapshot",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Preserves rejected implementation; do not treat as accepted source."
     }
   ],
   "ledger_anchor": {
-    "last_event_sha256": "a016dcef150c29dd884aa46fa1ace45903ce097ae0b0cb609486968a9759a903",
-    "event_count": 837,
-    "occurred_at": "2026-10-04T10:50:47.298Z"
+    "last_event_sha256": "5da5bc4e3b13e0daa56c7f115964eb5ab33fe2d2b1ed2b328d0c03b330d2b8a0",
+    "event_count": 848,
+    "occurred_at": "2026-10-04T14:48:14.081Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Sol technical integration owner",
-      "problem": "La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles.",
-      "next_action": "El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas.",
-      "description": "La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles.",
-      "detail": "Q2normal5301 y Q5normal4c2 conservadas. El rechazo final es de implementación; no demuestra que el diseño sea imposible ni certifica los consumidores no ejecutados.",
-      "blocker": "La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles."
+      "problem": "Actual run on q2-user-test-20261004 delivered the unknown-span clarification and authored turn-2 formula help, but the supported equality at turn3 was rendered as unassessed notation while the first-square concept advanced. Authenticated session_export records student_work_disposition_unavailable turn3 but only exports turn/type. disposition, source_owner, assessed_claims and provenance are absent, so currentWorkDisposition assessment filtering versus empty authored assistance catalog remains unresolved. Current disk session JSON predates this run; no Tutor/reopen acceptance.",
+      "next_action": "Independent read-only causal review only. Obtain the real typed assessment/disposition or catalog-selection evidence if retained; do not infer a branch from visible clarification or progress.",
+      "description": "Actual run on q2-user-test-20261004 delivered the unknown-span clarification and authored turn-2 formula help, but the supported equality at turn3 was rendered as unassessed notation while the first-square concept advanced. Authenticated session_export records student_work_disposition_unavailable turn3 but only exports turn/type. disposition, source_owner, assessed_claims and provenance are absent, so currentWorkDisposition assessment filtering versus empty authored assistance catalog remains unresolved. Current disk session JSON predates this run; no Tutor/reopen acceptance.",
+      "detail": "Turn-3 event summary does not expose disposition/source owner/assessed claims. Cannot distinguish the independent-provenance filter from absent eligible source assistance. Session export has no transcript; on-disk session snapshot predates the live run. Accepted source853/runtime5301 proof and all closed strategies remain unchanged.",
+      "blocker": "Actual run on q2-user-test-20261004 delivered the unknown-span clarification and authored turn-2 formula help, but the supported equality at turn3 was rendered as unassessed notation while the first-square concept advanced. Authenticated session_export records student_work_disposition_unavailable turn3 but only exports turn/type. disposition, source_owner, assessed_claims and provenance are absent, so currentWorkDisposition assessment filtering versus empty authored assistance catalog remains unresolved. Current disk session JSON predates this run; no Tutor/reopen acceptance."
     },
     {
       "id": "B-HUMAN",
@@ -17245,10 +17885,18 @@
       "owner": "User/access owner plus release validation owner",
       "problem": "Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here.",
       "next_action": "Resolve access when qualified artifact preparation is ready; no purchase or publication implied."
+    },
+    {
+      "id": "B-Q1-RELATION",
+      "owner": "Sol cartridge and integration owner",
+      "problem": "The current shared validator accepts the false Q1 B relation (mean 15.6 and median 15 are the same).",
+      "next_action": "Implement and transfer-check a typed relation validator before the sole live lesson.",
+      "detail": "Reproduced against checkout 8204b493 and unchanged Q1 cartridge; one baseline case, zero provider calls.",
+      "blocker": "ACTIVE_INTERNAL_FIX"
     }
   ],
   "resources": {
-    "budget": "26/46 llamadas acumuladas; cero nuevas en los dos intentos de esta estrategia. Límite original de60min vencido10:46:44Z. Estrategia cerrada2/2; sin nuevo presupuesto, pagos, créditos, renovación ni envío externo.",
+    "budget": "La nueva tarea Q1 admite una ejecución: máximo14 llamadas de modelos gratuitos,20 minutos,0 USD; sin pago, modelos locales, reintentos ni créditos adicionales.",
     "account_snapshot": {
       "observed_at": "2026-10-04T09:50:20.487Z",
       "used_percent": 69,
@@ -17260,11 +17908,22 @@
     "measured": "26 llamadas locales reales /43.484 tokens acumulados. Esta estrategia:2 intentos,0 llamadas nuevas; controles finales2/3 pasan,1 lanza una excepción. Tokens y coste de agentes desconocidos.",
     "unknowns": "Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre.",
     "goal_counter": {
-      "observed_at": "2026-10-03T15:37:50.000Z",
+      "observed_at": "2026-10-03T15:37:50Z",
       "status": "paused",
       "time_used_seconds": 40640,
       "tokens_used": 8780986,
       "attribution": "Goal service cumulative counters, not billed dollars or exclusive task allocation."
+    },
+    "q2_manual_preview": {
+      "local_model_requests": 1,
+      "keep_alive_load_requests": 1,
+      "prompt_tokens": 670,
+      "completion_tokens": 20,
+      "total_tokens": 690,
+      "external_model_requests": 0,
+      "cold_request_seconds": 43.0284525,
+      "charged_inference_cost_usd": 0,
+      "development_tokens": "unknown"
     }
   },
   "resource_runs": [
@@ -17549,6 +18208,18 @@
       "total_tokens": 0,
       "external_calls": 0,
       "scope": "Rejected frozen source controls only; no actual Student/Tutor flow."
+    },
+    {
+      "id": "q2-partial-repair4-live-stopped",
+      "task_id": "Q2-PARTIAL-WORK-DELIVERY",
+      "kind": "actual_student_stopping_sequence_failed",
+      "actual_model_calls": 1,
+      "total_tokens": null,
+      "elapsed_ms": null,
+      "external_calls": 0,
+      "cost_usd": 0,
+      "scope": "Three Student messages on current q2 source; unknown clarification and authored help delivered; supported equality misrouted; stop triggered. Tutor/negative/reopen omitted.",
+      "evidence": "q2-partial-repair4-check"
     }
   ],
   "performance": [
@@ -17801,6 +18472,14 @@
       ],
       "reason": "First whole-field/choice contract failure retained; second correct completion throws. Both independently reviewed; no third repair or task-name budget reset.",
       "evidence": "explicit-work-closed-two-failures"
+    },
+    {
+      "id": "EXPLICIT-WORK-CONTINUATION-WHILE-CONCERN-PENDING",
+      "issue_id": "Q2-PARTIAL-WORK-DELIVERY",
+      "failed_repairs": 2,
+      "reason": "Actual supported first-square work receives source_unavailable atturn5; a delivered unknown-notation clarification is mislabeled system_support_unavailable atturn3. Strategy closed2/2; restoring frozen candidate alone does not repair this shared authority boundary.",
+      "closed_at": "2026-10-05T01:20:04.6619609Z",
+      "reopen_allowed": false
     }
   ],
   "cycle_policy": {
@@ -17820,20 +18499,21 @@
     "work_admission_rule": "Todo trabajo debe aparecer en una tarjeta vigente con criterio, dueño, dependencias, evidencia, límites y siguiente acción antes de ejecutarse. Trabajo no admitido no se ejecuta; este registro no afirma enforcement automático.",
     "pre_edit_semantic_gate": "Antes de admitir un cambio, demostrar sobre la base exacta qué significa cada señal reutilizada y cómo reaccionan sus consumidores; incluir casos positivos, negativos y variaciones independientes. Una señal de superficie no prueba propiedad/tiempo/intención."
   },
-  "reconciliation_limits": [
-    "This imports retained evidence and classifies original records; it does not invent factory executions or authenticated reviews.",
-    "The current parent Q2 factory packet and recent unregistered experiments remain preserved with their actual limits; new work uses the new bounded packet.",
-    "The original150/150 evidence remains b4-specific; prior baseline4b (current source4de3/runtimebf2e remains unqualified) is not a qualified release.",
-    "Read-only unchanged6117 comparison copy remains local recoverable/ignored; exact3failure receipt0b942803 and sourcebaseline identity retained. Accidental duplicate archive Git staging removed from currentindex, no projectsource/evidence deletion; no historyrewrite."
-  ],
+  "reconciliation_limits": {
+    "0": "This imports retained evidence and classifies original records; it does not invent factory executions or authenticated reviews.",
+    "1": "The current parent Q2 factory packet and recent unregistered experiments remain preserved with their actual limits; new work uses the new bounded packet.",
+    "2": "The original150/150 evidence remains b4-specific; prior baseline4b (current source4de3/runtimebf2e remains unqualified) is not a qualified release.",
+    "3": "Read-only unchanged6117 comparison copy remains local recoverable/ignored; exact3failure receipt0b942803 and sourcebaseline identity retained. Accidental duplicate archive Git staging removed from currentindex, no projectsource/evidence deletion; no historyrewrite.",
+    "q2_manual_preview": "New local preview evidence is verified directly. Existing ledger reader currently fails evidence_hash_mismatch; no ledger history, admission or release acceptance was changed."
+  },
   "last_cycle": {
-    "goal": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
-    "verified_progress": "Q2normal7turnos y Q5normal6turnos con Tutor/reinicio/reapertura reales conservadas. Nueva corrección: dos negativos pasan; ningún nuevo recorrido de producto aprobado. Recuperación exacta21archivos verificada.",
-    "problems": "La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles.",
-    "resources": "26 llamadas locales reales /43.484 tokens acumulados. Esta estrategia:2 intentos,0 llamadas nuevas; controles finales2/3 pasan,1 lanza una excepción. Tokens y coste de agentes desconocidos.",
-    "performance": "Final frozen source:2/3 direct controls pass,1 ReferenceError. No teaching, speed or cost gain demonstrated for this rejected correction.",
-    "decision": "Close explicit-input strategy2/2. Preserve old usable normal candidate and isolated rejected source; no third repair, qualification or release claim.",
-    "next_action": "El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas."
+    "goal": "Make Q2 usable while preserving finalWindowsEnglish goal",
+    "verified_progress": "One actual run on exact session q2-user-test-20261004: unknown 16x2 received exact neutral clarification; one local help operation delivered the authored formula_explanation; supported equality then received unassessed-notation clarification and concept progress advanced. Authenticated export records turn3 unavailable event but strips cause fields. Accepted historical source853/runtime5301 seven-turn proof remains unchanged and scoped.",
+    "problems": "Actual supported work misrouted. Exported student_work_disposition_unavailable turn3 exposes only turn/type; disposition, source_owner, assessed_claims and provenance absent. Cannot distinguish current assessment filter from empty source assistance catalog. Tutor view, unsupported negative, current transcript export and post-run save/reopen not verified.",
+    "resources": "This run:1 local provider operation,3 Student messages,0 external/paid calls; token usage unknown. Prior baseline4 operations, repair1 6250 tokens, repair2 4035 tokens, one zero-generation keepalive, original25-minute overrun, and two-call cap unchanged. Aggregate operations/tokens remain unknown.",
+    "performance": "Exact-span clarification visible; authored formula explanation visible; supported equality received neutral unassessed notice while progress advanced. No Tutor view or unsupported-negative evidence. No speed/token metric inferred.",
+    "decision": "STOPPED_AFTER_ACTUAL_ACCEPTANCE_FAILURE. Preserve this candidate as rejected; no additional product edits/provider calls. Independent causal review is the next operation; no diagnosis selected.",
+    "next_action": "Read-only causal review must retrieve exact turn3 disposition/assessed_claims/source_owner or establish they are not retained. Current API summary and pre-run disk session do not expose them. Keep accepted baseline and closed strategies intact."
   },
   "user_stories": [
     {
@@ -19125,6 +19805,90 @@
         }
       ],
       "title": "Conocer el estado y decidir con evidencia"
+    },
+    {
+      "id": "Q1-LEARN",
+      "role": "Alumno",
+      "need": "Quiero revisar cada afirmación del ejercicio con la estadística adecuada siguiendo el cuadernillo.",
+      "purpose": "Recibir ayuda en mi duda actual y que Tutor registre solo el razonamiento que realmente aporté.",
+      "acceptance": [
+        {
+          "task_id": "Q1-CARTRIDGE-REAUTHOR",
+          "criterion_id": "source-match",
+          "observable": "Las cuatro afirmaciones, cálculos y respuesta D coinciden con el cuadernillo y la solución oficial."
+        },
+        {
+          "task_id": "Q1-CARTRIDGE-REAUTHOR",
+          "criterion_id": "whole-cartridge",
+          "observable": "La explicación enseña A–D conectadas sin prometer marcas ni confundir traducciones o evidencia."
+        },
+        {
+          "task_id": "Q1-CARTRIDGE-REAUTHOR",
+          "criterion_id": "root-cause",
+          "observable": "B advances only when the stated mean-median relationship is mathematically supported; the contradictory “same” case is rejected."
+        },
+        {
+          "task_id": "Q1-CARTRIDGE-REAUTHOR",
+          "criterion_id": "exact-transfer",
+          "observable": "The same relation rule passes with different labels and values; unsupported, quoted, and hypothetical assertions stay unassessed."
+        },
+        {
+          "task_id": "Q1-CARTRIDGE-REAUTHOR",
+          "criterion_id": "student-tutor-reopen",
+          "observable": "La misma lección y evidencia sobreviven al reinicio y reapertura."
+        },
+        {
+          "task_id": "Q1-CARTRIDGE-REAUTHOR",
+          "criterion_id": "independent-review",
+          "observable": "Una revisión independiente acepta los mismos artefactos y hashes."
+        },
+        {
+          "task_id": "Q1-TRANSFER",
+          "criterion_id": "superseded-before-execution",
+          "observable": "La antigua tarea limitada queda diferida antes de ejecución; no se cuenta como intento ni como resultado de producto."
+        }
+      ]
+    },
+    {
+      "id": "US-Q2-MANUAL-TEST",
+      "title": "Probar Q2 ahora en mi equipo",
+      "role": "Alumno y tutor que evalúan la vista local",
+      "need": "Abrir Q2 con una conexión local comprobada y revisar lo que ocurrió.",
+      "purpose": "Evaluar el producto directamente y conservar observaciones reales.",
+      "acceptance": [
+        {
+          "task_id": "Q2-LOCAL-TEST-READY",
+          "criterion_id": "local-service",
+          "observable": "Q2 abre con Ollama/Gemma4 local."
+        },
+        {
+          "task_id": "Q2-LOCAL-TEST-READY",
+          "criterion_id": "actual-help",
+          "observable": "Una duda normal recibe explicación útil de primer paso y Tutor la registra como ayuda, sin crédito inventado."
+        },
+        {
+          "task_id": "Q2-LOCAL-TEST-READY",
+          "criterion_id": "user-ready",
+          "observable": "La sesión nueva está abierta y sus controles están habilitados."
+        },
+        {
+          "task_id": "Q2-USER-MANUAL-TEST",
+          "criterion_id": "user-observation",
+          "observable": "Las observaciones del usuario quedan vinculadas a los turnos reales."
+        },
+        {
+          "task_id": "Q2-PARTIAL-WORK-DELIVERY",
+          "criterion_id": "partial-work-continuation",
+          "observable": "El trabajo parcial y la siguiente petición de ayuda reciben enseñanza útil, con evidencia Tutor fiel."
+        }
+      ],
+      "q2_gates": [],
+      "evidence_refs": [
+        "q2-local-preview-readiness",
+        "q2-local-preview-student",
+        "q2-local-preview-tutor"
+      ],
+      "current_observation": "Vista local comprobada con1solicitud/690tokens; sesión del usuario lista. No es prueba de lección completa ni de release."
     }
   ],
   "delivery_stages": [
@@ -19137,7 +19901,8 @@
         "Q2-QUESTION",
         "Q2-TUTOR-EVIDENCE",
         "Q2-RESUME",
-        "Q2-RELIABLE"
+        "Q2-RELIABLE",
+        "US-Q2-MANUAL-TEST"
       ],
       "required_story_ids": [
         "EVALUATION"
@@ -19181,7 +19946,9 @@
         "Q2-LIVE-LOCALE",
         "Q2-SOURCE-NATIVE",
         "Q2-CONTINUITY",
-        "Q2-FEEDBACK"
+        "Q2-FEEDBACK",
+        "Q2-LOCAL-TEST-READY",
+        "Q2-USER-MANUAL-TEST"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [
@@ -19203,7 +19970,9 @@
       "q2_gates": [],
       "task_ids": [
         "TRANSFER",
-        "FREEZE"
+        "Q1-TRANSFER",
+        "FREEZE",
+        "Q1-CARTRIDGE-REAUTHOR"
       ],
       "closure": "Una segunda pregunta pasa con el mismo motor y revisión real; solo entonces se congela la identidad.",
       "approach": [
@@ -19581,7 +20350,7 @@
               "closed_at": "2026-10-04T06:17:14.853Z"
             }
           },
-          "closed_at": "2026-10-04T07:36:24.690Z",
+          "closed_at": "2026-10-04T07:36:24.69Z",
           "orchestration_incident": {
             "cause": "Review status messages sent to completed agent did not trigger a new turn; root reactivated reviewer explicitly.",
             "attribution": "Root coordination; not Tutor/model/product failure",

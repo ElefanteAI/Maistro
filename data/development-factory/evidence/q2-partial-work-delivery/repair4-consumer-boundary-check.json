@@ -1,0 +1,136 @@
+{
+  "requirement_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT",
+  "task_id": "Q2-PARTIAL-WORK-DELIVERY",
+  "record_type": "consumer_boundary_deterministic_check",
+  "accepted": false,
+  "observed_at": "2026-10-05",
+  "scope": {
+    "product_files_changed": [
+      "q2/lib/session-orchestrator.js",
+      "q2/lib/authored-teaching-selection.js"
+    ],
+    "excluded": [
+      "parser",
+      "evaluator",
+      "cartridge",
+      "model",
+      "fixtures",
+      "schema",
+      "framework",
+      "launcher",
+      "version",
+      "general docs"
+    ]
+  },
+  "supplied_evidence": [
+    "docs/development/current-work.md#resume-checkpoint",
+    "data/development-factory/evidence/q2-partial-work-delivery/repair3-transfer-stopping-check.json"
+  ],
+  "pre_edit_hashes": {
+    "session_orchestrator_sha256": "E2D8B5A85B931AE9802A978069F84CC755FC977C4FF17B78A02D737EDB45C593",
+    "authored_teaching_selection_sha256": "C3FEB102FFBCA54262640A3ADC04D99D3EF0F14CCD92AB908DF586F94F48EB0C"
+  },
+  "final_hashes": {
+    "session_orchestrator_sha256": "9D3B41F54231E321576E202B88A9DB02B34086F78C9FC45A24616C82995CECCA",
+    "authored_teaching_selection_sha256": "8CD6BC8E9E3EB2763D862D1046FA6346F688219BC713F06E6C90381E711DB006"
+  },
+  "acceptance_check": {
+    "focused_receipt_and_routing_assertions": "PASS: exact unknown-claim clarification receipt created and verified; altered text, bad raw-span binding, and non-unknown assessment rejected; original work_unassessed receipt retained; exactVerifiedClose precedes generic work fallback; generic fallback cannot pass caller reply through.",
+    "node_check_session_orchestrator": "PASS",
+    "node_check_authored_teaching_selection": "PASS",
+    "verify_authored_teaching_selection": "BLOCKED: exits ENOENT because data/benchmarks/lessons/s4q17_challenger_2026-09-25T05-10-26-483Z.json is missing; fixture was not rebuilt or weakened.",
+    "actual_student_tutor_save_restart_reopen": "FAIL: supported validated work was rendered as unassessed notation and progress advanced. Tutor View and unsupported negative not run; export has no transcript. Initial post-restart reopen showed no Tutor history; durable save/reopen unverified.",
+    "stop_condition": "Triggered: supported validated work was routed as unassessed notation."
+  },
+  "visible_observation": "At http://127.0.0.1:3013/?q=s3q02&session_id=q2-user-test-20261004 the Student page shows the retained S3Q02 session and prior source-unavailable replies. This is evidence of the affected path only, not evidence that the changed source is served.",
+  "stop_condition": "Triggered at supported-work failure; do not retry. Preserve source and evidence for transfer.",
+  "next_observable_result": "Successor must inspect the exact typed-assessment-to-workDisposition consumer and saved visible transcript evidence; no further provider call or stopping sequence without a new correction decision.",
+  "resources": {
+    "new_provider_operations": 1,
+    "node_process_stopped": true,
+    "unrelated_changes_reverted": false,
+    "actual_student_sequence_run": true,
+    "node_process_restarted": true,
+    "current_student_transcript_persisted": false,
+    "product_messages_sent": 3,
+    "unsupported_negative_sent": 0,
+    "tutor_view_opened": false
+  },
+  "actual_sequence": {
+    "service": "q2 checkout PID 20020, node.exe, port 3013",
+    "steps": [
+      {
+        "turn": 1,
+        "learner": "16x2",
+        "tutor": "I read “16x2”, but I cannot tell what you intended it to mean. What does it represent?",
+        "result": "PASS exact-span neutral clarification"
+      },
+      {
+        "turn": 2,
+        "learner": "Can you show me how to expand (4x - 1)^2?",
+        "tutor": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+        "result": "Delivered after one local provider operation"
+      },
+      {
+        "turn": 3,
+        "learner": "(4x - 1)(4x - 1) = 16x^2 - 8x + 1",
+        "tutor": "I cannot assess the notation you sent yet. Please restate what you intended to write.",
+        "result": "FAIL: supplied typed assessment is supported/validated; progress advanced Step 1/5 to Step 2/5"
+      }
+    ],
+    "stop": "Stopping rule triggered; no unsupported negative, Tutor export, retry, or further provider call.",
+    "persistence": "Initial activity reopen after the owned restart showed no Tutor history. Session export later returned the same session ID and three current in-memory student turns but excludes transcript. The existing on-disk q2-user-test JSON remains pre-run; save/reopen persistence and chronology are unverified.",
+    "tutor_view": "Not opened; authenticated Tutor View not verified.",
+    "negative": "Unsupported negative not executed."
+  },
+  "runtime_health": {
+    "endpoint": "http://127.0.0.1:3013/api/health",
+    "ok": true,
+    "provider": "ollama",
+    "model": "gemma4:e2b-it-qat",
+    "tutor_profile": "test",
+    "runtime_contract_sha256": "e49fe1490455a1412fa8da867649deb8ab49d393c9c3a2225c8ee47d8030e297",
+    "llm_available": true,
+    "tutor_auth_required": true,
+    "captured_at": "2026-10-05T02:14:58Z",
+    "s3q02_behavior_sha256": "562ddea4af66d49ea822d7dd78770f01ae3570943571e8891c82c6ed2b1e5dca"
+  },
+  "session_export_summary": {
+    "artifact": "repair4-session-export-api.json",
+    "session_id": "q2-user-test-20261004",
+    "cartridge_id": "s3q02",
+    "source": "session_export",
+    "exported_at": "2026-10-05T02:14:58.06Z",
+    "includes_transcript": false,
+    "student_turns": 3,
+    "productive_turns": 3,
+    "open_concern_pending": true,
+    "graph_progress": [
+      {
+        "concept_id": "expands_first_square",
+        "description": "states the expanded value of (4x − 1)²",
+        "turn": 3,
+        "source_turn": 3,
+        "application_turn": 3,
+        "support_status": "progress_after_logged_support"
+      }
+    ],
+    "support_source_id": "concepts.expands_first_square.formula_explanation",
+    "support_turn": 2,
+    "subsequent_evidence_turn": 3,
+    "work_disposition_event": {
+      "turn": 3,
+      "type": "student_work_disposition_unavailable",
+      "exposed_fields": [
+        "turn",
+        "type"
+      ],
+      "disposition_exposed": false,
+      "source_owner_exposed": false,
+      "assessed_claims_exposed": false,
+      "provenance_exposed": false,
+      "causal_discriminator": "unavailable from this export; do not choose between currentWorkDisposition filter and empty authored assistance catalog"
+    },
+    "s3q02_compiled_behavior_sha256": null
+  }
+}
