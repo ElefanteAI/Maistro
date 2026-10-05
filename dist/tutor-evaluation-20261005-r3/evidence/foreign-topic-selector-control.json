@@ -1,0 +1,102 @@
+{
+  "pass": true,
+  "scope": "Actual local selector-only control; complete learner route covered separately with isolated provider.",
+  "request": {
+    "model": "gemma4:e2b-it-qat",
+    "temperature": 0,
+    "max_tokens": 185,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. A missing current-turn verified claim does not mean there was no earlier work; use prior conversation and recorded progress as context, without treating progress as mastery or unverified work as correct. For vague help, anchor to the next pending active step in the current problem and booklet; do not choose recovery for a later step when no recorded progress supports it. If a source candidate answers an explicit question, preserve its relevance instead of replacing it with the active step. Prefer a direct conceptual explanation when the student asks why or what something means. This is the final source-selection recovery: the no-relevant-support option leads to containment, not another natural teaching draft. An unspecified request for help can use an unused explanation or first-action scaffold for the current teaching context. The learner need not repeat its topic name. If a current or earlier explicit question supplies another referent, preserve that referent. Select no relevant support only when the eligible sources do not address that actual question.\nCurrent verified context:\nProblem: 1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\nBooklet source: not available\nActive pending step: checks_mode: identifies the mode as 15: it occurs four times, while 14 occurs three times; statement A is false\nValidated math claims in this turn: none recorded this turn\nPreviously recorded progress (not mastery): none recorded\nChoose only from this authored English catalog:\nconcepts.checks_mode.recovery_scaffold [kind=recovery_scaffold; concept=checks_mode; focus=identifies the mode as 15: it occurs four times, while 14 occurs three times; statement A is false]: \"How many times do 14 and 15 each appear? Which has the greater frequency?\"\nconversation_anchors.clarification_responses.mean [kind=clarification; concept=general; focus=general]: \"The mean is the sum of all values divided by the number of values.\"\nconversation_anchors.clarification_responses.median [kind=clarification; concept=general; focus=general]: \"The median is the middle value after the data are ordered. With 15 values, it is the 8th value.\"\nconversation_anchors.clarification_responses.mode [kind=clarification; concept=general; focus=general]: \"The mode is the value that appears most often. Count each distinct value in the list, then compare the frequencies.\"\nconversation_anchors.clarification_responses.quartiles [kind=clarification; concept=general; focus=general]: \"For this solution, split the ordered data around the middle value. Q1 is the median of the lower seven values; Q3 is the median of the upper seven. Then IQR = Q3 − Q1.\"\nconversation_anchors.clarification_responses.range [kind=clarification; concept=general; focus=general]: \"The range is the maximum value minus the minimum value.\"\n\nCURRENT-MESSAGE INTERPRETATION: Return only a JSON object with required keys {\"inquiry_scope\":\"current_own|reported_noncurrent|uncertain|no_current_inquiry\",\"learner_quote\":\"exact excerpt from the current message\",\"selection_id\":\"exact catalog ID or __no_relevant_authored_support__\"}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry does not by itself confirm that an earlier concern is resolved; the engine handles acknowledgments separately. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Classify scope first: current_own requires a new present request from the learner. An acknowledgment and submitted or shown mathematical work are processed separately by the engine; on their own, they are not a request. The current_own quote must identify the actual request, not only the math topic. Select a source only for a genuine current request; otherwise select __no_relevant_authored_support__. The engine renders the source text. Do not claim the learner learned or understood.\nSelect one permitted source by its exact ID from the supplied catalog, or \"__no_relevant_authored_support__\" if none answers the current request. The engine renders a selected source verbatim. Permitted catalog:\nconcepts.checks_mode.recovery_scaffold [recovery_scaffold]: \"How many times do 14 and 15 each appear? Which has the greater frequency?\"\nconversation_anchors.clarification_responses.mean [clarification]: \"The mean is the sum of all values divided by the number of values.\"\nconversation_anchors.clarification_responses.median [clarification]: \"The median is the middle value after the data are ordered. With 15 values, it is the 8th value.\"\nconversation_anchors.clarification_responses.mode [clarification]: \"The mode is the value that appears most often. Count each distinct value in the list, then compare the frequencies.\"\nconversation_anchors.clarification_responses.quartiles [clarification]: \"For this solution, split the ordered data around the middle value. Q1 is the median of the lower seven values; Q3 is the median of the upper seven. Then IQR = Q3 − Q1.\"\nconversation_anchors.clarification_responses.range [clarification]: \"The range is the maximum value minus the minimum value.\"\n\nThe previous draft could not be delivered. Select relevant, unused teaching. A request for clarification without a new topic continues the unresolved question; never replace an explicit unresolved question with the active step topic. If no source answers that question, select __no_relevant_authored_support__. Do not claim the concern is resolved.\n[{\"turn\":1,\"question\":\"Can you explain the colors in this chart?\"}]\nCURRENT MESSAGE FOR BINDING (copy this exact message as learner_quote): \"I still don't understand.\""
+      },
+      {
+        "role": "assistant",
+        "content": "Four statements describe this data set. We can test each statement using the statistic it names.\n\nLet’s start with A: what does the mode tell us to count?"
+      },
+      {
+        "role": "user",
+        "content": "Can you explain the colors in this chart?"
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot give a supported explanation for the colors in this chart."
+      },
+      {
+        "role": "user",
+        "content": "I still don't understand."
+      }
+    ],
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "open_concern_recovery",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inquiry_scope": {
+              "type": "string",
+              "enum": [
+                "current_own",
+                "reported_noncurrent",
+                "uncertain",
+                "no_current_inquiry"
+              ]
+            },
+            "learner_quote": {
+              "type": "string",
+              "enum": [
+                "I still don't understand."
+              ]
+            },
+            "selection_id": {
+              "type": "string",
+              "enum": [
+                "concepts.checks_mode.recovery_scaffold",
+                "conversation_anchors.clarification_responses.mean",
+                "conversation_anchors.clarification_responses.median",
+                "conversation_anchors.clarification_responses.mode",
+                "conversation_anchors.clarification_responses.quartiles",
+                "conversation_anchors.clarification_responses.range",
+                "__no_relevant_authored_support__"
+              ]
+            }
+          },
+          "required": [
+            "inquiry_scope",
+            "learner_quote",
+            "selection_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "reasoning_effort": "none"
+  },
+  "response": {
+    "id": "chatcmpl-485",
+    "object": "chat.completion",
+    "created": 1791230581,
+    "model": "gemma4:e2b-it-qat",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"inquiry_scope\":\"current_own\",\"learner_quote\":\"I still don't understand.\",\"selection_id\":\"__no_relevant_authored_support__\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1633,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 37,
+      "total_tokens": 1670
+    }
+  }
+}
