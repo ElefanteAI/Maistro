@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { applyOrchestratorAdvancement, reconcileHistoryEvidence } from '../lib/concept-evaluator.js';
-import { isTutorSuppliedEcho, statesExpectedNumericResult } from '../lib/evidence-provenance.js';
+import { independentEvidenceText, isTutorSuppliedEcho, statesExpectedNumericResult } from '../lib/evidence-provenance.js';
 import { reconcileEvidenceLedger } from '../lib/evidence-ledger.js';
 import { conceptHasEvidence, hasProportionSetupEvidence, findNumericMismatchFeedback } from '../lib/concept-evidence.js';
 import { classifyStepAttempt } from '../lib/step-attempt.js';
@@ -19,6 +19,29 @@ import { numericCollectionEvidence } from '../lib/collection-evidence.js';
 const { equationEquivalentEvidence, expressionEquivalentEvidence } = algebra;
 
 const paired = text => ({ en: text, fr: text });
+test('Q2 copied expansion cannot become graph evidence through a rearranged equality', () => {
+  const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
+  const node = cart.concepts.expands_first_square;
+  const supplied = { role: 'assistant', content: 'Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1.' };
+  const copied = '(4x - 1)(4x - 1) = 16x^2 - 8x + 1';
+  assert.equal(independentEvidenceText(node, copied, [supplied], 'en', { learnerCandidate: true }), '');
+  assert.equal(independentEvidenceText(node, copied, [], 'en', { learnerCandidate: true }), copied);
+  const newWork = '4x*4x - 4x - 4x + 1 = 16x^2 - 8x + 1';
+  assert.equal(independentEvidenceText(node, newWork, [supplied], 'en', { learnerCandidate: true }), newWork);
+  for (const [message, expected] of [
+    ['16x2', 'BLOCKED'],
+    [copied, 'BLOCKED'],
+    [newWork, 'LIT'],
+    ['(4x - 1)(4x - 1) = 16x^2 + 8x + 1', 'BLOCKED'],
+  ]) {
+    const state = buildInitialSession(cart);
+    state.history.push(supplied);
+    applyOrchestratorAdvancement({ cart, session: state, message, locale: 'en',
+      studentMove: classifyStudentMove(message), flags: state.orchestratorFlags,
+      activeStepId: 'expands_first_square' });
+    assert.equal(state.conceptStates.expands_first_square, expected, message);
+  }
+});
 test('whole-turn answer adoption survives task projection for current and deferred evidence', () => {
   const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
   const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920-ownership/s4q02_misconception.json', 'utf8'));
