@@ -1,0 +1,138 @@
+{
+  "schema": "maestro.bank-delivery-check.v1",
+  "generated_at_utc": "2026-10-05T17:50:10.4052782Z",
+  "checkout": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
+  "source_root": "C:\\Users\\PC-02\\Documents\\Maistro",
+  "source_registry": {
+    "path": "data/certification/source-certification.json",
+    "sha256": "da4b11090641ad232473c417ec48483d24a085e07efa5bfe0348643d822edf3c"
+  },
+  "source_documents": [
+    {
+      "path": "Documentation/Secondary3/Sec 3 Math Booklet.pdf",
+      "sha256": "f584af4a8b6e408b07038ed8447358a751e87a609255fe358981cf21f0db1caf",
+      "verified_against_registry": true
+    },
+    {
+      "path": "Documentation/Secondary3/Sec 3 Math Solutions.docx",
+      "sha256": "52fa4ca4d34c210b0d982e155c025a143f48cb77c087544f14a8f6b7fb844b2c",
+      "verified_against_registry": true
+    },
+    {
+      "path": "Documentation/Secondary4/Sec 4 Math SO.docx",
+      "sha256": "25d5f4f071bd41187970f275c9bb12b6632c32e26e512d0c9e37f273d0f6c181",
+      "verified_against_registry": true
+    },
+    {
+      "path": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+      "sha256": "1d50788e6d07d4798de56bd2f1874fbb7e921583a2e0f4cd8e43a684791353c5",
+      "verified_against_registry": true
+    }
+  ],
+  "bank": {
+    "cartridges": 47,
+    "problem_contract": 2,
+    "existing_legacy_cartridges": 45,
+    "strict_compiled": 47,
+    "shared_authored_selection_enabled": 47,
+    "source_prompt_and_solution_pass": 41,
+    "source_adjudicated_exceptions": 6
+  },
+  "source_exceptions": [
+    {
+      "question_id": "s3q16",
+      "prompt_status": "PASS",
+      "prompt_disposition": null,
+      "solution_status": "FAIL",
+      "solution_disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+      "prompt_locator": "PDF page 28 (printed page 27), Section 3, question 16",
+      "solution_locator": "SECTION 3: APPLICATION, question 16",
+      "source_checks": [
+        "Official solution computes 16194.4 cm^2 for ten houses but then prices only 1619.44 cm^2 and incorrectly answers $4.05",
+        "The cartridge correctly computes approximately $40.49 for ten houses; independent unit conversion and multiplication confirm the cartridge"
+      ]
+    },
+    {
+      "question_id": "s3q19",
+      "prompt_status": "PASS",
+      "prompt_disposition": null,
+      "solution_status": "FAIL",
+      "solution_disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+      "prompt_locator": "PDF page 31 (printed page 30), Section 3, question 19",
+      "solution_locator": "SECTION 3: APPLICATION, question 19",
+      "source_checks": [
+        "Official solution states that one of seven Group 2 candidates is removed at Q3 = 89, then inconsistently answers five Group 2 students",
+        "The cartridge correctly applies strictly above Q3: only 90, 91, and 98 qualify, giving 5 students from Group 1 and 3 from Group 2"
+      ]
+    },
+    {
+      "question_id": "s4q07",
+      "prompt_status": "FAIL",
+      "prompt_disposition": "SOURCE_PROMPT_DEFECT_CARTRIDGE_CORRECT",
+      "solution_status": "FAIL",
+      "solution_disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+      "prompt_locator": "Section 1, question 7; formula-aware DOCX XML paragraphs 546-550",
+      "solution_locator": "SECTION 1: MULTIPLE CHOICE, question 7; original DOCX OMML paragraphs 50-63",
+      "source_checks": [
+        "The official solution keeps the strict inequality, finds roots -2 and 1/2, and selects B despite B including both endpoints",
+        "Independent substitution gives equality at both roots, so the strict inequality excludes them while the corrected non-strict inequality includes them"
+      ]
+    },
+    {
+      "question_id": "s4q11",
+      "prompt_status": "PASS",
+      "prompt_disposition": null,
+      "solution_status": "FAIL",
+      "solution_disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+      "prompt_locator": "Section 2, question 11; rendered diagram and DOCX prompt review",
+      "solution_locator": "SECTION 2: SHORT ANSWER, question 11; original DOCX OMML paragraphs 79-88",
+      "source_checks": [
+        "The source correctly reaches -193 = -210 cos(A), then incorrectly prints cos(A) approximately -0.919 and applies inverse cosine as though it were positive",
+        "The cartridge correctly gives cos(A) = 193/210 approximately 0.919 and A approximately 23.22 degrees, matching the source's final 23 degree answer"
+      ]
+    },
+    {
+      "question_id": "s4q17",
+      "prompt_status": "PASS",
+      "prompt_disposition": null,
+      "solution_status": "FAIL",
+      "solution_disposition": "USER_APPROVED_MARKED_GIVENS_CORRECTION",
+      "prompt_locator": "Section 3, question 17; embedded media image25.png and DOCX prompt review",
+      "solution_locator": "SECTION 3: APPLICATION, question 17; original DOCX OMML",
+      "source_checks": [
+        "The official solution reports approximately 1757.48 cm^2 after treating DE - BC as BD's horizontal projection",
+        "The marked 135 degree angle gives BD's horizontal projection as 20.6815285683 cm, while DE - BC is 19.5529241911 cm; the difference is not rounding",
+        "Exact calculation from the marked givens gives approximately 1659.145391 cm^2; the 2026-09-27 user decision preserves those givens and approves the 1659.15 cm^2 cartridge result",
+        "The learner diagram now shows E 1.128604 cm left of C at the marked-givens scale; the printed solution remains an identified source defect"
+      ]
+    },
+    {
+      "question_id": "s4q26",
+      "prompt_status": "PASS",
+      "prompt_disposition": null,
+      "solution_status": "FAIL",
+      "solution_disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+      "prompt_locator": "Section 3, question 26; rendered coordinate-geometry diagram and DOCX prompt review",
+      "solution_locator": "SECTION 3: APPLICATION, question 26; original DOCX OMML paragraphs 321-357",
+      "source_checks": [
+        "The source validly proves BC approximately DE and BD approximately CE, which is sufficient for the parallelogram conclusion",
+        "Its redundant angle check incorrectly states arccos(-0.678) is 47.31 degrees and then prints an incompatible supplement calculation; the cartridge uses a correct obtuse-angle calculation"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "strict real-bank compile and shared authored-selection",
+      "status": "PASS",
+      "result": "47/47 compiled; 47/47 shared selection enabled",
+      "command": "node --input-type=module -e <real-bank compile loop>"
+    },
+    {
+      "name": "bilingual shape",
+      "status": "PASS",
+      "result": "47 cartridges; 0 issues; 47 fr_complete:false",
+      "command": "node scripts/i18n/audit.js"
+    }
+  ],
+  "limitation": "Bank compile and authored-selection availability do not prove live tutoring or question-specific lesson acceptance."
+}

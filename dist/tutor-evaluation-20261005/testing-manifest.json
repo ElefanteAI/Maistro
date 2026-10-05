@@ -1,0 +1,105 @@
+{
+  "schema": "maestro.testing-delivery.v1",
+  "date": "2026-10-05",
+  "purpose": "User-requested Windows testing executable; not a public release or full Q2 acceptance.",
+  "branch": "codex/testing-executable-20261005",
+  "version": "6.12.0",
+  "architecture": "x64",
+  "signed": false,
+  "installer": {
+    "file": "Maestro-6.12.0-Tutor-Evaluation-Windows-x64-Setup.exe",
+    "bytes": 60524147,
+    "sha256": "5246d5f5bd8da33eb81a2a29477ce3f4a4942e3525a2d0d6dd04a7bc564e04ee"
+  },
+  "contained": [
+    "MAESTRO application",
+    "47 cartridges",
+    "Node 20.11.1",
+    "production Node dependencies",
+    "native setup and launcher with Python runtime"
+  ],
+  "setup_downloads": [
+    "Ollama 0.32.1 when needed",
+    "gemma4:e2b-it-qat model when needed (about 4.3 GB)"
+  ],
+  "user_selected_setup_policy": "One installer; download AI model during setup.",
+  "runtime_contract_sha256": "df4d85cacce80931c982a601d9a635a905ee005b1251dc4993e0bea3310163c0",
+  "source_match": {
+    "checked_source_files": 332,
+    "mismatches": []
+  },
+  "native_packaged_self_test": {
+    "ok": true,
+    "version": "6.12.0",
+    "install_scope": "current-user",
+    "expected_architecture": "x64",
+    "actual_architecture": "x64",
+    "payload_files": 4679,
+    "installed_files": 4679,
+    "cartridge_count": 47,
+    "missing": [],
+    "integrity_error": "",
+    "engine_import_error": "",
+    "launcher_import_error": "",
+    "installed_launch_state": "running",
+    "installed_launch_error": "",
+    "installed_stop_state": "stopped",
+    "installed_stop_error": ""
+  },
+  "restart_check": {
+    "checks": {
+      "session_id": true,
+      "cartridge_id": true,
+      "session_complete": true,
+      "completed_at": true,
+      "open_concern_pending": true,
+      "concept_states": true,
+      "events": true,
+      "resume_state": true,
+      "runtime_unchanged": true,
+      "original_transcript_visible": true
+    },
+    "pass": true,
+    "display_check": "Each retained message paragraph exists verbatim in reopened rendered Student DOM; semantic snapshot identity separately compares full history."
+  },
+  "live_session": {
+    "id": "q2-packaged-proof-20261005",
+    "turns": 6,
+    "usage": {
+      "prompt_tokens": 4187,
+      "completion_tokens": 44,
+      "total_tokens": 4231
+    },
+    "external_paid_provider_calls": 0,
+    "overall_teaching_acceptance": false,
+    "checks": {
+      "unknown_notation_exact_clarification": "PASS",
+      "renewed_help_new_authored_source": "PASS",
+      "copied_work_no_graph_credit": "PASS",
+      "independent_valid_work_graph_credit": "PASS",
+      "independent_valid_work_responsive_teaching": "FAIL",
+      "incorrect_second_square_rejected": "PASS",
+      "authenticated_tutor_and_export": "PASS",
+      "save_restart_reopen": "PASS"
+    }
+  },
+  "known_issues": [
+    "Q2 turn 5: after first-square supports are exhausted, valid independent work earns graph credit but gets a source-unavailable reply. Do not interpret this as invalid mathematics.",
+    "The other 46 questions have structural checks, not new live lesson qualification on this build.",
+    "Six source-booklet discrepancies retain their documented mathematical adjudications; see evidence/bank-check.json.",
+    "Unsigned testing build; Windows may show a publisher warning.",
+    "No pristine-machine or ARM64 acceptance, and no full 150-interaction/96-lesson qualification."
+  ],
+  "preserved_prior_work": [
+    "Q1 cartridge and quantity comparison compiler/validator",
+    "Hermes process credential work"
+  ],
+  "verification_limits": [
+    "Historical compiler and learner-math fixtures do not match current Q2 route declarations.",
+    "Full evidence provenance suite: 93/94, existing Q1 prior-evidence failure.",
+    "Authored selection historical verifier lacks a referenced S4Q17 fixture.",
+    "Chat failure fixture omits required learner_action.",
+    "Factory ledger has a pre-existing evidence hash mismatch; no ledger acceptance claimed."
+  ],
+  "guide": "../../docs/user/partner-expert-guide.md"
+}

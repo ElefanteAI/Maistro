@@ -14,6 +14,42 @@ import sys
 from urllib.parse import urlsplit
 
 
+NOUS_API_BASE_URL = 'https://inference-api.nousresearch.com/v1'
+
+
+def resolve_development_credentials():
+    # A caller may inject the already-authorized Nous API key into this
+    # isolated process. This path avoids importing Hermes' optional YAML
+    # resolver when its Python dependencies are unavailable.
+    configured_key = os.environ.get('MAESTRO_DEV_NOUS_KEY', '').strip()
+    if configured_key:
+        if not configured_key.startswith('sk-nous-'):
+            raise ValueError('Invalid process-only Nous API key')
+        return {'api_key': configured_key, 'base_url': NOUS_API_BASE_URL}
+
+    from hermes_cli.auth_nous import resolve_nous_runtime_credentials
+    return resolve_nous_runtime_credentials(timeout_seconds=15)
+
+
+def validate_current_manifest(node, root, manifest):
+    validator = (
+        "import { readFileSync } from 'node:fs'; "
+        "import { validateHermesRequestedLimits } from './scripts/hermes-config.mjs'; "
+        "validateHermesRequestedLimits(JSON.parse(readFileSync(0, 'utf8')));"
+    )
+    result = subprocess.run(
+        [node, '--input-type=module', '-e', validator],
+        cwd=root,
+        input=json.dumps(manifest),
+        text=True,
+        capture_output=True,
+        timeout=15,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise ValueError('Run authorization does not match the current one-case policy')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--manifest', required=True)
@@ -26,14 +62,16 @@ def main():
     path = (root / args.manifest).resolve()
     path.relative_to(root / 'data' / 'benchmarks' / 'bank-recordings')
     manifest = json.loads(path.read_text(encoding='utf-8'))
-    if manifest.get('data_scope') != 'synthetic_cartridge_context' or manifest.get('remote_service') != 'nous' or manifest.get('qualification') is not False:
+    if (manifest.get('purpose') != 'single_activity_validation'
+            or manifest.get('remote_service') != 'nous'
+            or manifest.get('qualification') is not False):
         raise ValueError('Missing synthetic curriculum authorization')
+    validate_current_manifest(args.node, root, manifest)
     hermes = Path(os.environ['LOCALAPPDATA']) / 'hermes'
     os.environ['HERMES_HOME'] = str(hermes)
     sys.path.insert(0, str(hermes / 'hermes-agent'))
     with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
-        from hermes_cli.auth_nous import resolve_nous_runtime_credentials
-        credentials = resolve_nous_runtime_credentials(timeout_seconds=15)
+        credentials = resolve_development_credentials()
     url = urlsplit(credentials['base_url'])
     if url.scheme != 'https' or url.hostname != 'inference-api.nousresearch.com' or url.path.rstrip('/') != '/v1':
         raise ValueError('Unexpected Hermes inference endpoint')

@@ -17,6 +17,7 @@ import {
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
+import { HERMES_DEVELOPMENT_TUTOR_MODEL } from '../lib/development-model-roles.js';
 import { HERMES_STUDENT_MODEL, NOUS_INFERENCE_HOSTS, resolveNousUpstreamBaseUrl, startNousRequestMeter } from './nous-request-meter.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -25,10 +26,10 @@ export const REPO_ROOT = resolve(SCRIPT_DIR, '..');
 export const HERMES = process.env.HERMES_EXE
   || 'C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe';
 export const HERMES_PROVIDER = 'nous';
-export const HERMES_MODEL = 'meituan/longcat-2.5-preview:free';
+export const HERMES_MODEL = HERMES_STUDENT_MODEL;
 export const MAX_HERMES_TURNS = 14;
 const QUALIFICATION_CASE_COUNT = 96;
-const EXPECTED_DATA_SCOPE = Object.freeze({
+export const HERMES_AUTHORIZATION_DATA_SCOPE = Object.freeze({
   sends: Object.freeze([
     'public problem text',
     'public diagram accessibility description',
@@ -231,10 +232,37 @@ export function validateHermesRequestedLimits(manifest) {
     throw new Error('Hermes run authorization must contain exactly 96 one-attempt cases');
   }
   for (const key of ['sends', 'excludes']) {
-    if (!sameList(manifest.data_scope?.[key], EXPECTED_DATA_SCOPE[key])) {
+    if (!sameList(manifest.data_scope?.[key], HERMES_AUTHORIZATION_DATA_SCOPE[key])) {
       throw new Error(`Hermes run authorization data_scope.${key} differs from the disclosed transfer scope`);
     }
   }
+}
+
+/** Build the one-case authorization from the same constants its validator enforces. */
+export function buildHermesSingleActivityPolicy() {
+  return {
+    purpose: 'single_activity_validation',
+    data_scope: {
+      sends: [...HERMES_AUTHORIZATION_DATA_SCOPE.sends],
+      excludes: [...HERMES_AUTHORIZATION_DATA_SCOPE.excludes],
+    },
+    requested_limits: {
+      provider: HERMES_PROVIDER,
+      model: HERMES_MODEL,
+      cases: 1,
+      max_attempts_per_case: 1,
+      concurrency: 1,
+      max_turns_per_case: MAX_HERMES_TURNS,
+      max_hermes_invocations: MAX_HERMES_TURNS,
+      max_upstream_requests: MAX_HERMES_TURNS,
+      max_cost_usd: 0,
+      upstream_host: 'inference-api.nousresearch.com',
+      toolsets: [],
+      safe_mode: true,
+      configured_fallbacks: false,
+      failure_action: 'retain; no retry',
+    },
+  };
 }
 
 function claimAuthorizedCase({
@@ -321,7 +349,7 @@ export function loadCandidatePin(readFile = readFileSync) {
     const raw = readFile(file, 'utf8');
     const dev = JSON.parse(raw);
     if (dev.schema !== 'maestro-development-tutor-v1' || dev.provider !== 'hermes_dev'
-      || dev.model !== 'upstage/solar-pro4:free' || dev.remote_service !== 'nous'
+      || dev.model !== HERMES_DEVELOPMENT_TUTOR_MODEL || dev.remote_service !== 'nous'
       || dev.tutor_profile !== 'development' || dev.qualification !== false || dev.locale !== 'en') {
       throw new Error('Invalid diagnostic-only development tutor pin');
     }

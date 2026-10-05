@@ -15,6 +15,12 @@ Cartridges, levels, and evidence totals are discovered from the installed bank. 
 
 ## Quick Start
 
+### Windows testing build — 2026-10-05
+
+[Download the x64 testing installer](https://github.com/ElefanteAI/Maistro/raw/refs/heads/codex/testing-executable-20261005/dist/tutor-evaluation-20261005/Maestro-6.12.0-Tutor-Evaluation-Windows-x64-Setup.exe). It includes the application, 47 cartridges and runtimes; setup downloads the local AI model when needed (about 4.3 GB).
+
+This unsigned testing build passed packaged install/launch/stop and session restart checks. **Known Q2 issue:** after repeated first-square help, valid independent work can receive a source-unavailable reply even though its progress is recorded. Other questions have not received new live qualification on this build. See the [testing record](dist/tutor-evaluation-20261005/testing-manifest.json), [checksum](dist/tutor-evaluation-20261005/Maestro-6.12.0-Tutor-Evaluation-Windows-x64-Setup.exe.sha256), and [evaluation guide](docs/user/partner-expert-guide.md).
+
 ### One-click install *(no technical knowledge needed)*
 
 **macOS / Linux** — open a terminal in the project folder:

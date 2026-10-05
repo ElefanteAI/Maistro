@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.8.0",
+  "cartridge_version": "6.9.0",
   "question_id": "s3q01",
   "question_type": "statistics",
   "question_title": {
@@ -11,8 +11,8 @@
     "fr": "1. La distribution statistique suivante est donnée :\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nLaquelle des affirmations suivantes est vraie à propos de cette distribution ?\n\nA) Le mode est 14.\nB) La moyenne et la médiane sont égales.\nC) L'écart interquartile est 10.\nD) L'étendue est 10."
   },
   "strategy_overview": {
-    "en": "We need to check each statement by computing the relevant statistic: mode (most frequent value), mean (sum ÷ count), median (middle value), interquartile range (Q3 − Q1), and range (max − min).",
-    "fr": "Nous devons vérifier chaque affirmation en calculant la statistique appropriée : le mode (valeur la plus fréquente), la moyenne (somme ÷ nombre), la médiane (valeur du milieu), l'écart interquartile (Q3 − Q1) et l'étendue (max − min)."
+    "en": "Check the four statements in the booklet order: count frequencies for the mode; find the mean from sum ÷ count and the median from the ordered list; compare Q3 − Q1; then compare maximum − minimum. Choose the statement that is true.",
+    "fr": "Vérifie les quatre affirmations dans l’ordre du corrigé : compte les fréquences pour trouver le mode ; calcule la moyenne avec somme ÷ effectif et la médiane dans la liste ordonnée ; compare Q3 − Q1 ; puis compare maximum − minimum. Choisis l’affirmation vraie."
   },
   "final_answer": "D",
   "solution_path": [
@@ -51,67 +51,63 @@
   },
   "conversation_anchors": {
     "intro_hook": {
-      "en": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nWith multiple statements to evaluate, it's wise to investigate each one thoroughly rather than jumping on the first that seems promising.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?",
-      "fr": "Salut ! Super de te voir t'attaquer à ce problème de statistiques sur les tendances centrales et la dispersion.\n\nAvec plusieurs affirmations à évaluer, il est sage d'examiner chacune en détail plutôt que de sauter sur la première qui semble prometteuse.\n\nPour commencer, que remarques-tu à propos des fréquences des valeurs dans cet ensemble de données, et laquelle apparaît le plus souvent ?"
+      "en": "Four statements describe this data set. We can test each statement using the statistic it names. Let’s start with A: what does the mode tell us to count?",
+      "fr": "Quatre affirmations décrivent cette série de données. On peut vérifier chacune avec la statistique nommée. Commençons par A : que doit-on compter pour trouver le mode ?"
     },
     "novice_scaffold": {
       "opening": {
-        "en": "No worries — statistics has a lot of vocabulary. Let's take it one term at a time.",
-        "fr": "Pas de souci — les statistiques ont beaucoup de vocabulaire. Prenons un terme à la fois."
+        "en": "We can take one statement at a time and identify the statistic it uses.",
+        "fr": "On peut examiner une affirmation à la fois et repérer la statistique utilisée."
       },
       "first_question": {
-        "en": "**What does 'mode' mean?**\nIs it the average? The middle value? Or the most frequent value?",
-        "fr": "**Que signifie le « mode » ?**\nEst-ce la moyenne ? La valeur du milieu ? Ou la valeur la plus fréquente ?"
-      },
-      "options": {
-        "en": "Just pick one. We'll go from there.",
-        "fr": "Choisis-en une. On continuera à partir de là."
+        "en": "For statement A, what does “mode” ask us to find in the list?",
+        "fr": "Pour l’affirmation A, que faut-il trouver dans la liste pour déterminer le « mode » ?"
       }
     },
     "engagement_response": {
       "empathy": {
-        "en": "I get it — four statements to check can feel like a lot of work.",
-        "fr": "Je comprends — quatre affirmations à vérifier, ça peut sembler beaucoup de travail."
+        "en": "Four statements can feel like a lot to sort through. We can check them one at a time.",
+        "fr": "Quatre affirmations peuvent sembler nombreuses. On peut les vérifier une à la fois."
       },
       "why_it_matters": {
-        "en": "Being able to quickly compute mean, median, mode, and range is essential — these show up in every statistics question on the exam. Master these and you have guaranteed marks.",
-        "fr": "Savoir calculer rapidement la moyenne, la médiane, le mode et l'étendue est essentiel — ces notions reviennent dans toutes les questions de statistiques à l'examen. Maîtrise-les et tu as des points garantis."
+        "en": "Each statement makes a claim about the data. We can test it with the matching statistic and calculation.",
+        "fr": "Chaque affirmation avance une proposition sur les données. On peut la vérifier avec la statistique et le calcul appropriés."
       },
       "choices": [
         {
-          "en": "**Skip and move on** — no hard feelings",
-          "fr": "**Passer à autre chose** — sans rancune"
+          "en": "Choose one statement to check first.",
+          "fr": "Choisis une affirmation à vérifier en premier."
         },
         {
-          "en": "**Try ONE statistic** — I'll guide you through finding the range (the easiest one)",
-          "fr": "**Essayer UNE statistique** — je vais te guider pour trouver l'étendue (la plus facile)"
+          "en": "Ask for a reminder of any statistic.",
+          "fr": "Demande un rappel sur une statistique."
         },
         {
-          "en": "**Just the answer** — but you'll miss the practice",
-          "fr": "**Juste la réponse** — mais tu vas manquer de pratique"
+          "en": "Show your calculation, and I will help check it.",
+          "fr": "Montre ton calcul et je t’aiderai à le vérifier."
         }
       ]
     },
     "clarification_responses": {
       "mode": {
-        "en": "The mode is the value that appears MOST OFTEN. Count how many times each number appears — whichever number has the highest count is the mode.",
-        "fr": "Le mode est la valeur qui apparaît le PLUS SOUVENT. Compte combien de fois chaque nombre apparaît — celui qui a le plus de présences est le mode."
+        "en": "The mode is the value that appears most often. Count each distinct value in the list, then compare the frequencies.",
+        "fr": "Le mode est la valeur qui apparaît le plus souvent. Compte chaque valeur distincte dans la liste, puis compare les fréquences."
       },
       "mean": {
-        "en": "The mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.",
-        "fr": "La moyenne est la valeur centrale : additionne toutes les valeurs, puis divise par le nombre de valeurs. Moyenne = somme / nombre."
+        "en": "The mean is the sum of all values divided by the number of values.",
+        "fr": "La moyenne est la somme de toutes les valeurs divisée par leur nombre."
       },
       "median": {
-        "en": "The median is the middle value when data is in order. With 15 values, the median is the 8th value (since 15/2 = 7.5, round up to position 8).",
-        "fr": "La médiane est la valeur du milieu quand les données sont en ordre. Avec 15 valeurs, la médiane est la 8ᵉ valeur (puisque 15/2 = 7,5, on arrondit à la position 8)."
+        "en": "The median is the middle value after the data are ordered. With 15 values, it is the 8th value.",
+        "fr": "La médiane est la valeur du milieu après avoir ordonné les données. Avec 15 valeurs, c’est la 8e valeur."
       },
       "quartiles": {
-        "en": "Q1 is the median of the lower half, Q3 is the median of the upper half. The interquartile range is Q3 − Q1.",
-        "fr": "Q1 est la médiane de la moitié inférieure, Q3 est la médiane de la moitié supérieure. L'écart interquartile est Q3 − Q1."
+        "en": "For this solution, split the ordered data around the middle value. Q1 is the median of the lower seven values; Q3 is the median of the upper seven. Then IQR = Q3 − Q1.",
+        "fr": "Dans ce corrigé, sépare les données ordonnées autour de la valeur du milieu. Q1 est la médiane des sept valeurs inférieures ; Q3 est la médiane des sept valeurs supérieures. Puis ÉIQ = Q3 − Q1."
       },
       "range": {
-        "en": "The range is simply: largest value − smallest value.",
-        "fr": "L'étendue est simplement : la plus grande valeur − la plus petite valeur."
+        "en": "The range is the maximum value minus the minimum value.",
+        "fr": "L’étendue est la valeur maximale moins la valeur minimale."
       }
     }
   },
@@ -141,22 +137,7 @@
       ]
     }
   },
-  "final_reflection": [
-    {
-      "en": "What is the difference between mode and median?",
-      "fr": "Quelle est la différence entre le mode et la médiane ?"
-    },
-    {
-      "en": "Why was the mean NOT equal to the median here?",
-      "fr": "Pourquoi la moyenne n'était-elle PAS égale à la médiane ici ?"
-    },
-    {
-      "en": "How did you compute the interquartile range?",
-      "fr": "Comment as-tu calculé l'écart interquartile ?"
-    }
-  ],
   "concept_order": [
-    "understands_goal",
     "checks_mode",
     "computes_mean_sum",
     "checks_mean_median",
@@ -165,182 +146,56 @@
     "identifies_answer"
   ],
   "concepts": {
-    "understands_goal": {
+    "checks_mode": {
       "description": {
-        "en": "understands we need to verify each statement by computing the relevant statistic",
-        "fr": "comprend qu'il faut vérifier chaque affirmation en calculant la statistique appropriée"
+        "en": "identifies the mode as 15: it occurs four times, while 14 occurs three times; statement A is false",
+        "fr": "détermine que le mode est 15 : il apparaît quatre fois, tandis que 14 apparaît trois fois ; l’affirmation A est fausse"
       },
       "evidence_keywords": {
         "en": [
-          "check",
-          "compute",
-          "statistics",
-          "mode",
-          "mean",
-          "median",
-          "range"
+          "mode = 15",
+          "mode is 15",
+          "most frequent value is 15"
         ],
         "fr": [
-          "vérifier",
-          "calculer",
-          "statistiques",
-          "mode",
-          "moyenne",
-          "médiane",
-          "étendue"
+          "mode = 15",
+          "le mode est 15",
+          "valeur la plus fréquente = 15"
         ]
       },
       "depends_on": [],
-      "state": "BLOCKED",
-      "formula_explanation": {
-        "en": "We have four statements to verify. Each one claims something about a different statistic:\n• Mode = most frequent value\n• Mean = sum ÷ count\n• Median = middle value\n• IQR = Q3 − Q1\n• Range = max − min\n\nWe compute each and check.",
-        "fr": "Nous avons quatre affirmations à vérifier. Chacune porte sur une statistique différente :\n• Mode = valeur la plus fréquente\n• Moyenne = somme ÷ nombre\n• Médiane = valeur du milieu\n• ÉIQ = Q3 − Q1\n• Étendue = max − min\n\nNous calculons chacune et vérifions."
-      }
-    },
-    "checks_mode": {
-      "description": {
-        "en": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false",
-        "fr": "trouve que le mode est 15 (apparaît 4 fois), pas 14 (apparaît 3 fois) — l'affirmation A est fausse"
-      },
-      "evidence_keywords": {
-        "en": [
-          "mode is 15",
-          "15 is the mode",
-          "appears 4",
-          "appears four",
-          "shows up 4",
-          "shows up four",
-          "4 times",
-          "four times",
-          "15 appears 4",
-          "15 appears four",
-          "15 appears",
-          "15 appears at positions",
-          "15 appears in positions",
-          "15 shows up 4",
-          "15 shows up four",
-          "15 shows up more",
-          "shows up more",
-          "mode 15",
-          "14 appears 3",
-          "14 is there 3",
-          "14 only shows up 3",
-          "shows up 3",
-          "3 times",
-          "14 shows up three",
-          "14 isnt the mode",
-          "not 14",
-          "14 isn't the mode",
-          "14 is not the mode",
-          "14 isnt",
-          "not the mode, it's 15",
-          "not the mode, it is 15",
-          "A is out",
-          "A false",
-          "A is false"
-        ],
-        "fr": [
-          "mode est 15",
-          "15 est le mode",
-          "apparaît 4",
-          "apparaît quatre",
-          "4 fois",
-          "quatre fois",
-          "15 apparaît 4",
-          "15 apparaît quatre",
-          "15 apparaît",
-          "15 apparaît aux positions",
-          "15 apparaît dans les positions",
-          "15 apparaît plus",
-          "apparaît plus",
-          "mode 15",
-          "14 apparaît 3",
-          "14 est là 3",
-          "14 apparaît seulement 3",
-          "apparaît 3",
-          "3 fois",
-          "pas 14",
-          "14 n'est pas le mode",
-          "14 n’est pas le mode",
-          "ce n'est pas 14",
-          "ce n’est pas 14",
-          "A est éliminé",
-          "A faux",
-          "A est faux"
-        ]
-      },
-      "depends_on": [
-        "understands_goal"
-      ],
       "state": "UNLIT",
-      "prompt_boundary": {
-        "blocked_terms": {
+      "evidence_requires_numeric": true,
+      "numeric_validation": {
+        "expected": 15,
+        "tolerance": 0,
+        "required_keywords": {
           "en": [
-            "sum",
-            "total",
-            "mean",
-            "median",
-            "Q1",
-            "Q3",
-            "quartile",
-            "interquartile range",
-            "IQR",
-            "range",
-            "answer choice",
-            "option"
+            "mode",
+            "most frequent"
           ],
           "fr": [
-            "somme",
-            "total",
-            "moyenne",
-            "médiane",
-            "Q1",
-            "Q3",
-            "quartile",
-            "écart interquartile",
-            "ÉIQ",
-            "étendue",
-            "choix de réponse",
-            "option"
+            "mode",
+            "plus fréquent"
           ]
         },
-        "required_term_groups": {
-          "en": [
-            [
-              "mode",
-              "frequency",
-              "appears"
-            ],
-            [
-              "14",
-              "15"
-            ]
-          ],
-          "fr": [
-            [
-              "mode",
-              "fréquence",
-              "apparaît"
-            ],
-            [
-              "14",
-              "15"
-            ]
-          ]
+        "feedback_if_wrong": {
+          "en": "The mode is 15. It appears four times; 14 appears three times.",
+          "fr": "Le mode est 15. Il apparaît quatre fois ; 14 apparaît trois fois."
         }
       },
-      "recovery_scaffold": {
-        "en": "How many times do 14 and 15 each appear, and which value is the mode?",
-        "fr": "Combien de fois 14 et 15 apparaissent-ils chacun, et quelle valeur est le mode?"
-      },
       "formula_explanation": {
-        "en": "Count each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.",
-        "fr": "Compte chaque valeur :\n• 14 apparaît 3 fois\n• 15 apparaît 4 fois\n\nLe mode est 15, pas 14. L'affirmation A est fausse."
+        "en": "Count the repeated values: 14 occurs 3 times and 15 occurs 4 times. The greatest frequency is 4, so the mode is 15. Statement A is false.",
+        "fr": "Compte les valeurs répétées : 14 apparaît 3 fois et 15 apparaît 4 fois. La fréquence la plus élevée est 4 ; le mode est donc 15. L’affirmation A est fausse."
+      },
+      "recovery_scaffold": {
+        "en": "How many times do 14 and 15 each appear? Which has the greater frequency?",
+        "fr": "Combien de fois 14 et 15 apparaissent-ils chacun ? Quelle valeur a la fréquence la plus élevée ?"
       },
       "misconceptions": {
-        "mode is 14": {
-          "en": "14 appears 3 times, but 15 appears 4 times. The mode is the MOST frequent — that's 15.",
-          "fr": "14 apparaît 3 fois, mais 15 apparaît 4 fois. Le mode est la valeur la PLUS fréquente — c'est 15."
+        "mode_is_14": {
+          "en": "14 appears three times; 15 appears four times. Which value has the greater frequency?",
+          "fr": "14 apparaît trois fois ; 15 apparaît quatre fois. Quelle valeur a la fréquence la plus élevée ?"
         }
       }
     },
@@ -387,9 +242,7 @@
           "les additionner tous"
         ]
       },
-      "depends_on": [
-        "checks_mode"
-      ],
+      "depends_on": [],
       "state": "UNLIT",
       "numeric_validation": {
         "expected": 234,
@@ -421,7 +274,23 @@
       "source_collection": {
         "operation": "sum",
         "source_field": "problem_text",
-        "values": [10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19, 19, 20]
+        "values": [
+          10,
+          12,
+          14,
+          14,
+          14,
+          15,
+          15,
+          15,
+          15,
+          16,
+          18,
+          18,
+          19,
+          19,
+          20
+        ]
       },
       "evidence_requires_numeric": true,
       "prompt_boundary": {
@@ -493,35 +362,17 @@
     },
     "checks_mean_median": {
       "description": {
-        "en": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
-        "fr": "calcule la moyenne = 234/15 = 15,6 et la médiane = 15 (8ᵉ valeur) — elles sont différentes, donc B est faux"
+        "en": "compares the mean 15.6 with the median 15; they are not equal, so statement B is false",
+        "fr": "compare la moyenne 15,6 à la médiane 15 ; elles ne sont pas égales, donc l’affirmation B est fausse"
       },
       "evidence_keywords": {
         "en": [
-          "mean is 15.6 and median is 15",
-          "median is 15 while mean is 15.6",
-          "15.6",
-          "mean is 15.6",
-          "234 divided by 15",
-          "234 / 15",
-          "234 ÷ 15",
-          "B false",
-          "B is false",
-          "not equal",
-          "not the same"
+          "mean",
+          "median"
         ],
         "fr": [
-          "moyenne est 15,6 et médiane est 15",
-          "médiane est 15 tandis que moyenne est 15,6",
-          "15,6",
-          "moyenne est 15,6",
-          "234 divisé par 15",
-          "234 / 15",
-          "234 ÷ 15",
-          "B faux",
-          "B est faux",
-          "pas égal",
-          "pas la même"
+          "moyenne",
+          "médiane"
         ]
       },
       "depends_on": [
@@ -530,99 +381,50 @@
       "state": "UNLIT",
       "evidence_validations": [
         {
-          "type": "quantity_claims",
-          "claims": [
-            { "aliases": ["mean", "moyenne"], "expected": 15.6, "tolerance": 0 },
-            { "aliases": ["median", "médiane", "middle value", "valeur centrale"], "expected": 15, "tolerance": 0,
-              "task_context": { "source_concept": "computes_mean_sum", "view": "whole_ordered_collection" } }
-          ]
-        }
-      ],
-      "evidence_requires_numeric": true,
-      "prompt_boundary": {
-        "blocked_terms": {
-          "en": [
-            "Q1",
-            "Q3",
-            "quartile",
-            "interquartile range",
-            "IQR",
-            "range"
-          ],
-          "fr": [
-            "Q1",
-            "Q3",
-            "quartile",
-            "écart interquartile",
-            "ÉIQ",
-            "étendue"
-          ]
-        },
-        "required_term_groups": {
-          "en": [
-            [
-              "mean"
-            ],
-            [
-              "median"
-            ],
-            [
-              "234 by 15",
-              "234 ÷ 15",
-              "234 / 15"
-            ],
-            [
-              "equal",
-              "same",
-              "compare",
-              "different"
-            ]
-          ],
-          "fr": [
-            [
+          "type": "quantity_comparison",
+          "left": {
+            "aliases": [
+              "mean",
               "moyenne"
             ],
-            [
-              "médiane"
+            "expected": 15.6
+          },
+          "right": {
+            "aliases": [
+              "median",
+              "médiane",
+              "middle value",
+              "valeur du milieu"
             ],
-            [
-              "234 par 15",
-              "234 ÷ 15",
-              "234 / 15"
+            "expected": 15
+          },
+          "relation": "not_equal",
+          "examples": {
+            "en": [
+              "Mean = 15.6; median = 15; they are different."
             ],
-            [
-              "égales",
-              "même",
-              "compare",
-              "différentes"
+            "fr": [
+              "La moyenne = 15,6 ; la médiane = 15 ; elles sont différentes."
             ]
-          ]
+          }
         }
+      ],
+      "formula_explanation": {
+        "en": "Mean = sum ÷ count = 234 ÷ 15 = 15.6. The ordered list has 15 values, so its middle (8th) value is 15. Since 15.6 ≠ 15, statement B is false.",
+        "fr": "Moyenne = somme ÷ effectif = 234 ÷ 15 = 15,6. La liste ordonnée contient 15 valeurs ; celle du milieu (la 8e) est 15. Comme 15,6 ≠ 15, l’affirmation B est fausse."
       },
       "recovery_scaffold": {
-        "en": "After dividing 234 by 15, what are the mean and median, and are they equal?",
-        "fr": "Après avoir divisé 234 par 15, quelles sont la moyenne et la médiane, et sont-elles égales?"
-      },
-      "formula_explanation": {
-        "en": "Mean = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15.6\n\nMedian = 8th value (middle of 15 values) = 15\n\n15.6 ≠ 15 → Statement B is false.",
-        "fr": "Moyenne = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15,6\n\nMédiane = 8ᵉ valeur (milieu de 15 valeurs) = 15\n\n15,6 ≠ 15 → L'affirmation B est fausse."
+        "en": "What mean do you get from 234 ÷ 15, what is the 8th value, and what does that tell you about statement B?",
+        "fr": "Quelle moyenne obtiens-tu avec 234 ÷ 15, quelle est la 8e valeur et qu’est-ce que cela indique sur l’affirmation B ?"
       },
       "misconceptions": {
         "mean_equals_median": {
-          "en": "The mean is 234 ÷ 15 = 15.6, but the median (8th value in order) is 15. They look close but are not equal.",
-          "fr": "La moyenne est 234 ÷ 15 = 15,6, mais la médiane (8ᵉ valeur en ordre) est 15. Elles semblent proches mais ne sont pas égales."
-        },
-        "mean and median are equal": {
-          "en": "The mean is 15.6 and the median is 15, so they are not equal.",
-          "fr": "La moyenne est 15,6 et la médiane est 15; elles ne sont donc pas égales."
-        },
-        "both are 15": {
-          "en": "Only the median is 15. The mean is 15.6.",
-          "fr": "Seule la médiane vaut 15. La moyenne vaut 15,6."
+          "en": "The mean is 234 ÷ 15 = 15.6. The median is the 8th ordered value, 15. Compare those two values.",
+          "fr": "La moyenne est 234 ÷ 15 = 15,6. La médiane est la 8e valeur ordonnée, soit 15. Compare ces deux valeurs."
         },
         "wrong_sum": {
-          "en": "Double-check your addition: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, not 225 or 240.",
-          "fr": "Vérifie ton addition : 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, pas 225 ou 240."
+          "en": "Add all 15 values to get 234, then divide by 15.",
+          "fr": "Additionne les 15 valeurs pour obtenir 234, puis divise par 15."
         }
       }
     },
@@ -677,25 +479,58 @@
           "C est faux"
         ]
       },
-      "depends_on": [
-        "checks_mean_median"
-      ],
+      "depends_on": [],
       "state": "UNLIT",
       "evidence_validations": [
         {
           "type": "quantity_claims",
           "claims": [
-            { "aliases": ["Q1", "lower quartile", "first quartile", "quartile inférieur", "premier quartile"], "expected": 14, "tolerance": 0,
-              "task_context": { "source_concept": "computes_mean_sum", "view": "whole_ordered_collection" } },
-            { "aliases": ["Q3", "upper quartile", "third quartile", "quartile supérieur", "troisième quartile"], "expected": 18, "tolerance": 0,
-              "task_context": { "source_concept": "computes_mean_sum", "view": "whole_ordered_collection" } },
-            { "aliases": ["IQR", "interquartile range", "ÉIQ", "écart interquartile"], "expected": 4, "tolerance": 0 }
+            {
+              "aliases": [
+                "Q1",
+                "lower quartile",
+                "first quartile",
+                "quartile inférieur",
+                "premier quartile"
+              ],
+              "expected": 14,
+              "tolerance": 0
+            },
+            {
+              "aliases": [
+                "Q3",
+                "upper quartile",
+                "third quartile",
+                "quartile supérieur",
+                "troisième quartile"
+              ],
+              "expected": 18,
+              "tolerance": 0
+            },
+            {
+              "aliases": [
+                "IQR",
+                "interquartile range",
+                "ÉIQ",
+                "écart interquartile"
+              ],
+              "expected": 4,
+              "tolerance": 0
+            }
           ],
-          "relations": [{ "operator": "subtract", "operands": [1, 0], "result": 2 }]
+          "relations": [
+            {
+              "operator": "subtract",
+              "operands": [
+                1,
+                0
+              ],
+              "result": 2
+            }
+          ]
         }
       ],
       "evidence_requires_numeric": true,
-      "force_cartridge_template": true,
       "prompt_boundary": {
         "blocked_terms": {
           "en": [
@@ -809,9 +644,7 @@
           "minimum est 10"
         ]
       },
-      "depends_on": [
-        "checks_iqr"
-      ],
+      "depends_on": [],
       "state": "UNLIT",
       "evidence_validations": [
         {
@@ -828,20 +661,6 @@
           ]
         }
       ],
-      "numeric_validation": {
-        "expected": 10,
-        "tolerance": 0,
-        "required_keywords": {
-          "en": [
-            "range"
-          ],
-          "fr": [
-            "étendue"
-          ]
-        },
-        "feedback_if_wrong": "The range is 20 − 10 = 10."
-      },
-      "evidence_requires_numeric": true,
       "prompt_boundary": {
         "blocked_terms": {
           "en": [
@@ -920,22 +739,15 @@
       },
       "evidence_keywords": {
         "en": [
-          "D",
-          "option D",
           "answer D",
+          "option D",
           "statement D"
         ],
         "fr": [
-          "D",
-          "option D",
           "réponse D",
+          "option D",
           "affirmation D"
         ]
-      },
-      "validation_pattern": "\\b[Dd]\\b",
-      "auto_celebrate": {
-        "en": "Correct! The range is 20 − 10 = 10. You verified all four statements — great systematic work!",
-        "fr": "Correct! L'étendue est 20 − 10 = 10. Tu as vérifié les quatre énoncés — excellent travail systématique!"
       },
       "depends_on": [
         "checks_mode",
@@ -947,20 +759,6 @@
       "formula_explanation": {
         "en": "Only statement D is true: Range = max − min = 20 − 10 = 10.",
         "fr": "Seule l'affirmation D est vraie : Étendue = max − min = 20 − 10 = 10."
-      },
-      "misconceptions": {
-        "mode is 14": {
-          "en": "The mode is not 14. Count again: 14 appears 3 times, but 15 appears 4 times. The mode is 15.",
-          "fr": "Le mode n'est pas 14. Compte à nouveau : 14 apparaît 3 fois, mais 15 apparaît 4 fois. Le mode est 15."
-        },
-        "mean and median are the same": {
-          "en": "The mean is 234/15 = 15.6, while the median (8th value) is 15. They are NOT the same.",
-          "fr": "La moyenne est 234/15 = 15,6, tandis que la médiane (8ᵉ valeur) est 15. Elles ne sont PAS égales."
-        },
-        "interquartile range is 10": {
-          "en": "The IQR = Q3 − Q1 = 18 − 14 = 4, not 10. You may be confusing IQR with the range.",
-          "fr": "L'ÉIQ = Q3 − Q1 = 18 − 14 = 4, pas 10. Tu confonds peut-être l'ÉIQ avec l'étendue."
-        }
       }
     }
   },
@@ -1028,18 +826,6 @@
         "source": "hermes",
         "reviewed": false
       },
-      "final_reflection[0]": {
-        "source": "hermes",
-        "reviewed": false
-      },
-      "final_reflection[1]": {
-        "source": "hermes",
-        "reviewed": false
-      },
-      "final_reflection[2]": {
-        "source": "hermes",
-        "reviewed": false
-      },
       "conversation_anchors.intro_hook": {
         "source": "hermes",
         "reviewed": false
@@ -1097,18 +883,6 @@
         "reviewed": false
       },
       "diagram.description": {
-        "source": "hermes",
-        "reviewed": false
-      },
-      "concepts.understands_goal.evidence_keywords": {
-        "source": "hermes",
-        "reviewed": false
-      },
-      "concepts.understands_goal.description": {
-        "source": "hermes",
-        "reviewed": false
-      },
-      "concepts.understands_goal.formula_explanation": {
         "source": "hermes",
         "reviewed": false
       },
@@ -1210,10 +984,6 @@
       },
       "guardrails.leakage_patterns": {
         "source": "hermes",
-        "reviewed": false
-      },
-      "concepts.identifies_answer.auto_celebrate": {
-        "source": "llm:deepseek:deepseek-v4-pro",
         "reviewed": false
       }
     }

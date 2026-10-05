@@ -63,7 +63,8 @@ def copy_runtime_source(output: Path) -> None:
     for relative in PAYLOAD_DIRS:
         source = ROOT / relative
         destination = output / relative
-        shutil.copytree(source, destination, dirs_exist_ok=True)
+        ignore = shutil.ignore_patterns("results", "__pycache__", "*.pyc") if relative == "student-engine" else None
+        shutil.copytree(source, destination, dirs_exist_ok=True, ignore=ignore)
     manifest_destination = output / "installer" / "windows" / RUNTIME_MANIFEST.name
     manifest_destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(RUNTIME_MANIFEST, manifest_destination)

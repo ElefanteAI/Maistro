@@ -7,15 +7,20 @@ import { tmpdir } from 'node:os';
 import { runLesson, learnerDiagramContext, resolveLessonOutputPath, studentTurnContaminationReason } from './hermes-lesson.mjs';
 import { assessLesson } from './hermes-assess.mjs';
 import { isLlmPrimaryDelivery } from '../lib/llm-primary-policy.js';
+import { HERMES_DEV_MODEL } from '../lib/hermes-development.js';
+import { HERMES_DEVELOPMENT_TUTOR_MODEL } from '../lib/development-model-roles.js';
 import {
   acquireHermesRunLock,
   CARTS,
   claimHermesRunAuthorization,
   HERMES_MODEL,
   HERMES_PROVIDER,
+  buildHermesSingleActivityPolicy,
   hermesOnce,
+  loadCandidatePin,
   MAX_HERMES_TURNS,
   normalizePersona,
+  validateHermesRequestedLimits,
 } from './hermes-config.mjs';
 import { HERMES_STUDENT_MODEL, startNousRequestMeter } from './nous-request-meter.mjs';
 
@@ -29,6 +34,44 @@ let checks = 0;
 let requestTestServer;
 let interruptedTestServer;
 let interruptedTestMeter;
+
+equal(HERMES_MODEL, HERMES_STUDENT_MODEL, 'both synthetic-student transports use the same source-owned model identity');
+equal(HERMES_MODEL, 'upstage/solar-pro4:free', 'Solar is pinned as the synthetic student');
+equal(HERMES_DEVELOPMENT_TUTOR_MODEL, 'meituan/longcat-2.5-preview:free', 'Longcat is pinned as the MAESTRO development Tutor');
+equal(HERMES_DEV_MODEL, HERMES_DEVELOPMENT_TUTOR_MODEL, 'the live MAESTRO Tutor adapter uses the shared Tutor role');
+ok(HERMES_DEVELOPMENT_TUTOR_MODEL !== HERMES_STUDENT_MODEL, 'Student and Tutor role identities cannot collapse to one model');
+const previousTutorPinEnv = process.env.MAESTRO_DEV_TUTOR_PIN;
+process.env.MAESTRO_DEV_TUTOR_PIN = 'data/benchmarks/bank-recordings/q1-role-binding-test/tutor-pin.json';
+const tutorPinSource = {
+  schema: 'maestro-development-tutor-v1', provider: 'hermes_dev', remote_service: 'nous',
+  model: HERMES_DEVELOPMENT_TUTOR_MODEL, tutor_profile: 'development', locale: 'en', qualification: false,
+};
+equal(loadCandidatePin(() => JSON.stringify(tutorPinSource)).model, HERMES_DEVELOPMENT_TUTOR_MODEL,
+  'pin loader accepts Longcat as the development Tutor');
+assert.throws(() => loadCandidatePin(() => JSON.stringify({ ...tutorPinSource, model: HERMES_STUDENT_MODEL })),
+  /Invalid diagnostic-only development tutor pin/);
+checks += 1;
+if (previousTutorPinEnv === undefined) delete process.env.MAESTRO_DEV_TUTOR_PIN;
+else process.env.MAESTRO_DEV_TUTOR_PIN = previousTutorPinEnv;
+
+const currentSingleActivityPolicy = buildHermesSingleActivityPolicy();
+assert.doesNotThrow(() => validateHermesRequestedLimits({
+  ...currentSingleActivityPolicy,
+  cases: [{ question: 's3q01', persona: 'normal', max_attempts: 1, cartridge_sha256: 'a'.repeat(64) }],
+}));
+checks += 1;
+assert.throws(() => validateHermesRequestedLimits({
+  ...currentSingleActivityPolicy,
+  data_scope: 'synthetic_cartridge_context',
+  cases: [{ question: 's3q01', persona: 'normal', max_attempts: 1, cartridge_sha256: 'a'.repeat(64) }],
+}), /data_scope\.sends/);
+checks += 1;
+assert.throws(() => validateHermesRequestedLimits({
+  ...currentSingleActivityPolicy,
+  requested_limits: undefined,
+  cases: [{ question: 's3q01', persona: 'normal', max_attempts: 1, cartridge_sha256: 'a'.repeat(64) }],
+}), /explicit requested limits/);
+checks += 1;
 
 function ok(condition, message) {
   assert.ok(condition, message);
@@ -172,7 +215,7 @@ equal(explicitKeyResult.transport, 'nous_metered_api_key', 'direct API-key trans
 equal(explicitKeyResult.command, null, 'direct API transport is not recorded as a CLI command');
 equal(explicitApiRequest.body.messages[0].content, 'synthetic explicit-key prompt', 'the full exact learner prompt reaches the direct API');
 equal(explicitApiRequest.body.model, HERMES_STUDENT_MODEL, 'direct API keeps the exact approved student model');
-equal(explicitApiRequest.body.max_tokens, 1024, 'direct API response is bounded');
+equal(explicitApiRequest.body.max_tokens, 4096, 'direct API retains the current synthetic-student response budget');
 equal(explicitApiRequest.body.tags[0], 'user=maestro-qualification', 'direct API uses a nonpersonal qualification tag');
 equal(explicitApiRequest.body.tools, undefined, 'direct API exposes no tools');
 equal(explicitApiRequest.options.headers.authorization, 'Bearer local-meter-token', 'local meter credential contains no provider key');

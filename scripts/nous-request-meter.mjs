@@ -11,9 +11,10 @@ import https from 'node:https';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { HERMES_STUDENT_MODEL } from '../lib/development-model-roles.js';
 
 export const MAX_NOUS_REQUESTS_PER_HERMES_PROCESS = 1;
-export const HERMES_STUDENT_MODEL = 'meituan/longcat-2.5-preview:free';
+export { HERMES_STUDENT_MODEL };
 
 const MAX_REQUEST_BODY_BYTES = 16 * 1024 * 1024;
 const INFERENCE_PATH = '/chat/completions';
