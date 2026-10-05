@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-05T02:24:53.975Z",
+  "updated_at": "2026-10-05T13:09:52.245Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -53,8 +53,8 @@
       "source_files_verified": 11
     }
   },
-  "active_work": "Q2-PARTIAL-WORK-DELIVERY BLOCKED after one actual supported-work consumer failure; preserve rejected source/evidence; independent read-only causal review only, no new repair admitted.",
-  "next_task_id": "Q2-PARTIAL-WORK-DELIVERY",
+  "active_work": "Q2-LOCAL-TEST-READY — corregir solo contexto de ayuda inicial en preview; paquete de trabajo parcial conserva CLOSED2/2",
+  "next_task_id": "Q2-LOCAL-TEST-READY",
   "outcomes": [
     {
       "id": "R0",
@@ -7916,10 +7916,10 @@
       "outcomes": [
         "R4"
       ],
-      "owner": "Codex integration owner",
+      "owner": "Luna bounded implementation; Codex integration and actual verification",
       "depends_on": [],
-      "status": "FAILED",
-      "strategy_id": "Q2-LOCAL-PREVIEW-STARTUP",
+      "status": "ACTIVE",
+      "strategy_id": "FIRST-HELP-SELECTOR-MISSING-VERIFIED-LESSON-CONTEXT",
       "acceptance": [
         {
           "id": "local-service",
@@ -7955,10 +7955,11 @@
         "q2-local-preview-tutor",
         "q2-local-preview-screen",
         "q2-local-preview-user-session",
-        "q2-local-preview-activation-20261005"
+        "q2-local-preview-activation-20261005",
+        "q2-first-help-diagnosis-20261005"
       ],
-      "blocker": "Preview is available, but the observed fresh-session help reply assumes a valid expression and remaining work that were not provided; teaching-quality acceptance fails.",
-      "next_action": "El usuario puede probar personalmente la sesión vacía en http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005b; conservar la observación exacta.",
+      "blocker": "Primer turno real de ayuda recibió aviso no verificable; selección no declara paso activo ni trabajo comprobado. Causa específica del rechazo raw no retenida.",
+      "next_action": "Aplicar un único contexto de estado al selector y probar ayuda inicial real; mantener guards y conservar fallo.",
       "resources": {
         "required": [
           "Existing Q2 checkout",
@@ -7974,31 +7975,78 @@
         "used_runs": [
           "q2-local-preview-readiness",
           "q2-local-preview-activation-20261005"
-        ]
+        ],
+        "current_admission": {
+          "max_new_local_provider_calls": 2,
+          "paid_or_external_inference": 0,
+          "max_implementation_ms": 900000,
+          "max_failed_repairs_on_strategy": 2
+        }
       },
       "completion_basis": "Local preview availability and authenticated Tutor observation are recorded. The observed help reply fails relevance for a fresh session; this card is FAILED and is not a teaching or release pass.",
       "causal_task_record": {
-        "release_requirement": "R4: usable Q2 Student/Tutor preview for direct user testing.",
-        "observed_failure": "All earlier Q2 preview ports had no running listener.",
-        "causal_hypothesis": "The immediate availability failure is a stopped preview; starting existing code with the local request profile restores Q2 without a product patch.",
-        "bounded_edit_scope": [
-          "Runtime process/environment only; project tracking/evidence"
+        "schema": "maestro.q2-first-help-diagnosis.v1",
+        "recorded_at": "2026-10-05T13:09:52.229Z",
+        "task_id": "Q2-LOCAL-TEST-READY",
+        "requirement": "R4 Q2 usable source-grounded help in personal evaluation",
+        "baseline_candidate": "853efdabb3cc0f1991628ccc54bc51de3ff4bbbb",
+        "baseline_runtime": "5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187",
+        "source_snapshot_local_only": "s3q02__q2-personal-20261005b.json",
+        "observed": {
+          "turn": 1,
+          "action": "help",
+          "input": "I'm stuck",
+          "reply": "I cannot verify a source-backed response to this message right now. Please try again.",
+          "usage": {
+            "prompt_tokens": 1750,
+            "completion_tokens": 16,
+            "total_tokens": 1766
+          },
+          "graph_percent": 0,
+          "support_delivered": 0,
+          "question_open": true
+        },
+        "contrast": {
+          "input": "Can you help me start?",
+          "reply": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?",
+          "previous_verified_math": []
+        },
+        "confirmed_omission": "help selection request provides authored catalog and conversation but omits active booklet step and verified learning state",
+        "unresolved_discriminator": "Raw first-help selection and final rejection reason were not retained; no-support vs protocol vs receipt cause UNKNOWN",
+        "causal_hypothesis": "Declaring active booklet step, source context and actually verified work to selector removes presumptions of later work and makes generic help actionable",
+        "bounded_scope": [
+          "lib/session-orchestrator.js help selection request",
+          "lib/authored-teaching-selection.js selector prompt context"
         ],
-        "stopping_check": "Correct actual local Q2 help reply and a fresh enabled user session.",
-        "resource_limit": "At most2 local provider operations,15 minutes,$0; no source or release-candidate changes."
+        "strategy": "FIRST-HELP-SELECTOR-MISSING-VERIFIED-LESSON-CONTEXT",
+        "independent_admission": {
+          "reviewer": "q2_pending_delivery_review (Astra read-only fallback)",
+          "decision": "ADMIT one context correction; exact first-help rejection cause UNKNOWN",
+          "date": "2026-10-05"
+        },
+        "stopping_check": "Affected deterministic checks then actual retained wording + different initial-help wording; pertinent first-step explanation; Tutor assistance only, no credit/resolution inference; save/restart/reopen unchanged evidence",
+        "resource_limit": {
+          "max_new_local_provider_calls": 2,
+          "paid_or_external_inference": 0,
+          "max_implementation_ms": 900000,
+          "max_failed_repairs_on_strategy": 2
+        },
+        "preserved_closed_strategy": "EXPLICIT-WORK-CONTINUATION-WHILE-CONCERN-PENDING CLOSED2/2",
+        "no_budget_reset_of_prior_package": true
       },
       "human": {
         "title": "Q2 ya abre y responde localmente",
         "outcome": "Puedes escribir preguntas o trabajo matemático desde una sesión nueva.",
         "area": "Q2 manual",
-        "cause_status": "Comprobado",
-        "symptom": "La página anterior no tenía servidor en ejecución.",
-        "cause": "El proceso de vista previa estaba detenido.",
+        "cause_status": "Omisión de contexto comprobada; rechazo específico aún desconocido",
+        "symptom": "Ayuda inicial bloqueada en el primer turno",
+        "cause": "help selection request provides authored catalog and conversation but omits active booklet step and verified learning state",
         "change": "Arranque local explícito; mismo cartucho y motor.",
-        "check": "The observed fresh-session reply assumed prior work and was not a useful starting explanation; Tutor showed 0 validated learning, 0% progress, and 1 turn.",
-        "next": "La sesión personal está disponible para una prueba exploratoria; registrar cualquier turno observado."
+        "check": "Affected deterministic checks then actual retained wording + different initial-help wording; pertinent first-step explanation; Tutor assistance only, no credit/resolution inference; save/restart/reopen unchanged evidence",
+        "next": "Aplicar un único contexto de estado al selector y probar ayuda inicial real; mantener guards y conservar fallo."
       },
-      "observed_ui_limit": "After Tutor access was enabled, automated Student-toggle clicks did not restore input. Reloading the normal session URL restored Student View with enabled controls. Toggle cause remains unverified."
+      "observed_ui_limit": "After Tutor access was enabled, automated Student-toggle clicks did not restore input. Reloading the normal session URL restored Student View with enabled controls. Toggle cause remains unverified.",
+      "product_result": "FAIL"
     },
     {
       "id": "Q2-USER-MANUAL-TEST",
@@ -17867,6 +17915,15 @@
       "kind": "rejected_source_snapshot",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Preserves rejected implementation; do not treat as accepted source."
+    },
+    {
+      "id": "q2-first-help-diagnosis-20261005",
+      "path": "data/development-factory/evidence/q2-partial-work-delivery/first-help-diagnosis-20261005.json",
+      "sha256": "371c0e615fe9774dfbde3d34993b7f4bc8df4e13cff24abfb59907d54ac7f142",
+      "scope": "Retained actual first help failure, earlier fresh-help contrast, bounded independent admission",
+      "kind": "causal_diagnosis",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "R4 help source-selection correction; exact earlier rejection cause UNKNOWN"
     }
   ],
   "ledger_anchor": {
