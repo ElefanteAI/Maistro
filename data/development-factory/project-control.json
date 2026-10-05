@@ -7918,12 +7918,12 @@
       ],
       "owner": "Codex integration owner",
       "depends_on": [],
-      "status": "VERIFIED",
+      "status": "FAILED",
       "strategy_id": "Q2-LOCAL-PREVIEW-STARTUP",
       "acceptance": [
         {
           "id": "local-service",
-          "check": "Existing Q2 checkout serves port3013 with local Ollama/Gemma4 and exact runtime identity.",
+          "check": "Existing accepted Q2 preview serves 127.0.0.1:3014 with local Ollama/Gemma4; runtime SHA-256 5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187.",
           "status": "PASS",
           "evidence": [
             "q2-local-preview-readiness"
@@ -7932,11 +7932,12 @@
         {
           "id": "actual-help",
           "check": "One fresh Student help request receives relevant first-square teaching; Tutor records help without claiming understanding or progress.",
-          "status": "PASS",
+          "status": "FAIL",
           "evidence": [
             "q2-local-preview-student",
             "q2-local-preview-tutor",
-            "q2-local-preview-screen"
+            "q2-local-preview-screen",
+            "q2-local-preview-activation-20261005"
           ]
         },
         {
@@ -7953,10 +7954,11 @@
         "q2-local-preview-student",
         "q2-local-preview-tutor",
         "q2-local-preview-screen",
-        "q2-local-preview-user-session"
+        "q2-local-preview-user-session",
+        "q2-local-preview-activation-20261005"
       ],
-      "blocker": null,
-      "next_action": "Usuario prueba Q2 en la sesión nueva; registrar el turno exacto si aparece un fallo.",
+      "blocker": "Preview is available, but the observed fresh-session help reply assumes a valid expression and remaining work that were not provided; teaching-quality acceptance fails.",
+      "next_action": "El usuario puede probar personalmente la sesión vacía en http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005b; conservar la observación exacta.",
       "resources": {
         "required": [
           "Existing Q2 checkout",
@@ -7970,10 +7972,11 @@
           "additional_credits_allowed": false
         },
         "used_runs": [
-          "q2-local-preview-readiness"
+          "q2-local-preview-readiness",
+          "q2-local-preview-activation-20261005"
         ]
       },
-      "completion_basis": "Live Student reply, matching authenticated Tutor export and fresh enabled user screen, all retained with hashes.",
+      "completion_basis": "Local preview availability and authenticated Tutor observation are recorded. The observed help reply fails relevance for a fresh session; this card is FAILED and is not a teaching or release pass.",
       "causal_task_record": {
         "release_requirement": "R4: usable Q2 Student/Tutor preview for direct user testing.",
         "observed_failure": "All earlier Q2 preview ports had no running listener.",
@@ -7992,8 +7995,8 @@
         "symptom": "La página anterior no tenía servidor en ejecución.",
         "cause": "El proceso de vista previa estaba detenido.",
         "change": "Arranque local explícito; mismo cartucho y motor.",
-        "check": "Respuesta útil de primer paso y reporte Tutor sin crédito inventado.",
-        "next": "Abrir Q2 y probar."
+        "check": "The observed fresh-session reply assumed prior work and was not a useful starting explanation; Tutor showed 0 validated learning, 0% progress, and 1 turn.",
+        "next": "La sesión personal está disponible para una prueba exploratoria; registrar cualquier turno observado."
       },
       "observed_ui_limit": "After Tutor access was enabled, automated Student-toggle clicks did not restore input. Reloading the normal session URL restored Student View with enabled controls. Toggle cause remains unverified."
     },
@@ -8021,10 +8024,11 @@
       ],
       "evidence": [
         "q2-local-preview-readiness",
-        "q2-user-manual-failure"
+        "q2-user-manual-failure",
+        "q2-local-preview-activation-20261005"
       ],
       "blocker": null,
-      "next_action": "Diagnose the turn3 shared guard and delivery boundary using the retained four-turn case.",
+      "next_action": "El usuario puede continuar la prueba personal en http://127.0.0.1:3014/?q=s3q02&session_id=q2-personal-20261005b; Q2-PARTIAL-WORK-DELIVERY sigue bloqueada y no se reanuda reparación.",
       "resources": {
         "required": [
           "User test of the already-running local preview"
@@ -8038,9 +8042,9 @@
       "completion_basis": "Manual observations retained: two delivered starting-help turns and two source-unavailable notices. This verifies observation only; the lesson failed.",
       "human": {
         "title": "Tu prueba de Q2",
-        "outcome": "Tu prueba encontró un bloqueo real: el trabajo parcial y la ayuda posterior reciben avisos en vez de enseñanza.",
+        "outcome": "El servidor local está disponible para una prueba personal. En el ensayo de activación, la ayuda inicial falló: asumió trabajo previo inexistente. Tutor mostró 0 aprendizaje validado, 0% y 1 turno; esto no califica la enseñanza.",
         "area": "Q2",
-        "next": "Usa la sesión nueva; conserva los turnos del fallo si aparece."
+        "next": "Prueba la sesión Student vacía en la URL registrada y conserva el turno exacto si aparece otro fallo."
       },
       "product_result": "FAIL"
     },
@@ -17812,6 +17816,12 @@
       "path": "data/development-factory/evidence/q2-partial-work-delivery/repair2-pre-edit-authored-teaching-selection.js",
       "sha256": "d116120dcb9542a902ad837209b59e5b0ed3af5923748b55e05be808da477d14",
       "scope": "Exact repair2 baseline and rollback identity"
+    },
+    {
+      "id": "q2-local-preview-activation-20261005",
+      "path": "data/development-factory/evidence/q2-local-preview-activation-20261005.json",
+      "sha256": "1a3ad3f50613723baad61c0672718bd28203709e1ec3e5b5da0cec7a6a4165da",
+      "scope": "Local personal-preview activation and one help-quality failure; no Q2 teaching qualification or Windows release evidence."
     },
     {
       "id": "q2-partial-repair4-check",
