@@ -1,0 +1,119 @@
+{
+  "schema": "maestro.testing-delivery.v1",
+  "date": "2026-10-05",
+  "revision": 2,
+  "purpose": "Corrected user-requested testing installer; reported Q1 English correction verified in installed app.",
+  "branch": "codex/testing-executable-20261005",
+  "version": "6.12.0",
+  "architecture": "x64",
+  "signed": false,
+  "source_base_commit": "227e26d5488b1aeda7ce085c1bf1a1f7ba904d7e",
+  "installer": {
+    "file": "Maestro-6.12.0-Tutor-Evaluation-r2-Windows-x64-Setup.exe",
+    "bytes": 60525929,
+    "sha256": "8959a2e2122320e2d5882e79a141a7521823fd977d5d7b589ea2b49757326157"
+  },
+  "contained": [
+    "MAESTRO application",
+    "47 cartridges",
+    "Node 20.11.1",
+    "production Node dependencies",
+    "native setup and launcher with Python runtime"
+  ],
+  "setup_downloads": [
+    "Ollama 0.32.1 when needed",
+    "gemma4:e2b-it-qat model when needed (about 4.3 GB)"
+  ],
+  "user_selected_setup_policy": "One installer; download AI model during setup.",
+  "runtime_contract_sha256": "6a3a405bd8dbb5a3d541ffac26c7daea7c3006f8a9b515ca16831e7b0ed17eda",
+  "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+  "source_match": {
+    "checked_source_files": 332,
+    "comparison": "packaged file bytes against active working source",
+    "mismatches": []
+  },
+  "native_packaged_self_test": {
+    "ok": true,
+    "version": "6.12.0",
+    "install_scope": "current-user",
+    "expected_architecture": "x64",
+    "actual_architecture": "x64",
+    "payload_files": 4679,
+    "installed_files": 4679,
+    "cartridge_count": 47,
+    "missing": [],
+    "integrity_error": "",
+    "engine_import_error": "",
+    "launcher_import_error": "",
+    "installed_launch_state": "running",
+    "installed_launch_error": "",
+    "installed_stop_state": "stopped",
+    "installed_stop_error": ""
+  },
+  "q1_repair": {
+    "reported_failure": "Localized feedback object was interpolated as [object Object].",
+    "owners": [
+      "lib/concept-evidence.js",
+      "lib/tutor-claim-guard.js",
+      "lib/leakage-redaction.js"
+    ],
+    "shared_fix": "Resolve numeric feedback through pick; allow only the exact authored correction or its existing display sanitizer result after an explicit claim about the same quantity. Normal mismatch routing and mastery validation remain unchanged.",
+    "source_id": "concepts.checks_mode.numeric_validation.feedback_if_wrong",
+    "independent_review": "PASS scoped read-only review; explicit ownership, exact text, appended-answer rejection and unchanged mastery."
+  },
+  "live_session": {
+    "id": "q1-display-final-en-20261005",
+    "locale": "en",
+    "turns": 1,
+    "student_message": "I think the answer is A: The mode is 14.",
+    "visible_reply": "The mode is 15. It appears four times; 14 appears three times.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "external_paid_provider_calls": 0,
+    "checks": {
+      "exact_authored_correction": "PASS",
+      "rendered_student_reply": "PASS",
+      "source_provenance": "PASS",
+      "no_progress_for_wrong_result": "PASS",
+      "no_object_string": "PASS",
+      "runtime_equals_frozen_payload": "PASS"
+    },
+    "scope": "One reported correction turn, not a complete Q1 lesson or full release qualification."
+  },
+  "existing_user_data": {
+    "history_preserved": true,
+    "events_preserved": true,
+    "concept_states_preserved": true,
+    "history_messages": 3,
+    "events": 3,
+    "old_malformed_line_retained": "Historical saved transcript preserved; future replies corrected."
+  },
+  "french_qualification": {
+    "status": "PARKED",
+    "reason": "User explicitly requested parking French on 2026-10-05. No final-revision live French qualification claimed."
+  },
+  "prior_artifact": {
+    "manifest": "../tutor-evaluation-20261005/testing-manifest.json",
+    "installer_sha256": "5246d5f5bd8da33eb81a2a29477ce3f4a4942e3525a2d0d6dd04a7bc564e04ee",
+    "retained_proof": "Original Q2 Student/Tutor and restart evidence belongs to the original runtime, not revision2."
+  },
+  "known_issues": [
+    "Q2 turn 5: after first-square supports are exhausted, valid independent work earns graph credit but gets a source-unavailable reply. Do not interpret this as invalid mathematics.",
+    "Other lessons have not received new live qualification on revision2.",
+    "Six source-booklet discrepancies retain their documented mathematical adjudications; see evidence/bank-check.json.",
+    "Unsigned testing build; Windows may show a publisher warning.",
+    "No pristine-machine or ARM64 acceptance, and no full 150-interaction/96-lesson qualification."
+  ],
+  "verification_limits": [
+    "Historical compiler and learner-math fixtures do not match current Q2 route declarations.",
+    "Full evidence provenance suite: 93/94, existing Q1 prior-evidence failure.",
+    "Authored selection historical verifier lacks a referenced S4Q17 fixture.",
+    "Chat failure fixture omits required learner_action.",
+    "Factory ledger has a pre-existing evidence hash mismatch; no ledger acceptance claimed.",
+    "Existing keyword verifier fails before affected cases at historical Q1 same-turn fixture (5 != 7); failure reproduced without this repair and retained."
+  ],
+  "guide": "../../docs/user/partner-expert-guide.md"
+}

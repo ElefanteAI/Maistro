@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { pick } from '../lib/i18n.js';
 import {
   keywordMatch,
   leakagePhraseMatch,
@@ -2668,7 +2669,7 @@ assert.equal(
     'en',
     { cart: s4q17, targetId: 'finds_height' },
   ),
-  s4q17.concepts.finds_height.numeric_validation.feedback_if_wrong,
+  pick(s4q17.concepts.finds_height.numeric_validation.feedback_if_wrong, 'en').value,
   'wrong active height should not be hidden by valid upstream BD/angle values',
 );
 assert.deepEqual(
@@ -2711,7 +2712,7 @@ assert.equal(
     'en',
     { cart: s3q01, targetId: 'checks_mean_median' },
   ),
-  singleMeanFixture.numeric_validation.feedback_if_wrong,
+  pick(singleMeanFixture.numeric_validation.feedback_if_wrong, 'en').value,
   'approximate wrong answers near a diagram literal should still receive numeric correction',
 );
 assert.equal(
@@ -3925,7 +3926,7 @@ assert.equal(
     'en',
     { cart: s4q18, targetId: 'identifies_jpv_included_angle' },
   ),
-  s4q18.concepts.identifies_jpv_included_angle.numeric_validation.feedback_if_wrong,
+  pick(s4q18.concepts.identifies_jpv_included_angle.numeric_validation.feedback_if_wrong, 'en').value,
   's4q18 JPV included-angle mismatch should return the source-backed angle correction'
 );
 assert.ok(
