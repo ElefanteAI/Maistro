@@ -2,9 +2,13 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-04T10:59:16.443Z; Q2/Q5 normal proofs retained; explicit-input strategy closed2/2, experimental correction rejected and isolated.
+> **Updated:** 2026-10-05; user resumed only Q2-PARTIAL-WORK-DELIVERY under the distinct bounded typed-disposition decision.
+
+> **Current user test — 2026-10-04:** Q2 is running at http://127.0.0.1:3013/?q=s3q02&session_id=q2-user-test-20261004 in the preserved `q2` checkout, using local Ollama/Gemma4. One actual starting-help request passed; matching authenticated Tutor export records assistance without understanding/mastery credit. Readiness evidence: `data/development-factory/evidence/q2-local-preview-ready-20261004.json`. No product source changed for this startup. Q2-LOCAL-TEST-READY and Q2-USER-MANUAL-TEST are recorded in project-control.json; Q1 is deferred by the current Q2-only user scope. The rendered dashboard has not been refreshed: the existing ledger reader fails evidence_hash_mismatch, and the checkpoint writer correctly refuses unreconciled ledger state. This affects tracking projection, not the running Q2 preview. Retained qualification and release gates are unchanged.
 
 ## Delivery contract
+
+> **Current Q2 execution:** User resumed only Q2-PARTIAL-WORK-DELIVERY under the separate current-turn typed-disposition decision. Repair2 remains preserved and unaccepted. Accepted source853efdab/runtime5301f665 is scoped seven-turn proof only; current runtime8029ab78 is unaccepted. This intervention does not qualify the Windows release.
 
 **Goal ID:** MAESTRO-WIN-EN-RELEASE.
 **Done when:** One exact frozen Windows-English candidate passes the separate150-interaction and96-lesson qualification, effective source-faithful teaching, truthful Student→authenticated Tutor→save→restart→reopen, signed x64/ARM64 installers on pristine native Windows environments, and verified downloads/checksums with clear installation/use instructions. The operating factory must carry the work to this delivery; factory/source/task counts are not product acceptance.
@@ -15,7 +19,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. The sole active execution checkout is `C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic`; run factory commands there. The primary checkout is a read-only checkpoint mirror. Start this board there with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:4b04011497934258383872ceedf13064f8080eda8f1f65ef704009a686d2a855 -->
+<!-- project-control-sha256:02f2921b2a43f72eea242baff5692ee5b5c9f1e3eb5eb4f2557e126ce3e4d240 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -23,8 +27,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 4/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 853efdab / runtime 5301f665; recovery 6a952afc.
-**Active work:** Cierre verificado del intento rechazado; Q2 y Q5 normales aprobadas preservadas. Ninguna reparación ni lección nueva en ejecución.
-**Next:** TRANSFER (Sol technical integration owner) — El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas.
+**Active work:** Q2-PARTIAL-WORK-DELIVERY — apply the admitted current-turn typed-disposition design.
+**Next:** Affected deterministic negatives, then the actual Student/Tutor/save/restart/reopen stopping check.
 
 ## Release milestone map
 
@@ -55,7 +59,8 @@
 - **B-Q2-TEACH / Sol technical integration owner:** La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles. Next: El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** 26/46 llamadas acumuladas; cero nuevas en los dos intentos de esta estrategia. Límite original de60min vencido10:46:44Z. Estrategia cerrada2/2; sin nuevo presupuesto, pagos, créditos, renovación ni envío externo.. Account snapshot 2026-10-04T09:50:20.487Z: 69% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **B-Q1-RELATION / Sol cartridge and integration owner:** The current shared validator accepts the false Q1 B relation (mean 15.6 and median 15 are the same). Next: Implement and transfer-check a typed relation validator before the sole live lesson.
+- **Budget:** La nueva tarea Q1 admite una ejecución: máximo14 llamadas de modelos gratuitos,20 minutos,0 USD; sin pago, modelos locales, reintentos ni créditos adicionales.. Account snapshot 2026-10-04T09:50:20.487Z: 69% used; no extra/reset credits. This is shared account allowance, not project spend.
 - **Measured:** 26 llamadas locales reales /43.484 tokens acumulados. Esta estrategia:2 intentos,0 llamadas nuevas; controles finales2/3 pasan,1 lanza una excepción. Tokens y coste de agentes desconocidos.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
@@ -144,32 +149,32 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-DELIVER-COPY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo. |
 | Q2-CONTINUITY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar comparación parcial histórica; su reparación anterior está sustituida por la candidata explícita de Q2-FEEDBACK. No ejecutar otra reparación desde esta tarjeta. |
 | Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | VERIFIED | RecorridoQ2aceptado; no repetir. Probar contrato en otra pregunta sin parche del motor. |
+| Q1-TRANSFER | R3, R4 | Sol cartridge and integration owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | WAITING | No further work on this narrow task; continue under Q1-CARTRIDGE-REAUTHOR. |
+| Q1-CARTRIDGE-REAUTHOR | R3, R4 | Sol cartridge and integration owner | Q2-FEEDBACK, Q2-TUTOR, Q2-REOPEN | ACTIVE | Implement the shared declared quantity-comparison rule and rewrite Q1 around the source A-D route; prove the false claim is rejected and a held-out comparison transfers before one live lesson. |
 
 **Latest cycle:**
-- **Goal:** Deliver the finished Windows-English Maestro students and tutors can install and use.
-- **Verified progress:** Q2normal7turnos y Q5normal6turnos con Tutor/reinicio/reapertura reales conservadas. Nueva corrección: dos negativos pasan; ningún nuevo recorrido de producto aprobado. Recuperación exacta21archivos verificada.
-- **Problems:** La corrección aislada lanza una excepción al construir la finalización de una solución correcta. No se ha probado su recorrido completo. Estrategia cerrada tras dos fallos; Q2 y Q5 normales anteriores siguen disponibles.
-- **Resources:** 26 llamadas locales reales /43.484 tokens acumulados. Esta estrategia:2 intentos,0 llamadas nuevas; controles finales2/3 pasan,1 lanza una excepción. Tokens y coste de agentes desconocidos.
-- **Performance:** Final frozen source:2/3 direct controls pass,1 ReferenceError. No teaching, speed or cost gain demonstrated for this rejected correction.
-- **Decision:** Close explicit-input strategy2/2. Preserve old usable normal candidate and isolated rejected source; no third repair, qualification or release claim.
-- **Next action:** El responsable técnico debe resolver la escalación con la evidencia retenida antes de admitir otra implementación; no repetir el arreglo cerrado ni las lecciones normales ya aprobadas.
-
-**History:** 113 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+- **Goal:** MAESTRO-WIN-EN-RELEASE — deliver finished Windows-English Maestro students and tutors can install and use.
+- **Accepted foundation:** source `853efdabb3cc0f1991628ccc54bc51de3ff4bbbb`, runtime SHA-256 `5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187`; scoped seven-turn Q2 Student/Tutor/save/restart/reopen proof accepted on that exact candidate. This is limited evidence, not Windows release qualification.
+- **Current observation:** runtime SHA-256 `8029…` is unaccepted. Do not infer behavior from the accepted preview archive or restart its approved seven-turn proof.
+- **Problems:** Retained repair2 actual session `q2-repair2-ui-20261005` shows turn 3 clarification recorded as unavailable, turn 4 worked solution instead of help, turn 5 `source_unavailable`; actual saved transcript and screenshots remain in `data/development-factory/evidence/q2-partial-work-delivery/`.
+- **Resources:** cumulative baseline 4 provider operations; repair1 actual 6,250 tokens; repair2 actual 4,035 tokens; one zero-generation keepalive operation. Exact total operations, agent tokens, and aggregate tokens remain unknown. Original 25-minute window was exceeded. New allowance: at most 2 local provider operations, $0, no paid/external inference.
+- **Decision:** `EXPLICIT-WORK-CONTINUATION-WHILE-CONCERN-PENDING` is CLOSED 2/2. The admitted distinct design is: the current turn's typed disposition owns permitted response, exact receipt, and truthful event; pending questions own concern status and closure only. Unsupported/unknown exact-span work gets neutral exact clarification recorded as clarification, not `system_support_unavailable`. Supported work gets exact source-bound help from its original current source/concept owner, with no reasoning/mastery claim from syntax or copied expansion. Renewed help uses an unused active explanation before an already delivered worked result. Exact authored receipts stay unchanged. If existing assessment lacks a needed disposition, record that boundary; do not shortcut by matching a correct string.
+- **Next observable result:** affected deterministic typed-routing/evidence negatives pass, then the actual Student sequence demonstrates ambiguous clarification, renewed help before worked help, source-bound supported work, unsupported negative, truthful visible Tutor, and saved owned restart/reopen with exact turns and concerns preserved. No scripted proxy counts as completion.
+**History:** 114 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** TRANSFER; explicit-input strategy CLOSED2/2. Final33c3f217 reviewed changes_requested by independent GPT-6.1 Sol; no source or lesson running. Sol owns technical escalation.
-- **Baseline:** Accepted Q2commit853efdab/runtime5301 and Q5commit6a952af/runtime4c2 preserved. Rejected source isolated in .q2-explicit-work/863bbc23.
-- **Evidence:** Q2actual24af/Q5actual01c3 normal proofs remain valid. Final review4eef: two negativesPASS, correct completion ReferenceError907. Closure12e472; exact recovery ZIP118eea11 has21checked raw entries.
-- **Decisions:** Do not install rejected source, retry the closed strategy, or count source controls as product qualification. Failure is implementation; remaining consumers NOT_RUN, not proved correct or architecturally impossible.
-- **Resources:** Prior26actual/43,484tokens unchanged; new strategy0calls. Original60min end10:46:44Z expired; both source/review overruns retained. Agent tokens/cost unknown; no additional credits.
-- **Blockers:** Experimental completion references record out of scope; graph choice projection and full assistance/provenance/Tutor/reopen remain unverified. Human grader labels/signing/pristine Windows access separately missing.
-- **Next action:** Preserve verified GitHub handoff and resolve technical escalation from frozen evidence before admitting another implementation. No duplicate normal lessons or renewed inference.
-- **Invalidation:** Rejected input/evidence migration did not change accepted running product. Exact successor qualification remains absent; historical150proof retained on its original identity.
-
+- **Requirement:** `R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT`; final goal remains `MAESTRO-WIN-EN-RELEASE`.
+- **Accepted proof:** source `853efdabb3cc0f1991628ccc54bc51de3ff4bbbb`, runtime `5301f665993e60c4f9701b442d6205dc95f6df1b4126bcfab7e7dae2a3ffd187`, scoped actual seven-turn Q2 Student/Tutor/save/restart/reopen. Do not broaden this evidence to Windows release acceptance.
+- **Unaccepted state:** `q2` checkout HEAD `853efdabb3cc0f1991628ccc54bc51de3ff4bbbb`, preserved dirty changes; current runtime hash `8029…`, not accepted. Live service must be identified before any controlled restart. Frozen approved preview is preserved but does not prove the manual bug is fixed.
+- **Failure:** `q2-repair2-ui-20261005`, actual saved transcript, diffs, screenshots and exact pre-edit source backups in `data/development-factory/evidence/q2-partial-work-delivery/`. Preserve all.
+- **Closed strategy:** `EXPLICIT-WORK-CONTINUATION-WHILE-CONCERN-PENDING`, failed 2/2. Never extend it via generator fallthrough or pending-exception variants.
+- **Current technical decision:** current turn typed disposition owns permitted response, exact receipt, and truthful event. Pending questions own concern status and closure only. Neutral exact-span clarification for unsupported/unknown input is recorded as clarification, not `system_support_unavailable`. Supported input receives exact source-bound help from its original current source/concept owner, never independent reasoning/mastery inferred from syntax/copied expansion. Renewed help uses an unused active explanation before any already delivered worked result. Preserve authored receipts unchanged. If existing assessment cannot supply a required disposition, record that precise boundary; no correct-string shortcut.
+- **Resources:** prior baseline 4 operations; repair1 actual 6,250 tokens; repair2 actual 4,035 tokens; 1 zero-generation keepalive. Aggregate operations/tokens and agent-token use unknown; initial 25 minutes exceeded. Maximum 2 new local provider operations, no external/paid calls, $0.
+- **Next action:** execute only the admitted design. First run affected deterministic typed-routing/evidence negatives. Then do actual Student ambiguous work → renewed help → supported work, unsupported negative, truthful visible Tutor, save/owned restart/reopen with exact turns and concerns. Inspect transcript. Stop immediately if the same blockage recurs without new evidence or a different decision; preserve/checkpoint and hand off to another session/executor.
 ## Evidence retention and conflict resolution
 
 [Former complete checkpoint](../archive/incidents/current-work-before-sdd-2026-10-02.txt) preserves all prior snapshots, histories and closed strategies. It is historical context only; its LATEST/NEXT/authorization language is inactive. Current selection is the structured task board, never the oldest ready historical packet. All prior factory tasks are archived execution records, queryable with original statuses/attempts/reviews. They are excluded from the active queue. Each referenced evidence item now names its current use: current scoped proof/observation, diagnosis, earlier candidate only, recovery, or superseded history. Age alone neither validates nor invalidates proof.
@@ -197,4 +202,4 @@ L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale. Registry
 
 Antes de cambiar: requisito, fallo real retenido, primera divergencia, dueño y regla compartida, hipótesis falsable, cambio mínimo, transferencia y límite. Separar fallo de producto, evaluación e infraestructura. Una prueba de otra capa no completa el recorrido real.
 
-No activity-only completion. Verify each criterion and preserve candidate/evidence identity. Provider failures never become learner replies or qualified lessons. Unknown syntax never becomes a learner error. Two failed repairs close that strategy across task names; independently choose a different supported approach while preserving the release goal. Human escalation is limited to product intent, expert judgment, missing access or authority. Before any interruption, reconcile the dashboard, task record, evidence and private GitHub checkpoint.
+No activity-only completion. Verify each criterion and preserve candidate/evidence identity. Provider failures never become learner replies or qualified lessons. Unknown syntax never becomes a learner error. Two failed repairs close that strategy across task names; independently choose a different supported approach while preserving the release goal. Every cycle advances a measurable delivery requirement, resolves decision-changing uncertainty, or demonstrates an external dependency; repeating status/docs/reviews alone is not progress. New sessions read this checkpoint first. If the same blockage repeats without new evidence or a different decision, stop that execution, preserve/checkpoint, and hand it to another session or executor. Before any interruption, reconcile the dashboard, task record, evidence and private GitHub checkpoint.
