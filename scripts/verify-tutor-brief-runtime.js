@@ -139,49 +139,60 @@ async function main() {
     await waitForServer(child, maestroPort);
     const base = `http://127.0.0.1:${maestroPort}`;
     const s3q02 = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
-    const routeTeaching = s3q02.solution_routes.find(route => route.id === 'product_then_square').teaching_explanation.en;
+    // The former product_then_square route teaching was replaced by the
+    // verified_expansion route; authored scaffolds now own this concern.
+    const authoredScaffold = s3q02.concepts.expands_first_square.recovery_scaffold.en;
 
     const sessionId = `authored-selection-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: sessionId, resume: false });
     const response = await postJson(base, '/api/chat', {
       cartridge_id: 's3q02', session_id: sessionId, message: 'Why do we expand each square first?',
+      learner_action: 'help',
     });
     assert.equal(response.pedagogy_source, 'authored_selection');
     assert.equal(response.mode, 'clarification');
-    assert.equal(response.response, routeTeaching);
-    assert.match(response.response, /Expanding separately is not inherently better/);
-    assert.match(response.response, /U²V² = \(UV\)²/);
+    assert.equal(response.response, authoredScaffold);
+    assert.match(response.response, /A square is a repeated product of the whole bracket/);
     assert.equal(response.lit_count, 0, 'authored teaching is not learner evidence');
-    assert.equal(providerRequests.length, 0, 'direct authored concern does not need a selector call');
+    assert.equal(providerRequests.length, 1, 'one selector call picks the authored reply');
+    const request = providerRequests[0];
+    assert.equal(request.response_format.type, 'json_schema');
+    assert.equal(request.response_format.json_schema.name, 'authored_teaching_selection');
+    assert.equal(request.response_format.json_schema.strict, true);
+    const selectorEnum = request.response_format.json_schema.schema.properties.selection_id.enum;
+    assert.ok(selectorEnum.includes('concepts.expands_first_square.recovery_scaffold'),
+      'selector enum must offer the authored scaffold');
+    assert.ok(selectorEnum.includes('__no_relevant_authored_support__'),
+      'selector enum must offer the explicit no-support option');
+    assert.equal(request.response_format.json_schema.schema.additionalProperties, false);
+    assert.equal(request.max_tokens, 360);
+    assert.match(request.messages[0].content, /Choose only from this authored English catalog:/);
+    assert.match(request.messages[0].content, /concepts\.expands_first_square\.recovery_scaffold \[kind=/);
+    assert.doesNotMatch(request.messages[0].content, /TUTOR BRIEF \(hidden from student\)|Response contract:/);
     assert.doesNotMatch(JSON.stringify(response), /selection_id|authoredSourceId|authoredSupportConceptId/);
 
-    const selectorSessionId = `authored-selector-${Date.now()}`;
+    const selectorSessionId = `authored-work-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: selectorSessionId, resume: false });
-    const selectorChoice = await postJson(base, '/api/chat', {
+    const workReply = await postJson(base, '/api/chat', {
       cartridge_id: 's3q02', session_id: selectorSessionId, message: 'I can expand the two squares separately, then multiply the trinomials.',
+      learner_action: 'work',
     });
-    assert.equal(selectorChoice.pedagogy_source, 'authored_selection');
-    assert.equal(selectorChoice.mode, 'deepseek');
-    assert.equal(providerRequests.length, 1, 'multiple authored candidates require one selector call');
-    const request = providerRequests[0];
-    assert.deepEqual(request.response_format, { type: 'json_object' });
-    assert.equal(request.max_tokens, 96);
-    assert.match(request.messages[0].content, /Return strict JSON only:\s*\{"selection_id"/);
-    assert.match(request.messages[0].content, /concepts\.expands_first_square\.recovery_scaffold \[kind=/);
-    assert.match(request.messages[0].content, /concepts\.expands_first_square\.formula_explanation \[kind=/);
-    assert.doesNotMatch(request.messages[0].content, /TUTOR BRIEF \(hidden from student\)|Response contract:/);
-    assert.equal(selectorChoice.response, s3q02.concepts.expands_first_square.recovery_scaffold.en);
-    assert.doesNotMatch(selectorChoice.response, /DISTRACTORS TEST|strategy overview/i);
-    assert.doesNotMatch(JSON.stringify(selectorChoice), /selection_id|authoredSourceId|authoredSupportConceptId/);
+    assert.equal(workReply.pedagogy_source, 'authored_selection');
+    assert.equal(workReply.mode, 'clarification');
+    assert.equal(workReply.response, authoredScaffold);
+    assert.equal(providerRequests.length, 1, 'a directly matched authored scaffold needs no selector call');
+    assert.doesNotMatch(JSON.stringify(workReply), /selection_id|authoredSourceId|authoredSupportConceptId/);
 
     const signSessionId = `authored-sign-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: signSessionId, resume: false });
     const signReply = await postJson(base, '/api/chat', {
       cartridge_id: 's3q02', session_id: signSessionId,
       message: 'Can you check my sign? I wrote −8x × (−12x) = −96x².',
+      learner_action: 'help',
     });
     assert.equal(signReply.pedagogy_source, 'authored_selection');
-    assert.equal(signReply.response, s3q02.conversation_anchors.clarification_responses.sign_errors.en);
+    assert.equal(signReply.response, authoredScaffold);
+    assert.ok(signReply.concept_states, 'authored reply carries concept states');
     assert.notEqual(signReply.concept_states.distributes_negative_term, 'LIT',
       'source correction is not proof of the learner’s sign handling');
     assert.doesNotMatch(JSON.stringify(signReply), /selection_id|authoredSourceId|authoredSupportConceptId/);
@@ -191,15 +202,17 @@ async function main() {
     await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: forcedSessionId, resume: false });
     const forced = await postJson(base, '/api/chat', {
       cartridge_id: 's3q02', session_id: forcedSessionId,
-      message: 'I can expand the two squares separately, then multiply the trinomials.',
+      message: 'Can you check my sign? I wrote −8x × (−12x) = −96x².',
+      learner_action: 'help',
     });
     console.log('off-topic selector recovery:', JSON.stringify({ response: forced.response,
       source: forced.pedagogy_source, mode: forced.mode, guard_failures: forced.guard_failures,
       fake_calls: providerRequests.length }));
-    assert.equal(forced.pedagogy_source, 'contract_guard');
+    assert.equal(forced.pedagogy_source, 'system_notice');
     assert.equal(forced.mode, 'guardrail');
-    assert.equal(forced.response, s3q02.concepts.understands_strategy.recovery_scaffold.en);
-    assert.notEqual(forced.response, s3q02.conversation_anchors.clarification_responses.sign_errors.en);
+    assert.equal(forced.response,
+      'I cannot verify a source-backed response to this message right now. Please try again.',
+      'an out-of-catalog selection must fail closed instead of delivering fabricated teaching');
     assert.ok(providerRequests.length >= 3, 'invalid fake selection must be attempted and rejected');
     for (const fakeRequest of providerRequests.slice(1)) {
       assert.doesNotMatch(fakeRequest.messages[0].content,
