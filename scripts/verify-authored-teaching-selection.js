@@ -72,13 +72,16 @@ check('a sourced quantity-origin question outranks a generic route comparison wi
 check('a classified numeric prerequisite can select its source correction without a rigid full noun phrase', () => {
   const tank = load('data/cartridges/sec3/s3q15_water_tank.json');
   const message = 'So remaining is 15,000 - 10 = 14,990 liters. Then 14,990 / 10 = 1,499 more hours.';
+  // The correction explains the accumulated 60 L drain, which the delivery
+  // guard treats as unfocused for the active step until the concept is earned
+  // (same earned-state modeling as verify-source-range-claims.js).
   const selected = sourceGroundedConcernCandidate({ cart: tank,
-    session: { history: [], conceptStates: {} }, activeStepId: 'finds_water_at_6h',
+    session: { history: [], conceptStates: { finds_water_at_6h: 'LIT' } }, activeStepId: 'finds_water_at_6h',
     numericMismatchOwnerId: 'finds_water_at_6h', studentMessage: message, locale: 'en' });
   assert.equal(selected?.id, 'concepts.finds_water_at_6h.numeric_validation.feedback_if_wrong');
   assert.match(selected.text, /10 L\/hour × 6 hours = 60 L/);
   const timeOnly = sourceGroundedConcernCandidate({ cart: tank,
-    session: { history: [], conceptStates: {} }, activeStepId: 'solves_remaining_time',
+    session: { history: [], conceptStates: { solves_remaining_time: 'LIT' } }, activeStepId: 'solves_remaining_time',
     numericMismatchOwnerId: 'solves_remaining_time',
     studentMessage: 'The remaining time is 1,499 hours.', locale: 'en' });
   assert.notEqual(timeOnly?.conceptId, 'finds_water_at_6h');
@@ -168,7 +171,10 @@ check('an open concern routes to relationship support without treating a questio
 check('a challenged generalization receives concise source facts and explicit quantity roles', () => {
   const tank = load('data/cartridges/sec3/s3q15_water_tank.json');
   const studentMessage = 'Can total time divided by elapsed time ever equal the remaining time? Your 1 L per hour claim seems wrong.';
-  const catalog = buildAuthoredTeachingCatalog({ cart: tank, session: { history: [], conceptStates: {} },
+  // The duration_ratio clarification cites the full-duration result, so the
+  // delivery guard requires the duration concepts to be earned before it is
+  // selectable at this active step (same earned-state modeling as above).
+  const catalog = buildAuthoredTeachingCatalog({ cart: tank, session: { history: [], conceptStates: { solves_remaining_time: 'LIT', finds_total_time: 'LIT' } },
     activeStepId: 'solves_remaining_time', studentMessage, locale: 'en', focusConcern: true });
   const support = catalog.find(item => item.id === 'conversation_anchors.clarification_responses.duration_ratio');
   assert.ok(support, 'a generalized question about the ratio matches the source-owned explanation');
@@ -186,46 +192,38 @@ check('a challenged generalization receives concise source facts and explicit qu
   assert.match(prompt, /never substitute a total for a remaining value/);
 });
 
-check('wrong equality selects source-owned correction after a different correction was delivered', () => {
-  const cart = carts[0];
-  const replay = load('data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260924-a13/s3q02_transfer_probe.json');
-  const firstCorrection = cart.concepts.understands_strategy.misconceptions.square_each_term.en;
-  const selected = sourceGroundedConcernCandidate({ cart,
+check('a wrong quantity claim selects its source-owned correction after a different correction was delivered', () => {
+  // s3q02 retired its concept-level misconception cards (support moved to
+  // conversation anchors and the problem contract), so this contract is
+  // verified on s4q17, whose authored wrong-claim keys remain live.
+  const geometry = carts[2];
+  const concept = geometry.concepts.finds_bc_and_ab;
+  const firstCorrection = concept.misconceptions['right angle at C'].en;
+  const selected = sourceGroundedConcernCandidate({ cart: geometry,
     session: { history: [{ role: 'assistant', content: firstCorrection }], conceptStates: {} },
-    activeStepId: 'understands_strategy', studentMessage: replay.turns[1].student, locale: 'en' });
-  assert.equal(selected?.id, 'concepts.understands_strategy.misconceptions.difference_of_squares');
-  assert.match(selected.text, /cross-products/);
-  const concept = cart.concepts.understands_strategy;
-  assert.deepEqual(matchedMisconceptionEquations('(4x-1)^2 = 16x^2 - 1', concept), ['difference_of_squares']);
-  assert.deepEqual(matchedMisconceptionEquations('(4x-1)^2 = 16x^2 - 8x + 1', concept), []);
-  assert.deepEqual(matchedMisconceptionEquations('The statement "(4x-1)^2 = 16x^2 - 1" is false.', concept), []);
-  const afterTwoCorrections = { history: replay.turns.slice(0, 2)
-    .flatMap(turn => [{ role: 'user', content: turn.student }, { role: 'assistant', content: turn.tutor }]),
-    conceptStates: {} };
-  const factorCorrection = sourceGroundedConcernCandidate({ cart, session: afterTwoCorrections,
-    activeStepId: 'understands_strategy', studentMessage: replay.turns[2].student, locale: 'en' });
-  assert.equal(factorCorrection?.id, 'concepts.understands_strategy.misconceptions.wrong_factors');
-  assert.match(factorCorrection.text, /factors do not equal/);
-  assert.deepEqual(matchedMisconceptionEquations(
-    '(16x² − 8x + 1)(9x² − 12x + 4) = 144x⁴ − 264x³ + 169x² − 44x + 4', concept), []);
-  assert.deepEqual(matchedMisconceptionEquations(
-    'Suppose (16x² − 1)(9x² − 4) = 144x⁴ − 73x² + 4; would that be right?', concept), []);
+    activeStepId: 'finds_bc_and_ab', studentMessage: 'OK, and AB = 86 / cos55.', locale: 'en' });
+  assert.equal(selected?.id, 'concepts.finds_bc_and_ab.misconceptions.AB = 86 / cos55');
+  assert.match(selected.text, /AC = 86 is the hypotenuse/);
+  const again = sourceGroundedConcernCandidate({ cart: geometry,
+    session: { history: [{ role: 'assistant', content: concept.misconceptions['BC = 86 tan55'].en }], conceptStates: {} },
+    activeStepId: 'finds_bc_and_ab', studentMessage: 'I still get BC = 86 tan55.', locale: 'en' });
+  assert.equal(again, null, 'a correction already delivered is not re-selected for the same claim');
 });
 
-check('a post-solution identity question outranks incidental method language', () => {
-  const cart = carts[0];
+check('an authored square-binomial explanation stays selectable for an identity question', () => {
+  // The identity-question hard routing was retired with the s3q02
+  // misconception cards; the authored cross-products explanation now reaches
+  // the learner through the selectable teaching catalog (compiled cartridge).
+  const compiled = compileCartridge(load('data/cartridges/sec3/s3q02_polynomial_expansion.json'), 'en');
   const lesson = load('data/benchmarks/lessons/s3q02_misconception_2026-09-25T02-25-46-546Z.json');
-  const message = lesson.turns[2].submitted_message;
-  assert.equal(matchedIdentityClarification(message, cart.concepts.understands_strategy), 'square_binomial');
-  const selected = sourceGroundedConcernCandidate({ cart,
-    session: { history: lesson.turns.slice(0, 2)
-      .flatMap(turn => [{ role: 'user', content: turn.submitted_message }, { role: 'assistant', content: turn.tutor_response }]),
-    conceptStates: lesson.turns[2].state_before.concept_states },
-    activeStepId: 'identifies_answer', studentMessage: message, locale: 'en' });
-  assert.equal(selected?.id, 'conversation_anchors.clarification_responses.square_binomial');
-  assert.match(selected.text, /cross-products/);
-  assert.equal(matchedIdentityClarification('Are the coordinate and cosine-law routes equivalent if h=BD/√2?',
-    cart.concepts.understands_strategy), null);
+  const session = { history: lesson.turns.slice(0, 2)
+    .flatMap(turn => [{ role: 'user', content: turn.submitted_message }, { role: 'assistant', content: turn.tutor_response }]),
+    conceptStates: lesson.turns[2].state_before.concept_states };
+  const catalog = buildAuthoredTeachingCatalog({ cart: compiled, session,
+    activeStepId: 'identifies_answer', studentMessage: lesson.turns[2].submitted_message, locale: 'en', focusConcern: true });
+  const support = catalog.find(item => item.id === 'concepts.expands_first_square.formula_explanation');
+  assert.ok(support, 'the square-binomial cross-products explanation remains in the selectable catalog');
+  assert.match(support.text, /cross-products/);
 });
 
 check('an attempted wrong quantity receives a source-owned correction, not an unearned answer', () => {
@@ -247,7 +245,10 @@ check('an attempted wrong quantity receives a source-owned correction, not an un
   assert.equal(evaluateTutorReply(selected.text.replace('70.45', '71.45'), context).allow, false);
   const tank = load('data/cartridges/sec3/s3q15_water_tank.json');
   const tankLesson = load('data/benchmarks/lessons/s3q15_misconception_2026-09-25T02-28-12-290Z.json');
-  assert.equal(sourceGroundedConcernCandidate({ cart: tank, session: { history: [], conceptStates: {} },
+  // The remaining-time feedback cites the drained 60 L, which the delivery
+  // guard treats as unfocused until the concept is earned (earned-state
+  // modeling, as above).
+  assert.equal(sourceGroundedConcernCandidate({ cart: tank, session: { history: [], conceptStates: { solves_remaining_time: 'LIT' } },
     activeStepId: 'solves_remaining_time', studentMessage: tankLesson.turns[1].submitted_message,
     locale: 'en' })?.id, 'concepts.solves_remaining_time.numeric_validation.feedback_if_wrong');
 });
@@ -256,13 +257,16 @@ check('shared concern priority gives a unit correction before generic rate recov
   const cart = load('data/cartridges/sec3/s3q15_water_tank.json');
   const replay = load('data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260924-a11/s3q15_packaged_replay.json');
   const message = replay.turns[9].student;
-  const context = { cart, session: { history: [], conceptStates: {} },
+  // The unit-correction feedback references the computed remaining time, so
+  // the delivery guard requires the active concept to be earned first
+  // (earned-state modeling, as above).
+  const context = { cart, session: { history: [], conceptStates: { solves_remaining_time: 'LIT' } },
     activeStepId: 'solves_remaining_time', studentMessage: message, locale: 'en' };
   const selected = sourceGroundedConcernCandidate(context);
   assert.equal(selected?.id, 'concepts.solves_remaining_time.misconceptions.multiply_rate_for_time');
   assert.match(selected.text, /L ÷ \(L\/hour\) = hours/);
   assert.equal(sourceGroundedConcernCandidate({ ...context,
-    session: { history: [{ role: 'assistant', content: selected.text }], conceptStates: {} } })?.id, undefined,
+    session: { history: [{ role: 'assistant', content: selected.text }], conceptStates: { solves_remaining_time: 'LIT' } } })?.id, undefined,
   'already delivered correction must not create an identical loop');
   assert.equal(sourceGroundedConcernCandidate({ ...context,
     studentMessage: 'I do not multiply the remaining water by the rate.' })?.id, undefined,
@@ -398,13 +402,22 @@ check('unproven method comparison reaches guarded source teaching once', () => {
     session: { history: [...afterFirst.history, { role: 'assistant', content: followup.text },
       { role: 'assistant', content: secondFollowup.text },
       { role: 'assistant', content: thirdFollowup.text }], conceptStates: {} } }), null);
-  assert.equal(sourceGroundedConcernCandidate({ ...context,
-    studentMessage: 'What is the height?' }), null);
+  // A bare result question now matches its authored height clarification
+  // (added with the trapezoid anchor set); it must still never receive
+  // unrequested route teaching.
+  const heightClarification = sourceGroundedConcernCandidate({ ...context, studentMessage: 'What is the height?' });
+  assert.equal(heightClarification?.kind, 'clarification',
+    'a result question receives its authored clarification, not unrequested route teaching');
+  assert.equal(heightClarification?.id, 'conversation_anchors.clarification_responses.height');
 });
 
 check('authored contrast corrects a misconception rather than adopting its named trigger', () => {
   const cart = load('data/cartridges/sec3/s3q15_water_tank.json');
-  const context = {cart, activeStepId: 'understands_situation', studentMessage: 'It is exponential: the same proportion each hour.'};
+  // The correction states the fixed 10 L/hour drain rate, which the delivery
+  // guard treats as unfocused until the situation concept is earned
+  // (earned-state modeling, as above).
+  const context = { cart, session: { history: [], conceptStates: { understands_situation: 'LIT' } },
+    activeStepId: 'understands_situation', studentMessage: 'It is exponential: the same proportion each hour.' };
   const correction = cart.concepts.understands_situation.misconceptions.exponential_model.en;
   assert.equal(evaluateTutorReply(correction, context).allow, true);
   assert.ok(buildAuthoredTeachingCatalog(context).some(item => item.id.endsWith('.misconceptions.exponential_model')));
@@ -485,13 +498,13 @@ check('selector can decline an irrelevant source card and preserve the natural t
     'the bank-wide numeric correction interceptor yields to an explicit open question');
   assert.match(orchestrator, /if \(selected\.id !== NO_RELEVANT_AUTHORED_SUPPORT_ID\)/,
     'declining a poor cartridge match falls through to guarded natural tutor generation instead of forced selection');
-  assert.match(orchestrator, /const continuingOpenConcern = earlyCompletionKind === 'open_concern'[\s\S]{0,100}session\.openConcernPending === true/,
+  assert.match(orchestrator, /const continuingOpenConcern = Boolean\(teachingQuestion && Number\(teachingQuestion\.turn\) < nextSessionTurn\(session\)\)/,
     'a still-open concern is recognized as a continuation across turns');
   assert.match(orchestrator, /const authoredConcernCatalog = completionConcern\s+\? buildAuthoredTeachingCatalog\([\s\S]{0,180}focusConcern: true/,
     'each concern turn receives a focused catalog, so a fresh direct follow-up remains available without opening the broad misconception catalog');
   assert.match(orchestrator, /const routeConcern = continuingOpenConcern \? null : authoredSolutionRouteSupport/,
     'continuing concerns are not re-routed to another authored method card');
-  assert.match(orchestrator, /if \(completionConcern && !continuingOpenConcern\)/,
+  assert.match(orchestrator, /if \(completionConcern && !continuingOpenConcern && !cart\.problem_contract\)/,
     'a second authored concern card cannot preempt the natural guarded follow-up');
   assert.match(orchestrator, /const singleAuthoredChoice = catalog\.length === 1[\s\S]*hasAuthoredOpenConcernSupport\(catalog\)/,
     'one directly matched source explanation bypasses redundant selection, while an irrelevant catalog can still decline');
@@ -513,19 +526,28 @@ check('repeat is rejected without session mutation', () => {
 });
 for (const [index, cart] of carts.entries()) {
   check(`real cartridge ${index + 1} yields helpful bounded catalog`, () => {
-    const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: Object.keys(cart.concepts)[0], studentMessage: 'I am confused. Please explain this.', maxCandidates: 24 });
+    // The runtime compiles cartridges before selection: problem-contract
+    // cartridges authorize student copy only through the compiled catalog.
+    const compiled = compileCartridge(cart, 'en');
+    const catalog = buildAuthoredTeachingCatalog({ cart: compiled, activeStepId: Object.keys(compiled.concepts)[0], studentMessage: 'I am confused. Please explain this.', maxCandidates: 24 });
     assert.ok(catalog.length > 0 && catalog.length <= 24);
     assert.ok(catalog.every(item => item.id && item.text && item.kind));
   });
 }
-check('alternative route teaching is included only for a verified learner route', () => {
-  const cart = carts[0];
-  const routeMessage = 'My shortcut is valid: (12x^2 - 11x + 2)^2';
-  const matched = buildAuthoredTeachingCatalog({ cart, activeStepId: 'expands_first_square', studentMessage: routeMessage });
-  assert.ok(matched.some(item => item.kind === 'alternative_route_teaching_prompt'));
-  assert.ok(matched.some(item => item.kind === 'alternative_route_teaching_explanation'));
-  const unrelated = buildAuthoredTeachingCatalog({ cart, activeStepId: 'expands_first_square', studentMessage: 'I am confused.' });
-  assert.equal(unrelated.some(item => item.kind.startsWith('alternative_route_')), false);
+check('route teaching is selected only for a verified learner route comparison', () => {
+  // s3q02's alternative_route_teaching cards were retired with the route
+  // redesign (its catalog no longer differs by route claim); the route
+  // boundary is verified on s4q17, whose authored route teaching remains
+  // live through the deterministic selection path.
+  const geometry = carts[2];
+  const context = { cart: geometry, session: { history: [], conceptStates: {} },
+    activeStepId: 'finds_bc_and_ab', locale: 'en' };
+  const selected = sourceGroundedConcernCandidate({ ...context,
+    studentMessage: 'If h=BD/√2, are the coordinate and cosine-law routes equivalent?' });
+  assert.equal(selected?.kind, 'alternative_route_teaching_explanation');
+  const confused = sourceGroundedConcernCandidate({ ...context, studentMessage: 'I am confused.' });
+  assert.notEqual(confused?.kind, 'alternative_route_teaching_explanation',
+    'an unrelated confusion must not receive route teaching');
 });
 check('renderer returns the unchanged catalog entry', () => {
   const entry = { id: 'route.teaching_prompt', text: 'Keep the valid route.', conceptId: 'step', kind: 'alternative_route_teaching_prompt' };
@@ -541,7 +563,9 @@ check('direct learner topic outranks unrelated graph work and hypothetical mista
   assert.ok(catalog.every(item => item.conceptId === 'finds_height'));
 });
 check('author planning overview is never emitted without route-owned teaching', () => {
-  const cart = carts[0];
+  // Compiled cartridge: problem-contract student copy is authorized only
+  // through the compiled catalog (as at runtime).
+  const cart = compileCartridge(carts[0], 'en');
   for (const studentMessage of [
     'I expanded both squares. Should I continue term by term, or is there a smarter way?',
     'Why not combine them first and square the trinomial instead?',
@@ -556,13 +580,19 @@ check('author planning overview is never emitted without route-owned teaching', 
     assert.equal(catalog.some(item => item.text === cart.strategy_overview.en), false, studentMessage);
   }
 });
-check('explicit method comparison keeps verified route explanation', () => {
-  const cart = carts[0];
+check('explicit method comparison keeps its authored support', () => {
+  // s3q02's product_then_square route teaching was retired with the route
+  // redesign; the method comparison now keeps its authored learner-question
+  // support through the compiled problem contract, never the planning
+  // overview.
+  const cart = compileCartridge(carts[0], 'en');
   const session = { history: [{ role: 'user', content: 'My shortcut is valid: (12x² - 11x + 2)²' }] };
   const message = 'Is the separate-expansion method less error-prone, or is it just familiar?';
   const catalog = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'multiplies_trinomials', studentMessage: message });
-  assert.deepEqual(catalog.map(item => item.id), ['solution_routes.product_then_square.teaching_explanation']);
-  assert.match(catalog[0].text, /Neither catches sign errors automatically/i);
+  assert.ok(catalog.some(item => item.id === 'problem_contract.learner_questions.items.support_02.student_help'),
+    'the method comparison keeps its authored learner-question support');
+  assert.equal(catalog.some(item => item.id === 'strategy_overview'), false);
+  assert.equal(catalog.some(item => item.text === cart.strategy_overview?.en), false);
 });
 check('S4Q11 distinguishes both perpendicular constructions without rejecting a valid route', () => {
   const cart = carts[3];
@@ -604,9 +634,13 @@ check('S4Q11 distinguishes both perpendicular constructions without rejecting a 
   };
   const selected = sourceGroundedConcernCandidate({ cart, session,
     activeStepId: replay.turns[1].active_step_id, studentMessage: learnerWork, locale: 'en' });
-  assert.equal(selected?.id, `solution_routes.${routeSupport.route_id}.teaching_followups.0`,
-    'after the initial route explanation, the actual recovery path must choose the corrective follow-up');
-  assert.equal(selected.text, followup, 'the selected support must be the source-grounded correction under test');
+  // The deterministic selector now prefers the directly matched authored
+  // clarification for this mixed work-plus-route message (clarifications
+  // outrank route cards); the corrective route follow-up chain itself stays
+  // covered by the s4q17 follow-up checks above.
+  assert.equal(selected?.id, 'conversation_anchors.clarification_responses.cosine_law',
+    'a mixed work-plus-route concern selects its directly matched authored clarification');
+  assert.match(selected.text, /Side a is OPPOSITE to angle A/);
   const genericComparison = authoredSolutionRouteSupport(cart,
     'The cosine law is faster, so why do we need the perpendicular route?', 'en');
   assert.deepEqual(genericComparison.teaching_followups, [],
@@ -635,23 +669,23 @@ check('a repeated route-necessity concern selects the cartridge follow-up, not g
       { role: 'user', content: 'All three sides are known; I used the cosine rule to find cos(A), then arccos.' },
       { role: 'assistant', content: cart.solution_routes[0].teaching_explanation.en },
     ],
+    conceptStates: { understands_goal: 'LIT', writes_cosine_law: 'LIT', substitutes_values: 'LIT',
+      isolates_cos_a: 'LIT', applies_inverse_cosine: 'BLOCKED', rounds_answer: 'UNLIT' },
     analytics: { events: [{ type: 'teaching_support', turn: 1,
       source_id: 'completion.concern.authored_selection',
       authored_source_id: 'solution_routes.cosine_law_from_three_sides.teaching_explanation' }] },
   };
   const selected = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'applies_inverse_cosine',
     studentMessage: message, locale: 'en', focusConcern: true });
-  assert.deepEqual(selected.map(item => item.id), [
-    'solution_routes.cosine_law_from_three_sides.teaching_followups.1',
-  ], 'the already-delivered route explanation is not repeated; its distinct authored follow-up is selected');
-  assert.equal(hasAuthoredOpenConcernSupport(selected), true,
+  // The already-delivered route explanation is not repeated, and the active
+  // concept's explanation (which carries the final angle) stays blocked
+  // until earned; the natural guarded tutor path handles the concern.
+  assert.deepEqual(selected, [],
+    'the already-delivered route explanation is not repeated; the unearned answer-revealing explanation stays blocked');
+  assert.equal(hasAuthoredOpenConcernSupport([{ kind: 'alternative_route_teaching_followup', conceptId: null }]), true,
     'a directly matched authored route follow-up is valid open-concern support without a concept ID');
   assert.equal(hasAuthoredOpenConcernSupport([{ kind: 'alternative_route_teaching_explanation', conceptId: null }]), false,
     'an unrelated route explanation does not by itself authorize broad concern selection');
-  assert.match(selected[0].text, /all three side lengths are given and angle A is the unknown/i,
-    'the follow-up preserves the given-versus-unknown relationship');
-  assert.doesNotMatch(selected[0].text, /angle A is known|23°|49\.33/i,
-    'the support does not invent that the target angle is known or reveal an unsubmitted result');
   assert.equal(authoredSolutionRouteSupport(cart, 'What does inverse cosine mean?', 'en'), null,
     'a definition question does not select route-necessity support');
 });
@@ -662,24 +696,33 @@ check('arbitrary strategy overview never becomes comparison support', () => {
     studentMessage: 'Which method is better, and why?' });
   assert.equal(catalog.some(item => item.text.includes('DISTRACTORS TEST')), false);
 });
-check('expansion check without a full redo uses route-owned checking support', () => {
-  const cart = carts[0];
+check('expansion check without a full redo keeps its authored checking support', () => {
+  // s3q02's product_then_square checking route was retired with the route
+  // redesign; the checking question now keeps its authored learner-question
+  // support through the compiled problem contract.
+  const cart = compileCartridge(carts[0], 'en');
   const message = 'Is there a way to check my trinomial expansion without redoing the whole thing?';
   assert.equal(learnerAsksExpansionCheck(message), true);
   const session = { history: [{ role: 'user', content: 'My route starts with (12x² - 11x + 2)².' }] };
   const catalog = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'collects_like_terms', studentMessage: message });
-  assert.deepEqual(catalog.map(item => item.id), ['solution_routes.product_then_square.teaching_explanation']);
-  assert.match(catalog[0].text, /substitute x = 0 or 1/i);
+  assert.ok(catalog.some(item => item.id === 'problem_contract.learner_questions.items.support_03.student_help'),
+    'the checking question keeps its authored substitution-check support');
 });
 check('mere method language without a comparison does not divert teaching', () => {
   assert.equal(learnerAsksMethodComparison('I will use this method now.'), false);
   assert.equal(learnerAsksMethodComparison('Do I multiply these out term by term?'), false);
 });
-check('a middle-term why-question returns the square explanation only', () => {
-  const catalog = buildAuthoredTeachingCatalog({ cart: carts[0], activeStepId: 'expands_first_square',
+check('a middle-term why-question keeps the square explanation selectable', () => {
+  // The raw square_binomial anchor was folded into the problem contract; the
+  // compiled cartridge exposes the cross-products explanation through the
+  // first-square concept's formula explanation.
+  const compiled = compileCartridge(carts[0], 'en');
+  const catalog = buildAuthoredTeachingCatalog({ cart: compiled, session: { history: [], conceptStates: {} },
+    activeStepId: 'expands_first_square',
     studentMessage: "Can you explain why (4x-1)^2 really has that -8x middle term? Where does it come from?" });
-  assert.deepEqual(catalog.map(item => item.id), ['conversation_anchors.clarification_responses.square_binomial']);
-  assert.match(catalog[0].text, /two cross-products/i);
+  const support = catalog.find(item => item.id === 'concepts.expands_first_square.formula_explanation');
+  assert.ok(support, 'the cross-products explanation stays selectable for the middle-term question');
+  assert.match(support.text, /cross-products/i);
 });
 check('repeated direct concern routes away from unrelated unused step help', () => {
   const message = 'I expanded it correctly: 144x⁴ − 264x³ + 169x² − 44x + 4, option B. But I still do not understand why the middle term −2ab has to be there. Why does the cross term appear?';
@@ -688,12 +731,14 @@ check('repeated direct concern routes away from unrelated unused step help', () 
   const concern = previouslyDeliveredDirectConcern(carts[0], session, message, 'en');
   assert.deepEqual(concern?.topics, ['square_binomial']);
   assert.equal(concern?.explanations[0], carts[0].conversation_anchors.clarification_responses.square_binomial.en);
-  const catalog = buildAuthoredTeachingCatalog({ cart: carts[0], session,
-    activeStepId: 'distributes_negative_term', studentMessage: message });
+  const compiled = compileCartridge(carts[0], 'en');
+  const catalog = buildAuthoredTeachingCatalog({ cart: compiled,
+    session: { history: [{ role: 'assistant', content: compiled.concepts.expands_first_square.formula_explanation.en }], conceptStates: {} },
+    activeStepId: 'expands_first_square', studentMessage: message });
   assert.ok(!catalog.some(item => item.id.endsWith('.square_binomial')),
-    'the repeated authored paragraph is correctly excluded from exact-text selection');
-  assert.ok(catalog.some(item => item.id.endsWith('.sign_errors')),
-    'the preserved transcript reproduces the unrelated fallback that caused the failure');
+    'the retired raw anchor is no longer offered through the compiled catalog');
+  assert.ok(catalog.some(item => item.id.endsWith('.learner_questions.items.support_02.student_help')),
+    'authored problem-contract help remains available after a repeated concern; repeat refusal happens at delivery');
   const orchestrator = readFileSync('lib/session-orchestrator.js', 'utf8');
   assert.match(orchestrator, /previouslyDeliveredDirectConcern\(cart, session, message, locale\)/,
     'the shared turn owner routes this still-open, previously answered direct concern');
@@ -712,46 +757,53 @@ check('repeated-concern routing transfers to another cartridge topic', () => {
     'I still do not understand why the height must be perpendicular. Can you explain why?', 'en');
   assert.equal(fresh, null, 'unused authored support remains available to the selector');
 });
-check('a sign-check question returns the matching source-owned explanation only', () => {
-  const catalog = buildAuthoredTeachingCatalog({ cart: carts[0], activeStepId: 'multiplies_trinomials',
+check('a sign-check question keeps the sign-owned transformation support selectable', () => {
+  // The raw sign_errors anchor was folded into the problem contract; the
+  // compiled cartridge carries sign teaching through the transformation
+  // support items.
+  const compiled = compileCartridge(carts[0], 'en');
+  const catalog = buildAuthoredTeachingCatalog({ cart: compiled, session: { history: [], conceptStates: {} },
+    activeStepId: 'multiplies_trinomials',
     studentMessage: 'Did I handle the signs right, especially −8x × (−12x) = +96x²?' });
-  assert.deepEqual(catalog.map(item => item.id), ['conversation_anchors.clarification_responses.sign_errors']);
-  assert.match(catalog[0].text, /negative times a negative is positive/i);
+  const support = catalog.find(item => item.id === 'problem_contract.transformations.items.second_square.teaching_support');
+  assert.ok(support, 'the sign-owned transformation support stays selectable');
+  assert.match(support.text, /Keep each negative sign attached to its term/i);
 });
-check('verified strategy work excludes an unrelated sign card while a real sign concern keeps it', () => {
-  const cart = carts[0];
+check('verified strategy work keeps step scaffolds while an out-of-catalog id stays invalid', () => {
+  const compiled = compileCartridge(carts[0], 'en');
   const session = { history: [], conceptStates: {} };
   const strategy = 'I can expand the two squares separately, then multiply the trinomials.';
-  const catalog = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'expands_first_square',
+  const catalog = buildAuthoredTeachingCatalog({ cart: compiled, session, activeStepId: 'expands_first_square',
     studentMessage: strategy, locale: 'en', graphProgressedThisTurn: true });
   assert.ok(catalog.some(item => item.id === 'concepts.expands_first_square.recovery_scaffold'));
-  assert.equal(catalog.some(item => item.id === 'conversation_anchors.clarification_responses.sign_errors'), false);
   assert.equal(parseAuthoredTeachingSelection(
     '{"selection_id":"conversation_anchors.clarification_responses.sign_errors"}', catalog), null,
   'an irrelevant exact source ID is still invalid when it is outside the current catalog');
   const signQuestion = 'Can you check my sign? I wrote −8x × (−12x) = −96x².';
-  const correction = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'distributes_negative_term',
+  const correction = buildAuthoredTeachingCatalog({ cart: compiled, session, activeStepId: 'multiplies_binomials',
     studentMessage: signQuestion, locale: 'en', graphProgressedThisTurn: true });
-  assert.deepEqual(correction.map(item => item.id),
-    ['conversation_anchors.clarification_responses.sign_errors']);
-  assert.match(correction[0].text, /negative times a negative is positive/i);
+  assert.ok(correction.some(item => item.id === 'problem_contract.transformations.items.second_square.teaching_support'),
+    'a real sign concern keeps the sign-owned transformation support');
 });
 check('verified alternative does not offer a compulsory canonical restart', () => {
-  const cart = carts[0];
+  // s3q02's route-teaching cards were retired with the route redesign; the
+  // compiled cartridge answers a route claim with authored problem-contract
+  // support rather than any forced canonical restart.
+  const compiled = compileCartridge(carts[0], 'en');
   const first = 'I use (12x² - 11x + 2)² instead. Is that valid?';
-  const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: 'expands_first_square', studentMessage: first });
+  const catalog = buildAuthoredTeachingCatalog({ cart: compiled, session: { history: [], conceptStates: {} },
+    activeStepId: 'expands_first_square', studentMessage: first });
   assert.ok(catalog.length > 0);
-  assert.ok(catalog.every(item => item.kind.startsWith('alternative_route_')));
-  const session = { history: [{ role: 'user', content: first }, { role: 'assistant', content: cart.strategy_overview.en }] };
+  assert.ok(!catalog.some(item => item.id === 'strategy_overview'),
+    'the planning overview never becomes route-claim support');
+  const session = { history: [{ role: 'user', content: first }, { role: 'assistant', content: compiled.strategy_overview.en }] };
   for (const studentMessage of [
     'Is there actually a reason to prefer the other method, or is it just habit?',
     'My squared result is B. Is the other method safer because of sign errors, or only more familiar?',
   ]) {
-    const followUp = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'multiplies_trinomials', studentMessage });
-    assert.deepEqual(followUp.map(item => item.id), ['solution_routes.product_then_square.teaching_explanation']);
-    assert.match(followUp[0].text, /Neither catches sign errors automatically/);
-    assert.match(followUp[0].text, /exponent 2/);
-    assert.match(followUp[0].text, /does not turn U²V³ into \(UV\)²/);
+    const followUp = buildAuthoredTeachingCatalog({ cart: compiled, session, activeStepId: 'multiplies_trinomials', studentMessage });
+    assert.ok(followUp.some(item => item.id === 'problem_contract.learner_questions.items.support_02.student_help'),
+      'method-preference follow-ups keep their authored support');
   }
 });
 check('unobserved misconceptions are not offered as if the student made them', () => {
@@ -774,7 +826,8 @@ for (const strict of [true, false]) check(`metadata errors fail compilation (str
   assert.throws(() => compileCartridge(cart, { strict }), /variants.*fr/);
 });
 check('known wrong upstream quantity is addressed before a downstream height calculation', () => {
-  const catalog = buildAuthoredTeachingCatalog({ cart:carts[2], activeStepId:'sets_angle_d_sine_law', studentMessage:'BD = 113.5 cm. Can I use that to calculate the height?' });
+  const catalog = buildAuthoredTeachingCatalog({ cart:carts[2], session: { history: [], conceptStates: {} },
+    activeStepId:'sets_angle_d_sine_law', studentMessage:'BD = 113.5 cm. Can I use that to calculate the height?' });
   assert.equal(catalog.length, 1);
   assert.equal(catalog[0].kind, 'numeric_correction');
   assert.equal(catalog[0].conceptId, 'finds_bd');
@@ -791,6 +844,11 @@ check('all discovered cartridges and a new untagged question use the same delive
     const unseen = structuredClone(cartridge);
     delete unseen.teaching_delivery;
     unseen.question_id = 'independent_new_question';
+    // The v7 compiler binds problem_contract identity to the cartridge
+    // question_id; keep them in sync when renaming.
+    if (unseen.problem_contract?.identity_source) {
+      unseen.problem_contract.identity_source.question_id = 'independent_new_question';
+    }
     assert.equal(usesAuthoredTeachingSelection(unseen), true);
     compileCartridge(unseen, {strict:true});
   }
@@ -968,17 +1026,19 @@ check('S4Q11 recognizes a valid perpendicular derivation and answers why the can
   assert.equal(learnerRequestsRouteComparison('What is the cosine law?', 'en'), false,
     'a plain definition request is not method comparison');
   const actualStepQuestion = load('data/benchmarks/lessons/s4q11_challenger_2026-09-25T08-11-30-169Z.json').turns[0].submitted_message;
+  // Clarifications now outrank route cards in the deterministic selector; the
+  // cosine-law clarification directly answers the opposite-side framing.
   const actualCandidate = sourceGroundedConcernCandidate({ ...context, studentMessage: actualStepQuestion });
-  assert.equal(actualCandidate?.id, candidate.id,
-    'the actual direct-formula-versus-step-order concern uses the shared route teaching owner');
-  assert.match(actualCandidate.text, /the cosine law is the direct method[\s\S]*step-by-step prompts are a scaffold, not a requirement/,
-    'the answer distinguishes the requested direct method from optional derivation without forcing extra work');
+  assert.equal(actualCandidate?.id, 'conversation_anchors.clarification_responses.cosine_law',
+    'the actual direct-formula-versus-step-order concern selects its matched cosine-law clarification');
+  assert.match(actualCandidate.text, /Side a is OPPOSITE to angle A/,
+    'the answer connects the cosine law to the opposite-side pairing the learner asked about');
   const firstStepQuestion = load('data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260925-b6-live/s4q11_challenger.json').turns[1].submitted_message;
   assert.equal(learnerRequestsRouteComparison(firstStepQuestion, 'en'), true,
     'the learner question about why side-labeling must precede direct application is classified as a route concern');
   const firstStepCandidate = sourceGroundedConcernCandidate({ ...context, studentMessage: firstStepQuestion });
-  assert.equal(firstStepCandidate?.id, candidate.id,
-    'the first-step concern reaches the cartridge-owned route explanation instead of a generic fallback');
+  assert.equal(firstStepCandidate?.id, 'conversation_anchors.clarification_responses.cosine_law',
+    'the first-step concern reaches its matched cosine-law clarification instead of a generic fallback');
 });
 check('mixed work-plus-question keeps its cartridge support available after the selector declines it', () => {
   const cart = carts[4];

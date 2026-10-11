@@ -137,7 +137,10 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
 }
 
 // Packaged a8: a full correct solution coexisted with a question about a
-// previously recorded misconception. The close must answer that exact point.
+// previously recorded misconception. s3q02 no longer authors that correction
+// at concept level (the support moved to conversation anchors), so the close
+// must contain the concern honestly instead of guessing; the same
+// retrospective shape still resolves where authored support exists (s4q06).
 {
   const saved = load('data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260924-a8/s3q02_saved_replay.json');
   const message = saved.turns[4].student;
@@ -145,13 +148,25 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   sess.analytics = { events: [{ turn: 1, type: 'misconception',
     concept_id: 'understands_strategy', misconception_key: 'square_each_term' }] };
   const reply = buildCompletionClose({ kind: 'open_concern', cart: s3q02, session: sess, message, locale: 'en' });
-  assert.match(reply, /cross-products.*middle term/is);
-  assert.doesNotMatch(reply, /cannot yet give a supported explanation/i);
-  assert.match(String(sess.analytics.events.at(-1).source_id), /square_each_term/);
-  assert.equal(evaluateTutorReply(reply, { cart: s3q02, activeStepId: null,
-    session: sess, studentMessage: message, locale: 'en', enforcePromptFocus: false }).allow, true,
+  assert.match(reply, /cannot yet give a supported explanation/i,
+    'a recorded misconception without authored support is contained, never guessed');
+  assert.match(String(sess.analytics.events.at(-1).source_id), /completion\.open_concern\.unresolved/);
+  assert.equal(sess.openConcernPending, true,
+    'the unresolved close must arm the completion hold');
+  ok('saved final turn with unauthored misconception support is contained without erasing correct work');
+
+  const resolved = session(s4q06, allLitStates(s4q06));
+  resolved.analytics = { events: [{ turn: 1, type: 'misconception',
+    concept_id: 'applies_inverse_sine', misconception_key: 'BCA ≈ 49°' }] };
+  const resolvedMessage = 'I get choice A. So maybe my original rule was wrong?';
+  const resolvedReply = buildCompletionClose({ kind: 'open_concern', cart: s4q06, session: resolved,
+    message: resolvedMessage, locale: 'en' });
+  assert.match(resolvedReply, /Yes — that earlier idea was the error/i);
+  assert.match(String(resolved.analytics.events.at(-1).source_id), /applies_inverse_sine\.misconceptions/);
+  assert.equal(evaluateTutorReply(resolvedReply, { cart: s4q06, activeStepId: null,
+    session: resolved, studentMessage: resolvedMessage, locale: 'en', enforcePromptFocus: false }).allow, true,
   'the sourced close must survive the same student-delivery guard');
-  ok('saved final turn resolves its recorded misconception without erasing correct work');
+  ok('a recorded misconception with authored support resolves at completion');
 
   const transfer = session(s3q15, allLitStates(s3q15));
   transfer.analytics = { events: [{ turn: 1, type: 'misconception',
@@ -161,12 +176,12 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   assert.match(transferred, /fixed 10 L each hour/i);
   ok('the same referential concern rule transfers to a different concept and domain');
 
-  const unrelated = session(s3q02, allLitStates(s3q02));
+  const unrelated = session(s4q06, allLitStates(s4q06));
   unrelated.analytics = { events: [{ turn: 1, type: 'misconception',
-    concept_id: 'understands_strategy', misconception_key: 'square_each_term' }] };
-  const unrelatedReply = buildCompletionClose({ kind: 'open_concern', cart: s3q02, session: unrelated,
+    concept_id: 'applies_inverse_sine', misconception_key: 'BCA ≈ 49°' }] };
+  const unrelatedReply = buildCompletionClose({ kind: 'open_concern', cart: s4q06, session: unrelated,
     message: 'I found B. Why is the second route faster?', locale: 'en' });
-  assert.doesNotMatch(unrelatedReply, /two cross-products are both −ab/i);
+  assert.doesNotMatch(unrelatedReply, /middle letter names the angle/i);
   ok('an unrelated new question never receives the old misconception explanation');
 
   const earlierTurn = session(s3q02, allLitStates(s3q02));
@@ -271,9 +286,9 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   const orchestrator = readFileSync(new URL('lib/session-orchestrator.js', root), 'utf8');
   assert.match(orchestrator, /A verified solution is not an answer to a new student concern/,
     'the live open-concern prompt must keep answer verification separate from the question still being asked');
-  assert.match(orchestrator, /if \(emitOptions\.openConcernTurn\) session\.openConcernPending = true;/,
+  assert.match(orchestrator, /if \(emitOptions\.openConcernTurn\) projectLearnerQuestionPending\(session\);/,
     'a same-turn explanation must not be treated as learner confirmation');
-  assert.match(orchestrator, /session\.openConcernPending && earlyCompletionKind !== 'open_concern'/,
+  assert.match(orchestrator, /session\.openConcernPending === true[\s\S]{0,120}earlyCompletionKind !== 'open_concern'[\s\S]{0,200}learnerConfirmsConcernResolved\(message, locale\)/,
     'a later concern-free learner turn may release the hold without a compulsory reflection interview');
   ok('mixed verified result plus unresolved rate concept stays open through reply');
 }
@@ -337,6 +352,10 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
 
 // ── POSITIVE 3 — method comparisons use route-owned support before closing ─────
 {
+  // s3q02 retired its route teaching (only verified_expansion remains, with no
+  // teaching explanation), so a method-comparison concern there must be
+  // contained honestly; the route-owned answer is verified on s4q17, whose
+  // authored route teaching remains live.
   const sess = session(s3q02, allLitStates(s3q02));
   sess.history.push({
     role: 'user',
@@ -346,11 +365,23 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   const kind = classifyCompletionTurn({ message, locale: 'en' });
   assert.equal(kind, 'open_concern');
   const reply = buildCompletionClose({ kind, cart: s3q02, session: sess, message, locale: 'en', plainClose: CANNED });
-  assert.match(reply, /not inherently better/i);
-  assert.doesNotMatch(reply, /cannot yet give a supported explanation/i);
+  assert.match(reply, /cannot yet give a supported explanation/i,
+    'a method comparison without route teaching is contained, never guessed');
   assert.doesNotMatch(reply, /Complete/,
     'an open method concern must not be followed by a completion close');
-  assert.match(String(sess.analytics?.events?.at(-1)?.source_id), /solution_route\.product_then_square/);
+  assert.match(String(sess.analytics?.events?.at(-1)?.source_id), /completion\.open_concern\.unresolved/);
+  ok('a method comparison without route support is contained before completion');
+
+  const routeSess = session(s4q17, allLitStates(s4q17));
+  const routeMessage = 'In what situation is the Law of Cosines a better choice than the coordinate method?';
+  assert.equal(classifyCompletionTurn({ message: routeMessage, locale: 'en' }), 'open_concern');
+  const routeReply = buildCompletionClose({ kind: 'open_concern', cart: s4q17, session: routeSess,
+    message: routeMessage, locale: 'en', plainClose: CANNED });
+  assert.match(routeReply, /Both methods solve triangle ABD/);
+  assert.doesNotMatch(routeReply, /cannot yet give a supported explanation/i);
+  assert.doesNotMatch(routeReply, /Complete/,
+    'an answered method concern must not be followed by a completion close');
+  assert.match(String(routeSess.analytics?.events?.at(-1)?.source_id), /solution_route\.source_owned_numeric_solution/);
   ok('positive: route-owned method comparison is answered before completion');
 }
 
@@ -383,15 +414,19 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
 
 // ── POSITIVE 5 — a final checking question gets an actual checking method ───────
 {
+  // s3q02's expansion-check route teaching was retired with the route redesign
+  // (no authored checking method remains); without support the checking
+  // question is contained honestly rather than answered with an invented one.
   const sess = session(s3q02, allLitStates(s3q02));
   sess.history.push({ role: 'user', content: 'My route starts with (12x² - 11x + 2)².' });
   const message = 'Is there a way to check the trinomial expansion without redoing the whole thing?';
   const reply = buildCompletionClose({ kind: 'open_concern', cart: s3q02, session: sess, message, locale: 'en', plainClose: CANNED });
-  assert.match(reply, /substitute x = 0 or 1/i);
-  assert.doesNotMatch(reply, /cannot yet give a supported explanation/i);
+  assert.match(reply, /cannot yet give a supported explanation/i,
+    'a checking question without authored support is contained, never guessed');
   assert.doesNotMatch(reply, /Complete/,
-    'an answered-but-still-open question must not be silently closed');
-  ok('positive: final expansion-check question is answered before completion');
+    'an unanswered checking question must not be silently closed');
+  assert.match(String(sess.analytics?.events?.at(-1)?.source_id), /completion\.open_concern\.unresolved/);
+  ok('a final checking question without route teaching is contained before completion');
 }
 
 // ── POSITIVE 6 — authored support answers the concern when it exists ────────────
@@ -544,9 +579,9 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   const rejectedConcernStart = orchestrator.indexOf(
     'if (emitOptions.openConcernTurn || learnerIntent.unresolved_concern === true) {',
   );
-  const rejectedConcernEnd = orchestrator.indexOf('try {\n      return finalContractFallback', rejectedConcernStart);
+  const rejectedConcernEnd = orchestrator.indexOf('return safeFinalContractFallback', rejectedConcernStart);
   assert.ok(rejectedConcernStart >= 0 && rejectedConcernEnd > rejectedConcernStart);
-  assert.match(orchestrator.slice(rejectedConcernStart, rejectedConcernEnd), /session\.openConcernPending = true/,
+  assert.match(orchestrator.slice(rejectedConcernStart, rejectedConcernEnd), /markLegacyLearnerQuestionPending\(session, true/,
     'a guard-rejected tutor answer must keep a route-complete session open while its question remains unanswered');
   const postAdvanceStart = orchestrator.indexOf('const progressed = applyPreLlmAdvancement();');
   const mixedMisconceptionBranch = orchestrator.slice(
@@ -571,7 +606,7 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   const generation = orchestrator.slice(orchestrator.indexOf('const promptTurnContext = buildTurnPedagogyContext'));
   assert.match(generation, /if \(authoredSelectionDelivery\) \{\s*const catalog = authoredConcernCatalog\s*\|\|\s*buildAuthoredTeachingCatalog/,
     'the final authored selector must reuse the completion-concern catalog when one was prepared, while ordinary turns build their own');
-  assert.ok(orchestrator.includes('hasAuthoredOpenConcernSupport(authoredConcernCatalog)'),
+  assert.ok(orchestrator.includes('!completionConcern || hasAuthoredOpenConcernSupport(catalog)'),
     'a completed concern accepts concept-linked clarification and correction support, not only misconception cards');
   assert.match(orchestrator, /const singleAuthoredChoice = catalog\.length === 1[\s\S]*hasAuthoredOpenConcernSupport\(catalog\)/,
     'one directly matched source explanation is delivered without a redundant model-selection call');
@@ -624,7 +659,7 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   const orchestrator = readFileSync('lib/session-orchestrator.js', 'utf8');
   assert.match(orchestrator, /openConcernTurn: Boolean\(completionConcern\)/,
     'the live generated-reply guard must receive the open-concern classification');
-  assert.match(orchestrator, /const repairedGuard = evaluateTutorReply\(repairedReply, \{ cart, activeStepId, session, studentMessage: message, requireActiveQuestion, locale \}\)/,
+  assert.match(orchestrator, /const repairedGuard = evaluateTutorReply\(repairedReply, \{ cart, activeStepId,\s*session: boundInterpretation\?\.resultCloseAuthorized[\s\S]{0,140}studentMessage: message, requireActiveQuestion, locale \}\)/,
     'draft and repaired answers must share the same question policy');
   ok('policy: complete answers to open concerns are not rejected for lacking another question');
 }

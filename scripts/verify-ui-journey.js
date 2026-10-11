@@ -257,7 +257,7 @@ async function verifyStaticJourney(html) {
   );
   requireMatch(
     html,
-    /async\s+function\s+sendMessage\s*\(\s*\)\s*\{[\s\S]{0,500}state\.tutorView[\s\S]{0,120}return/,
+    /async\s+function\s+sendMessage\s*\([^)]*\)\s*\{[\s\S]{0,500}state\.tutorView[\s\S]{0,120}return/,
     'Tutor View must stop the student message path before /api/chat',
   );
   requireMatch(
@@ -291,7 +291,7 @@ async function verifyMessageRecovery(html) {
   // Execute the shipped request/composer functions with simulated HTTP results.
   // No copied implementation, browser automation, provider calls or real chats.
   const extract = name => shippedFunction(html, name);
-  const code = ['fetchJson', 'sendMessage', 'updatePauseUI', 'hasActiveStudentWork'].map(extract).join('\n');
+  const code = ['fetchJson', 'sendMessage', 'updatePauseUI', 'hasActiveStudentWork', 'applyAuthoritativeSessionStatus'].map(extract).join('\n');
   const catalogs = Object.fromEntries(await Promise.all(['en', 'fr'].map(async locale => [
     locale, JSON.parse(await readFile(join(root, 'data', 'i18n', 'ui', `${locale}.json`), 'utf8')),
   ])));
@@ -320,7 +320,12 @@ async function verifyMessageRecovery(html) {
     const context = vm.createContext({
       state, els, Headers, URLSearchParams, _activeRequestToken: 1,
       window: { location: { hostname: '127.0.0.1', search: '' } },
-      document: { body: { classList: { contains: name => name === 'student-deploy' } } },
+      document: {
+        body: { classList: { contains: name => name === 'student-deploy' } },
+        // updatePauseUI queries the ask/help affordance button (learner_action
+        // UI contract); a null result exercises its guarded path.
+        getElementById: () => null,
+      },
       t: key => catalogValue(catalogs[locale], key),
       isTutorApiUrl: () => false,
       fetch: async (...args) => { requests.push(args); return fetchResult(...args); },
@@ -711,7 +716,7 @@ async function verifyTutorHydration(html, payloads) {
   };
   const code = ['loadTutorSupport', 'loadCurrentSessionInsight', 'renderConcepts', 'renderConceptListInto',
     'updateFocusPanel', 'getActiveConceptId', 'renderTutorSupport', 'friendlyConceptText', 'escapeHtml',
-    'setTutorView', 'clearTutorAuthentication'].map(name => shippedFunction(html, name)).join('\n');
+    'setTutorView', 'clearTutorAuthentication', 'applyAuthoritativeSessionStatus'].map(name => shippedFunction(html, name)).join('\n');
   const deferred = () => { let resolve; const promise = new Promise(yes => { resolve = yes; }); return { promise, resolve }; };
   const element = () => ({
     children: [], textContent: '', className: '',

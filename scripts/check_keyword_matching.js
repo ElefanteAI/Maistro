@@ -505,11 +505,11 @@ assert.equal(
   'arithmetic IQR relation should prove the quartile difference without redundant Q1/Q3 labels',
 );
 const s3q01CombinedSession = buildInitialSession(s3q01);
-for (const id of ['understands_goal', 'checks_mode', 'computes_mean_sum', 'checks_mean_median']) {
+for (const id of ['checks_mode', 'computes_mean_sum', 'checks_mean_median']) {
   s3q01CombinedSession.conceptStates[id] = 'LIT';
 }
 s3q01CombinedSession.conceptStates.checks_iqr = 'BLOCKED';
-s3q01CombinedSession.litCount = 4;
+s3q01CombinedSession.litCount = 3;
 const s3q01CombinedResult = applyOrchestratorAdvancement({
   cart: s3q01,
   session: s3q01CombinedSession,
@@ -520,10 +520,23 @@ const s3q01CombinedResult = applyOrchestratorAdvancement({
   flags: {},
 });
 assert.equal(s3q01CombinedResult.anyChanged, true, 'combined structural evidence should advance the graph');
-assert.equal(s3q01CombinedSession.litCount, 7, 'same-turn reconciliation should credit IQR, range, and answer together');
+assert.equal(s3q01CombinedSession.conceptStates.checks_iqr, 'LIT',
+  'the active IQR step is credited from complete structural evidence');
+assert.equal(s3q01CombinedSession.conceptStates.identifies_answer, 'UNLIT',
+  'same-turn answer evidence proposes pending confirmation rather than instant credit');
 assert.ok(
-  ['checks_iqr', 'checks_range', 'identifies_answer'].every(id => s3q01CombinedSession.conceptStates[id] === 'LIT'),
-  'same-turn reconciliation should release all dependency-ordered evidence',
+  (s3q01CombinedResult.graphDelta || []).some(delta => delta.concept_id === 'identifies_answer' && delta.to === 'PENDING'),
+  'the demonstrated answer is staged as pending downstream evidence for its own turn',
+);
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.checks_range,
+    'The range is 20 - 10 = 10.',
+    'en',
+    { cart: s3q01, conceptId: 'checks_range' },
+  ),
+  true,
+  'the range relation remains recognized evidence for its own turn',
 );
 assert.equal(
   conceptHasEvidence(

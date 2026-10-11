@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { prepareVisibleReply } from '../lib/session-orchestrator.js';
+import { ensureSessionAnalytics } from '../lib/session-analytics.js';
 import { buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
 import { getNextBlockedConcept } from '../lib/session-progress.js';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
@@ -30,6 +31,10 @@ function localized(value, locale) {
 
 function fallbackContext(testCart, message, locale = 'en', { history = [] } = {}) {
   const session = buildSessionAtBlockedConcept(testCart, activeStepId);
+  // The reply path now normalizes the session analytics scaffold on every
+  // turn; pre-initialize it so the snapshot comparison still verifies that
+  // the fallback itself mutates nothing.
+  ensureSessionAnalytics(session);
   session.history = history;
   const snapshot = structuredClone(session);
   const deps = {
