@@ -36,7 +36,7 @@ let interruptedTestServer;
 let interruptedTestMeter;
 
 equal(HERMES_MODEL, HERMES_STUDENT_MODEL, 'both synthetic-student transports use the same source-owned model identity');
-equal(HERMES_MODEL, 'upstage/solar-pro4:free', 'Solar is pinned as the synthetic student');
+equal(HERMES_MODEL, 'stepfun/step-5-preview:free', 'Step 5 Preview is pinned as the synthetic student');
 equal(HERMES_DEVELOPMENT_TUTOR_MODEL, 'meituan/longcat-2.5-preview:free', 'Longcat is pinned as the MAESTRO development Tutor');
 equal(HERMES_DEV_MODEL, HERMES_DEVELOPMENT_TUTOR_MODEL, 'the live MAESTRO Tutor adapter uses the shared Tutor role');
 ok(HERMES_DEVELOPMENT_TUTOR_MODEL !== HERMES_STUDENT_MODEL, 'Student and Tutor role identities cannot collapse to one model');

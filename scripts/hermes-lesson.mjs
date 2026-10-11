@@ -39,6 +39,11 @@ import {
 const THIS_FILE = fileURLToPath(import.meta.url);
 const CONFIG_FILE = resolve(dirname(THIS_FILE), 'hermes-config.mjs');
 
+/** Optional inter-turn pacing (milliseconds) for rate-limited free-tier
+ * upstreams. Defaults to off; a failed learner generation still ends the
+ * lesson per the no-retry authorization policy. */
+const HERMES_TURN_DELAY_MS = Math.max(0, Number(process.env.MAESTRO_HERMES_TURN_DELAY_MS || 0) || 0);
+
 function nowIso(clock) {
   return new Date(clock()).toISOString();
 }
@@ -549,6 +554,9 @@ export async function runLesson(options, deps = {}) {
   checkpoint(record, outputPath, 'started', deps);
 
   for (let index = 0; index < maxTurns && !record.completed; index += 1) {
+    if (index > 0 && HERMES_TURN_DELAY_MS > 0) {
+      await new Promise(resolveDelay => setTimeout(resolveDelay, HERMES_TURN_DELAY_MS));
+    }
     const turnStartedMs = clock();
     const turn = {
       n: index + 1,
