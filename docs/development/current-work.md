@@ -17,7 +17,7 @@ Use [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree
 
 This is the single published integration line for selected Sec 3/Sec 4 work. It carries Q2-v7, Q2-usability, Windows-delivery-assessment, testing-executable, and the selected Q1/Q2 teaching changes. The separate `codex/q2-explicit-completed-work` line contains a rejected divergent attempt and remains evidence-only; do not merge it wholesale.
 
-The checkout topology is **not yet consolidated**. Canonical `C:\Users\PC-02\Documents\Maistro` is dirty on predecessor branch `fix/teaching-evidence-recovery`. The integration checkout at `C:\Users\PC-02\Documents\Maistro\.q2-usability-diagnostic` is a worktree of a second repository under `.q2-v7`; it has 5 modified factory/evidence files and 2,954 untracked entries, including nested snapshots. A non-writing workspace audit found 7 repository copies, 55,777 files, and 2,852 byte-identical groups; these counts do not establish semantic redundancy. Preserve all dirty evidence. Do not switch, reset, bulk-add, move, or delete copies until their unique content is reconciled.
+The checkout topology is **not yet consolidated**. Canonical `C:\Users\PC-02\Documents\Maistro` is dirty on predecessor branch `fix/teaching-evidence-recovery`. The integration checkout at `C:\Users\PC-02\Documents\Maistro\.q2-usability-diagnostic` is a worktree of a second repository under `.q2-v7`; it has 5 modified factory/evidence files and 751 untracked status entries, including nested snapshots. A non-writing workspace audit found 7 repository/worktree copies, 53,511 files, and 2,849 byte-identical groups; these counts do not establish semantic redundancy. One extracted 2,294-file snapshot was verified byte-identical to its retained ZIP and removed; archive SHA-256: `546deec13ea636c5151a26429589dfb18958845f29047d50d051d49b99eaf060`. Preserve all remaining dirty evidence. Do not switch, reset, bulk-add, move, or delete copies until their unique content is reconciled.
 
 ## Verified status
 
@@ -52,7 +52,7 @@ This discrepancy damages task tracking, not the product goal. Continue product w
 
 - Removed 8 redundant remote branch names after verifying each tip is an ancestor of integration, then removed the merged PR #16 source ref. Their commits remain reachable from integration or the merged PR; no unique work was discarded.
 - `main` and `integration/maestro-sec3-sec4` remain. Retain the open PR #13 branch, rejected Q2 explicit-work branch, active recovery/Q2 worktree refs, the local S4Q14 qualification ref, and six older Windows/onboarding refs with unique commits until their actual changes are reviewed.
-- No local checkout, factory record, or untracked evidence was moved or deleted. Remote-branch cleanup does not resolve the duplicate local repository/worktree copies.
+- No local checkout or factory record was moved or deleted. The only local deletion was the exact extracted duplicate above; its ZIP remains. Remote-branch cleanup does not resolve the remaining duplicate repository/worktree copies.
 
 ## Release milestone map
 
@@ -75,7 +75,7 @@ This discrepancy damages task tracking, not the product goal. Continue product w
 - **Decisions:** Keep the rejected explicit-work branch as evidence only. Do not merge rejected attempts or change immutable factory events.
 - **Blockers:** Q1 live recovery; Q2 teaching/evaluator calibration; exact-candidate qualification; signing and pristine Windows test access.
 - **Resources:** No provider calls or paid resources used for this consolidation; costs/tokens for historical work are not fully measured.
-- **Next action:** Reconcile the nested checkout's factory/evidence edits and snapshot copies against the canonical integration branch without overwriting them; retire only proven duplicates. Then resume the Q1 `fetch failed` diagnosis and exact Student/Tutor/reopen proof.
+- **Next action:** Reconcile the nested checkout's five factory/evidence edits and 751 untracked status entries against the canonical integration branch without overwriting them; retire only hash-verified duplicates. Then resume the Q1 `fetch failed` diagnosis and exact Student/Tutor/reopen proof.
 - **Invalidation:** Reassess this checkpoint if the integration HEAD, candidate/model digest, Q1/Q2 source, qualification profile, or retained evidence changes.
 
 Human-only dependencies still required for final release: calibrated teaching-expert labels, code-signing access, and pristine native Windows x64/ARM64 test environments.
