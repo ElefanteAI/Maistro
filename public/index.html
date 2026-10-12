@@ -975,6 +975,9 @@
         gap: 10px;
         align-items: stretch;
       }
+      .completed-calculation-label,
+      #completed-calculation-input { grid-column: 1 / -1; }
+      .completed-calculation-label { color: var(--muted); font-size: 13px; }
 
       .chat-action-hint {
         margin-top: 6px;
@@ -3228,6 +3231,8 @@
             <div id="affordance-row" class="affordance-row"></div>
             <div class="composer">
               <textarea id="message-input"></textarea>
+              <label class="completed-calculation-label" for="completed-calculation-input"></label>
+              <textarea id="completed-calculation-input" aria-describedby="chat-action-hint"></textarea>
               <button id="send-btn" class="action" type="button"></button>
               <button id="ask-help-btn" class="action secondary" type="button"></button>
               <button id="reset-btn" class="action secondary"></button>
@@ -3654,6 +3659,7 @@
         diagramStage: document.getElementById('diagram-stage'),
         chatLog: document.getElementById('chat-log'),
         messageInput: document.getElementById('message-input'),
+        completedCalculationInput: document.getElementById('completed-calculation-input'),
         affordanceRow: document.getElementById('affordance-row'),
         degradedBanner: document.getElementById('degraded-banner'),
         tutorObserverNote: document.getElementById('tutor-observer-note'),
@@ -3965,7 +3971,8 @@
       function hasActiveStudentWork() {
         if (state.tutorView || state.isPartner) return false;
         const turns = Number(state.sessionAnalytics?.turns?.student || 0);
-        return Boolean(state.currentId && (state.studentHasResponded || state.sending || els.messageInput.value.trim() || turns > 0) && !state.nextQuestionShown);
+        return Boolean(state.currentId && (state.studentHasResponded || state.sending || els.messageInput.value.trim()
+          || els.completedCalculationInput.value.trim() || turns > 0) && !state.nextQuestionShown);
       }
 
       async function requestActivityChange(id) {
@@ -4304,13 +4311,7 @@
           renderProblem(state.currentCartridge);
         }
 
-        const decodedChoiceText = decodeHtmlEntities(choiceText || '');
-        const submission = decodedChoiceText
-          ? t('main_panel.choice_submission', { letter, text: decodedChoiceText })
-          : t('main_panel.choice_submission_letter', { letter });
-
-        els.messageInput.value = submission;
-        await sendMessage('work');
+        await sendMessage('work', letter);
       }
 
       function renderMath(el) {
@@ -5061,6 +5062,9 @@
         setAttr('#test-insights', 'aria-label', t('session_bar.test_insights_title'));
         set('#test-kpi-title', t('session_bar.test_kpi_title'));
         setAttr('#message-input', 'placeholder', t('main_panel.chat_placeholder'));
+        setAttr('#completed-calculation-input', 'placeholder', t('main_panel.completed_calculation_placeholder'));
+        const calculationLabel = document.querySelector('.completed-calculation-label');
+        if (calculationLabel) calculationLabel.textContent = t('main_panel.completed_calculation_label');
         setAttr('#affordance-row', 'aria-label', t('main_panel.affordance_label'));
         const sendBtn = document.getElementById('send-btn');
         if (sendBtn) sendBtn.textContent = t('main_panel.chat_send');
@@ -5224,8 +5228,11 @@
 
       async function startQuestion(id, options = {}) {
         const myToken = ++_activeRequestToken;
-        if (state.currentId && els.messageInput.value.trim()) {
-          state.messageDrafts.set(`${state.sessionId}:${state.currentId}`, els.messageInput.value);
+        if (state.currentId && (els.messageInput.value.trim() || els.completedCalculationInput.value.trim())) {
+          state.messageDrafts.set(`${state.sessionId}:${state.currentId}`, {
+            message: els.messageInput.value,
+            completedCalculation: els.completedCalculationInput.value,
+          });
         }
         state.sending = false;
         const activity = findActivity(id);
@@ -5245,7 +5252,9 @@
         state._prevConceptStates = {};
         const savedSessionId = options.forceNew ? null : getSavedSessionId(id);
         state.sessionId = options.sessionId || savedSessionId || `session-${Date.now()}`;
-        els.messageInput.value = state.messageDrafts.get(`${state.sessionId}:${id}`) || '';
+        const savedDraft = state.messageDrafts.get(`${state.sessionId}:${id}`);
+        els.messageInput.value = typeof savedDraft === 'string' ? savedDraft : savedDraft?.message || '';
+        els.completedCalculationInput.value = savedDraft?.completedCalculation || '';
         saveSessionId(id, state.sessionId);
         updateSessionUrl(id, state.sessionId);
         state.paused = false;
@@ -5269,6 +5278,10 @@
         if (myToken !== _activeRequestToken) return; // user clicked another question
 
         state.currentCartridge = cartridge;
+        const calculationLabel = document.querySelector('.completed-calculation-label');
+        const supportsCompletedCalculation = Boolean(cartridge.problem_contract);
+        if (calculationLabel) calculationLabel.hidden = !supportsCompletedCalculation;
+        els.completedCalculationInput.hidden = !supportsCompletedCalculation;
 
         // Single authoritative render — badge + problem text + inline styles
         renderProblem(cartridge);
@@ -5380,7 +5393,12 @@
         if (Array.isArray(intro.history)) {
           for (const message of intro.history) {
             if (message?.role === 'user' || message?.role === 'assistant') {
-              if (typeof message.content === 'string') appendMessage(message.role, message.content);
+              if (typeof message.content === 'string' && message.content) appendMessage(message.role, message.content);
+              const savedCalculation = typeof message.completed_calculation === 'string'
+                ? message.completed_calculation : message.completed_calculation?.value;
+              if (message.role === 'user' && typeof savedCalculation === 'string') {
+                appendMessage('user', `${t('main_panel.completed_calculation_transcript')}: ${savedCalculation}`);
+              }
             }
           }
         }
@@ -5399,17 +5417,20 @@
         }
       }
 
-      async function sendMessage(learnerAction = 'work') {
+      async function sendMessage(learnerAction = 'work', selectedChoiceId = null) {
         const draft = els.messageInput.value;
+        const calculationDraft = els.completedCalculationInput.value;
         const text = els.messageInput.value.trim();
-        if (!text || !state.currentId) return;
+        const calculation = calculationDraft.trim() ? calculationDraft : '';
+        if ((!text && !calculation && !selectedChoiceId) || !state.currentId) return;
         if (state.paused || state.tutorView || state.sending || state.questionLoading) return;
         const myToken = _activeRequestToken;
         const draftKey = `${state.sessionId}:${state.currentId}`;
         const previousLit = state.lastLitCount || 0;
         let accepted = false;
 
-        state.messageDrafts.set(draftKey, draft);
+        const savedDraft = { message: draft, completedCalculation: calculationDraft };
+        state.messageDrafts.set(draftKey, savedDraft);
         state.sending = true;
         updatePauseUI();
         showTypingIndicator();
@@ -5425,15 +5446,19 @@
               student_label: state.studentLabel,
               message: text,
               learner_action: learnerAction,
+              ...(selectedChoiceId ? { selected_choice_id: selectedChoiceId } : {}),
+              ...(calculation ? { completed_calculation: calculation, completed_calculation_version: 1 } : {}),
             }),
           });
 
-          if (state.messageDrafts.get(draftKey) === draft) state.messageDrafts.delete(draftKey);
+          if (state.messageDrafts.get(draftKey) === savedDraft) state.messageDrafts.delete(draftKey);
           if (myToken !== _activeRequestToken) return;
           accepted = true;
           els.messageInput.value = '';
+          els.completedCalculationInput.value = '';
           state.studentHasResponded = true;
-          appendMessage('user', text);
+          if (text) appendMessage('user', text);
+          if (calculation) appendMessage('user', `${t('main_panel.completed_calculation_transcript')}: ${calculation}`);
           if (data.concept_states) state.conceptStates = data.concept_states;
           if (data.analytics || typeof data.session_complete === 'boolean'
             || typeof data.open_concern_pending === 'boolean') applyAuthoritativeSessionStatus(data, data.analytics);
@@ -5479,7 +5504,10 @@
           }
         } catch (error) {
           if (myToken !== _activeRequestToken) return;
-          if (!accepted) els.messageInput.value = draft;
+          if (!accepted) {
+            els.messageInput.value = draft;
+            els.completedCalculationInput.value = calculationDraft;
+          }
           const notice = accepted
             ? t('errors.reply_display_failed')
             : error.networkError
@@ -5511,6 +5539,12 @@
       document.getElementById('ask-help-btn')?.addEventListener('click', () => sendMessage('help'));
       els.resetBtn.addEventListener('click', resetCurrent);
       els.messageInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          sendMessage();
+        }
+      });
+      els.completedCalculationInput.addEventListener('keydown', event => {
         if (event.key === 'Enter' && !event.shiftKey) {
           event.preventDefault();
           sendMessage();
@@ -5854,6 +5888,7 @@
         if (askHelpBtn) askHelpBtn.disabled = interactionDisabled;
         if (els.resetBtn) els.resetBtn.disabled = interactionDisabled;
         if (els.messageInput) els.messageInput.disabled = interactionDisabled;
+        if (els.completedCalculationInput) els.completedCalculationInput.disabled = interactionDisabled;
         els.affordanceRow?.querySelectorAll('button').forEach(button => { button.disabled = interactionDisabled; });
       }
 

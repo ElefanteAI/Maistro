@@ -2624,14 +2624,33 @@ app.post('/api/chat', async (req, res) => {
   try {
     const {
       cartridge_id,
-      message,
+      message: rawMessage,
+      completed_calculation,
+      completed_calculation_version,
       session_id = 'default',
       student_id = null,
       student_label = null,
       learner_action,
+      selected_choice_id,
     } = req.body || {};
-    if (!cartridge_id || !message) {
-      return res.status(400).json({ error: 'cartridge_id and message required' });
+    const message = typeof rawMessage === 'string' ? rawMessage : '';
+    if (rawMessage !== undefined && typeof rawMessage !== 'string') {
+      return res.status(400).json({ error: 'message must be a string' });
+    }
+    if (completed_calculation !== undefined
+      && (typeof completed_calculation !== 'string' || completed_calculation.length > 4000)) {
+      return res.status(400).json({ error: 'completed_calculation must be a string of at most 4000 characters' });
+    }
+    const hasDialogue = typeof message === 'string' && message.trim().length > 0;
+    const hasCompletedCalculation = typeof completed_calculation === 'string' && completed_calculation.trim().length > 0;
+    if (completed_calculation_version !== undefined && completed_calculation_version !== 1) {
+      return res.status(400).json({ error: 'unsupported_completed_calculation_version' });
+    }
+    if (hasCompletedCalculation !== (completed_calculation_version === 1)) {
+      return res.status(400).json({ error: 'completed_calculation_version_required' });
+    }
+    if (!cartridge_id || (!hasDialogue && !hasCompletedCalculation && !selected_choice_id)) {
+      return res.status(400).json({ error: 'cartridge_id and message, completed_calculation, or selected_choice_id required' });
     }
     if (learner_action !== undefined && !['work', 'help'].includes(learner_action)) {
       return res.status(400).json({ error: 'learner_action must be work or help' });
@@ -2641,6 +2660,14 @@ app.post('/api/chat', async (req, res) => {
     if (!locale) return;
     const cart = getProductionCartridge(cartridge_id);
     if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
+    const sourceChoiceIds = cart.problem_contract?.mathematical_problem?.choices?.map(choice => choice.id) || [];
+    if (selected_choice_id !== undefined
+      && (typeof selected_choice_id !== 'string' || !sourceChoiceIds.includes(selected_choice_id))) {
+      return res.status(400).json({ error: 'selected_choice_id must match a source-defined choice' });
+    }
+    if (hasCompletedCalculation && !cart.problem_contract) {
+      return res.status(400).json({ error: 'completed_calculation_requires_problem_contract' });
+    }
     if (cart.problem_contract && learner_action === undefined) {
       return res.status(400).json({
         error: 'learner_action_required',
@@ -2700,6 +2727,9 @@ app.post('/api/chat', async (req, res) => {
       session,
       message,
       learnerAction: learner_action ?? null,
+      completedCalculation: hasCompletedCalculation ? completed_calculation : null,
+      completedCalculationVersion: hasCompletedCalculation ? completed_calculation_version : null,
+      selectedChoiceId: selected_choice_id || null,
       turnRequestId,
       locale,
       sessionId: session_id,
@@ -2905,7 +2935,12 @@ app.post('/api/start', async (req, res) => {
     resumed,
     resumed_from_snapshot: resumedFromSnapshot,
     ...(resumed ? {
-      history: session.history.map(({ role, content }) => ({ role, content })),
+      history: session.history.map(entry => ({
+        role: entry.role,
+        content: entry.content,
+        ...(entry.role === 'user' && entry.completed_calculation?.value
+          ? { completed_calculation: entry.completed_calculation.value } : {}),
+      })),
     } : {}),
     diagram: diagram.value,
     diagram_visible: cart.diagram_visible ?? true,
