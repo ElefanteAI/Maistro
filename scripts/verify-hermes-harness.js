@@ -22,7 +22,7 @@ import {
   normalizePersona,
   validateHermesRequestedLimits,
 } from './hermes-config.mjs';
-import { HERMES_STUDENT_MODEL, startNousRequestMeter } from './nous-request-meter.mjs';
+import { HERMES_STUDENT_MODEL, resolveNousUpstreamBaseUrl, startNousRequestMeter } from './nous-request-meter.mjs';
 
 const MODEL = 'gemma4:e2b-it-qat';
 const DIGEST = '07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c';
@@ -34,6 +34,14 @@ let checks = 0;
 let requestTestServer;
 let interruptedTestServer;
 let interruptedTestMeter;
+
+const hermesProfileHome = join(testRoot, 'hermes-profile');
+mkdirSync(hermesProfileHome, { recursive: true });
+writeFileSync(join(hermesProfileHome, 'auth.json'), JSON.stringify({
+  providers: { nous: { inference_base_url: 'https://inference-api.nousresearch.com/v1' } },
+}));
+equal(resolveNousUpstreamBaseUrl({ env: { HERMES_HOME: hermesProfileHome, HERMES_EXE: 'missing-hermes-shim.cmd' } }),
+  'https://inference-api.nousresearch.com/v1', 'direct Nous transport resolves the Hermes profile without spawning its Windows command shim');
 
 equal(HERMES_MODEL, HERMES_STUDENT_MODEL, 'both synthetic-student transports use the same source-owned model identity');
 equal(HERMES_MODEL, 'stepfun/step-5-preview:free', 'Step 5 Preview is pinned as the synthetic student');

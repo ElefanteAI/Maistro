@@ -75,7 +75,9 @@ function statesForNous(authStore) {
 
 /** Resolve Hermes's active profile route without exposing any credential data. */
 export function resolveNousUpstreamBaseUrl({ configPath, env = process.env, readFile = readFileSync } = {}) {
-  let activeConfigPath = configPath;
+  const hermesHome = String(env.HERMES_HOME || (env.LOCALAPPDATA && resolve(env.LOCALAPPDATA, 'hermes')) || '').trim();
+  let activeConfigPath = configPath || env.HERMES_CONFIG_PATH
+    || (hermesHome && existsSync(resolve(hermesHome, 'auth.json')) ? resolve(hermesHome, 'config.yaml') : null);
   if (!activeConfigPath) {
     const result = spawnSync(env.HERMES_EXE || 'hermes', ['config', 'path'], {
       encoding: 'utf8',

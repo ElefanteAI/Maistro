@@ -34,6 +34,7 @@ The checkout topology is **not yet consolidated**. Canonical `C:\Users\PC-02\Doc
 | Cartridge compile | 47 cartridges, 313 concepts |
 | Deterministic Q1/Q2 math | PASS: learner assessment 54/54; quantity comparison 41 controls; source-range claims 15; tutor-claim guard green |
 | Live Q1 recovery | FAIL: `node scripts/verify-s3q01-recovery.js` ends at `fetch failed` |
+| Hermes S3Q01 diagnostic | FAIL: one newly authorized run produced two Student/Tutor exchanges, then stopped when the third Hermes response failed the plain-message check. The tutor also missed the student's quartile question. Both accepted student responses reported $0; the third response cost is unknown. Run artifact: `data/benchmarks/bank-recordings/hermes-s3q01-normal-20261012-r3/`. Diagnostic only; no qualification. |
 | Bilingual shape | PASS for shape only: 47/47 shape-clean; French teaching incomplete in all 47 and remains deferred |
 | UI journey | FAIL: catalog audit passes; full journey server did not become healthy |
 | English release gate | FAIL: candidate is `IN_DEVELOPMENT`, not `QUALIFIED` |
@@ -71,11 +72,11 @@ This discrepancy damages task tracking, not the product goal. Continue product w
 
 - **Task:** Continue Q1/Q2 release work on `integration/maestro-sec3-sec4`; product work is authorized even though the factory task record is inconsistent.
 - **Baseline:** Published integration branch; the canonical `Maistro` checkout and nested integration worktree remain separate and dirty.
-- **Evidence:** Focused math checks pass (54, 41, 15); live Q1 recovery still fails with `fetch failed`; English production gate fails because candidate status is `IN_DEVELOPMENT`.
+- **Evidence:** Focused math checks pass (54, 41, 15); the Ollama Student UI completed two S3Q01 turns. Hermes profile resolution passes its focused harness. The newly authorized Hermes run completed two exchanges but the third Student generation failed its plain-message check; the tutor missed an explicit quartile question. Its one-attempt authorization is consumed. Live Q1 recovery still fails with `fetch failed`; English production gate fails because candidate status is `IN_DEVELOPMENT`.
 - **Decisions:** Keep the rejected explicit-work branch as evidence only. Do not merge rejected attempts or change immutable factory events.
 - **Blockers:** Q1 live recovery; Q2 teaching/evaluator calibration; exact-candidate qualification; signing and pristine Windows test access.
-- **Resources:** No provider calls or paid resources used for this consolidation; costs/tokens for historical work are not fully measured.
-- **Next action:** Reconcile the nested checkout's five factory/evidence edits and 751 untracked status entries against the canonical integration branch without overwriting them; retire only hash-verified duplicates. Then resume the Q1 `fetch failed` diagnosis and exact Student/Tutor/reopen proof.
+- **Resources:** The Hermes student made two accepted requests with provider-reported cost $0 (7,127 reported tokens total); a third HTTP 200 response failed protocol validation and supplied no usage/cost, so that cost is unknown. Tutor-side usage/cost is not exposed in the lesson artifact. No paid inference or additional credits were requested.
+- **Next action:** Preserve Ollama on port 3001 and the Hermes diagnostics on 3012–3014; the r3 one-attempt authorization is consumed. Do not make another Hermes inference without fresh approval. Resume reconciling the nested checkout's factory/evidence edits and untracked entries without overwriting them, followed by Q1 `fetch failed` diagnosis and exact Student/Tutor/reopen proof.
 - **Invalidation:** Reassess this checkpoint if the integration HEAD, candidate/model digest, Q1/Q2 source, qualification profile, or retained evidence changes.
 
 Human-only dependencies still required for final release: calibrated teaching-expert labels, code-signing access, and pristine native Windows x64/ARM64 test environments.

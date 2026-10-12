@@ -1,0 +1,52 @@
+{
+  "schema": "maestro-hermes-run-authorization-v1",
+  "status": "ACTIVE",
+  "purpose": "single_activity_validation",
+  "data_scope": {
+    "sends": [
+      "public problem text",
+      "public diagram accessibility description",
+      "public response options",
+      "full visible student and tutor message history",
+      "synthetic persona instructions and applicable misconception cue"
+    ],
+    "excludes": [
+      "learner identity",
+      "answer key",
+      "private solution or concept graph",
+      "tutor-only analytics"
+    ]
+  },
+  "requested_limits": {
+    "provider": "nous",
+    "model": "stepfun/step-5-preview:free",
+    "cases": 1,
+    "max_attempts_per_case": 1,
+    "concurrency": 1,
+    "max_turns_per_case": 14,
+    "max_hermes_invocations": 14,
+    "max_upstream_requests": 14,
+    "max_cost_usd": 0,
+    "upstream_host": "inference-api.nousresearch.com",
+    "toolsets": [],
+    "safe_mode": true,
+    "configured_fallbacks": false,
+    "failure_action": "retain; no retry"
+  },
+  "remote_service": "nous",
+  "qualification": false,
+  "approved_by": "user; explicit approval in current session 2026-10-12 for one S3Q01 normal Hermes test",
+  "decision": "One bounded s3q01 synthetic normal-persona lesson; separate Student and development Tutor roles; independent transcript/export review required; no qualification or automatic follow-up wave",
+  "expires_at": "2026-10-13T00:26:09.737Z",
+  "runtime_sha256": "d50cee8a0a77fcc858ac035cd1b6cbe8fd30878d5b5df8c11e83ff16bc603ca1",
+  "harness_sha256": "7bdba654c8cc1fda4469f9bd7368ed918cde7fae1f645e645dbdfaa522bb9c64",
+  "candidate_source_sha256": "c8c1896792ef906ace57ac81b51ee4ea4b7cbab21b5a88917dbe64ed19301ff6",
+  "cases": [
+    {
+      "question": "s3q01",
+      "persona": "normal",
+      "max_attempts": 1,
+      "cartridge_sha256": "b339fd15a16dc0f2f19828694d284ca4f5fb3edcfcd5f5a08eed60ec0dd67f8b"
+    }
+  ]
+}
