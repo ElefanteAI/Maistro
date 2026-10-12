@@ -220,9 +220,16 @@ const qualifiedInteractions = demoQualification.core_gate === 'PASS'
   ? Number(demoQualification.interactions || 0) : 0;
 const completedLessons = Number(demoCandidate.scope?.completed_lessons || 0);
 const requiredLessons = Number(demoCandidate.scope?.required_lessons || 0);
-const expectedEnglishModelFact = qualifiedInteractions === qualificationInteractions
+const candidateStatus = String(demoQualification.status || 'UNKNOWN').toUpperCase();
+const candidateGate = String(demoQualification.core_gate || 'NOT_RECORDED').toUpperCase();
+const candidateQualified = candidateStatus === 'QUALIFIED'
+  && candidateGate === 'PASS'
+  && demoQualification.blocks_publishing === false
+  && qualifiedInteractions === qualificationInteractions
+  && completedLessons === requiredLessons;
+const expectedEnglishModelFact = candidateQualified
   ? `| English model evidence | \`${qualifiedInteractions}/${qualificationInteractions}\` core interaction gate passes on current Gemma4 runtime; \`${completedLessons}/${requiredLessons}\` lessons registered. |`
-  : `| English model evidence | \`${qualifiedInteractions}/${qualificationInteractions}\` core interactions registered; \`${completedLessons}/${requiredLessons}\` lessons registered. This is not production acceptance. |`;
+  : `| English model evidence | Candidate records core_gate ${candidateGate} (${qualifiedInteractions}/${qualificationInteractions} interactions); qualification ${candidateStatus}; ${completedLessons}/${requiredLessons} lessons. This is not production acceptance. |`;
 const architecturePolicyText = read('docs/technical/architecture.md');
 if (/generated capability matrix currently records\s+\d+\s+concepts/i.test(architecturePolicyText)) {
   fail('docs/technical/architecture.md embeds mutable capability counts instead of routing to generated evidence');

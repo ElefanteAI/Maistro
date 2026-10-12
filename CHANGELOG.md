@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+- Restore graph-stall recovery after productive partial turns; only verified graph advancement resets the stall count. Replace stale fixed evidence totals in the bilingual onboarding panel with non-qualification wording.
 - Keep SEC3 Q2 cartridge schema 7.0.0 separate from application version 6.12.0. The unqualified draft's application 7.0.0 bump is withdrawn; no release or tag was published. Q2 runtime compatibility remains opt-in through its versioned proof contract.
 
 ## [7.0.0] — 2026-09-30

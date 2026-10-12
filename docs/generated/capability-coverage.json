@@ -1,60 +1,34 @@
 {
   "summary": {
     "cartridges": 47,
-    "concepts": 313,
-    "deterministic_covered": 313,
-    "structured_or_answer_covered": 165,
-    "justified_language_manual": 148,
+    "concepts": 308,
+    "deterministic_covered": 308,
+    "structured_or_answer_covered": 172,
+    "justified_language_manual": 136,
     "unsupported": 0,
     "behavioral_status": "pending_individual_certification"
   },
   "concepts": [
     {
       "cartridge": "s3q01",
-      "concept_id": "understands_goal",
-      "mathematical_capability": "language_manual: Statistics — Central tendency and dispersion",
-      "evidence_validators": [
-        "keywords"
-      ],
-      "positive_evidence": {
-        "en": "check",
-        "fr": "vérifier"
-      },
-      "negative_evidence": {
-        "en": "The weather is pleasant today.",
-        "fr": "La météo est agréable aujourd’hui."
-      },
-      "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard",
-      "dependent_concepts": [
-        "checks_mode"
-      ],
-      "deterministic_coverage": "covered",
-      "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
-    },
-    {
-      "cartridge": "s3q01",
       "concept_id": "checks_mode",
-      "mathematical_capability": "language_manual: Statistics — Central tendency and dispersion",
+      "mathematical_capability": "numeric_identity",
       "evidence_validators": [
+        "numeric",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "mode is 15",
-        "fr": "mode est 15"
+        "en": "mode = 15",
+        "fr": "mode = 15"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
+      "equivalent_form_behavior": "numeric_normalization",
+      "boundary_behavior": "numeric_tolerance",
+      "tolerance_behavior": "15 +/- 0",
       "reply_guard": "shared_claim_guard+prompt_boundary+misconception_correction",
       "dependent_concepts": [
         "computes_mean_sum",
@@ -62,7 +36,7 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q01",
@@ -95,14 +69,14 @@
     {
       "cartridge": "s3q01",
       "concept_id": "checks_mean_median",
-      "mathematical_capability": "multi_quantity_claims",
+      "mathematical_capability": "quantity_relationship",
       "evidence_validators": [
-        "structural:quantity_claims",
+        "structural:quantity_comparison",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "mean is 15.6 and median is 15",
-        "fr": "moyenne est 15,6 et médiane est 15"
+        "en": "Mean = 15.6; median = 15; they are different.",
+        "fr": "La moyenne = 15,6 ; la médiane = 15 ; elles sont différentes."
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -114,7 +88,6 @@
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+prompt_boundary+misconception_correction",
       "dependent_concepts": [
-        "checks_iqr",
         "identifies_answer"
       ],
       "deterministic_coverage": "covered",
@@ -143,7 +116,6 @@
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+prompt_boundary+misconception_correction",
       "dependent_concepts": [
-        "checks_range",
         "identifies_answer"
       ],
       "deterministic_coverage": "covered",
@@ -156,7 +128,6 @@
       "mathematical_capability": "arithmetic_relation",
       "evidence_validators": [
         "structural:arithmetic_relation",
-        "numeric",
         "keywords"
       ],
       "positive_evidence": {
@@ -169,8 +140,8 @@
       },
       "contradiction_behavior": "misconception_guard",
       "equivalent_form_behavior": "structural_parser",
-      "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "10 +/- 0",
+      "boundary_behavior": "keyword_boundary",
+      "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+prompt_boundary+misconception_correction",
       "dependent_concepts": [
         "identifies_answer"
@@ -189,18 +160,18 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "D",
-        "fr": "D"
+        "en": "answer D",
+        "fr": "réponse D"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
-      "contradiction_behavior": "final_answer_contradiction+misconception_guard",
+      "contradiction_behavior": "final_answer_contradiction",
       "equivalent_form_behavior": "regex",
       "boundary_behavior": "regex_boundary",
       "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
+      "reply_guard": "shared_claim_guard",
       "dependent_concepts": [],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
@@ -208,57 +179,26 @@
     },
     {
       "cartridge": "s3q02",
-      "concept_id": "understands_strategy",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
-      "evidence_validators": [
-        "keywords"
-      ],
-      "positive_evidence": {
-        "en": "expand",
-        "fr": "développe"
-      },
-      "negative_evidence": {
-        "en": "The weather is pleasant today.",
-        "fr": "La météo est agréable aujourd’hui."
-      },
-      "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
-      "dependent_concepts": [
-        "expands_first_square"
-      ],
-      "deterministic_coverage": "covered",
-      "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
-    },
-    {
-      "cartridge": "s3q02",
       "concept_id": "expands_first_square",
       "mathematical_capability": "algebraic_equivalence",
       "evidence_validators": [
         "structural:expression_equivalence",
-        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "16x² − 8x + 1",
-        "fr": "16x² − 8x + 1"
+        "en": "16*x^2-8*x+1",
+        "fr": "16*x^2-8*x+1"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
-      "contradiction_behavior": "misconception_guard",
+      "contradiction_behavior": "shared_claim_guard",
       "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
-      "dependent_concepts": [
-        "expands_second_square",
-        "multiplies_trinomials"
-      ],
+      "reply_guard": "shared_claim_guard",
+      "dependent_concepts": [],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
       "current_status": "deterministic_covered"
@@ -266,164 +206,56 @@
     {
       "cartridge": "s3q02",
       "concept_id": "expands_second_square",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
+      "mathematical_capability": "algebraic_equivalence",
       "evidence_validators": [
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "9x² − 12x + 4",
-        "fr": "9x² − 12x + 4"
-      },
-      "negative_evidence": {
-        "en": "The weather is pleasant today.",
-        "fr": "La météo est agréable aujourd’hui."
-      },
-      "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
-      "dependent_concepts": [
-        "multiplies_trinomials"
-      ],
-      "deterministic_coverage": "covered",
-      "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
-    },
-    {
-      "cartridge": "s3q02",
-      "concept_id": "multiplies_trinomials",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
-      "evidence_validators": [
-        "keywords"
-      ],
-      "positive_evidence": {
-        "en": "144x⁴ − 192x³ + 64x²",
-        "fr": "144x⁴ − 192x³ + 64x²"
-      },
-      "negative_evidence": {
-        "en": "The weather is pleasant today.",
-        "fr": "La météo est agréable aujourd’hui."
-      },
-      "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
-      "dependent_concepts": [
-        "distributes_negative_term"
-      ],
-      "deterministic_coverage": "covered",
-      "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
-    },
-    {
-      "cartridge": "s3q02",
-      "concept_id": "distributes_negative_term",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
-      "evidence_validators": [
-        "keywords"
-      ],
-      "positive_evidence": {
-        "en": "−72x³ + 96x² − 32x",
-        "fr": "−72x³ + 96x² − 32x"
+        "en": "9*x^2-12*x+4",
+        "fr": "9*x^2-12*x+4"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard",
-      "dependent_concepts": [
-        "distributes_constant_term"
-      ],
+      "dependent_concepts": [],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
-    },
-    {
-      "cartridge": "s3q02",
-      "concept_id": "distributes_constant_term",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
-      "evidence_validators": [
-        "keywords"
-      ],
-      "positive_evidence": {
-        "en": "1 times anything",
-        "fr": "1 fois n'importe quoi"
-      },
-      "negative_evidence": {
-        "en": "The weather is pleasant today.",
-        "fr": "La météo est agréable aujourd’hui."
-      },
-      "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard",
-      "dependent_concepts": [
-        "collects_x3_terms"
-      ],
-      "deterministic_coverage": "covered",
-      "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
-    },
-    {
-      "cartridge": "s3q02",
-      "concept_id": "collects_x3_terms",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
-      "evidence_validators": [
-        "keywords"
-      ],
-      "positive_evidence": {
-        "en": "−264x³",
-        "fr": "−264x³"
-      },
-      "negative_evidence": {
-        "en": "The weather is pleasant today.",
-        "fr": "La météo est agréable aujourd’hui."
-      },
-      "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
-      "dependent_concepts": [
-        "collects_like_terms"
-      ],
-      "deterministic_coverage": "covered",
-      "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q02",
       "concept_id": "collects_like_terms",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
+      "mathematical_capability": "algebraic_equivalence",
       "evidence_validators": [
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "144x⁴ − 264x³ + 169x² − 44x + 4",
-        "fr": "144x⁴ − 264x³ + 169x² − 44x + 4"
+        "en": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "fr": "144*x^4-264*x^3+169*x^2-44*x+4"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
-      "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "contradiction_behavior": "shared_claim_guard",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
+      "reply_guard": "shared_claim_guard",
       "dependent_concepts": [
         "identifies_answer"
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q02",
@@ -435,18 +267,44 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "option b",
-        "fr": "option b"
+        "en": "option B",
+        "fr": "option B"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
-      "contradiction_behavior": "final_answer_contradiction+misconception_guard",
+      "contradiction_behavior": "final_answer_contradiction",
       "equivalent_form_behavior": "regex",
       "boundary_behavior": "regex_boundary",
       "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard+misconception_correction",
+      "reply_guard": "shared_claim_guard+choice_letter_required",
+      "dependent_concepts": [],
+      "deterministic_coverage": "covered",
+      "behavioral_coverage": "pending_individual_certification",
+      "current_status": "deterministic_covered"
+    },
+    {
+      "cartridge": "s3q02",
+      "concept_id": "multiplies_binomials",
+      "mathematical_capability": "algebraic_equivalence",
+      "evidence_validators": [
+        "structural:expression_equivalence",
+        "keywords"
+      ],
+      "positive_evidence": {
+        "en": "12*x^2-11*x+2",
+        "fr": "12*x^2-11*x+2"
+      },
+      "negative_evidence": {
+        "en": "The weather is pleasant today.",
+        "fr": "La météo est agréable aujourd’hui."
+      },
+      "contradiction_behavior": "shared_claim_guard",
+      "equivalent_form_behavior": "structural_parser",
+      "boundary_behavior": "keyword_boundary",
+      "tolerance_behavior": "not_applicable",
+      "reply_guard": "shared_claim_guard",
       "dependent_concepts": [],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
@@ -757,8 +615,9 @@
     {
       "cartridge": "s3q05",
       "concept_id": "finds_base_area",
-      "mathematical_capability": "language_manual: Geometry — Surface area of solids",
+      "mathematical_capability": "algebraic_equivalence",
       "evidence_validators": [
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
@@ -770,7 +629,7 @@
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+misconception_correction",
@@ -779,13 +638,14 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q05",
       "concept_id": "finds_base_perimeter",
-      "mathematical_capability": "language_manual: Geometry — Surface area of solids",
+      "mathematical_capability": "algebraic_equivalence",
       "evidence_validators": [
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
@@ -797,7 +657,7 @@
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+misconception_correction",
@@ -806,25 +666,26 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q05",
       "concept_id": "computes_surface_area",
-      "mathematical_capability": "language_manual: Geometry — Surface area of solids",
+      "mathematical_capability": "algebraic_equivalence",
       "evidence_validators": [
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "10x²",
-        "fr": "10x²"
+        "en": "10x² + 18x + 4",
+        "fr": "10x² + 18x + 4"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+misconception_correction",
@@ -833,7 +694,7 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q05",

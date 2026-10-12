@@ -129,7 +129,9 @@ assert.equal(recordGraphStall(graphStallSession, 'solve_step', true), 0);
 assert.equal(graphStallForStep(graphStallSession, 'solve_step'), 0);
 const partialProgressSession = {};
 assert.equal(recordGraphStall(partialProgressSession, 'solve_step', false), 1);
-assert.equal(recordGraphStall(partialProgressSession, 'solve_step', false, 'partial'), 0);
+assert.equal(recordGraphStall(partialProgressSession, 'solve_step', false), 2);
+assert.equal(graphStallForStep(partialProgressSession, 'solve_step'), 2);
+assert.equal(recordGraphStall(partialProgressSession, 'solve_step', true), 0);
 assert.equal(graphStallForStep(partialProgressSession, 'solve_step'), 0);
 
 const optionTokenCart = {
