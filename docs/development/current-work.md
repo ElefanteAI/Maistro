@@ -35,7 +35,7 @@ Keep the integration worktree as the only selected product line, but do not conf
 | Measure | Current evidence |
 |---|---|
 | Bank | `47` cartridges, `313` concepts |
-| Source/L0 | `47/47` cleared: `41` verified, `6` adjudicated |
+| Source/L0 | `47/47` cleared: `40` verified, `7` adjudicated |
 | L1 | `47/47` green |
 | L2 | `47/47` green; 188 executions |
 | English model evidence | `0/150` core interactions registered; `0/96` lessons registered. This is not production acceptance. |
