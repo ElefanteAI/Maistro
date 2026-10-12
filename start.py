@@ -745,6 +745,22 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
             stop_process(process)
             return 1
 
+        if not open_browser(url):
+            details = f"browser did not open automatically; open {url}"
+            write_launch_status("browser", "blocked", details)
+            stop_process(process)
+            return 1
+
+        print()
+        ok(f"MAESTRO is running at {url}")
+        write_launch_status("server", "running", url)
+        if os.environ.get("MAESTRO_EXIT_AFTER_READY") == "1":
+            stop_process(process)
+            return 0
+
+        print("  Your browser should open automatically.")
+        print("  Keep this window open while using MAESTRO.")
+        print("  Press Ctrl+C to stop the server.")
         print()
         ok(f"MAESTRO is running at {safe_url}")
         write_launch_status("server", "running", safe_url)

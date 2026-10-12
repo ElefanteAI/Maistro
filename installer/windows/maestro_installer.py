@@ -1621,6 +1621,14 @@ class InstallerUI:
         self.install_button.configure(text="Running", state="disabled")
         self.root.after(1800, self.root.destroy)
 
+    def _launch_succeeded(self, url: str) -> None:
+        self.installing = False
+        self.title.configure(text="MAESTRO is open")
+        self.status.configure(text="The local server is running and your browser has opened.")
+        self.detail.configure(text=url)
+        self.install_button.configure(text="Running", state="disabled")
+        self.root.after(1800, self.root.destroy)
+
     def fail(self, message: str) -> None:
         append_log(f"UI failure: {message}")
         self.progress.stop()
