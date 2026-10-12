@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {assessLearnerMathTurn} from '../lib/learner-math-assessment.js';
 
 const cart=JSON.parse(await readFile(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json',import.meta.url),'utf8'));
-const route=cart.solution_routes.find(r=>r.id==='product_then_square');
+const route=cart.solution_routes.find(r=>r.id==='verified_expansion');
 const declaration={id:route.id,source_id:'solution_routes.'+route.id+'.source_expression',source_expression:route.source_expression,
   variables:route.variables,requirements:route.evidence_requirements};
 const retained=JSON.parse(await readFile(new URL('../data/development-factory/evidence/r4-33-session-insights/attempt-2-20260930/escalation.json',import.meta.url),'utf8')).original_claim;

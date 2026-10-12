@@ -166,6 +166,62 @@
       "depends_on": [],
       "state": "UNLIT",
       "evidence_requires_numeric": true,
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "sum",
+            "total",
+            "mean",
+            "median",
+            "Q1",
+            "Q3",
+            "quartile",
+            "interquartile range",
+            "IQR",
+            "range",
+            "answer choice",
+            "option"
+          ],
+          "fr": [
+            "somme",
+            "total",
+            "moyenne",
+            "médiane",
+            "Q1",
+            "Q3",
+            "quartile",
+            "écart interquartile",
+            "ÉIQ",
+            "étendue",
+            "choix de réponse",
+            "option"
+          ]
+        },
+        "required_term_groups": {
+          "en": [
+            [
+              "mode",
+              "frequency",
+              "appears"
+            ],
+            [
+              "14",
+              "15"
+            ]
+          ],
+          "fr": [
+            [
+              "mode",
+              "fréquence",
+              "apparaît"
+            ],
+            [
+              "14",
+              "15"
+            ]
+          ]
+        }
+      },
       "numeric_validation": {
         "expected": 15,
         "tolerance": 0,
@@ -186,7 +242,7 @@
       },
       "formula_explanation": {
         "en": "Count the repeated values: 14 occurs 3 times and 15 occurs 4 times. The greatest frequency is 4, so the mode is 15. Statement A is false.",
-        "fr": "Compte les valeurs répétées : 14 apparaît 3 fois et 15 apparaît 4 fois. La fréquence la plus élevée est 4 ; le mode est donc 15. L’affirmation A est fausse."
+        "fr": "Compte les valeurs répétées : 14 apparaît 3 fois et 15 apparaît 4 fois. La fréquence la plus élevée est 4; le mode est donc 15. L’affirmation A est fausse."
       },
       "recovery_scaffold": {
         "en": "How many times do 14 and 15 each appear? Which has the greater frequency?",
@@ -242,7 +298,9 @@
           "les additionner tous"
         ]
       },
-      "depends_on": [],
+      "depends_on": [
+        "checks_mode"
+      ],
       "state": "UNLIT",
       "numeric_validation": {
         "expected": 234,
@@ -396,7 +454,11 @@
               "middle value",
               "valeur du milieu"
             ],
-            "expected": 15
+            "expected": 15,
+            "task_context": {
+              "source_concept": "computes_mean_sum",
+              "view": "whole_ordered_collection"
+            }
           },
           "relation": "not_equal",
           "examples": {
@@ -409,6 +471,66 @@
           }
         }
       ],
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "Q1",
+            "Q3",
+            "quartile",
+            "interquartile range",
+            "IQR",
+            "range"
+          ],
+          "fr": [
+            "Q1",
+            "Q3",
+            "quartile",
+            "écart interquartile",
+            "ÉIQ",
+            "étendue"
+          ]
+        },
+        "required_term_groups": {
+          "en": [
+            [
+              "mean"
+            ],
+            [
+              "median"
+            ],
+            [
+              "234 by 15",
+              "234 ÷ 15",
+              "234 / 15"
+            ],
+            [
+              "equal",
+              "same",
+              "compare",
+              "different"
+            ]
+          ],
+          "fr": [
+            [
+              "moyenne"
+            ],
+            [
+              "médiane"
+            ],
+            [
+              "234 par 15",
+              "234 ÷ 15",
+              "234 / 15"
+            ],
+            [
+              "égales",
+              "même",
+              "compare",
+              "différentes"
+            ]
+          ]
+        }
+      },
       "formula_explanation": {
         "en": "Mean = sum ÷ count = 234 ÷ 15 = 15.6. The ordered list has 15 values, so its middle (8th) value is 15. Since 15.6 ≠ 15, statement B is false.",
         "fr": "Moyenne = somme ÷ effectif = 234 ÷ 15 = 15,6. La liste ordonnée contient 15 valeurs ; celle du milieu (la 8e) est 15. Comme 15,6 ≠ 15, l’affirmation B est fausse."
@@ -749,6 +871,7 @@
           "affirmation D"
         ]
       },
+      "validation_pattern": "\\b[Dd]\\b",
       "depends_on": [
         "checks_mode",
         "checks_mean_median",
