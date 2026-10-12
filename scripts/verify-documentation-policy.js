@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
 
+import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
+
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDir, '..');
 const failures = [];
