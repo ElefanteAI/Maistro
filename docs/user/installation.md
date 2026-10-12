@@ -201,6 +201,12 @@ Run the new setup over the existing installation. It checks the current-user uni
 
 If Windows still says a file is in use, close any open MAESTRO window and run the setup again. The installer records the upgrade scan in `.maestro-installer-engine.log`.
 
+### What happens if an older MAESTRO is still installed?
+
+Run the new setup over the existing installation. It checks the current-user uninstall record and the previous install folder, stops only MAESTRO launcher/server processes belonging to those folders, and repairs the files in place. It preserves `.env` and optional counter-only session summaries. You do not need to hunt down an old PID or manually kill random processes.
+
+If Windows still says a file is in use, close any open MAESTRO window and run the setup again. The installer records the upgrade scan in `.maestro-installer-engine.log`.
+
 ### What is the MAESTRO core?
 
 Each cartridge defines a problem, dependency-ordered concept graph, authored evidence, known misconceptions, recovery scaffolds, and leakage rules. The configured model selects eligible authored teaching by default; the server renders it unchanged, with bounded generation where supported. Server-owned checks decide whether evidence is sufficient and when the graph advances.
