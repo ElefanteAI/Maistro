@@ -184,6 +184,64 @@ FAQ_SECTIONS = (
     ),
 )
 
+PHASE_STORIES = {
+    "install": (
+        "A private classroom is taking shape.",
+        "Every application file is verified before it moves into your Windows account.",
+    ),
+    "Provider selection": (
+        "Choosing the quiet route.",
+        "Local Ollama is the default: the tutor and its conversations stay on this computer.",
+    ),
+    "Node.js": (
+        "Laying the rails.",
+        "The bundled runtime carries MAESTRO from the installer to your browser—no technical setup required.",
+    ),
+    "Project dependencies": (
+        "Unpacking the lesson room.",
+        "Problems, diagrams, Socratic prompts, concept graphs, and safety checks are moving into place.",
+    ),
+    "Ollama": (
+        "Introducing MAESTRO to its local engine.",
+        "No cloud passport required. Ollama lets the prototype reason on this machine.",
+    ),
+    "AI model": (
+        "A caffè freddo in Rome.",
+        "This is the longest step: a compact local model is arriving. Rome was not built in a day; "
+        "your private tutor should take considerably less.",
+    ),
+    "Configuration": (
+        "Locking the classroom door.",
+        "Local settings are written for this Windows account. Existing settings survive a repair.",
+    ),
+    "Launch": (
+        "Ecco fatto.",
+        "MAESTRO is checking the local server, then it will open the student workspace in your browser.",
+    ),
+}
+
+INSTALL_FAQ_TEMPLATE = """WHY DOES THE MODEL TAKE TIME?
+The recommended local model is approximately 5.6 GB. It is intentionally compact for edge-class hardware, while this prototype targets modern Windows PCs and shared computer rooms. Think of this step as a caffè freddo in Rome: unhurried, local, and worth letting it finish.
+
+WHAT STAYS PRIVATE?
+New installs use Ollama locally. MAESTRO binds to this computer, keeps active sessions in memory, and does not store student message text in its optional session summaries. If a tutor deliberately selects a cloud provider later, prompts are sent to that provider under its own terms.
+
+WHAT IS THE MAESTRO CORE?
+The model writes the tutoring language, but it does not decide mastery. Server-owned evidence checks move the student through a cartridge-defined concept graph. Guardrails check answer leakage, unsupported claims, misconceptions, disengagement, and repeated stalls.
+
+HOW IS IT TESTED?
+The current bank contains {cartridge_count} source-cleared problems. Deterministic English/French checks probe correct and incorrect evidence, graph order, answer fishing, notation pressure, persistent misconceptions, and simulated lazy, normal, and challenger students. Persona runs are diagnostic evidence—not a grade or a promise that every student behaves the same way.
+
+WHAT DO THE TUTOR METRICS MEAN?
+Tutor View reports mastery evidence, productive and idle turns, stall streaks, interventions, leakage blocks, and tutor/graph desynchronization. These are session signals for reflection and support; they are not school marks.
+
+WHY QUÉBEC?
+Topic coverage and problem structure draw from public Québec secondary mathematics program and examination materials. MAESTRO is an independent prototype and is not affiliated with or endorsed by the Gouvernement du Québec.
+
+WHERE DO I START?
+Use Student View to work through a problem. The local owner can switch to Tutor View for live KPIs, session history, private notes, and a downloadable report. Open FAQ inside MAESTRO at any time.
+"""
+
 
 def bundled_root() -> Path:
     return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -1439,6 +1497,106 @@ class InstallerUI:
         self.story_title.configure(text=title)
         self.story_copy.configure(text=copy)
         self.update_stage_rail(phase)
+
+    def show_faq(self) -> None:
+        dialog = tk.Toplevel(self.root)
+        dialog.title("MAESTRO · Local prototype FAQ")
+        dialog.geometry("720x560")
+        dialog.minsize(620, 460)
+        dialog.configure(bg=PAPER)
+        dialog.transient(self.root)
+        try:
+            dialog.iconbitmap(str(asset_path("maestro.ico")))
+        except Exception:
+            pass
+
+        header = tk.Frame(dialog, bg=TEAL, padx=26, pady=20)
+        header.pack(fill="x")
+        tk.Label(
+            header,
+            text="Benvenuto. Your classroom is staying local.",
+            bg=TEAL,
+            fg=PAPER,
+            anchor="w",
+            font=("Segoe UI", 17, "bold"),
+        ).pack(fill="x")
+        tk.Label(
+            header,
+            text="A plain-language guide to the model, privacy, evidence, and Tutor View.",
+            bg=TEAL,
+            fg="#DDEBE7",
+            anchor="w",
+            font=("Segoe UI", 9),
+        ).pack(fill="x", pady=(5, 0))
+
+        content = tk.Frame(dialog, bg=PAPER, padx=24, pady=18)
+        content.pack(fill="both", expand=True)
+        text_widget = tk.Text(
+            content,
+            wrap="word",
+            bg=PAPER,
+            fg=INK,
+            relief="flat",
+            padx=4,
+            pady=4,
+            font=("Segoe UI", 10),
+            spacing1=2,
+            spacing3=7,
+        )
+        scrollbar = ttk.Scrollbar(content, orient="vertical", command=text_widget.yview)
+        text_widget.configure(yscrollcommand=scrollbar.set)
+        text_widget.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+        text_widget.insert(
+            "1.0",
+            INSTALL_FAQ_TEMPLATE.format(cartridge_count=self.manifest["cartridge_count"]),
+        )
+        text_widget.configure(state="disabled")
+
+        actions = tk.Frame(dialog, bg=PAPER, padx=24, pady=16)
+        actions.pack(fill="x")
+        tk.Button(
+            actions,
+            text="Québec mathematics resources",
+            command=lambda: webbrowser.open(
+                "https://www.quebec.ca/en/education/preschool-elementary-and-secondary-schools/"
+                "programs-training-evaluation/quebec-education-program/secondary/mathematics"
+            ),
+            bg="#EEF1ED",
+            fg=TEAL,
+            relief="flat",
+            padx=14,
+            pady=8,
+            cursor="hand2",
+        ).pack(side="left")
+        tk.Button(
+            actions,
+            text="Installation guide",
+            command=lambda: webbrowser.open(
+                "https://github.com/ElefanteAI/Maistro/blob/main/docs/user/installation.md"
+            ),
+            bg="#EEF1ED",
+            fg=TEAL,
+            relief="flat",
+            padx=14,
+            pady=8,
+            cursor="hand2",
+        ).pack(side="left", padx=(8, 0))
+        tk.Button(
+            actions,
+            text="Close",
+            command=dialog.destroy,
+            bg=TERRACOTTA,
+            fg="white",
+            relief="flat",
+            padx=18,
+            pady=8,
+        ).pack(side="right")
+
+    def update_story(self, phase: str) -> None:
+        title, copy = PHASE_STORIES.get(phase, PHASE_STORIES["install"])
+        self.story_title.configure(text=title)
+        self.story_copy.configure(text=copy)
 
     def start_install(self) -> None:
         if self.installing:
