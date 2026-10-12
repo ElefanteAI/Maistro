@@ -1,0 +1,19 @@
+{
+  "task_id": "R1-07-station-catalog-recovery",
+  "attempt_id": "047c134e-86c8-4e7a-bf9e-9207f204572e",
+  "reviewer": "luna-reviewer",
+  "criteria_version": "R1-07-v1",
+  "verdict": "accepted",
+  "evidence_sha256": [
+    "5900e7d8539e02caec66fbef1d6609192c290d14126c1cbddf06e289a1081ef5",
+    "251977ae55c484a12b0e80b877336f84922c64c82be9345b699a4ff479738160",
+    "f11c473bfe571fd5b138e7e655aec77dcde4fe488b2e50d3a3e6d7df034c272f",
+    "331f9e02862e2db54dba4d598d6933fd432abd1871308b9d42d530fec44a35ff",
+    "66a29fc6ff94654c96b24d6e92e1f9a85e65af6f0da40163671472b16ba5bfcc"
+  ],
+  "findings": [
+    "Independent reviewer inspected the retained R1-06 failure and R1-07 source and evidence. R1-06's focused behavior check passed but the effective English catalog lacked the new timeout key because a duplicate factory_status object overrode it; R1-06 remains failed.",
+    "English and French catalogs now each contain one factory_status object with the timeout key. The focused verifier covers scheduled refresh, replacement of a stale report on simulated disconnection, visibility return, timeout and pending-request abort on close. Its 17 checks, strict UI audit, documentation policy and diff check all exited zero with matching evidence hashes and zero provider calls.",
+    "Acceptance is limited to the local panel source and mocked DOM/fetch behavior. A real-browser network race was not exercised. The packet did not preserve a full pre-edit English catalog snapshot, so the review does not assert a byte-complete unrelated-copy diff. No release or model qualification follows."
+  ]
+}

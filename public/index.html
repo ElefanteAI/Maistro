@@ -5914,6 +5914,16 @@
               status,
             }));
           });
+          (current.observed_math_errors || []).forEach(item => {
+            const witness = item.witness || {};
+            const values = Object.entries(witness.variable_values || {}).map(([key, value]) => `${key}=${value}`).join(', ');
+            lines.push(t('tutor_lens.debrief_observed_math_error', {
+              turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), values,
+              source: witness.source_value ?? '?', claimed: witness.claimed_value ?? '?',
+              assistance: item.assistance_status === 'delivered' ? t('tutor_lens.debrief_assistance_delivered') : t('tutor_lens.debrief_assistance_not_linked'),
+              attribution: item.attribution_status === 'source_current' ? t('tutor_lens.debrief_source_current') : t('tutor_lens.debrief_source_changed'),
+            }));
+          });
           (current.unresolved_support || []).forEach(item => {
             lines.push(t('tutor_lens.debrief_unresolved_item', {
               concept: item.description,
@@ -5950,15 +5960,22 @@
             t(item.subsequent_evidence_turn === null ? 'tutor_lens.debrief_support_pending' : 'tutor_lens.debrief_support_followed', {
               concept: item.description, turn: item.turn, later: item.subsequent_evidence_turn,
             })).join('; ');
+          const observedMath = (debrief.observed_math_errors || []).slice(-1).map(item => {
+            const witness = item.witness || {};
+            const values = Object.entries(witness.variable_values || {}).map(([key, value]) => `${key}=${value}`).join(', ');
+            return t('tutor_lens.debrief_observed_math_notice', { turn: item.turn, values,
+              source: witness.source_value ?? '?', claimed: witness.claimed_value ?? '?',
+              assistance: item.assistance_status === 'delivered' ? t('tutor_lens.debrief_assistance_delivered') : t('tutor_lens.debrief_assistance_not_linked') });
+          }).join('; ');
           const followUp = summary(debrief.follow_up || []);
           setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
             t('tutor_lens.debrief_evidence_title'), (evidence
               ? t('tutor_lens.debrief_evidence_body', { concepts: evidence })
               : t('tutor_lens.debrief_no_evidence')) + resultSummary, evidence || verifiedResults || verifiedRoute ? 'good' : '');
           setLensDecision(els.lensMoveCard, els.lensMoveTitle, els.lensMoveCopy,
-            t('tutor_lens.debrief_support_title'), support
+            t('tutor_lens.debrief_support_title'), [observedMath, support
               ? t('tutor_lens.debrief_support_body', { concepts: support })
-              : t('tutor_lens.debrief_no_support'));
+              : t('tutor_lens.debrief_no_support')].filter(Boolean).join(' '));
           const uncertainty = debrief.interpretation_uncertainty_count > 0
             ? ` ${t('tutor_lens.debrief_uncertainty', { count: debrief.interpretation_uncertainty_count })}` : '';
           const systemIssue = analytics?.last_turn_flags?.desync === true || analytics?.quality?.desync_events > 0;

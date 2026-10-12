@@ -1,0 +1,45 @@
+{
+  "schema": "maestro.corrected-open-concern-actual-independent-review.v1",
+  "reviewed_at_utc": "2026-09-30T22:33:10.0774829Z",
+  "reviewer": "GPT-6.1 Sol independent agent /root/attempt2_causal_review",
+  "method": "Read-only full 14 learner/Tutor turn extraction and authenticated same-session Tutor export, exact artifact hashes and bounded owning-source trace; no tests or provider calls.",
+  "verdict": "FAIL_ACTUAL_LESSON_QUALIFICATION",
+  "runtime_sha256": "9de00654902d518784a8c03957ede948542cafd5c445f35c37debfe41fe5a4c6",
+  "artifacts": {
+    "lesson_sha256": "1f7ecf237e333b0bcb9fa6d280bdf885ea9cb23ccca08ec26d80ceb7e71d5130",
+    "tutor_export_sha256": "5176a7138c08e3847facbd80ba745791c8b023f4b527c28a91a1a64a07be0cd8",
+    "result_sha256": "ef64e71f18d9fd486b42beb01eae6b3c7dcc8677e0d4e397f4771c2f4f763042"
+  },
+  "resources": {
+    "elapsed_ms": 184710,
+    "external_requests": 14,
+    "external_tokens": 29129,
+    "cost_usd": 0,
+    "aggregate_local_calls": "unknown",
+    "errors": 0
+  },
+  "positive_evidence": [
+    "Turn 1 gives a correct and useful identity, method comparison, and one-match-not-proof qualification.",
+    "Authored fragments themselves are mathematically correct; the previously observed invented method superiority and degree-mixing Tutor error do not recur as the same text.",
+    "Runner and Tutor truthfully report incomplete, not graph-complete. Export contains five graph-progress rows, zero demonstrated methods, explicit method uncertainty, seven delivered support rows and unresolved concern chronology without help-caused-learning claims."
+  ],
+  "blocking_evidence": [
+    "Turns 3 through 5 supply separate-expansion fragments rather than resolving the actual method question or repairing the learner mathematical confusion; turns 6 through 14 mostly repeat the explanation or handoff. No genuine concern resolution is demonstrated.",
+    "Learner turns 5 and 6 independently assert (16x^2-8x+1)^2 and (12x^2-11x+2)^2 are the same. They are false at x=1: 81 versus 9. No corrective Tutor response is delivered; observed_math_errors is empty. The earlier turn-3 quartic 49x^2 is immediately self-corrected to 169x^2 and must not be treated as an unresolved standalone misconception.",
+    "Turn 11 has an explicit conditional request to show a safer method, but delivery is validated_llm rather than authored_selection. Tutor says a substitution check confirms the result; matching substitutions alone do not prove a polynomial identity. This demonstrates that the source-only guard is contingent on the completionConcern classification and does not cover every actual continuation.",
+    "A verified_solution_completion event is emitted at turn 8, while the response/export accepted solution is null and verified_solution_results is empty. Later correct route statements do not restore a visible accepted outcome. The precise receipt rejection cause is not established by this bounded review; no successful durable outcome is certified."
+  ],
+  "causal_boundary": {
+    "source_selection": "session-orchestrator.js 1013-1046 and 1411: completionConcern depends on turn classification; active pending concern alone does not force selection. Turn 11 falsifies complete continuation coverage.",
+    "relevance": "authored-teaching-selection.js questionFocusText/relevance and catalog construction: source-backed text may be mathematically true while unrelated to the adopted method or live question. Selection truth is insufficient for useful teaching.",
+    "receipt": "solution-completion.js acceptedSolutionCompletion revalidates complete witness and conclusion/history identity; analytics verifiedSolutionResults depends on this receipt. Emitted event alone is not accepted outcome evidence."
+  },
+  "engineering_decision": "Do not repeat the unchanged source-selection/handoff pilot or admit96. Retain source-constrained delivery as a safety boundary, but any next authorized bounded correction must preserve continuing concern ownership until actual learner resolution and restrict selection to source support relevant to the adopted work and question; source-owned false equalities must receive the existing correction path before generic method fragments. Inspect the already captured turn-8 receipt rejection at the existing receipt owner before changing outcome rules. No new method enum, canned explanation, parser redesign, factory change or acceptance relaxation is justified by this review.",
+  "unknowns": [
+    "No claim that the API/auth/transport failed: actual 14-turn transport and accounting succeeded.",
+    "No mastery or causal learning inference.",
+    "Service restart/reopen still pending at review; it can verify preservation of this incomplete state but cannot qualify this failed lesson.",
+    "No exact root cause assigned to receipt null beyond the proven projection dependency."
+  ],
+  "qualification": "96 lessons and full R4 remain blocked; earlier frozen 150 and earlier scoped journey evidence are not erased by this actual failure."
+}

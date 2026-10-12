@@ -1,0 +1,285 @@
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index 37ad272..0945044 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -253,7 +253,10 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+     const route = cart.solution_routes?.find(item => item.id === routeId);
+     return pick(route?.label, locale).value || (locale === 'fr' ? 'Explication fournie' : 'Explanation supplied');
+   };
+-  const demonstrated = Object.entries(session.conceptStates || {})
++  // A LIT transition records graph progress only. It does not identify which
++  // authored method or route the learner used, so keep it separate from
++  // independently witnessed method demonstrations.
++  const graphProgress = Object.entries(session.conceptStates || {})
+     .filter(([id, state]) => state === 'LIT' && concepts[id])
+     .map(([id]) => {
+       const proof = events.find(event => event.type === 'concept_lit' && event.concept_id === id);
+@@ -271,11 +274,11 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+         return supportIndex >= 0 && proofIndex >= 0 && supportIndex < proofIndex;
+       }) : [];
+       return { concept_id: id, description: label(id), turn: proof?.turn ?? null,
+-        support_status: priorSupport.length ? 'evidence_after_logged_support' : 'independence_unassessed' };
++        support_status: priorSupport.length ? 'progress_after_logged_support' : 'progress_without_prior_logged_support' };
+     });
+   const solutionResults = verifiedSolutionResults(session, cart, locale);
+   const support = supports.map(event => {
+-    const subsequent = demonstrated.find(item => item.concept_id === event.concept_id
++    const subsequent = graphProgress.find(item => item.concept_id === event.concept_id
+       && item.turn !== null && item.turn > event.turn);
+       const concernResolution = String(event.source_id || '').startsWith('completion.concern.')
+         || event.source_id === 'completion.open_concern.tutor'
+@@ -322,9 +325,14 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+         ? 'source_current' : 'source_changed_unconfirmed', assistance_status: linkedSupport ? 'delivered' : 'not_linked' };
+   });
+   const supportedIds = [...new Set(support.map(item => item.concept_id).filter(id => concepts[id]))];
+-  const unassessed = Object.entries(session.conceptStates || {})
++  const untouched = Object.entries(session.conceptStates || {})
+     .filter(([id, state]) => state !== 'LIT' && concepts[id] && !supportedIds.includes(id) && !difficultyIds.includes(id))
+     .map(([id]) => ({ concept_id: id, description: label(id) }));
++  const unassessed = Object.keys(concepts).map(id => ({ concept_id: id,
++    description: locale === 'fr'
++      ? `Méthode précise non consignée : ${label(id)}`
++      : `Specific method not recorded: ${label(id)}`,
++    reason: 'method_evidence_not_recorded' }));
+   // A complete accepted route records a solution, but does not make
+   // untouched authored methods learner weaknesses. Only logged support has a
+   // grounded follow-up in that case.
+@@ -336,15 +344,15 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+   // concept still has no evidence at all. `support_status` already draws this
+   // distinction; follow-up must agree with it rather than flag every touched id.
+   const needsIndependenceCheck = id => {
+-    const shown = demonstrated.find(item => item.concept_id === id);
++    const shown = graphProgress.find(item => item.concept_id === id);
+     if (!shown) return true;
+-    return shown.support_status === 'evidence_after_logged_support';
++    return shown.support_status === 'progress_after_logged_support';
+   };
+   const groundedSupportedIds = [...new Set([...supportedIds.filter(needsIndependenceCheck),
+     ...difficultyIds.filter(id => session.conceptStates?.[id] !== 'LIT')])];
+   const followUpIds = groundedSupportedIds.length
+     ? groundedSupportedIds
+-    : (solutionResults.accepted ? [] : unassessed.slice(0, 2).map(item => item.concept_id));
++    : (solutionResults.accepted ? [] : untouched.slice(0, 2).map(item => item.concept_id));
+   const unresolvedSupport = [
+     ...[...new Set([...supportedIds, ...difficultyIds])].filter(id => session.conceptStates?.[id] !== 'LIT')
+       .map(id => ({ concept_id: id, description: label(id) })),
+@@ -412,7 +420,8 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+     });
+   }
+   return {
+-    demonstrated,
++    demonstrated: [],
++    graph_progress: graphProgress,
+     solution_completion: solutionResults.completion,
+     verified_solution_results: solutionResults.results,
+     support,
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index c0cd2f5..ee5cd0a 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -1408,10 +1408,8 @@ export async function runChatTurn(ctx) {
+     const authoredConcernCatalog = completionConcern
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+         studentMessage: message, locale, focusConcern: true }) : null;
+-    const authoredConcernHasConceptSupport = hasAuthoredOpenConcernSupport(authoredConcernCatalog);
+-    const authoredSelectionDelivery = usesAuthoredTeachingSelection(cart)
+-      && deps.isTutorLLMAvailable(req)
+-      && (!completionConcern || authoredConcernHasConceptSupport);
++    const authoredSelectionDelivery = Boolean(completionConcern)
++      || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
+     traceOpenConcernRoute('delivery', { routed: Boolean(completionConcern), authoredSelectionDelivery,
+       route: pedagogyRoute.route, reason: pedagogyRoute.reason || null });
+     const recoveryStepId = turnContext.activeStepId || targetIdAtTurnStart;
+@@ -1664,6 +1662,16 @@ export async function runChatTurn(ctx) {
+           }
+         }
+         if (!selected) throw new TutorReplyRejectedError(activeStepId);
++        if (completionConcern && selected.id === NO_RELEVANT_AUTHORED_SUPPORT_ID) {
++          const unresolved = buildCompletionClose({
++            kind: 'open_concern', cart, session, message, locale,
++            plainClose: completionConcern.plainClose, studentMove,
++          });
++          return finalizeReply(unresolved, 'local-fallback', {
++            usage, coachedStepId: activeStepId, openConcernTurn: true,
++            pedagogy_source: 'cartridge', kind: 'completion_concern_unresolved',
++          });
++        }
+         if (selected.id !== NO_RELEVANT_AUTHORED_SUPPORT_ID) {
+           return finalizeReply(selected.text, singleAuthoredChoice ? 'clarification' : tutorProvider, {
+             usage, pedagogy_source: 'authored_selection', coachedStepId: selected.conceptId || activeStepId,
+diff --git a/public/index.html b/public/index.html
+index 7f44c79..1e98450 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -5597,6 +5597,14 @@
+           return;
+         }
+         const lines = [];
++        (debrief.graph_progress || []).forEach(item => {
++          const status = item.support_status === 'progress_after_logged_support'
++            ? t('tutor_lens.debrief_status_after_support')
++            : t('tutor_lens.debrief_reason_not_assessed');
++          lines.push(t('tutor_lens.debrief_demonstrated_item', {
++            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), status,
++          }));
++        });
+         (debrief.demonstrated || []).forEach(item => {
+           const status = item.support_status === 'evidence_after_logged_support'
+             ? t('tutor_lens.debrief_status_after_support')
+@@ -5904,6 +5912,16 @@
+             return t('tutor_lens.debrief_reason_unknown');
+           };
+           const lines = [];
++          (current.graph_progress || []).forEach(item => {
++            const status = item.support_status === 'progress_after_logged_support'
++              ? t('tutor_lens.debrief_status_after_support')
++              : t('tutor_lens.debrief_reason_not_assessed');
++            lines.push(t('tutor_lens.debrief_demonstrated_item', {
++              concept: item.description,
++              turn: item.turn ?? t('tutor_lens.debrief_not_recorded'),
++              status,
++            }));
++          });
+           (current.demonstrated || []).forEach(item => {
+             const status = item.support_status === 'evidence_after_logged_support'
+               ? t('tutor_lens.debrief_status_after_support')
+@@ -5949,7 +5967,7 @@
+         };
+         if (debrief && analytics?.turns?.student > 0) {
+           const summary = items => items.slice(0, 3).map(item => item.description).join('; ');
+-          const evidence = summary(debrief.demonstrated || []);
++          const evidence = summary([...(debrief.graph_progress || []), ...(debrief.demonstrated || [])]);
+           const verifiedResults = (debrief.verified_solution_results || []).map(item => item.quantity_label).join('; ');
+           const verifiedRoute = debrief.solution_completion?.status === 'verified'
+             ? debrief.solution_completion.route_label : '';
+diff --git a/scripts/verify-tutor-debrief.js b/scripts/verify-tutor-debrief.js
+index 12b8a13..2b235a7 100644
+--- a/scripts/verify-tutor-debrief.js
++++ b/scripts/verify-tutor-debrief.js
+@@ -82,10 +82,12 @@ session.analytics.events = [
+ session.analytics.tutorUncertainty = 1;
+ const before = JSON.stringify(session);
+ const debrief = buildTutorDebrief(session, cart);
+-assert.equal(debrief.demonstrated[0].support_status, 'independence_unassessed');
+-assert.equal(debrief.demonstrated[1].support_status, 'evidence_after_logged_support');
++assert.equal(debrief.demonstrated.length, 0, 'graph progression is not a witnessed method');
++assert.equal(debrief.graph_progress[0].support_status, 'progress_without_prior_logged_support');
++assert.equal(debrief.graph_progress[1].support_status, 'progress_after_logged_support');
+ assert.equal(debrief.support[0].subsequent_evidence_turn, 4);
+-assert.deepEqual(debrief.unassessed.map(item => item.concept_id), ['other_method']);
++assert.deepEqual(debrief.unassessed.map(item => item.concept_id), ['relation', 'result', 'other_method']);
++assert.match(debrief.unassessed[0].description, /Specific method not recorded/);
+ assert.equal(debrief.follow_up[0].reason, 'check_independent_application_after_support');
+ assert.equal(debrief.interpretation_uncertainty_count, 1);
+ assert.equal(JSON.stringify(session), before);
+@@ -102,15 +104,15 @@ assert.equal(openConcernAnalytics.mastery.completed, false,
+ assert.equal(openConcernAnalytics.mastery.completion_turn, null);
+ const snapshot = buildSessionInsightSnapshot(session, { cart, locale: 'fr' });
+ assert.equal(snapshot.analytics.mastery.evidence_scope, 'recorded_progress_not_verified_conceptual_understanding');
+-assert.equal(snapshot.analytics.tutor_debrief.demonstrated[0].description, 'Choisir une relation');
++assert.equal(snapshot.analytics.tutor_debrief.graph_progress[0].description, 'Choisir une relation');
+ const resumed = { ...session, history: [], analytics: { ...session.analytics, events: snapshot.events } };
+ assert.deepEqual(buildTutorDebrief(resumed, cart), debrief);
+ const unknown = { ...session, analytics: createSessionAnalytics() };
+-assert.ok(buildTutorDebrief(unknown, cart).demonstrated.every(item => item.support_status === 'independence_unassessed'));
++assert.ok(buildTutorDebrief(unknown, cart).graph_progress.every(item => item.support_status === 'progress_without_prior_logged_support'));
+ assert.equal(buildTutorDebrief(unknown, cart).follow_up[0].reason, 'not_assessed_in_this_lesson');
+ const noGain = { ...session, conceptStates: { relation: 'LIT', result: 'BLOCKED' } };
+ assert.equal(buildTutorDebrief(noGain, cart).support[0].subsequent_evidence_turn, null);
+-assert.ok(!buildTutorDebrief(noGain, cart).unassessed.some(item => item.concept_id === 'result'));
++assert.ok(buildTutorDebrief(noGain, cart).unassessed.some(item => item.concept_id === 'result'));
+ assert.equal(buildTutorDebrief(noGain, cart).unresolved_support[0].concept_id, 'result');
+ const unresolvedAtCompletion = structuredClone(session);
+ unresolvedAtCompletion.conceptStates = { relation: 'LIT', result: 'LIT', other_method: 'LIT' };
+@@ -173,14 +175,14 @@ sameTurn.analytics.events = [
+   { type: 'scaffold', concept_id: 'result', turn: 4 },
+   { type: 'concept_lit', concept_id: 'result', turn: 4 },
+ ];
+-assert.equal(buildTutorDebrief(sameTurn, cart).demonstrated[1].support_status, 'evidence_after_logged_support',
++assert.equal(buildTutorDebrief(sameTurn, cart).graph_progress[1].support_status, 'progress_after_logged_support',
+   'same-turn support persisted before later learner evidence counts as assistance');
+ const sameTurnLateSupport = structuredClone(session);
+ sameTurnLateSupport.analytics.events = [
+   { type: 'concept_lit', concept_id: 'result', turn: 4 },
+   { type: 'scaffold', concept_id: 'result', turn: 4 },
+ ];
+-assert.equal(buildTutorDebrief(sameTurnLateSupport, cart).demonstrated[1].support_status, 'independence_unassessed',
++assert.equal(buildTutorDebrief(sameTurnLateSupport, cart).graph_progress[1].support_status, 'progress_without_prior_logged_support',
+   'same-turn support persisted after learner evidence cannot retroactively claim it');
+ 
+ const deliveredCorrection = structuredClone(session);
+@@ -191,8 +193,8 @@ deliveredCorrection.analytics.events = [
+   { type: 'concept_lit', concept_id: 'result', turn: 2 },
+ ];
+ const deliveredCorrectionDebrief = buildTutorDebrief(deliveredCorrection, cart);
+-assert.equal(deliveredCorrectionDebrief.demonstrated.find(item => item.concept_id === 'result').support_status,
+-  'evidence_after_logged_support', 'delivered misconception correction is linked to later same-index learner evidence');
++assert.equal(deliveredCorrectionDebrief.graph_progress.find(item => item.concept_id === 'result').support_status,
++  'progress_after_logged_support', 'delivered misconception correction is linked to later same-index learner evidence');
+ assert.ok(deliveredCorrectionDebrief.support.some(item => item.concept_id === 'result'
+   && item.source_id === 'misconception.corrective_response'), 'delivered correction is visible under its actual concept owner');
+ const correctiveSnapshot = buildSessionInsightSnapshot(deliveredCorrection, { cart, locale: 'en' });
+@@ -218,7 +220,7 @@ const blockedDebrief = buildTutorDebrief(blockedAttempt, cart);
+ assert.equal(blockedDebrief.support.length, 0);
+ assert.ok(blockedDebrief.unresolved_support.some(item => item.concept_id === 'result'), 'the observed difficulty remains visible');
+ assert.equal(blockedDebrief.follow_up.find(item => item.concept_id === 'result').reason, 'observed_difficulty_needs_check');
+-assert.ok(!blockedDebrief.unassessed.some(item => item.concept_id === 'result'), 'a recorded attempt is not untouched work');
++assert.ok(blockedDebrief.unassessed.some(item => item.concept_id === 'result'), 'a recorded attempt is not method evidence');
+ assert.equal(JSON.stringify(namedAttempt.conceptStates), namedAttemptBefore, 'recorded numeric attempt must not mutate graph state');
+ const namedAttemptSnapshot = buildSessionInsightSnapshot(namedAttempt, { cart });
+ assert.equal(namedAttemptSnapshot.events[0].misconception_key, 'source_validated_named_quantity_contradiction',
+@@ -335,7 +337,7 @@ assert.equal(authoredDebrief.support[0].concept_id, 'finds_height');
+ assert.equal(authoredDebrief.support[0].subsequent_evidence_turn, null);
+ assert.ok(authoredDebrief.unresolved_support.some(item => item.concept_id === 'finds_height'));
+ assert.ok(authoredDebrief.follow_up.some(item => item.concept_id === 'finds_height'));
+-assert.equal(authoredDebrief.demonstrated.length, 0, 'teaching does not certify learning');
++assert.equal(authoredDebrief.graph_progress.length, 0, 'teaching does not certify learning');
+ assert.deepEqual(buildTutorDebrief(JSON.parse(JSON.stringify(authoredSupport)), q17), authoredDebrief);
+ console.log('Authored support is reported, retained on resume, and never mistaken for demonstrated learning.');
+ 
+@@ -355,9 +357,9 @@ lateSupport.analytics.events = [
+ ];
+ const lateDebrief = buildTutorDebrief(lateSupport, algebraCart, 'en');
+ assert.equal(
+-  lateDebrief.demonstrated.find(item => item.concept_id === 'expands_first_square').support_status,
+-  'independence_unassessed',
+-  'evidence preceding support stays independence_unassessed',
++  lateDebrief.graph_progress.find(item => item.concept_id === 'expands_first_square').support_status,
++  'progress_without_prior_logged_support',
++  'evidence preceding support retains literal progress support status',
+ );
+ assert.ok(
+   !lateDebrief.follow_up.some(item => item.concept_id === 'expands_first_square'),
+@@ -380,8 +382,8 @@ earlySupport.analytics.events = [
+ ];
+ const earlyDebrief = buildTutorDebrief(earlySupport, algebraCart, 'en');
+ assert.equal(
+-  earlyDebrief.demonstrated.find(item => item.concept_id === 'expands_first_square').support_status,
+-  'evidence_after_logged_support',
++  earlyDebrief.graph_progress.find(item => item.concept_id === 'expands_first_square').support_status,
++  'progress_after_logged_support',
+ );
+ assert.ok(
+   earlyDebrief.follow_up.some(item => item.concept_id === 'expands_first_square'),
+@@ -397,8 +399,8 @@ for (const sourceId of ['completion.open_concern.unresolved', 'recovery.support_
+     { type: 'concept_lit', concept_id: 'result', turn: 2 }];
+   const report = buildTutorDebrief(limited, cart);
+   assert.equal(report.support.length, 0, 'unavailable help cannot be reported as supplied');
+-  assert.equal(report.demonstrated.find(item => item.concept_id === 'result').support_status,
+-    'independence_unassessed', 'a limitation cannot establish assisted work');
++  assert.equal(report.graph_progress.find(item => item.concept_id === 'result').support_status,
++  'progress_without_prior_logged_support', 'a limitation cannot establish assisted work');
+   assert.equal(report.unresolved_support.length, 1, 'a correct result does not erase an open concern');
+   assert.equal(report.unresolved_support[0].source_id, sourceId);
+   assert.equal(report.support.length, 0, 'an unresolved/repeated handoff is not falsely reported as supplied teaching');
+@@ -487,8 +489,8 @@ misconceptionOnly.analytics.events = [
+   { type: 'misconception', concept_id: 'result', turn: 1 },
+   { type: 'concept_lit', concept_id: 'result', turn: 2 },
+ ];
+-assert.equal(buildTutorDebrief(misconceptionOnly, cart).demonstrated.find(item => item.concept_id === 'result').support_status,
+-  'independence_unassessed', 'an observed mistake is not evidence that help was delivered');
++assert.equal(buildTutorDebrief(misconceptionOnly, cart).graph_progress.find(item => item.concept_id === 'result').support_status,
++  'progress_without_prior_logged_support', 'an observed mistake is not evidence that help was delivered');
+ console.log('Unavailable help, observed difficulty and actual assistance stay distinct across save/reopen.');
+ 
+ // Later evidence qualifies an earlier support limitation, without erasing a

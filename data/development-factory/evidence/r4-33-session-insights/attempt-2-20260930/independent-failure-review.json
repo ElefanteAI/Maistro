@@ -1,0 +1,42 @@
+{
+  "schema": "maestro-r4-independent-failure-review-v1",
+  "reviewer": "attempt2_causal_review",
+  "model": "gpt-6.1-sol",
+  "verdict": "REJECT_STOP_REVERT",
+  "review_scope": "Exact attempted patch and retained logs; read-only source trace, zero reruns",
+  "patch_sha256": "f774f51b8545bdca4e6132daa7460a49f1cb0c470604cc9d3576b759e5b4deb3",
+  "findings": [
+    {
+      "failure": "foobar(x)+3 assertion",
+      "classification": "evaluator formatting defect",
+      "basis": "Logged full span foobar(x) + 3 with null fingerprint; verifier line88 tests contiguous formatting. Later checks not reached."
+    },
+    {
+      "failure": "observedReceipt null",
+      "classification": "product parser regression",
+      "basis": "Patch algebraic-equivalence line222 absorbs prose before parenthesis across whitespace, including use/gives/since; line443 rejects whole claim set, solution-completion792-801 denies receipt."
+    },
+    {
+      "failure": "Tutor solution_completion null",
+      "classification": "downstream missing-receipt regression",
+      "basis": "Existing Tutor verifier237 assigns assessSolutionCompletion; this does not diagnose the separate reopen metadata defect."
+    },
+    {
+      "failure": "routeClaimContext undefined",
+      "classification": "product integration failure",
+      "basis": "Declaration scoped to sourceGroundedConcernCandidate223, used by separate buildAuthoredTeachingCatalog467."
+    }
+  ],
+  "static_unverified_findings": [
+    "Concern helper returns array but caller expects candidate; patch teaching-selection236.",
+    "addCandidate205-207 drops expressionMismatch expected by orchestrator1630."
+  ],
+  "causal_contract": "Complete supported claims, explicit source ownership, preserve valid work, separate observed error and delivered assistance remain necessary; failed implementation does not establish them.",
+  "future_dependency": "Agree shared interpretation interface: prose versus unknown math without truncation; original provenance; operand-to-source-to-result ownership; candidate shape and lossless metadata through teaching and Tutor consumers.",
+  "formal_factory_review": "Unavailable: reviewer ID, token and credential configuration absent. This independent agent verdict is advisory, not factory acceptance.",
+  "resources": {
+    "provider_calls": 0,
+    "verifier_reruns": 0,
+    "coordination_tokens": "unknown"
+  }
+}

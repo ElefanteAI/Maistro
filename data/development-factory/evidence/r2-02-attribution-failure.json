@@ -1,0 +1,40 @@
+{
+  "schema": "maestro-factory-attempt-failure-v1",
+  "task_id": "R2-02-gate-reconciliation",
+  "attempt_id": "f91f955c-e773-4769-819a-94a593b338d5",
+  "reason": "actor_attribution_mismatch",
+  "claimed_actor": "luna-worker",
+  "observed_editors": [
+    "luna-worker",
+    "codex-coordinator"
+  ],
+  "worker_paths": [
+    "scripts/verify-english-production.js",
+    "scripts/verify-model-identity.js",
+    "scripts/verify-demo-candidate-negative.js"
+  ],
+  "coordinator_paths": [
+    "package.json",
+    ".github/workflows/cartridge-compiler.yml",
+    ".github/workflows/windows-installer.yml",
+    "scripts/release/README.md"
+  ],
+  "checks": {
+    "synthetic_candidate_contract": "63/63 pass",
+    "default_identity": "pass",
+    "candidate_preparation_identity": "pass",
+    "real_english_gate": "rejects IN_DEVELOPMENT as required"
+  },
+  "provider_calls": 0,
+  "qualification": "not claimed",
+  "next": "Admit a corrected verification task with explicit actor/reviewer policy; preserve these edits and failed attempt.",
+  "file_sha256": {
+    "scripts/verify-english-production.js": "95cac5d538799f3b0dfd361dccc1775fb9cda4f2de51cdbba618356a996cb865",
+    "scripts/verify-model-identity.js": "5ab7c9e2f0067da4f6c9881a5ac0dc5b9fd0c3589231fc439a3c620c150c2b61",
+    "scripts/verify-demo-candidate-negative.js": "94c16d45bffba0a7373168667486aa85ebf948245144d26dda543886b1e73efe",
+    "package.json": "9499bfa07ef86758fbc4862a0b94ba6d6a85cbe2ec972c7725e00ad4b128b86a",
+    ".github/workflows/cartridge-compiler.yml": "685e885d4b64259df3c3e46d2d53da6ac42def686d88ef5094316470a714d8af",
+    ".github/workflows/windows-installer.yml": "6ef69c84d89446ff5c0ffa247a36ad934bea52c3c12bbb101f6713a54c9fa490",
+    "scripts/release/README.md": "929bfca2f0b2512f047bb4762238577239c306f29ae8e3843bf771c7ce255148"
+  }
+}

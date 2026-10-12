@@ -9,6 +9,8 @@ MAESTRO is a **Socratic math tutor**. It uses a cartridge-defined concept graph 
 
 This document describes the implemented mechanisms and their intended contracts, not proof that every live reply satisfies them. Observed gaps, experimental flags and exact candidate qualification belong only in [current work](../development/current-work.md). A dependency graph is not a compulsory dialogue script, and ordinary mathematical validation does not establish general semantic understanding.
 
+The [cartridge contract](cartridges.md#source-selected-teaching-and-optional-verified-solution-routes) owns the booklet teaching rule. The cartridge supplies source facts, mathematical relationships and the taught process; shared interpretation assesses the learner's work; response selection chooses relevant teaching; Tutor reporting preserves what was demonstrated, assisted, mistaken or unassessed. These consumers currently use capability-specific paths. Successful concept or route validation does not prove that contradictory work was detected, addressed or reported consistently across those paths. The required reconciliation and its evidence remain in current-work; this architecture overview does not assert that a unified claim contract is already implemented.
+
 ---
 
 ## The Socratic Method
@@ -96,7 +98,7 @@ Keywords are legacy fallback only. The production direction is spec-driven struc
 
 See "Earned Evidence Rule" below for how lit concepts make their values/expressions available to the tutor without redaction.
 
-Misconceptions and numeric/validation patterns are deterministic. The LLM supplies tutoring language, not additional mastery evidence.
+Declared misconception checks and supported numeric/structural validation patterns are deterministic within their implemented coverage. Missing declarations, unsupported syntax or gaps between consumers can leave a wrong claim undetected; these checks do not guarantee complete error diagnosis. The LLM supplies or selects tutoring language, not additional mastery evidence.
 
 ### 2. Numeric Validation and Validation Patterns *(always on when configured)*
 

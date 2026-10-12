@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-14-named-side-evidence",
+    "title": "Recognize source-owned named-side cosine work in a mixed learner turn",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-11-evidence-provenance"],
+    "acceptance_criteria": [
+      "Diagnose why the S4Q11 natural ∠BAC, AB/AC/BC side equations, inverse cosine and rounded result light only one of six concepts in verify-solution-completion-integration.js; identify the first missing owned witness before editing.",
+      "Recognize each mathematically demonstrated source-owned concept without granting credit to a different triangle angle, wrong side relation, false equality, copied tutor answer or question-only claim. Keep the separate route receipt from inventing mastery.",
+      "node scripts/verify-solution-completion-integration.js exits 0 with the existing 6/6 assertion and added negative transfer where needed; record source hashes, elapsed time and zero model calls. Independent review is limited to this focused integration contract."
+    ],
+    "baseline_paths": ["lib/concept-evidence.js", "lib/numeric-result-evidence.js", "lib/algebraic-equivalence.js", "scripts/verify-solution-completion-integration.js", "data/cartridges/sec4/s4q11_cosine_law.json"],
+    "allowed_paths": ["lib/concept-evidence.js", "lib/numeric-result-evidence.js", "lib/algebraic-equivalence.js", "scripts/verify-solution-completion-integration.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["sol-specialist"], "allowed_providers": ["none"],
+      "data_scope": "local-named-side-cosine-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["first missing witness diagnosis", "six-of-six and negative checks", "actual focused exit", "source hashes"],
+    "review_policy": { "criteria_version": "R4-14-v1", "independent_reviewer": true, "allowed_reviewers": ["codex-coordinator"] },
+    "failure_action": "Retain the red assertion and name any out-of-scope owner; do not grant graph mastery from route completion alone.",
+    "resume_point": "Claim before editing evidence paths; R4-13 owns route intent and selector fixture in different files."
+  }
+}

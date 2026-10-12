@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import {
   assessSolutionCompletion,
   acceptedSolutionCompletion,
+  acceptedSolutionCompletionProvenance,
+  createSolutionCompletionProvenance,
   isLessonComplete,
   snapshotSolutionCompletion,
   solutionCompletionContractError,
@@ -172,6 +174,24 @@ check('compact outcome contains hashes and route facts but no transcript text', 
 check('snapshotting an accepted compact outcome remains compact and deterministic', () => {
   const second = snapshotSolutionCompletion(cart, { history: [], solutionCompletion: clone(compactSnapshot) });
   assert.deepEqual(second, compactSnapshot);
+});
+
+check('verified-solution provenance is content-free, immutable across snapshots, and legacy absence stays unknown', () => {
+  const provenance = createSolutionCompletionProvenance(observedReceipt, 7, '2026-09-30T18:00:00.000Z');
+  const live = { history: [], solutionCompletion: observedReceipt, solutionCompletionProvenance: provenance };
+  const snapshot = snapshotSolutionCompletion(cart, live);
+  assert.equal(snapshot.provenance.original_turn, 7);
+  assert.equal(snapshot.provenance.accepted_at, '2026-09-30T18:00:00.000Z');
+  assert.equal(acceptedSolutionCompletionProvenance(cart, { history: [], solutionCompletion: snapshot }), snapshot.provenance);
+  assert.equal(acceptedSolutionCompletionProvenance(cart, { history: [], solutionCompletion: compactSnapshot }), null,
+    'legacy snapshots do not acquire reconstructed chronology');
+  assert.equal(acceptedSolutionCompletionProvenance(cart, { history: [], solutionCompletion: null,
+    solutionCompletionProvenance: provenance }), null, 'provenance without an accepted receipt fails closed');
+  const changed = clone(snapshot);
+  changed.provenance.original_turn = 6;
+  assert.equal(acceptedSolutionCompletion(cart, { history: [], solutionCompletion: changed }), null,
+    'provenance integrity failure invalidates its compact receipt');
+  assert.ok(!JSON.stringify(snapshot).includes(t2), 'provenance snapshot contains no learner text');
 });
 
 check('historical intermediate and current final proof may compose', () => {

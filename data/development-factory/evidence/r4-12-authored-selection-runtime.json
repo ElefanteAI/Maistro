@@ -1,0 +1,41 @@
+{
+  "schema": "maestro-factory-r4-12-runtime-evidence-v1",
+  "task_id": "R4-12-authored-selection-runtime",
+  "attempt_id": "f332f17c-d4e6-4378-a31a-f2a392e48de4",
+  "requirement_ids": ["R4"],
+  "observed_case": {
+    "cartridge_id": "s3q02",
+    "learner_message": "Why do we expand each square first?",
+    "response": "Your question is still open: \"Why do we expand each square first?\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.",
+    "pedagogy_source": "cartridge",
+    "kind": "completion_concern_unresolved",
+    "mode": "local-fallback",
+    "lit_count": 0,
+    "accepted_fake_selector_completions": 0,
+    "real_provider_calls": 0
+  },
+  "diagnosis": [
+    "The first learner turn is classified as an open concern. The completion-concern route owns the explicit why question.",
+    "The focused authored catalog contains understands_strategy.formula_explanation and recovery_scaffold. The formula explanation lists an expansion procedure but does not explain why separate expansion is required or preferable. The open-concern relevance gate excludes both entries, so authored-selection delivery is disabled.",
+    "The source-authored product_then_square teaching_explanation says separate expansion is not inherently better and the alternative route is valid. learnerRequestsRouteComparison returns false for the learner message, so authoredSolutionRouteSupport and sourceGroundedConcernCandidate return null. The route-intent classifier lives in lib/solution-completion.js, outside this packet's allowed edit paths.",
+    "The test fake provider requires a selector prompt. Runtime proceeds to guarded natural tutoring after finding no direct authored support; the fake rejects the non-selector request, and the runtime records the concern unresolved. Zero valid selector completions were observed. The fake HTTP request count was not separately instrumented.",
+    "Changing the fixture to expect the three-step procedure would make the gate green while failing to answer the learner's why question. This conflicts with the current explicit-open-concern contract; no product code or fixture expectation was changed."
+  ],
+  "focused_check": {
+    "command": "node scripts/verify-tutor-brief-runtime.js",
+    "exit_code": 1,
+    "elapsed_ms": 3030,
+    "failure": "Expected pedagogy_source authored_selection; actual cartridge",
+    "output_path": "data/development-factory/evidence/r4-12-focused-output.txt",
+    "output_sha256": "7833896ed80edab74582b6586dba284e4b57ce0c80423db474092dfea368440a"
+  },
+  "source_sha256": {
+    "lib/session-orchestrator.js": "cd11fb6ca552cee45639572f8018275349a3dbc15181323aefb93f16de701952",
+    "lib/authored-teaching-selection.js": "9a3a211cc0cef7231b3bc2cd93b72b410c61e8562cb81a6a11a84d41499973b1",
+    "scripts/verify-tutor-brief-runtime.js": "c138f80a67741ab17ad3261fa225c50f011f3f228d7e45d8207eb66822f7bea4",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "89a61c0ee119c1a977821196248372fb9c0bf7a5ff8d336afe930437e7ebad5e",
+    "lib/solution-completion.js": "935512a5f757e43119a434c8c07a635d231a2d47b0ff95bc7647f86b25a9b3a4"
+  },
+  "result": "failed",
+  "stop_condition": "Packet acceptance requires a passing focused verifier without weakening the explicit question or changing out-of-scope route-intent ownership. The sole claimed attempt is retained failed. No full runtime or live teaching quality is claimed."
+}

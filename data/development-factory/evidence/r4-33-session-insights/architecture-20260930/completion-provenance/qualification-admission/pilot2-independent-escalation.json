@@ -1,0 +1,30 @@
+{
+  "schema": "maestro.independent-provider-escalation-review.v1",
+  "reviewed_at": "2026-09-30T21:05:21.7934800Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "FAIL_ACTUAL_PILOT2_BLOCK_96",
+  "lesson_record": "data/benchmarks/lessons/s3q02_challenger_2026-09-30T21-01-49-823Z.json",
+  "runtime": "b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+  "preflight_passed": true,
+  "recorded_config_sha256": "ffad82f32c0ef315e94436199becb2088535073ccb8ff732778dcba47cd55ef0",
+  "upstream_host": "inference-api.nousresearch.com",
+  "upstream_requests": 1,
+  "upstream_status": 403,
+  "blocked_local_retries": 3,
+  "local_requests_seen": 4,
+  "tutor_student_turns": 0,
+  "tutor_events": 0,
+  "qualified": false,
+  "factory_failure": "factory_runner:resource_usage_unknown",
+  "causal_boundary": "First exact-model inference request was denied upstream before any learner reply; local 429 retries are cap enforcement, not evidence of upstream rate limiting.",
+  "key_wiring_assessment": "Reviewed code correctly overrides upstream bearer when env.NOUS_API_KEY exists. Artifact confirms executed config hash but contains no credential-mode/presence attestation or initial 403 denial body; actual key selection cannot be independently distinguished from omission using this retained record alone.",
+  "dependency": "Authoritative provider admission for this credential/account, exact inference endpoint, Solar free model and Hermes request/tag contract, plus nonsecret confirmation of effective bearer selection. Models GET 200 and incomplete POST 400 do not establish chat permission or entitlement.",
+  "retention_decision": "Retain optional auth adapter only as unqualified runner transport capability: source/security checks pass, no frozen product change, no-key behavior preserved. It is not a solved auth defect or pilot qualification and cannot admit 96 cases.",
+  "stop_rule": "Stop provider/auth repair loop. No third same transport fix, model substitution, fallback or criteria weakening.",
+  "non_provider_actions": [
+    "Preserve both failed pilots, Tutor exports, exact runner hashes and claims",
+    "Record provider admission dependency and unknown usage without inventing zero cost/tokens",
+    "Keep frozen product and prior scoped/150 proof separate from failed learner-generator pilot"
+  ],
+  "scope": "Independent read-only escalation; no source changes, provider calls or tests"
+}

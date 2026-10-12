@@ -1,0 +1,49 @@
+{
+  "schema": "maestro-factory-r4-13-route-runtime-evidence-v1",
+  "task_id": "R4-13-route-concern-runtime",
+  "attempt_id": "68ea162c-e2cb-489f-92fa-4201cac87af4",
+  "requirement_ids": ["R4"],
+  "implementation": {
+    "owner": "lib/solution-completion.js",
+    "change": "Recognize a why question about the order of expanding squares as route-comparison intent when the question itself names expansion, a square, and a first-or-separate order cue. This is independent of learner route proof and does not mark a concept LIT.",
+    "fixture": "scripts/verify-tutor-brief-runtime.js now asserts the S3Q02 authored product-then-square explanation for the why question and retains a separate fake selector turn using an exact catalog ID.",
+    "negative_checks": "English and French definition and numeric questions stay outside route comparison; solution completion remains null and session state unchanged for the why question. The existing verified product-prefix route and wrong-prefix negatives still pass."
+  },
+  "actual_runtime": {
+    "cartridge_id": "s3q02",
+    "learner_message": "Why do we expand each square first?",
+    "pedagogy_source": "authored_selection",
+    "mode": "clarification",
+    "response_equals": "solution_routes.product_then_square.teaching_explanation.en",
+    "response_excerpt": "Expanding separately is not inherently better: the trinomial square uses three squares plus three doubled cross-products, versus nine products.",
+    "lit_count": 0,
+    "fake_selector_calls_for_this_turn": 0,
+    "independent_fake_selector_calls": 1,
+    "real_model_calls": 0,
+    "private_selector_metadata_in_student_response": false
+  },
+  "checks": [
+    {
+      "command": "node scripts/verify-solution-completion.js",
+      "exit_code": 0,
+      "elapsed_ms": 593,
+      "output_path": "data/development-factory/evidence/r4-13-solution-output.txt",
+      "output_sha256": "e9e1512a8ad246b42ee0fa140aa420baeed3720242f76ca1360d7fe37aabf7a0"
+    },
+    {
+      "command": "node scripts/verify-tutor-brief-runtime.js",
+      "exit_code": 0,
+      "elapsed_ms": 1802,
+      "output_path": "data/development-factory/evidence/r4-13-runtime-output.txt",
+      "output_sha256": "19dba0278e540f234a70a017e8402157956676c90971c459fbe786f2d6819713"
+    }
+  ],
+  "source_sha256": {
+    "lib/solution-completion.js": "053d4c124081f2d747aefc36ab555552a9d03c778108e4e5ac5bc10c060ba6ae",
+    "scripts/verify-solution-completion.js": "11905d36ec32e17767a1096aa546c6fc1defa358a6398cd7e580d63d5dec1019",
+    "scripts/verify-tutor-brief-runtime.js": "b5b74f6c0b0b7dbd57c9681805e12354504a1d6dae88fde19b18145f2a647aba",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "89a61c0ee119c1a977821196248372fb9c0bf7a5ff8d336afe930437e7ebad5e"
+  },
+  "unresolved_risk": "A separate exploratory fake-selector probe chose conversation_anchors.clarification_responses.sign_errors for the strategy turn 'I can expand the two squares separately, then multiply the trinomials.' The runtime delivered that mathematically true but irrelevant downstream correction as authored_selection. Selector relevance is a separate shared-owner concern; this route-intent attempt does not repair or accept it.",
+  "scope_limit": "Focused local route and fake-provider fixtures only. No live Gemma4 teaching, full runtime suite, or release acceptance is claimed."
+}

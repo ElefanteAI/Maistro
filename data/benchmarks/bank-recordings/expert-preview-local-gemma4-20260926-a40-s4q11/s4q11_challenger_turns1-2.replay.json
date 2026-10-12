@@ -1,0 +1,458 @@
+{
+  "schema": "maestro-saved-student-replay-v1",
+  "qualification": false,
+  "note": "Deterministic saved-message diagnostic, not a new Hermes persona or expert review.",
+  "selected_input_turns": [
+    1,
+    2
+  ],
+  "started_at": "2026-09-26T15:42:17.115Z",
+  "input_path": "data/benchmarks/lessons/s4q11_challenger_2026-09-26T14-24-44-826Z.json",
+  "input_sha256": "075a4fa0b669583d466dbd3bf057ce9dee47d526a1d7aa3041a3d3da52f19129",
+  "question_id": "s4q11",
+  "session_id": "saved-replay-s4q11-1790437337115",
+  "expected_runtime_sha256": "a068158809cbf17e9599dd95f30a86021fd0808a47945019f46a797947111641",
+  "observed_runtime_sha256": "a068158809cbf17e9599dd95f30a86021fd0808a47945019f46a797947111641",
+  "model": "gemma4:e2b-it-qat",
+  "turns": [
+    {
+      "n": 1,
+      "student": "∠BAC is at vertex A, and the side opposite it is BC = 9 m. I get that. But honestly, since all three sides are already labelled (7, 9, 15), why are we doing this step-by-step buildup? I'd just go straight to the cosine rule: cos(A) = (AB² + AC² − BC²) / (2·AB·AC) = (49 + 225 − 81) / (2·7·15) = 193/210, then A = arccos(193/210). That gives the answer in one shot. What's the tutor's way adding that my way misses?",
+      "http_status": 200,
+      "tutor": "Yes. With all three side lengths known and angle BAC requested, the cosine law is the direct method. The step-by-step prompts are a scaffold, not a requirement; your cosine-law work is a valid route. A perpendicular derivation is optional if you want to explore why the formula works.",
+      "active_step_id": "applies_inverse_cosine",
+      "lit_count": 4,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 2,
+      "student": "Okay, so cos(A) = 193/210 and A = arccos(193/210) gives the answer directly — that's what the question actually asks for. I get that the perpendicular derivation shows where the formula comes from, but is that really necessary here, or is it just extra work when the cosine rule already does the job in one step?",
+      "http_status": 200,
+      "tutor": "No. The perpendicular/Pythagoras derivation is optional; it explains where the cosine law comes from. Here, all three side lengths are given and angle A is the unknown, so using the cosine law to find cos(A) and then inverse cosine is a complete route. Continue by evaluating your inverse cosine; you do not need to derive the formula first.",
+      "active_step_id": "applies_inverse_cosine",
+      "lit_count": 4,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    }
+  ],
+  "start": {
+    "status": 200,
+    "body": {
+      "response": "Welcome! Let's read the diagram first.\n\nFirst question: which vertex is named by ∠BAC, and which labelled side is opposite that angle?",
+      "progress_label": "Step 1/6: Understand goal",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 0,
+      "total_concepts": 6,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": false,
+      "resumed_from_snapshot": false,
+      "diagram": {
+        "type": "crafted_svg",
+        "svg": "<svg viewBox=\"0 0 560 340\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"560\" height=\"340\" fill=\"#faf8f4\" rx=\"8\"/>\n<path d=\"M52,132 L210,270 L480,270 Z\" fill=\"none\" stroke=\"#172121\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M80.6,157.0 A38,38 0 0,0 88.2,143.7\" fill=\"none\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"88\" y=\"158\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">?</text>\n<text x=\"43\" y=\"118\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">A</text>\n<text x=\"210\" y=\"300\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">B</text>\n<text x=\"500\" y=\"278\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"start\">C</text>\n<text x=\"120\" y=\"220\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">7m</text>\n<text x=\"345\" y=\"308\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">9m</text>\n<text x=\"282\" y=\"186\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">15m</text>\n<circle cx=\"52\" cy=\"132\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"210\" cy=\"270\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"480\" cy=\"270\" r=\"5\" fill=\"#111\"/>\n</svg>",
+        "description": "Triangle ABC with A at upper-left, B lower-left, and C at the right. The sides are labelled AB = 7 m, BC = 9 m, and AC = 15 m. Angle BAC at vertex A is marked with a question mark."
+      },
+      "diagram_visible": true,
+      "concept_tag": "Trigonometry — Cosine law",
+      "study_tip": "Formula: a² = b² + c² − 2bc·cos A. Make sure to identify which side is opposite which angle.",
+      "formulas": "a² = b² + c² − 2bc·cos A",
+      "problem_text": "11. The following diagram is given:\n\nWhat is the measure of angle BAC? Round your answer to the nearest degree.",
+      "active_step_id": "understands_goal",
+      "kind": "opening",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "understands_goal": "BLOCKED",
+        "writes_cosine_law": "UNLIT",
+        "substitutes_values": "UNLIT",
+        "isolates_cos_a": "UNLIT",
+        "applies_inverse_cosine": "UNLIT",
+        "rounds_answer": "UNLIT"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [],
+          "unassessed": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find angle A given three sides"
+            },
+            {
+              "concept_id": "writes_cosine_law",
+              "description": "writes a² = b² + c² − 2bc·cos(A)"
+            },
+            {
+              "concept_id": "substitutes_values",
+              "description": "substitutes a=9, b=15, c=7 to get 81 = 274 − 210·cos(A)"
+            },
+            {
+              "concept_id": "isolates_cos_a",
+              "description": "solves for cos(A) ≈ 0.919"
+            },
+            {
+              "concept_id": "applies_inverse_cosine",
+              "description": "calculates A = cos⁻¹(0.919) ≈ 23°"
+            },
+            {
+              "concept_id": "rounds_answer",
+              "description": "rounds to 23°"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find angle A given three sides",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "writes_cosine_law",
+              "description": "writes a² = b² + c² − 2bc·cos(A)",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-26T15:42:17.136Z",
+        "elapsed_seconds": 0,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 6,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "understands_goal",
+          "active_concept_description": "understands we need to find angle A given three sides",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 0,
+          "productive": 0,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": null,
+          "counts": {}
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": null,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "coherence": {
+        "pre_active_step_id": "understands_goal",
+        "post_active_step_id": "understands_goal",
+        "coached_step_id": "understands_goal",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true
+      },
+      "usage": null
+    }
+  },
+  "tutor_export": {
+    "status": 200,
+    "body": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "saved-replay-s4q11-1790437337115",
+      "cartridge_id": "s4q11",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-09-26T15:42:19.062Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "meta": {
+        "locale": "en",
+        "version": "6.11.0",
+        "cartridge_title": "Triangle — Three Sides (Q11)",
+        "concept_tag": "Trigonometry — Cosine law"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find angle A given three sides",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "writes_cosine_law",
+              "description": "writes a² = b² + c² − 2bc·cos(A)",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "substitutes_values",
+              "description": "substitutes a=9, b=15, c=7 to get 81 = 274 − 210·cos(A)",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "isolates_cos_a",
+              "description": "solves for cos(A) ≈ 0.919",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            }
+          ],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_explanation",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_followups.1",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            }
+          ],
+          "unassessed": [
+            {
+              "concept_id": "applies_inverse_cosine",
+              "description": "calculates A = cos⁻¹(0.919) ≈ 23°"
+            },
+            {
+              "concept_id": "rounds_answer",
+              "description": "rounds to 23°"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_followups.1",
+              "turn": 2,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "follow_up": [
+            {
+              "concept_id": "applies_inverse_cosine",
+              "description": "calculates A = cos⁻¹(0.919) ≈ 23°",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "rounds_answer",
+              "description": "rounds to 23°",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-26T15:42:17.136Z",
+        "elapsed_seconds": 2,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 4,
+          "total": 6,
+          "percent": 67,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "applies_inverse_cosine",
+          "active_concept_description": "calculates A = cos⁻¹(0.919) ≈ 23°",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 2,
+          "productive": 2,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.5
+        },
+        "modes": {
+          "current": "clarification",
+          "counts": {
+            "clarification": 2
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 2,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "understands_goal": "LIT",
+        "writes_cosine_law": "LIT",
+        "substitutes_values": "LIT",
+        "isolates_cos_a": "LIT",
+        "applies_inverse_cosine": "BLOCKED",
+        "rounds_answer": "UNLIT"
+      },
+      "concept_states_summary": {
+        "LIT": 4,
+        "BLOCKED": 1,
+        "UNLIT": 1
+      },
+      "mastery_summary": {
+        "lit": 4,
+        "total": 6,
+        "percent": 67,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "clarification": 2
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "understands_goal"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "writes_cosine_law"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "substitutes_values"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "isolates_cos_a"
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_explanation"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 4
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 4
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_followups.1"
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-09-26T15:42:19.065Z"
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "R1-06-station-freshness",
+  "attempt_id": "d6db41d5-af9e-4685-8074-91ab2207a0b3",
+  "baseline_sha256_before_edit": "52a169d8b6e617bbf4b1ae430db21bbb35d7c86abe396dc6ec5285de821d9e26",
+  "baseline_sha256_after_edit": "620847334a0e119cc93a2da7f1d69bc81d6bb6a2756aebde753c1481d7754161",
+  "source_sha256": {
+    "public/index.html": "5d512b8f30c9d4ca0a4d03cf30cfee62c7c8d0f683ffd420d4037da4be08476f",
+    "data/i18n/ui/en.json": "c6be5f3ec2c173525d7cb5a1aaa33ec2fb0ab4c4a387fc2d5560277543be96e7",
+    "data/i18n/ui/fr.json": "eed7b2038a64b40a13a6b821561f3e3bd9095cca9378aea9643800bd45c178c3",
+    "scripts/verify-development-factory-station.js": "0b1c1c98432805fea08a52dff2da3c993186acbc4c4ce7002d697372a2a03a7c"
+  },
+  "checks": [
+    {
+      "command": "node scripts/verify-development-factory-station.js",
+      "exit_code": 0,
+      "output_path": "data/development-factory/evidence/r1-06-station.txt",
+      "output_sha256": "251977ae55c484a12b0e80b877336f84922c64c82be9345b699a4ff479738160"
+    },
+    {
+      "command": "node scripts/i18n/audit_ui.js",
+      "exit_code": 1,
+      "output_path": "data/development-factory/evidence/r1-06-ui-audit.txt",
+      "output_sha256": "80fc4d90c0eb641c3ce5860956b6a6ecb9649826f86b2b00725e92e5e05f9b1d"
+    }
+  ],
+  "provider_calls": 0
+}

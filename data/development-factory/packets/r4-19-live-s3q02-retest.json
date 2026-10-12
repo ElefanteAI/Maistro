@@ -1,0 +1,37 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-19-live-s3q02-retest",
+    "title": "Retest the valid S3Q02 product-then-square route through local Gemma4 and Tutor",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R1-05-local-model-gateway", "R4-03-tutor-token-ui", "R4-18-runtime-stable-source"],
+    "acceptance_criteria": [
+      "Pin the exact current runtime, S3Q02 cartridge and local Gemma4 digest. Through the bounded loopback gateway, submit the saved R4-02 valid product-then-square learner turn in the English Student UI and preserve the complete actual reply.",
+      "Inspect the same-session authenticated Tutor UI and export, then save/reopen or reload and record exactly which Student and Tutor state persists. Judge whether the teaching honors the valid route and whether Tutor evidence matches the learner's work; retain any failed teaching or UI result.",
+      "Reconcile every gateway reservation, call status and observed token count before finishing. Independent review is limited to this one live current-source diagnostic case; it does not qualify 150 interactions, 96 lessons or a Windows artifact."
+    ],
+    "baseline_paths": ["server.js", "public/index.html", "lib/session-orchestrator.js", "lib/authored-teaching-selection.js", "lib/solution-completion.js", "scripts/development-factory-ollama-gateway.js", "data/benchmarks/demo-candidate.json", "data/cartridges/sec3/s3q02_polynomial_expansion.json"],
+    "allowed_paths": ["data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"], "allowed_providers": ["ollama"],
+      "data_scope": "local-source-cleared-s3q02-ui-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 4, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {
+      "question_id": "s3q02", "locale": "en", "cartridge_sha256": "89a61c0ee119c1a977821196248372fb9c0bf7a5ff8d336afe930437e7ebad5e", "cartridge_version": "6.10.0",
+      "expected_runtime_sha256": "86dd5e9475e2c8aafa8a78becd297898c1e887d7e71d8bab0760ffb6ac52dc2f",
+      "model": "gemma4:e2b-it-qat", "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c", "reasoning_effort": "none", "tutor_profile": "local"
+    },
+    "expected_evidence": ["complete Student UI turn and reply", "same-session authenticated Tutor UI and export", "save/reopen observations", "gateway reservations and token receipt", "source and model identity"],
+    "review_policy": { "criteria_version": "R4-19-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-critic"] },
+    "failure_action": "Retain failed teaching and all gateway reservations; diagnose before another model call.",
+    "resume_point": "Claim before opening the local model path; use only the gateway and stop at four calls or an unreconciled in-flight reservation."
+  }
+}

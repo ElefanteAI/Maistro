@@ -1,0 +1,32 @@
+{
+  "schema": "maestro.independent-qualification-admission-review.v1",
+  "reviewed_at": "2026-09-30T20:28:17.3676131Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "APPROVE_BOUNDED_EVALUATOR_CORRECTION",
+  "diagnosis": "Git status reports modified recovery-directive.js despite exact raw HEAD blob and checkout byte identity; text/EOL filtering makes cleanliness an unsuitable raw-content proxy.",
+  "diagnosed_path": "lib/recovery-directive.js",
+  "identical_raw_sha256": "99fd21695eb7bb435b03c66c7be0d5f73654d4545238855ba3de4459b04d7f43",
+  "permitted_change": "Replace tracked-content cleanliness proxy in existing qualification verifier with strict raw tracked HEAD-blob byte equality; add genuine changed-byte negative in that verifier.",
+  "required_preserved_guards": [
+    "Exact HEAD 2381a6c448e700634342f40deb5c5ea3d94b2c0b",
+    "Exact runtime b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+    "Existing model digest and source/harness/authorization/cartridge hashes",
+    "Existing 96-case budget and fail-stop gates",
+    "Reject untracked nonignored files, staged/index changes, missing tracked files and tree/path/mode changes"
+  ],
+  "forbidden_changes": [
+    "No product byte normalization",
+    "No Git attribute changes",
+    "No ignore-whitespace matching",
+    "No per-file exceptions",
+    "No fixture or architecture changes"
+  ],
+  "batch_pin_review": "Current batch checks exact HEAD and runtime and existing authorization/harness/source/cartridge identities before lock/execution; retargeting constants remains fail-closed.",
+  "evidence": [
+    "checkout-byte-diagnosis.json",
+    "scripts/hermes-qualification-batch.mjs:24-25,545-563",
+    "scripts/verify-hermes-qualification-batch.js:114-145"
+  ],
+  "scope": "Admission evaluator correction only. This does not accept the resulting verifier run, 96 lessons, whole R4 or release.",
+  "method": "Read-only source and retained diagnosis inspection; no tests, provider calls or product edits"
+}

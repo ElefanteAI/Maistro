@@ -1,10 +1,70 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildTutorDebrief, buildSessionAnalytics, buildSessionInsightSnapshot, createSessionAnalytics, outstandingOpenConcernTurns, recordMisconceptionInsight } from '../lib/session-analytics.js';
-import { assessSolutionCompletion, snapshotSolutionCompletion } from '../lib/solution-completion.js';
-import { buildInitialSession } from '../lib/session-fixture.js';
+import { assessSolutionCompletion, createSolutionCompletionProvenance, snapshotSolutionCompletion } from '../lib/solution-completion.js';
+import { buildInitialSession, buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
+import { prepareVisibleReply } from '../lib/session-orchestrator.js';
+import { getNextBlockedConcept } from '../lib/session-progress.js';
 import { numericResultAssertionStatus } from '../lib/numeric-result-evidence.js';
 
+// Selected authored help is attributed only if that response survives semantic
+// replacement. Exercise the real delivery guards and repeat/completion owners;
+// the local fallback builder supplies deterministic replies without inference.
+{
+  const attributionCart = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
+  const attributionStep = 'sets_angle_d_sine_law';
+  const original = 'The height is the perpendicular distance between the parallel bases. BD has an acute angle of 45° with the base line, so its perpendicular component is BD × sin(45°). AD spans a different vertical distance.';
+  const alternative = 'Which side is opposite angle D in triangle ABD?';
+  const sourceId = 'fixture.authored.correction';
+  const claimId = 'a'.repeat(64);
+  const observation = { type: 'observed_math_error', turn: 1, claim_id: claimId, source_id: 'fixture.route', source_sha256: 'b'.repeat(64),
+    expression_sha256: 'c'.repeat(64), raw_start: 0, raw_end: 4, witness: { variable_values: { x: 1 }, source_value: 9, claimed_value: 97 } };
+  const emit = ({ repeat = false, complete = false, deeper = false } = {}) => {
+    const active = buildSessionAtBlockedConcept(attributionCart, attributionStep);
+    active.analytics = createSessionAnalytics();
+    active.analytics.events = [structuredClone(observation)];
+    if (repeat) active.history = [{ role: 'assistant', content: original }];
+    if (deeper) active.history.push({ role: 'assistant',
+      content: "I can't verify a reply right now. What part of this calculation would you like to check?" });
+    if (complete) {
+      active.conceptStates = Object.fromEntries(Object.keys(attributionCart.concepts).map(id => [id, 'LIT']));
+      active.litCount = active.totalConcepts = Object.keys(attributionCart.concepts).length;
+    }
+    const calls = [];
+    const options = { pedagogy_source: 'authored_selection', authoredSourceId: sourceId,
+      authoredSupportConceptId: attributionStep, addressesClaimIds: [claimId], authoredExplanationSelected: true };
+    const out = prepareVisibleReply(original, 'clarification', options, {
+      cart: attributionCart, session: active, message: 'I am still working.', locale: 'en',
+      litAtTurnStart: active.litCount, targetIdAtTurnStart: attributionStep, wasAllLitAtTurnStart: false,
+      deps: { getNextBlockedConcept, buildLocalTutorReply: (_cart, _session, _message, _locale, request = {}) => {
+        calls.push(request.scaffoldTier || 0);
+        // Exhaust the ordinary fallback once; its real safe prompt is already
+        // in history, so the repeat owner must reach its deeper scaffold loop.
+        if (deeper && calls.length === 1) throw new Error('Synthetic local fallback unavailability');
+        return alternative;
+      }, enforcePreMasteryCompletionBoundary: text => text, redactPreMasteryLeakage: text => text },
+    });
+    assert.deepEqual(active.analytics.events.find(e => e.type === 'observed_math_error'), observation,
+      'response replacement must preserve the independent observation');
+    assert.equal(options.authoredSourceId, sourceId, 'caller selection metadata remains immutable');
+    return { out, calls };
+  };
+  const kept = emit().out;
+  assert.equal(kept.visibleReply, original, 'unchanged visible authored response is retained');
+  assert.equal(kept.emitOptions.authoredSourceId, sourceId);
+  assert.deepEqual(kept.emitOptions.addressesClaimIds, [claimId]);
+  assert.equal(kept.emitOptions.pedagogy_source, 'authored_selection');
+  for (const [name, control] of [['completion', { complete: true }], ['repeat alternative', { repeat: true }],
+    ['deeper scaffold', { repeat: true, deeper: true }]]) {
+    const { out, calls } = emit(control);
+    assert.notEqual(out.visibleReply, original, name + ' replaces the original authored response');
+    assert.equal(out.emitOptions.authoredSourceId, undefined, name + ' clears original authored source');
+    assert.equal(out.emitOptions.addressesClaimIds, undefined, name + ' clears original addressed claim links');
+    assert.notEqual(out.emitOptions.pedagogy_source, 'authored_selection', name + ' cannot claim original help delivery');
+    if (control.deeper) assert.ok(calls.some(tier => tier >= 2), 'deeper scaffold replacement branch is exercised');
+  }
+  console.log('VISIBLE ATTRIBUTION: GREEN (original/completion/repeat/deeper; independent observation retained)');
+}
 const cart = { concepts: {
   relation: { description: { en: 'Choose a relationship', fr: 'Choisir une relation' } },
   result: { description: { en: 'Calculate the result', fr: 'Calculer le résultat' } },
@@ -211,6 +271,24 @@ assert.deepEqual(routeDebrief.solution_completion, {
 });
 assert.equal(JSON.stringify(routeSession), routeBefore, 'debrief must not mutate route or graph state');
 assert.ok(!JSON.stringify(routeDebrief).includes(q17Lesson.turns[1].submitted_message), 'debrief must not expose raw learner route text');
+const provenanceRoute = { ...routeSession, analytics: createSessionAnalytics() };
+provenanceRoute.solutionCompletionProvenance = createSolutionCompletionProvenance(
+  routeSession.solutionCompletion, 5, '2026-09-30T18:00:00.000Z');
+provenanceRoute.analytics.events = [
+  { type: 'teaching_support', turn: 3, route_id: provenanceRoute.solutionCompletionProvenance.route_id,
+    source_id: `solution_routes.${routeSession.solutionCompletion.route_id}.teaching_explanation`,
+    source_sha256: provenanceRoute.solutionCompletionProvenance.source_sha256,
+    contract_sha256: provenanceRoute.solutionCompletionProvenance.contract_sha256 },
+  { type: 'verified_solution_completion', turn: 5, route_id: provenanceRoute.solutionCompletionProvenance.route_id,
+    source_sha256: provenanceRoute.solutionCompletionProvenance.source_sha256,
+    contract_sha256: provenanceRoute.solutionCompletionProvenance.contract_sha256,
+    proof_sha256: provenanceRoute.solutionCompletionProvenance.proof_sha256 },
+];
+const provenanceDebrief = buildTutorDebrief(provenanceRoute, q17, 'en');
+assert.equal(provenanceDebrief.solution_completion.original_turn, 5);
+assert.equal(provenanceDebrief.solution_completion.accepted_at, '2026-09-30T18:00:00.000Z');
+assert.equal(provenanceDebrief.support[0].subsequent_solution_evidence_turn, 5,
+  'later route evidence is projected only when source, contract and proof identities match');
 const noReceipt = { ...routeSession, solutionCompletion: null };
 assert.deepEqual(buildTutorDebrief(noReceipt, q17).verified_solution_results, [], 'expected values require an accepted receipt');
 assert.equal(buildTutorDebrief(noReceipt, q17).solution_completion, null);

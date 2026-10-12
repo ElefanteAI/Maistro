@@ -1,0 +1,56 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R2-03-gate-verification",
+    "title": "Independently verify the reconciled English gate after retained attribution failure",
+    "requirement_ids": ["R2"],
+    "requirement_version": "2026-09-27",
+    "depends_on": ["R2-01-gate-diagnostic"],
+    "acceptance_criteria": [
+      "The current executable gate, identity check, package command and release/Windows/PR workflows all use the pinned Gemma4/150/96 qualification contract while the real candidate remains blocked.",
+      "The positive synthetic fixture and focused rejection suite pass; the real production gate rejects IN_DEVELOPMENT without any provider call or readiness metadata edit.",
+      "Independent reviewer inspects the changed source and R2-02 failed attribution record, confirms the verification evidence and limits acceptance to contract reconciliation."
+    ],
+    "baseline_paths": [
+      "data/benchmarks/demo-candidate.json",
+      "data/benchmarks/local-tutor-corpus-en.json",
+      "scripts/verify-demo-candidate.js",
+      "scripts/verify-demo-candidate-negative.js",
+      "scripts/verify-english-production.js",
+      "scripts/verify-model-identity.js",
+      "package.json",
+      ".github/workflows/release.yml",
+      ".github/workflows/cartridge-compiler.yml",
+      ".github/workflows/windows-installer.yml",
+      "scripts/release/README.md"
+    ],
+    "allowed_paths": ["data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"],
+      "allowed_providers": ["none"],
+      "data_scope": "local-repository-contract-verification-only",
+      "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 120000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["focused test output", "real fail-closed gate output", "CI wiring and source hashes", "R2-02 failure reference"],
+    "review_policy": {
+      "criteria_version": "R2-03-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["luna-reviewer"]
+    },
+    "failure_action": "Retain failed verification and reopen the owning gate or workflow with an explicit new packet.",
+    "resume_point": "Independent review of exact evidence and changed source before declaring R2 contract reconciled."
+  }
+}

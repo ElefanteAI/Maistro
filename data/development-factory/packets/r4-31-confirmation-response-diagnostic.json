@@ -1,0 +1,82 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R4-31-confirmation-response-diagnostic",
+    "title": "Diagnose response routing for correct submitted work and a result-confirmation question",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Hypothesis to test: the exact correct-work confirmation in R4-29 is recognized by completion intent, but the live response is routed through a generic open-concern teaching generation path instead of a supported confirmation; confirm or reject using source control flow.",
+      "Using the frozen source at HEAD 2679bcaf35cce89d7776e19570163e4b47f336d2 and the exact R4-29 turn, record outputs from classifyLearnerIntent, classifyCompletionTurn, and the deterministic completion-close path; include a substantive valid product-then-square question and an incorrect-work negative case.",
+      "Trace the existing server/session dispatch branch responsible for the recorded turn-2 reply without making a model/provider call; distinguish recorded learner work and Tutor evidence from any claim of independent understanding.",
+      "No product source, test, release metadata, candidate manifest, or accepted evidence may be edited. Produce one JSON diagnosis artifact under the exact allowed evidence path; do not rerun the 150 gate, 96 lessons, browser journey, or model call."
+    ],
+    "baseline_paths": [
+      "server.js",
+      "lib/completion-close.js",
+      "lib/student-move-classifier.js",
+      "lib/session-orchestrator.js",
+      "lib/authored-teaching-selection.js",
+      "scripts/verify-completion-close.js",
+      "data/development-factory/evidence/r4-29-current-s3q02-journey.json",
+      "data/benchmarks/demo-candidate.json"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-31-completion-response-diagnostic.json"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "codex-coordinator"
+      ],
+      "allowed_providers": [
+        "no-model"
+      ],
+      "data_scope": "frozen-source-r4-response-boundary-diagnostic",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 300000
+      }
+    },
+    "identity_requirements": {
+      "question_id": "s3q02",
+      "locale": "en",
+      "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5"
+    },
+    "expected_evidence": [
+      "One JSON record with candidate commit, runtime and source/evidence hashes; exact learner-message classifiers; deterministic completion-close outputs; causal source branch for the recorded Tutor response; bounded negative and alternative-route observations; elapsed time and zero-provider-call receipt.",
+      "Record that a preliminary intake using altered scope-revision metadata was rejected before task creation; preserve the exact rejection and show the corrected intake reuses the existing approved scope revision."
+    ],
+    "review_policy": {
+      "criteria_version": "R4-31-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "astra-advisor"
+      ]
+    },
+    "failure_action": "Retain any incomplete or failed diagnostic; do not begin a source repair loop or repeat model calls. Escalate uncertain shared-engine behavior for independent review.",
+    "resume_point": "Stop after one evidence artifact or 300 seconds. The only writable path is the declared R4-31 JSON evidence file; source edits are outside this packet."
+  }
+}

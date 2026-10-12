@@ -1,0 +1,42 @@
+{
+  "schema": "maestro-r5-02-retry-boundary-evidence-v1",
+  "requirement_id": "R5",
+  "task_id": "R5-02-hermes-retry-boundary",
+  "attempt_id": null,
+  "candidate_commit": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+  "candidate_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+  "hermes_model_identity": "upstage/solar-pro4:free",
+  "baseline_sha256": null,
+  "baseline_source_hashes": {
+    "scripts/hermes-lesson.mjs": "44977006f0429cc5a228821737582ad2ea292f2628cda313e41d53ba20a9366b",
+    "scripts/verify-hermes-harness.js": "15c564c7b02271ee0e6f47bb1b31f3d76686c042971f5cceebaf37fb40191d82",
+    "scripts/hermes-config.mjs": "8b945dfb7009db3261a62939e8bb2b18383518dac8f166abd352e8004f3afb72",
+    "scripts/nous-request-meter.mjs": "bb86cefad8fff4933d6ff123259e709258167784d9a5dbb5227fa719fc15d8dc",
+    "data/benchmarks/demo-candidate.json": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892"
+  },
+  "observed_failure": "The original /api/chat loop retried recoverable HTTP 503 up to three additional times without conditioning on the authorization failure_action retain; no retry.",
+  "causal_hypothesis": "The retry loop ignored the authorized qualification request boundary.",
+  "bounded_change": "Limit authorized retain; no retry turns to one /api/chat attempt; retain the existing four-attempt behavior for other runs. Add mocked 503 regression assertions for single attempt, Tutor runtime_error, incomplete status, and no learner-role error; keep the successful retry control.",
+  "changed_file_diff": "diff --git a/scripts/hermes-lesson.mjs b/scripts/hermes-lesson.mjs\nindex d25a086..174cec0 100644\n--- a/scripts/hermes-lesson.mjs\n+++ b/scripts/hermes-lesson.mjs\n@@ -607,7 +607,9 @@ export async function runLesson(options, deps = {}) {\n     checkpoint(record, outputPath, `turn:${turn.n}:learner_ready`, deps);\n \n     let finalAttempt = null;\n-    for (let attemptIndex = 0; attemptIndex <= 3; attemptIndex += 1) {\n+    const noRetryAuthorizedTurn = record.run_authorization?.requested_limits?.failure_action === 'retain; no retry';\n+    const maxChatAttempts = noRetryAuthorizedTurn ? 1 : 4;\n+    for (let attemptIndex = 0; attemptIndex < maxChatAttempts; attemptIndex += 1) {\n       const chatBody = {\n         cartridge_id: record.cartridge_id,\n         session_id: record.session_id,\n@@ -628,7 +630,7 @@ export async function runLesson(options, deps = {}) {\n         body: JSON.stringify(chatBody),\n       }), deps);\n       finalAttempt = slot;\n-      if (!(result.http_status === 503 && result.json?.recoverable === true && attemptIndex < 3)) break;\n+      if (!(result.http_status === 503 && result.json?.recoverable === true && !noRetryAuthorizedTurn && attemptIndex < 3)) break;\n       if (deps.retryDelay) await deps.retryDelay(attemptIndex + 1);\n       else await new Promise(resolveDelay => setTimeout(resolveDelay, 1500 * (attemptIndex + 1)));\n     }\ndiff --git a/scripts/verify-hermes-harness.js b/scripts/verify-hermes-harness.js\nindex cdf7d68..871db40 100644\n--- a/scripts/verify-hermes-harness.js\n+++ b/scripts/verify-hermes-harness.js\n@@ -562,6 +562,31 @@ try {\n   }\n   equal(live.calls.find(call => call.url.endsWith('/api/chat')).body.message, exactLearner, 'HTTP body contains exact submitted message');\n   equal(record.turns[0].chat_attempts.length, 2, 'recoverable 503 creates a second bounded attempt');\n+\n+  const qualified503 = successfulFetch();\n+  const qualifiedResult = await runLesson({\n+    questionId: 's3q02', persona: 'normal', maxTurns: 1,\n+    outputPath: join(testRoot, 'qualified-recoverable-503.json'),\n+    baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',\n+  }, {\n+    pin, expectedRuntimeSha256: RUNTIME, claimRunAuthorization: input => ({\n+      manifest_path: 'injected-no-retry-authorization.json', manifest_sha256: 'f'.repeat(64),\n+      approved_by: 'verify-hermes-harness', decision: 'offline no-retry regression',\n+      expires_at: '2099-01-01T00:00:00.000Z',\n+      requested_limits: { failure_action: 'retain; no retry' },\n+      claim: { question: input.questionId, persona: input.persona, output_file: input.outputPath, attempt: 1, max_attempts: 1 },\n+    }),\n+    fetchImpl: qualified503.fn, hermesOnce: fakeHermes(exactLearner), retryDelay: async () => {},\n+  });\n+  equal(qualified503.calls.filter(call => call.url.endsWith('/api/chat')).length, 1, 'authorized recoverable 503 makes exactly one /api/chat request');\n+  equal(qualifiedResult.record.turns[0].chat_attempts.length, 1, 'authorized recoverable 503 has zero retries');\n+  equal(qualifiedResult.record.turns[0].status, 'runtime_failure', 'authorized recoverable 503 remains a Tutor runtime failure');\n+  equal(qualifiedResult.record.status, 'incomplete_with_errors', 'authorized recoverable 503 remains incomplete with errors');\n+  equal(qualifiedResult.record.completed, false, 'authorized recoverable 503 cannot complete the case');\n+  equal(qualifiedResult.record.messages.at(-1).role, 'tutor', 'provider failure never creates a learner-role error');\n+  equal(qualifiedResult.record.messages.at(-1).kind, 'runtime_error', 'provider failure is retained as Tutor runtime_error');\n+  equal(qualifiedResult.record.turns[0].chat_attempts[0].http_status, 503, 'authorized failure preserves observed 503');\n+  equal(qualifiedResult.record.turns[0].retries_after_recoverable_503, 0, 'authorized failure records zero retries');\n   equal(record.turns[0].chat_attempts[0].http_status, 503, 'first retry attempt remains in evidence');\n   equal(record.turns[0].chat_attempts[0].raw_body, JSON.stringify({ error: 'temporary', recoverable: true }), 'raw retry error is preserved');\n   equal(record.turns[0].chat_attempts[1].http_status, 200, 'successful retry remains separately recorded');\n",
+  "changed_file_hashes": {
+    "scripts/hermes-lesson.mjs": "44977006f0429cc5a228821737582ad2ea292f2628cda313e41d53ba20a9366b",
+    "scripts/verify-hermes-harness.js": "15c564c7b02271ee0e6f47bb1b31f3d76686c042971f5cceebaf37fb40191d82"
+  },
+  "verifier": {
+    "command": "npm run verify:hermes-harness",
+    "exit_code": 0,
+    "signal": null,
+    "error": null,
+    "complete_output": "\n> maestro-v6-tutor@6.12.0 verify:hermes-harness\n> node scripts/verify-hermes-harness.js\n\nHermes harness verifier: 148/148 checks passed\n",
+    "passed": true
+  },
+  "usage": {
+    "status": "observed",
+    "provider_calls": 0,
+    "total_tokens": 0,
+    "cost_usd": 0,
+    "measured_elapsed_ms": 2926
+  },
+  "stopping_check": "PASS",
+  "created_at": "2026-09-30T01:40:16.290Z"
+}

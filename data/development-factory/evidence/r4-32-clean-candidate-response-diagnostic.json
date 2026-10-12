@@ -1,0 +1,48 @@
+{
+  "schema": "maestro-r4-32-failed-attempt-escalation-v1",
+  "task_id": "R4-32-clean-candidate-response-diagnostic",
+  "attempt_id": "f0b8e38b-af27-4404-aecd-1eabcc2056de",
+  "outcome": "failed_before_diagnostic_evidence",
+  "candidate": {
+    "git_commit": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+    "worker_preflight": "exact commit, clean worktree, and runtime hash were reported matched"
+  },
+  "input": {
+    "journey_path": "data/development-factory/evidence/r4-29-current-s3q02-journey.json",
+    "journey_sha256": "783f613d1adabb56204901692a32088ebbad397fa266572698919bd5862867bb",
+    "required_turn": "journey.turns[1].student",
+    "message_copied": "false; worker reported copied literal did not match exact extracted text"
+  },
+  "failure": {
+    "phase": "local no-model callback",
+    "cause": "worker changed process.cwd to the nested frozen worktree, then a copied turn-2 expected string mismatch threw before restoring cwd",
+    "runner_finalization": "catch path resolved its relative ledger directory from nested cwd and failed with factory_ledger:unknown_task; attempt.finished was not written",
+    "diagnostic": "not run",
+    "provider_calls": 0,
+    "source_edits": 0,
+    "model_or_api_calls": 0
+  },
+  "prior_attempt": {
+    "task_id": "R4-31-confirmation-response-diagnostic",
+    "attempt_id": "7b480da7-59cf-48f9-ae7a-b7513aa7d3c6",
+    "evidence_sha256": "459d88296fb10b2ee86e03ee8569f3ee710bfc5f22301ec62867bf2ff2c9f9ee",
+    "review": "Astra rejected acceptance; runtime mismatch was CRLF/LF only and artifact used turn 3; review.recorded unavailable"
+  },
+  "independent_findings": [
+    "R4-28 150/150 artifact remains valid at the frozen identity.",
+    "R4-29 model_digest has 65 characters and differs from the pinned 64-character Gemma4 digest; model attribution remains unverified.",
+    "No diagnostic source branch, completion classifiers, controls, or response quality result has been established."
+  ],
+  "resources": {
+    "provider": "no-model",
+    "provider_calls": 0,
+    "total_tokens": 0,
+    "cost_usd": 0,
+    "elapsed_ms": "unknown; runner finalization failed before recording elapsed",
+    "limit_max_elapsed_ms": 300000,
+    "limit_max_provider_calls": 0
+  },
+  "disposition": "Stop after two failed bounded diagnostic attempts. Preserve both attempts and do not retry or patch within this issue.",
+  "next": "Escalate the runner callback working-directory/failure-finalization boundary and restore independent reviewer credentials. Reconcile R4-29 model provenance separately before using it as pinned-Gemma4 journey evidence."
+}

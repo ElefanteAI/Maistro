@@ -1,0 +1,43 @@
+{
+  "schema": "maestro-factory-station-locale-verification-v1",
+  "task_id": "R1-04-station-locale-verification",
+  "attempt_id": "97cdf044-40a5-443b-9f31-7e2c8b065dd4",
+  "checks": [
+    {
+      "path": "scripts/i18n/audit_ui.js",
+      "exit_code": 0,
+      "stdout": "UI i18n audit passed (390 paired catalog leaves; no hardcoded visible copy).\n",
+      "stderr": ""
+    },
+    {
+      "path": "scripts/verify-development-factory-station.js",
+      "exit_code": 0,
+      "stdout": "verify-development-factory-station: PASS (7 checks); temporary local server stopped\n",
+      "stderr": ""
+    }
+  ],
+  "paired_catalog_keys": [
+    "toggle",
+    "title",
+    "refresh",
+    "close",
+    "note",
+    "open_prompt",
+    "loading",
+    "empty",
+    "unavailable"
+  ],
+  "paired": true,
+  "locale_render_path_present": true,
+  "source_sha256": {
+    "public/index.html": "2a6a13cb6fbb46ba4c113d44596c1380fa5eeb6fb25347874eecdcbf2a0178a7",
+    "data/i18n/ui/en.json": "691b921480673b84cab6c03a8fdeb14627affc918cd498ebf6664d788c6311ba",
+    "data/i18n/ui/fr.json": "76f745d366d24fec9ece7d48567e2c81b08060521127e887391869df186af68b"
+  },
+  "predecessor_failure": {
+    "task_id": "R1-03-station-locale",
+    "event_id": "e156e30a-0a13-43f6-adc4-a2e99f856b4c",
+    "elapsed_ms": 140147
+  },
+  "provider_calls": 0
+}

@@ -17,7 +17,7 @@ import {
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
-import { NOUS_INFERENCE_HOSTS, resolveNousUpstreamBaseUrl, startNousRequestMeter } from './nous-request-meter.mjs';
+import { HERMES_STUDENT_MODEL, NOUS_INFERENCE_HOSTS, resolveNousUpstreamBaseUrl, startNousRequestMeter } from './nous-request-meter.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(SCRIPT_DIR, '..');
@@ -360,8 +360,11 @@ export function hermesProviderErrorTextReason(value) {
   return null;
 }
 
-function redactHermesProcessText(value, localBaseUrl = '') {
+function redactHermesProcessText(value, localBaseUrl = '', secrets = []) {
   let text = String(value ?? '');
+  for (const secret of secrets) {
+    if (typeof secret === 'string' && secret.length > 0) text = text.split(secret).join('[REDACTED]');
+  }
   if (localBaseUrl) {
     text = text.split(localBaseUrl).join('[LOOPBACK_METER]');
     try {
@@ -448,6 +451,8 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   const executable = deps.hermesExecutable || HERMES;
   const model = deps.hermesModel || HERMES_MODEL;
   const env = deps.env || process.env;
+  const sdkEnv = { ...env };
+  delete sdkEnv.NOUS_API_KEY;
   const redactedArgs = [
     '-z', '[PROMPT_REDACTED_FROM_COMMAND]',
     '-m', model,
@@ -475,34 +480,98 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   let meter;
   let result;
   let meterSnapshot = null;
+  let transport = env.NOUS_API_KEY !== undefined ? 'nous_metered_api_key' : 'hermes_cli';
+  let providerUsage = null;
+  let providerHttpStatus = null;
+  let providerModel = null;
   try {
     const upstreamBaseUrl = deps.upstreamBaseUrl || (deps.resolveNousUpstreamBaseUrl || resolveNousUpstreamBaseUrl)({
       configPath: deps.hermesConfigPath,
-      env,
+      env: sdkEnv,
     });
     meter = await (deps.startNousRequestMeter || startNousRequestMeter)({
       upstreamBaseUrl,
       ...(deps.meterOptions || {}),
+      apiKey: env.NOUS_API_KEY,
     });
     if (deps.expectedUpstreamHost && meter.snapshot().upstream_host !== deps.expectedUpstreamHost) {
       throw new Error('The resolved Nous inference host differs from the authorized host; no Hermes process was started');
     }
     const childEnv = {
-      ...env,
+      ...sdkEnv,
       NOUS_INFERENCE_BASE_URL: meter.baseUrl,
       HERMES_STREAM_RETRIES: '0',
     };
-    result = await (deps.runHermesProcess || runHermesProcess)(
-      deps.spawn || nodeSpawn,
-      executable,
-      args,
-      {
-        cwd: deps.cwd || REPO_ROOT,
-        env: childEnv,
-        timeoutMs,
-        maxBufferBytes: 16 * 1024 * 1024,
-      },
-    );
+    if (env.NOUS_API_KEY !== undefined) {
+      const signal = deps.signal
+        ? AbortSignal.any([deps.signal, AbortSignal.timeout(timeoutMs)])
+        : AbortSignal.timeout(timeoutMs);
+      const fetchImpl = deps.fetchImpl || globalThis.fetch;
+      const response = await fetchImpl(`${meter.baseUrl.replace(/\/$/, '')}/chat/completions`, {
+        method: 'POST',
+        headers: { authorization: 'Bearer local-meter-token', 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({
+          model: HERMES_STUDENT_MODEL,
+          messages: [{ role: 'user', content: prompt }],
+          stream: false,
+          max_tokens: 1024,
+          tags: ['user=maestro-qualification'],
+        }),
+        signal,
+      });
+      providerHttpStatus = Number(response.status) || null;
+      const rawBody = await response.text();
+      if (Buffer.byteLength(rawBody, 'utf8') > 2 * 1024 * 1024) {
+        result = { status: null, signal: null, stdout: '', stderr: '', error: new Error('Nous response exceeded the 2 MiB limit') };
+      } else if (!response.ok) {
+        result = { status: null, signal: null, stdout: '', stderr: '', error: new Error(`Nous API request returned HTTP ${providerHttpStatus || 'unknown'}`) };
+      } else {
+        let payload;
+        try { payload = JSON.parse(rawBody); }
+        catch { payload = null; }
+        const content = payload?.choices?.[0]?.message?.content;
+        const choice = payload?.choices?.[0];
+        providerModel = typeof payload?.model === 'string' ? payload.model : null;
+        if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+          result = { status: null, signal: null, stdout: '', stderr: '', error: new Error('Nous response JSON was invalid') };
+        } else if (providerModel !== HERMES_STUDENT_MODEL) {
+          result = { status: null, signal: null, stdout: '', stderr: '', error: new Error('Nous response model did not match the approved student model') };
+        } else if (choice?.finish_reason !== 'stop' || choice?.message?.tool_calls?.length || choice?.message?.refusal) {
+          result = { status: null, signal: null, stdout: '', stderr: '', error: new Error('Nous response did not complete a plain student message') };
+        } else if (typeof content !== 'string') {
+          result = { status: null, signal: null, stdout: '', stderr: '', error: new Error(payload ? 'Nous response content was invalid' : 'Nous response JSON was invalid') };
+        } else if (!content.trim()) {
+          result = { status: null, signal: null, stdout: '', stderr: '', error: new Error('Nous response content was empty') };
+        } else {
+          const usage = payload?.usage;
+          const metric = value => {
+            const number = typeof value === 'number' ? value : (typeof value === 'string' && value.trim() ? Number(value) : NaN);
+            return Number.isFinite(number) && number >= 0 ? number : null;
+          };
+          providerUsage = {
+            prompt_tokens: metric(usage?.prompt_tokens),
+            completion_tokens: metric(usage?.completion_tokens),
+            total_tokens: metric(usage?.total_tokens),
+            cost_usd: metric(usage?.cost ?? usage?.cost_usd ?? usage?.total_cost),
+          };
+          result = providerUsage.cost_usd !== 0
+            ? { status: null, signal: null, stdout: '', stderr: '', error: new Error('Nous response cost was not explicitly zero') }
+            : { status: 0, signal: null, stdout: content, stderr: '', error: null };
+        }
+      }
+    } else {
+      result = await (deps.runHermesProcess || runHermesProcess)(
+        deps.spawn || nodeSpawn,
+        executable,
+        args,
+        {
+          cwd: deps.cwd || REPO_ROOT,
+          env: childEnv,
+          timeoutMs,
+          maxBufferBytes: 16 * 1024 * 1024,
+        },
+      );
+    }
   } catch (error) {
     result = {
       status: null,
@@ -518,15 +587,17 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
     }
   }
 
-  const rawStdout = redactHermesProcessText(result.stdout, meter?.baseUrl);
-  const rawStderr = redactHermesProcessText(result.stderr, meter?.baseUrl);
-  const text = stripAnsi(rawStdout).trim();
+  const secrets = [env.NOUS_API_KEY];
+  const rawStdout = redactHermesProcessText(result.stdout, meter?.baseUrl, secrets);
+  const rawStderr = redactHermesProcessText(result.stderr, meter?.baseUrl, secrets);
+  const text = transport === 'nous_metered_api_key' ? rawStdout : stripAnsi(rawStdout).trim();
   const status = result.status ?? null;
   const providerErrorText = hermesProviderErrorTextReason(text);
   const ok = status === 0 && text.length > 0 && !result.error && !providerErrorText;
   return {
     ok,
-    command: { executable, args: redactedArgs },
+    transport,
+    command: transport === 'hermes_cli' ? { executable, args: redactedArgs } : null,
     started_at: startedAt,
     finished_at: iso(clock),
     duration_ms: Math.max(0, clock() - startedMs),
@@ -536,9 +607,10 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
     raw_stderr: rawStderr,
     text,
     error: result.error
-      ? `${result.error.name || 'Error'}: ${result.error.message || String(result.error)}`
+      ? redactHermesProcessText(`${result.error.name || 'Error'}: ${result.error.message || String(result.error)}`, meter?.baseUrl, secrets)
       : (providerErrorText || (status !== 0 ? `hermes exit ${status}` : (!text ? 'empty Hermes output' : null))),
     request_meter: meterSnapshot,
+    ...(transport === 'nous_metered_api_key' ? { provider_http_status: providerHttpStatus, provider_model: providerModel, provider_usage: providerUsage } : {}),
   };
 }
 

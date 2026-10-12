@@ -1,0 +1,17 @@
+{
+  "schema": "maestro-factory-r4-04-route-evidence-v1",
+  "task_id": "R4-04-valid-route-teaching",
+  "attempt_id": "63630d62-9305-4dad-b4aa-6b8629bbc196",
+  "focused_result": "npm run verify:solution-routes passed: solution completion 58/58, integration GREEN, numeric route 42/42, Tutor Debrief GREEN. The exact R4-02 turn selects product_then_square from a source-validated product prefix, carries its witness into the prompt, asks to square the whole trinomial, and does not mark the square or final expression proved. Wrong and superseded product claims are rejected.",
+  "declared_gate_result": "failed",
+  "runtime_failure": "npm run verify:runtime stops at verify-teaching-integrity.js: 7 of 90 cases fail (#17, #34, #38, #39, #48, #53, #86). They cover preexisting dirty algebraic evidence, student-move classification and numeric subtask handling outside this task's allowed paths.",
+  "clarification_failure": "npm run verify:clarification stops at verify-clarification-prompt.js:60: expected 'Explain the relevant relationship directly before any next question', actual prompt says 'Explain the relevant relationship before any next question'.",
+  "source_sha256": {
+    "lib/solution-completion.js": "935512a5f757e43119a434c8c07a635d231a2d47b0ff95bc7647f86b25a9b3a4",
+    "lib/tutor-prompt.js": "37521217c5f4bddfd6371c1078b8f6914ba7055d927ce3961dd602533d9c0f65",
+    "scripts/verify-solution-completion.js": "b7eb51a3a81a954940f4e6b7f63b2230b1a7fac61b063e0e6e707f8921ae3e33",
+    "scripts/verify-solution-completion-integration.js": "21f0fc28f4b8af29014b28fd40622b7d1df37cb386ee89639e934be389fa875e"
+  },
+  "provider_calls": 0,
+  "scope": "Focused route behavior is implemented, but the packet's full declared gate cannot be accepted. Preserve failure and repair separate owning checks before successor verification."
+}

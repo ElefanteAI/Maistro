@@ -1,0 +1,54 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R3-01-s3q15-shape",
+    "title": "Validate clarification trigger metadata without false bilingual-shape findings",
+    "requirement_ids": ["R3"],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Compiler validates bilingual clarification response text and trigger metadata including trigger_terms with a focused malformed-metadata rejection.",
+      "i18n audit checks actual English/French response text and variants, reports zero false S3Q15 shape findings, and still rejects a missing French response.",
+      "No cartridge teaching text is silently changed and no French human-review claim is made."
+    ],
+    "baseline_paths": [
+      "data/cartridges/sec3/s3q15_water_tank.json",
+      "lib/cartridge-compiler.js",
+      "scripts/i18n/audit.js",
+      "scripts/verify-cartridge-compiler.js"
+    ],
+    "allowed_paths": [
+      "lib/cartridge-compiler.js",
+      "scripts/i18n/audit.js",
+      "scripts/verify-cartridge-compiler.js",
+      "data/development-factory/evidence/"
+    ],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"],
+      "allowed_providers": ["none"],
+      "data_scope": "local-repository-schema-and-fixtures-only",
+      "max_attempts": 2,
+      "resource_limits": { "max_provider_calls": 0 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["focused compiler positive and negative checks", "strict i18n shape audit", "source diff"],
+    "review_policy": {
+      "criteria_version": "R3-01-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["luna-reviewer"]
+    },
+    "failure_action": "Retain the finding and repair the schema owner without weakening unrelated locale checks.",
+    "resume_point": "Run the focused compiler/audit checks, then independent review before source gate closure."
+  }
+}

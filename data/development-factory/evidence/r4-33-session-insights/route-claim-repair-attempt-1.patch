@@ -1,0 +1,345 @@
+diff --git a/data/i18n/ui/en.json b/data/i18n/ui/en.json
+index 7450f10..e08b3e2 100644
+--- a/data/i18n/ui/en.json
++++ b/data/i18n/ui/en.json
+@@ -411,6 +411,7 @@
+     "debrief_support_pending": "{concept}: event on turn {turn}; no later evidence recorded",
+     "debrief_support_followed": "{concept}: event on turn {turn}; evidence recorded on turn {later}",
+     "debrief_support_body": "Support or a misconception was logged for: {concepts}. The exported report shows the turns and any later evidence; later success does not prove the help caused it.",
++    "debrief_expression_mismatch": "Observed route-expression mismatch (not a named misconception) on turn {turn}, {route}: at {substitution}, the route source gives {source} and the learner's expansion gives {claimed}.",
+     "debrief_no_support": "No concept-specific support event was logged. This does not prove the student worked independently.",
+     "debrief_follow_up_title": "Next in-class check",
+     "debrief_follow_up_body": "Check independent application of: {concepts}. Unassessed methods are not student mistakes.",
+diff --git a/data/i18n/ui/fr.json b/data/i18n/ui/fr.json
+index cbaebee..953972b 100644
+--- a/data/i18n/ui/fr.json
++++ b/data/i18n/ui/fr.json
+@@ -411,6 +411,7 @@
+     "debrief_support_pending": "{concept} : événement à l'échange {turn}; aucun indice ultérieur consigné",
+     "debrief_support_followed": "{concept} : événement à l'échange {turn}; indice consigné à l'échange {later}",
+     "debrief_support_body": "Un soutien ou une conception erronée a été consigné pour : {concepts}. Le rapport exporté indique les échanges et les indices ultérieurs; un succès ultérieur ne prouve pas que l'aide en est la cause.",
++    "debrief_expression_mismatch": "Désaccord observé entre le développement et l'expression de la méthode (sans conception erronée nommée), échange {turn}, {route} : pour {substitution}, l'expression de départ donne {source} et le développement de l'élève donne {claimed}.",
+     "debrief_no_support": "Aucun événement de soutien lié à une notion n'a été consigné. Cela ne prouve pas que l'élève a travaillé de façon autonome.",
+     "debrief_follow_up_title": "Prochaine vérification en classe",
+     "debrief_follow_up_body": "Vérifier l'application autonome de : {concepts}. Les méthodes non évaluées ne sont pas des erreurs de l'élève.",
+diff --git a/lib/authored-teaching-selection.js b/lib/authored-teaching-selection.js
+index 0455421..515e2ef 100644
+--- a/lib/authored-teaching-selection.js
++++ b/lib/authored-teaching-selection.js
+@@ -203,7 +203,8 @@ function addCandidate(out, seen, candidate, context) {
+   const conceptDescription = concept ? localized(concept.description, context.locale) : null;
+   out.push({ id: candidate.id, text, conceptId: candidate.conceptId || null, kind: candidate.kind,
+     conceptDescription: [misconceptionFocus ? `misconception: ${misconceptionFocus}` : '', conceptDescription]
+-      .filter(Boolean).join('; ') || null });
++      .filter(Boolean).join('; ') || null,
++    ...(candidate.expressionMismatch ? { expressionMismatch: candidate.expressionMismatch } : {}) });
+ }
+ 
+ /** A source-owned answer to the learner's present concern, before generic step
+@@ -449,6 +450,25 @@ export function buildAuthoredTeachingCatalog({
+   // Alternative-route teaching is eligible only after the shared route
+   // verifier finds learner-owned evidence in the current message/history.
+   const routeContext = solutionRouteTeachingContext(cart, session, studentMessage, locale);
++  if (routeContext?.expression_mismatch) {
++    const mismatch = routeContext.expression_mismatch;
++    const substitution = Object.entries(mismatch.variable_values)
++      .map(([name, value]) => `${name} = ${Number(value)}`).join(', ');
++    const sourceValue = Number(mismatch.source_value.toPrecision(10)).toString();
++    const claimedValue = Number(mismatch.claimed_value.toPrecision(10)).toString();
++    const verifiedEarlierWork = routeContext.requirements
++      .slice(0, mismatch.requirement_index).some(requirement => requirement.status === 'verified');
++    const text = locale === 'fr'
++      ? `${verifiedEarlierWork ? 'Ton étape précédente est valide, mais ' : ''}le développement final ne correspond pas à l’expression initiale : pour ${substitution}, l’expression initiale donne ${sourceValue}, tandis que ton polynôme donne ${claimedValue}. Revérifie les signes des produits croisés.`
++      : `${verifiedEarlierWork ? 'Your earlier route step is valid, but ' : ''}the final expansion does not match the original expression: at ${substitution}, the original gives ${sourceValue}, while your polynomial gives ${claimedValue}. Recheck the signs in the cross-products.`;
++    const id = `solution_routes.${routeContext.route_id}.expression_mismatch.${mismatch.requirement_index}`;
++    addCandidate(candidates, seen, {
++      id, text, conceptId: null, kind: 'alternative_route_expression_mismatch',
++      expressionMismatch: { ...mismatch, route_id: routeContext.route_id },
++    }, context);
++    const mismatchCandidate = candidates.find(item => item.id === id);
++    if (mismatchCandidate) return [mismatchCandidate];
++  }
+   if (learnerAsksMethodChoice && routeContext?.teaching_explanation) {
+     addCandidate(candidates, seen, {
+       id: `solution_routes.${routeContext.route_id}.teaching_explanation`,
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index eeecf5b..f502536 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -227,6 +227,19 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+     && ((event.type === 'scaffold'
+     && event.concept_id && concepts[event.concept_id])
+     || (event.type === 'teaching_support' && event.source_id)));
++  const expressionMismatches = events.filter(event => event.type === 'expression_mismatch'
++    && event.route_id && Number.isInteger(event.requirement_index)
++    && Number.isFinite(Number(event.claimed_value)) && Number.isFinite(Number(event.source_value)))
++    .map(event => ({
++      route_id: event.route_id,
++      route_label: pick(cart.solution_routes?.find(route => route.id === event.route_id)?.label, locale).value
++        || event.route_id,
++      requirement_index: event.requirement_index,
++      turn: event.turn ?? null,
++      variable_values: event.variable_values || {},
++      claimed_value: event.claimed_value,
++      source_value: event.source_value,
++    }));
+   const supportLabel = event => {
+     if (event.source_id === 'completion.open_concern.tutor'
+       || String(event.source_id || '').startsWith('completion.concern.')
+@@ -373,6 +386,7 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+     solution_completion: solutionResults.completion,
+     verified_solution_results: solutionResults.results,
+     support,
++    expression_mismatches: expressionMismatches,
+     unassessed,
+     unresolved_support: unresolvedSupport,
+     follow_up: followUpIds.map(id => ({ concept_id: id, description: label(id),
+@@ -468,6 +482,11 @@ function sanitizeInsightEvent(event = {}) {
+     'misconception_key',
+     'source_id',
+     'authored_source_id',
++    'route_id',
++    'requirement_index',
++    'variable_values',
++    'claimed_value',
++    'source_value',
+   ];
+   const safe = {};
+   for (const key of allowed) {
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 8a913f3..5938a31 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -852,6 +852,16 @@ function createFinalizeReply(ctx) {
+   return async (reply, mode, options = {}) => {
+     const { visibleReply, replyMode, emitOptions, leakageRedacted } = await prepareReplyWithRecovery(reply, mode, options, ctx);
+     const tutorClient = deps.getTutorClient(req);
++    if (emitOptions.expressionMismatch?.routeId) {
++      const mismatch = emitOptions.expressionMismatch;
++      appendInsightEvent(session, {
++        turn: nextSessionTurn(session), type: 'expression_mismatch', concept_id: null,
++        source_id: `solution_routes.${mismatch.routeId}.expression_mismatch`,
++        route_id: mismatch.routeId, requirement_index: mismatch.requirementIndex,
++        variable_values: mismatch.variableValues,
++        claimed_value: mismatch.claimedValue, source_value: mismatch.sourceValue,
++      });
++    }
+     if (emitOptions.pedagogy_source === 'authored_selection' && emitOptions.authoredSourceId) {
+       appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'teaching_support',
+         concept_id: emitOptions.authoredSupportConceptId || null,
+@@ -1613,6 +1623,13 @@ export async function runChatTurn(ctx) {
+           return finalizeReply(selected.text, singleAuthoredChoice ? 'clarification' : tutorProvider, {
+             usage, pedagogy_source: 'authored_selection', coachedStepId: selected.conceptId || activeStepId,
+             authoredSourceId: selected.id, authoredSupportConceptId: selected.conceptId,
++            ...(selected.expressionMismatch ? { expressionMismatch: {
++              routeId: selected.expressionMismatch.route_id,
++              requirementIndex: selected.expressionMismatch.requirement_index,
++              variableValues: selected.expressionMismatch.variable_values,
++              claimedValue: selected.expressionMismatch.claimed_value,
++              sourceValue: selected.expressionMismatch.source_value,
++            } } : {}),
+             authoredExplanationSelected: true, moveClass: studentMove.class,
+             ...completionConcernReplyOptions(completionConcern),
+             attemptLevel: promptTurnContext.attempt?.level || 'none',
+diff --git a/lib/solution-completion.js b/lib/solution-completion.js
+index 50a94a1..707854a 100644
+--- a/lib/solution-completion.js
++++ b/lib/solution-completion.js
+@@ -1,6 +1,7 @@
+ import { createHash } from 'node:crypto';
+ import {
+   algebraicEvidenceClaims,
++  evaluateMathExpression,
+   expressionEquivalentEvidence,
+   expressionHasRequiredFormClaim,
+ } from './algebraic-equivalence.js';
+@@ -207,6 +208,37 @@ function teachingRequirementStatus(requirement, record, locale) {
+   return conceptHasEvidence(node, independent, locale) ? 'verified' : 'unverified';
+ }
+ 
++function currentRouteExpressionMismatch(route, requirement, requirementIndex, record, locale) {
++  if (!record?.current || requirement.required_form !== 'expanded') return null;
++  const node = routeNode(requirement);
++  const projection = quantityAssertionText(record.message);
++  const claims = algebraicEvidenceClaims(projection, requirement, { learnerCandidate: true });
++  const variables = Array.isArray(requirement.variables) && requirement.variables.length
++    ? requirement.variables : (route.variables || ['x']);
++  const samples = [0, 1, -1, 2, 3, -2, 5];
++  for (const claim of claims) {
++    if (!claim.text || !expressionHasRequiredFormClaim(claim.text, requirement)) continue;
++    const independent = independentEvidenceText(node, claim.text, record.prior, locale, { learnerCandidate: true });
++    if (!independent || expressionEquivalentEvidence(independent, requirement)) continue;
++    for (let index = 0; index < samples.length; index += 1) {
++      const values = Object.fromEntries(variables.map((name, variableIndex) => [
++        name, samples[(index + variableIndex) % samples.length],
++      ]));
++      try {
++        const claimedValue = evaluateMathExpression(claim.text, values);
++        const sourceValue = evaluateMathExpression(route.source_expression, values);
++        if (!Number.isFinite(claimedValue) || !Number.isFinite(sourceValue)) continue;
++        if (Math.abs(claimedValue - sourceValue) <= 1e-8 * Math.max(1, Math.abs(sourceValue))) continue;
++        return { requirement_index: requirementIndex, variable_values: values, claimed_value: claimedValue, source_value: sourceValue };
++      } catch {
++        // Unsupported source or claim syntax is not evidence of a mismatch.
++        continue;
++      }
++    }
++  }
++  return null;
++}
++
+ function routeProductPrefixTarget(route) {
+   // For a route whose source is U²V², the learner may first establish UV
+   // before deciding whether to continue by squaring it. Keep this derived from
+@@ -424,7 +456,14 @@ export function solutionRouteTeachingContext(cart, session, message, locale = DE
+     });
+     const prefixWitness = records.slice().reverse()
+       .map(record => routeProductPrefixWitness(route, record, locale)).find(Boolean) || null;
+-    return { route, routeIndex, requirements, prefixWitness };
++    const currentRecord = records.find(record => record.current);
++    const expressionMismatch = requirements.map((requirement, requirementIndex) => (
++      currentRouteExpressionMismatch(route, route.evidence_requirements[requirementIndex], requirementIndex, currentRecord, locale)
++    )).find(Boolean) || null;
++    if (expressionMismatch && requirements[expressionMismatch.requirement_index]?.status === 'missing') {
++      requirements[expressionMismatch.requirement_index].status = 'contradicted';
++    }
++    return { route, routeIndex, requirements, prefixWitness, expressionMismatch };
+   }).filter(candidate => candidate.requirements.some(requirement => (
+     requirement.required_form === 'expanded_square' && requirement.status === 'verified'
+   )) || (candidate.prefixWitness
+@@ -450,6 +489,7 @@ export function solutionRouteTeachingContext(cart, session, message, locale = DE
+     route_id: selected.route.id,
+     label: pick(selected.route.label, locale).value || pick(selected.route.label, 'en').value,
+     requirements: selected.requirements,
++    ...(selected.expressionMismatch ? { expression_mismatch: selected.expressionMismatch } : {}),
+     next_required_form: teachingFromPrefix ? 'expanded_square' : next?.required_form || null,
+     source_expression: selected.route.source_expression,
+     teaching_explanation: pick(selected.route.teaching_explanation, locale).value || '',
+diff --git a/public/index.html b/public/index.html
+index 48ef59a..ecaf399 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -5610,6 +5610,13 @@
+             concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), later: item.subsequent_evidence_turn,
+           }));
+         });
++        (debrief.expression_mismatches || []).forEach(item => {
++          const substitution = Object.entries(item.variable_values || {}).map(([name, value]) => `${name} = ${value}`).join(', ');
++          lines.push(t('tutor_lens.debrief_expression_mismatch', {
++            route: item.route_label, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), substitution,
++            source: item.source_value, claimed: item.claimed_value,
++          }));
++        });
+         (debrief.unresolved_support || []).forEach(item => {
+           lines.push(t('tutor_lens.debrief_unresolved_item', {
+             concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), reason: historyDebriefReason(item.reason),
+@@ -5921,6 +5928,13 @@
+               reason: reasonLabel(item.reason),
+             }));
+           });
++          (current.expression_mismatches || []).forEach(item => {
++            const substitution = Object.entries(item.variable_values || {}).map(([name, value]) => `${name} = ${value}`).join(', ');
++            lines.push(t('tutor_lens.debrief_expression_mismatch', {
++              route: item.route_label, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), substitution,
++              source: item.source_value, claimed: item.claimed_value,
++            }));
++          });
+           (current.unassessed || []).forEach(item => {
+             lines.push(t('tutor_lens.debrief_unassessed_item', { concept: item.description }));
+           });
+diff --git a/scripts/verify-authored-teaching-selection.js b/scripts/verify-authored-teaching-selection.js
+index be42412..5f71e87 100644
+--- a/scripts/verify-authored-teaching-selection.js
++++ b/scripts/verify-authored-teaching-selection.js
+@@ -810,6 +810,20 @@ check('untagged authored explanations are exact and remain subject to mathematic
+   const bad = buildAuthoredTeachingCatalog({cart,activeStepId,studentMessage:'Please explain.'});
+   assert.ok(!bad.some(item=>item.kind==='concept_explanation'));
+ });
++check('an owned wrong route expansion receives the witnessed substitution correction as the sole authored candidate', () => {
++  const cart = carts[0];
++  const message = 'I used U²V²=(UV)². (4x−1)(3x−2)=12x²−11x+2, so the expression is (12x²−11x+2)². My final expansion is 144x⁴−264x³+169x²+44x+4. Is that right?';
++  const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: 'identifies_answer', studentMessage: message,
++    session: { history: [{ role: 'assistant', content: '' }], analytics: { events: [] } }, locale: 'en' });
++  assert.equal(catalog.length, 1);
++  assert.match(catalog[0].id, /^solution_routes\.product_then_square\.expression_mismatch\.1$/);
++  assert.equal(catalog[0].expressionMismatch.claimed_value, 97);
++  assert.equal(catalog[0].expressionMismatch.source_value, 9);
++  assert.match(catalog[0].text, /earlier route step is valid/);
++  assert.match(catalog[0].text, /x = 1.*original gives 9.*polynomial gives 97/);
++  assert.match(catalog[0].text, /Recheck the signs in the cross-products/);
++});
++
+ check('S4Q17 method comparison receives the cartridge-owned valid-route trade-off', () => {
+   const cart = carts[2];
+   const message = 'Could my coordinate route be more direct than going through BD?';
+diff --git a/scripts/verify-solution-completion.js b/scripts/verify-solution-completion.js
+index f7784e0..55d91f3 100644
+--- a/scripts/verify-solution-completion.js
++++ b/scripts/verify-solution-completion.js
+@@ -353,6 +353,40 @@ check('fresh saved T1 recognizes the source-valid route without granting complet
+   assert.equal(assessSolutionCompletion(cart, session, teachingLesson.turns[0].submitted_message, 'en'), null);
+ });
+ 
++check('an owned false final expansion gets a computed route-source counterexample while valid route work stays verified', () => {
++  const message = `I used U²V²=(UV)². (4x−1)(3x−2)=12x²−11x+2, so the expression is ${square}. My final expansion is 144x⁴−264x³+169x²+44x+4. Is that right?`;
++  const context = solutionRouteTeachingContext(cart, buildInitialSession(cart), message, 'en');
++  assert.equal(context?.requirements[0].status, 'verified');
++  assert.equal(context?.requirements[1].status, 'contradicted');
++  assert.deepEqual(context?.expression_mismatch, {
++    requirement_index: 1, variable_values: { x: 1 }, claimed_value: 97, source_value: 9,
++  });
++});
++
++check('a different-givens comparable route gets its own safe counterexample', () => {
++  const message = 'I can multiply first: (2y+3)(y-4)=2y²-5y-12, then square it as (2y²-5y-12)². My expansion is 4y⁴+20y³-23y²+120y+144. Is that correct?';
++  const context = solutionRouteTeachingContext(heldOutCart(), { history: [] }, message, 'en');
++  assert.equal(context?.expression_mismatch?.requirement_index, 1);
++  assert.deepEqual(context?.expression_mismatch?.variable_values, { y: 1 });
++  assert.equal(context?.expression_mismatch?.claimed_value, 265);
++  assert.equal(context?.expression_mismatch?.source_value, 225);
++});
++
++check('quoted, hypothetical, valid-equivalent, unequal-exponent and unsupported claims do not create a false mismatch', () => {
++  const session = buildInitialSession(cart);
++  const prefix = `(4x−1)(3x−2)=12x²−11x+2, so the expression is ${square}.`;
++  const cases = [
++    `${prefix} A draft says "144x⁴−264x³+169x²+44x+4". Is that right?`,
++    `${prefix} If I had expanded it to 144x⁴−264x³+169x²+44x+4, would that work?`,
++    `${prefix} The expansion is 4 - 44x + 169x² - 264x³ + 144x⁴. Is that right?`,
++    'Does U²V³=(UV)² hold?',
++    `${prefix} My expansion is an unsupported symbol expression: foobar(x). Is that right?`,
++  ];
++  for (const message of cases) {
++    assert.equal(solutionRouteTeachingContext(cart, session, message, 'en')?.expression_mismatch, undefined, message);
++  }
++});
++
+ check('fresh saved T2 preserves the route choice and identifies its missing proof form', () => {
+   const session = buildInitialSession(cart);
+   session.history = [
+diff --git a/scripts/verify-tutor-debrief.js b/scripts/verify-tutor-debrief.js
+index 790f106..75e71d1 100644
+--- a/scripts/verify-tutor-debrief.js
++++ b/scripts/verify-tutor-debrief.js
+@@ -432,4 +432,21 @@ recovered.analytics.events[1].concept_id = 'result';
+ recovered.analytics.events[0].source_id = 'completion.open_concern.unresolved';
+ assert.equal(buildTutorDebrief(recovered, cart).unresolved_support[0].subsequent_evidence_turn, undefined,
+   'later skill evidence does not answer a conceptual question');
++const mismatchCart = { concepts: {}, solution_routes: [{ id: 'combined_product',
++  label: { en: 'Combine, then square', fr: 'Combiner, puis élever au carré' } }] };
++const mismatchSession = { conceptStates: {}, history: [], analytics: createSessionAnalytics() };
++mismatchSession.analytics.events = [
++  { turn: 2, type: 'expression_mismatch', concept_id: null, route_id: 'combined_product', requirement_index: 1,
++    variable_values: { y: 1 }, claimed_value: 265, source_value: 225 },
++  { turn: 2, type: 'teaching_support', concept_id: null,
++    source_id: 'solution_routes.combined_product.expression_mismatch.1' },
++];
++const mismatchDebrief = buildTutorDebrief(mismatchSession, mismatchCart, 'en');
++assert.equal(mismatchDebrief.expression_mismatches.length, 1);
++assert.equal(mismatchDebrief.expression_mismatches[0].route_label, 'Combine, then square');
++assert.deepEqual(mismatchDebrief.expression_mismatches[0].variable_values, { y: 1 });
++assert.equal(mismatchDebrief.expression_mismatches[0].claimed_value, 265);
++assert.equal(mismatchDebrief.support.length, 1, 'the witnessed mismatch and delivered assistance stay separate');
++assert.equal(buildTutorDebrief({ ...mismatchSession, history: [] }, mismatchCart).expression_mismatches.length, 1,
++  'the compact event remains available after chat history is absent');
+ console.log('Later skill evidence annotates support limitations without hiding unresolved questions.');

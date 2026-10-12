@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-06-teaching-integrity",
+    "title": "Restore arithmetic, equation, learner-intent and subtask integrity checks",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-01-ui-contract"],
+    "acceptance_criteria": [
+      "The seven current teaching-integrity failures (#17, #34, #38, #39, #48, #53, #86) are resolved at their owning shared code paths without weakening existing assertions or changing shipped cartridge text.",
+      "Focused negatives preserve wrong decimal-comma arithmetic, unrelated equation work, explicit quit priority, wrong subtask answers and explicit wrong whole-target claims; node scripts/verify-teaching-integrity.js passes 90/90 and npm run verify:runtime passes without model calls.",
+      "Independent review inspects exact changes and proof limits. Acceptance restores deterministic runtime contracts, not live Gemma4 quality or release qualification."
+    ],
+    "baseline_paths": ["lib/algebraic-equivalence.js", "lib/student-move-classifier.js", "lib/step-attempt.js", "scripts/verify-teaching-integrity.js"],
+    "allowed_paths": ["lib/algebraic-equivalence.js", "lib/student-move-classifier.js", "lib/step-attempt.js", "scripts/verify-teaching-integrity.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["sol-specialist"], "allowed_providers": ["none"],
+      "data_scope": "local-teaching-integrity-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["90/90 integrity verifier", "full runtime verifier", "focused negative checks", "source hashes"],
+    "review_policy": { "criteria_version": "R4-06-v1", "independent_reviewer": true, "allowed_reviewers": ["codex-coordinator"] },
+    "failure_action": "Retain the red gate and diagnose remaining owners; do not count this as runtime qualification.",
+    "resume_point": "Claim before editing three shared code owners; preserve earlier dirty work and run no model calls."
+  }
+}

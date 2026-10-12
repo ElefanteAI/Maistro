@@ -1,0 +1,96 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R4-33-candidate-browser-save-reopen-rehearsal-valid-1790772063050",
+    "title": "Complete the frozen-candidate Student and Tutor browser journey with save and reopen proof [disposable rehearsal valid-1790772063050]",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Release requirement: complete the exact-candidate Student→Tutor journey and prove saved-session persistence. Observed failure: R4-29 has an invalid model-digest length and records only partial-state reopen, so candidate attribution and completed-state persistence remain unverified; no product defect is yet demonstrated. Causal hypothesis: the evidence gap may be due to incomplete prior capture/provenance, and this one immutable-candidate UI run will determine whether the required journey is demonstrable. Bounded edit scope: no source, model, candidate, readiness, release-metadata, or accepted-evidence edits; write only the declared R4-33 JSON, screenshots and isolated session-insight evidence. Before any inference, verify the clean isolated candidate commit 2679bcaf35cce89d7776e19570163e4b47f336d2, runtime SHA-256 d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5, manifest SHA-256 ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892, S3Q02 cartridge SHA-256 89a61c0ee119c1a977821196248372fb9c0bf7a5ff8d336afe930437e7ebad5e, and local Gemma4 digest 07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c. Stop without a model call on any mismatch. Resource limit: one attempt, at most four loopback Ollama calls and 1,200,000 ms; 360 generated tokens per call if supported. Keep the candidate immutable and write evidence outside its worktree.",
+      "Use the visible in-app browser on the candidate's English Student UI for one S3Q02 session. First submit a plausible sign-error attempt on the product-then-square route: (4x-1)(3x-2)=12x^2-11x+2, then incorrectly choose D after giving the x-term as +44x. Inspect whether the actual Tutor response identifies the learner's useful partial work and the sign error without supplying unsupported mastery claims.",
+      "Save the partial session, restart or reload the candidate service as needed, reopen the same session in the Student UI, and verify from the visible UI and persisted state that the learner work and progress are restored. Retain the session identifier and before/after observations.",
+      "In that same session, submit the legitimate alternative route and its work: square (12x^2-11x+2) to obtain 144x^4-264x^3+169x^2-44x+4 and select B. Inspect the resulting teaching and the authenticated same-session Tutor view/export. Tutor evidence must match the observed attempts, distinguish the earlier sign error from the corrected route, and avoid claiming independent understanding unless the transcript demonstrates it.",
+      "Save the completed session, restart or reload, and reopen it in the Student UI. Verify that completed Student state and the corresponding same-session Tutor evidence persist. Capture visible browser screenshots for the partial state, Tutor evidence, and completed reopen; preserve the full interaction, exact session identity, response text, and storage observations in the JSON evidence artifact.",
+      "Route model traffic only through the existing loopback Ollama gateway after its model-tag preflight confirms the exact pinned Gemma4 digest. Enforce no more than four provider calls and 1,200,000 ms for the entire attempt; cap each completion at 360 tokens if supported by the existing server setting. Reconcile every gateway reservation, call status, prompt/completion/total token count and elapsed time. Local inference cost is $0; record unknown usage as unknown.",
+      "If a provider error occurs, retain it as an error and reservation; it must not be represented as learner text or a qualified lesson. Do not create or modify lesson qualification records. Make no product source, model, candidate, readiness, release-metadata, or accepted-evidence edits. The result qualifies this journey only and does not replace either the 150-interaction or 96-lesson gate."
+    ],
+    "baseline_paths": [
+      "student-engine/results/model-comparison/.frozen-2679bca/server.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/public/index.html",
+      "student-engine/results/model-comparison/.frozen-2679bca/lib/session-orchestrator.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/lib/authored-teaching-selection.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/lib/solution-completion.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/data/benchmarks/demo-candidate.json",
+      "student-engine/results/model-comparison/.frozen-2679bca/data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "scripts/development-factory-ollama-gateway.js",
+      "data/development-factory/evidence/r4-28-150-qualification.txt",
+      "data/development-factory/evidence/r4-29-current-s3q02-journey.json",
+      "data/development-factory/evidence/r4-30-ui-contract-candidate.txt"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-33-session-insights/rehearsal-valid-1790772063050"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-worker"
+      ],
+      "allowed_providers": [
+        "ollama"
+      ],
+      "data_scope": "frozen-6.12.0-final-qualification-student-tutor-journey",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 4,
+        "max_elapsed_ms": 1200000
+      }
+    },
+    "identity_requirements": {
+      "question_id": "s3q02",
+      "locale": "en",
+      "cartridge_sha256": "89a61c0ee119c1a977821196248372fb9c0bf7a5ff8d336afe930437e7ebad5e",
+      "cartridge_version": "6.10.0",
+      "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "tutor_profile": "local"
+    },
+    "expected_evidence": [
+      "Preserve the pre-task intake rejection for the initial packet hash 487c67efb1d4dc3b966485e24a0b1dcaaa72e4673a09e9b493b8e400ef1e2779: factory_queue:scope_revision_conflict. It was rejected before task creation because its edited reason conflicted with the existing revision ID; the corrected packet reuses the exact approved revision metadata.",
+      "One hashed JSON evidence record containing candidate commit, clean-worktree status, runtime and manifest hashes, cartridge and model identity, exact Student inputs and replies, session ID, full Student/Tutor interaction, partial and completed save/reopen observations, Tutor export, truthful learning-evidence assessment, gateway reservation/call/token reconciliation, elapsed time and all limitations or failures.",
+      "Visible in-app browser screenshots of the partial Student session, same-session Tutor evidence, and completed-session reopen at their declared evidence paths.",
+      "A one-attempt receipt reporting actual measured usage or explicit unknown values; no 150-interaction or 96-lesson qualification claim."
+    ],
+    "review_policy": {
+      "criteria_version": "R4-33-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "astra-advisor"
+      ]
+    },
+    "failure_action": "Retain all partial screenshots, transcript, gateway reservations and errors. Do not retry this task or turn provider failure into learner evidence; report the precise unmet criterion and stop.",
+    "resume_point": "One Luna execution only. Verify all pinned identities and loopback-only model access before inference. Stop at four calls, 1,200,000 ms, any identity drift, unexpected route, unreconciled reservation, or provider failure."
+  }
+}

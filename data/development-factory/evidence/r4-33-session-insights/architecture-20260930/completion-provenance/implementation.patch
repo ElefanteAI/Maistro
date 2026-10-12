@@ -1,0 +1,352 @@
+warning: in the working copy of 'data\development-factory\evidence\r4-33-session-insights\architecture-20260930\completion-provenance\solution-completion.js.before', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\solution-completion.js.before" "b/C:\\Users\\PC-02\\Documents\\Maistro\\lib\\solution-completion.js"
+index ba400e7..d904213 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\solution-completion.js.before"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\lib\\solution-completion.js"
+@@ -68,6 +68,12 @@ function routeIdentity(cart, route) {
+   };
+ }
+ 
++/** Current source/contract identity for binding a delivered route explanation. */
++export function solutionRouteProvenanceIdentity(cart, routeId) {
++  const route = cart?.solution_routes?.find(candidate => candidate.id === routeId);
++  return route ? { route_id: route.id, ...routeIdentity(cart, route) } : null;
++}
++
+ function routeKind(route) {
+   const types = new Set((route?.evidence_requirements || []).map(requirement => requirement?.type));
+   if (types.size === 1 && types.has('expression_equivalence')) return 'algebraic';
+@@ -781,6 +787,7 @@ export function acceptedSolutionCompletion(cart, session) {
+       || !SHA256_PATTERN.test(String(receipt.conclusion_sha256 || ''))
+       || !Array.isArray(receipt.requirements)
+       || receipt.requirements.length !== route.evidence_requirements.length) return null;
++    if (receipt.provenance && !validSolutionCompletionProvenance(receipt.provenance, receipt)) return null;
+     for (let index = 0; index < route.evidence_requirements.length; index += 1) {
+       const fact = receipt.requirements.find(item => item?.requirement_index === index);
+       if (!fact || fact.required_form !== route.evidence_requirements[index].required_form
+@@ -880,6 +887,42 @@ export function acceptedSolutionCompletion(cart, session) {
+   return receipt;
+ }
+ 
++function validSolutionCompletionProvenance(provenance, receipt) {
++  if (!receipt || !provenance || provenance.schema !== 'maestro.verified-solution-provenance.v1'
++    || !Number.isInteger(provenance.original_turn) || provenance.original_turn < 1
++    || !Number.isFinite(Date.parse(provenance.accepted_at))
++    || provenance.route_id !== receipt.route_id
++    || provenance.source_sha256 !== receipt.source_sha256
++    || provenance.contract_sha256 !== receipt.contract_sha256
++    || provenance.proof_sha256 !== (receipt.proof_sha256 || receipt.receipt_sha256)
++    || !SHA256_PATTERN.test(String(provenance.provenance_sha256 || ''))) return false;
++  const { provenance_sha256: ignored, ...unsigned } = provenance;
++  void ignored;
++  return provenance.provenance_sha256 === sha256(unsigned);
++}
++
++/** Stamp chronology once, when the server accepts and delivers a verified outcome. */
++export function createSolutionCompletionProvenance(receipt, originalTurn, acceptedAt = new Date().toISOString()) {
++  if (!receipt || !Number.isInteger(originalTurn) || originalTurn < 1 || !Number.isFinite(Date.parse(acceptedAt))) return null;
++  const provenance = {
++    schema: 'maestro.verified-solution-provenance.v1',
++    original_turn: originalTurn,
++    accepted_at: acceptedAt,
++    route_id: receipt.route_id,
++    source_sha256: receipt.source_sha256,
++    contract_sha256: receipt.contract_sha256,
++    proof_sha256: receipt.proof_sha256 || receipt.receipt_sha256,
++  };
++  return { ...provenance, provenance_sha256: sha256(provenance) };
++}
++
++/** Return only provenance bound to the currently accepted route receipt. */
++export function acceptedSolutionCompletionProvenance(cart, session) {
++  const receipt = acceptedSolutionCompletion(cart, session);
++  const provenance = receipt?.provenance || session?.solutionCompletionProvenance;
++  return validSolutionCompletionProvenance(provenance, receipt) ? provenance : null;
++}
++
+ /** Export the validated route outcome without transcript text. This compact
+  * local snapshot is a trusted server-owned outcome, not a reconstruction of
+  * the discarded reasoning and not a cryptographic authentication mechanism. */
+@@ -915,6 +958,8 @@ export function snapshotSolutionCompletion(cart, session) {
+       conclusion_history_index: accepted.conclusion.history_index,
+     } : {}),
+   };
++  const provenance = acceptedSolutionCompletionProvenance(cart, session);
++  if (provenance) snapshot.provenance = provenance;
+   return { ...snapshot, outcome_sha256: snapshotDigest(snapshot) };
+ }
+ 
+
+warning: in the working copy of 'data\development-factory\evidence\r4-33-session-insights\architecture-20260930\completion-provenance\session-orchestrator.js.before', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\session-orchestrator.js.before" "b/C:\\Users\\PC-02\\Documents\\Maistro\\lib\\session-orchestrator.js"
+index 21d16d9..c0cd2f5 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\session-orchestrator.js.before"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\lib\\session-orchestrator.js"
+@@ -5,7 +5,7 @@
+ 
+ import { emitTurnBundle } from './turn-bundle.js';
+ import { appendInsightEvent, nextSessionTurn, outstandingOpenConcernTurns } from './session-analytics.js';
+-import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, authoredSolutionRouteSupport, isLessonComplete, solutionRouteTeachingContext } from './solution-completion.js';
++import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
+ import { pick } from './i18n.js';
+ import { evaluateTutorReply, tutorReplyRequiresActiveQuestion } from './tutor-math-guard.js';
+ import { tutorTeachesListedMisconception } from './tutor-claim-guard.js';
+@@ -867,11 +867,29 @@ function createFinalizeReply(ctx) {
+   return async (reply, mode, options = {}) => {
+     const { visibleReply, replyMode, emitOptions, leakageRedacted } = await prepareReplyWithRecovery(reply, mode, options, ctx);
+     const tutorClient = deps.getTutorClient(req);
++    const deliveredCompletion = acceptedSolutionCompletion(cart, session);
++    if (deliveredCompletion?.schema === 'maestro.solution-completion.v1'
++      && deliveredCompletion.conclusion?.message === String(message || '')
++      && !session.solutionCompletionProvenance) {
++      session.solutionCompletionProvenance = createSolutionCompletionProvenance(
++        deliveredCompletion, nextSessionTurn(session));
++      if (session.solutionCompletionProvenance) appendInsightEvent(session, {
++        type: 'verified_solution_completion', turn: session.solutionCompletionProvenance.original_turn,
++        route_id: session.solutionCompletionProvenance.route_id,
++        source_sha256: session.solutionCompletionProvenance.source_sha256,
++        contract_sha256: session.solutionCompletionProvenance.contract_sha256,
++        proof_sha256: session.solutionCompletionProvenance.proof_sha256,
++      });
++    }
+     if (emitOptions.pedagogy_source === 'authored_selection' && emitOptions.authoredSourceId) {
++      const routeId = /^solution_routes\.([a-z0-9_]+)\./.exec(emitOptions.authoredSourceId)?.[1];
++      const routeIdentity = routeId ? solutionRouteProvenanceIdentity(cart, routeId) : null;
+       appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'teaching_support',
+         concept_id: emitOptions.authoredSupportConceptId || null,
+         source_id: emitOptions.completionConcernSupport
+           ? 'completion.concern.authored_selection' : emitOptions.authoredSourceId,
++        ...(routeIdentity ? { route_id: routeIdentity.route_id,
++          source_sha256: routeIdentity.source_sha256, contract_sha256: routeIdentity.contract_sha256 } : {}),
+         ...(Array.isArray(emitOptions.addressesClaimIds) && emitOptions.addressesClaimIds.length
+           ? { addresses_claim_ids: emitOptions.addressesClaimIds } : {}),
+         ...(emitOptions.completionConcernSupport ? { authored_source_id: emitOptions.authoredSourceId } : {}) });
+@@ -993,7 +1011,8 @@ export async function runChatTurn(ctx) {
+   // preflight, an authored clarification could answer/redirect first and the
+   // completed-solution concern route would never see the learner's intent.
+   let completionConcern = null;
+-  let earlyCompletionReceipt = acceptedSolutionCompletion(cart, session);
++  const priorCompletionReceipt = acceptedSolutionCompletion(cart, session);
++  let earlyCompletionReceipt = priorCompletionReceipt;
+   if (!earlyCompletionReceipt) earlyCompletionReceipt = assessSolutionCompletion(cart, session, message, locale);
+   if (earlyCompletionReceipt) session.solutionCompletion = earlyCompletionReceipt;
+   const acceptedEarlyReceipt = acceptedSolutionCompletion(cart, session);
+
+warning: in the working copy of 'data\development-factory\evidence\r4-33-session-insights\architecture-20260930\completion-provenance\session-analytics.js.before', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\session-analytics.js.before" "b/C:\\Users\\PC-02\\Documents\\Maistro\\lib\\session-analytics.js"
+index 24e4db7..37ad272 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\session-analytics.js.before"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\lib\\session-analytics.js"
+@@ -1,5 +1,5 @@
+ import { createHash } from 'node:crypto';
+-import { acceptedSolutionCompletion, snapshotSolutionCompletion } from './solution-completion.js';
++import { acceptedSolutionCompletion, acceptedSolutionCompletionProvenance, snapshotSolutionCompletion } from './solution-completion.js';
+ import { pick, pickArray } from './i18n.js';
+ import {
+   computeConceptsPerTurn,
+@@ -175,6 +175,14 @@ function verifiedSolutionResults(session, cart, locale) {
+     evidence_type: evidenceType,
+     requirement_count: requirements.length,
+   };
++  const provenance = acceptedSolutionCompletionProvenance(cart, session);
++  if (provenance) {
++    completion.original_turn = provenance.original_turn;
++    completion.accepted_at = provenance.accepted_at;
++    completion.proof_sha256 = provenance.proof_sha256;
++    completion.contract_sha256 = provenance.contract_sha256;
++    completion.source_sha256 = provenance.source_sha256;
++  }
+   if (evidenceType !== 'numeric_results') {
+     return { accepted: true, completion, results: [] };
+   }
+@@ -265,18 +273,39 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+       return { concept_id: id, description: label(id), turn: proof?.turn ?? null,
+         support_status: priorSupport.length ? 'evidence_after_logged_support' : 'independence_unassessed' };
+     });
++  const solutionResults = verifiedSolutionResults(session, cart, locale);
+   const support = supports.map(event => {
+     const subsequent = demonstrated.find(item => item.concept_id === event.concept_id
+       && item.turn !== null && item.turn > event.turn);
+       const concernResolution = String(event.source_id || '').startsWith('completion.concern.')
+         || event.source_id === 'completion.open_concern.tutor'
+         ? learnerResolutionAfter(event) : null;
++      const routeId = event.route_id || /^solution_routes\.([a-z0-9_]+)\./
++        .exec(String(event.source_id || event.authored_source_id || ''))?.[1];
++      const routeEvidence = solutionResults.completion && routeId === solutionResults.completion.route_id
++        ? events.find(candidate => candidate.type === 'verified_solution_completion'
++          && Number(candidate.turn) === Number(solutionResults.completion.original_turn)
++          && Number(candidate.turn) > Number(event.turn)
++          && candidate.route_id === routeId
++          && candidate.source_sha256 === solutionResults.completion.source_sha256
++          && candidate.contract_sha256 === solutionResults.completion.contract_sha256
++          && candidate.proof_sha256 === solutionResults.completion.proof_sha256
++          && candidate.source_sha256 === event.source_sha256
++          && candidate.contract_sha256 === event.contract_sha256)
++        : null;
++      const subsequentEvidenceTurn = Math.max(
++        Number.isFinite(Number(subsequent?.turn)) ? Number(subsequent.turn) : -Infinity,
++        Number.isFinite(Number(routeEvidence?.turn)) ? Number(routeEvidence.turn) : -Infinity,
++      );
+       return { concept_id: event.concept_id, description: supportLabel(event), source_id: event.source_id || null,
+         ...(event.authored_source_id ? { authored_source_id: event.authored_source_id } : {}),
+         turn: event.turn, type: event.type, scaffold_level: event.scaffold_level ?? null,
+         ...(concernResolution ? { resolution_status: 'learner_indicated_resolved_not_independently_verified',
+           learner_resolution_turn: concernResolution.turn } : {}),
+-        subsequent_evidence_turn: subsequent?.turn ?? null };
++        subsequent_evidence_turn: Number.isFinite(subsequentEvidenceTurn) ? subsequentEvidenceTurn : null,
++        ...(routeEvidence ? { subsequent_solution_evidence_turn: routeEvidence.turn } : {}),
++        ...(routeId && solutionResults.completion && !event.source_sha256
++          ? { subsequent_solution_evidence_status: 'help_source_unconfirmed' } : {}) };
+   });
+   const observedMathErrors = events.filter(event => event.type === 'observed_math_error').map(event => {
+     const route = cart.solution_routes?.find(item => item.id === event.route_id);
+@@ -293,7 +322,6 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+         ? 'source_current' : 'source_changed_unconfirmed', assistance_status: linkedSupport ? 'delivered' : 'not_linked' };
+   });
+   const supportedIds = [...new Set(support.map(item => item.concept_id).filter(id => concepts[id]))];
+-  const solutionResults = verifiedSolutionResults(session, cart, locale);
+   const unassessed = Object.entries(session.conceptStates || {})
+     .filter(([id, state]) => state !== 'LIT' && concepts[id] && !supportedIds.includes(id) && !difficultyIds.includes(id))
+     .map(([id]) => ({ concept_id: id, description: label(id) }));
+@@ -413,13 +441,14 @@ export function buildSessionAnalytics(session, {
+   const turns = a.turns || 0;
+   const idle = a.idleTurns || 0;
+   const route = cart ? acceptedSolutionCompletion(cart, session) : null;
++  const solutionResults = route ? verifiedSolutionResults(session, cart, locale) : { accepted: false, completion: null, results: [] };
+ 
+   return {
+     ...(cart?.concepts ? { tutor_debrief: buildTutorDebrief(session, cart, locale) } : {}),
+     ...(route ? { solution: {
+       completed: true,
+       route_id: route.route_id,
+-      completion_turn: a.completionTurn,
++      completion_turn: solutionResults.completion.original_turn ?? null,
+       unassessed_concepts: Object.keys(session.conceptStates || {}).filter(id => session.conceptStates[id] !== 'LIT'),
+     } } : {}),
+     started_at: a.startedAt,
+@@ -487,6 +516,8 @@ function sanitizeInsightEvent(event = {}) {
+     'claim_id',
+     'route_id',
+     'source_sha256',
++    'contract_sha256',
++    'proof_sha256',
+     'raw_start',
+     'raw_end',
+     'reason',
+@@ -537,6 +568,7 @@ export function buildSessionInsightSnapshot(session, {
+   });
+   const completed = analytics.mastery.completed === true;
+   const solutionCompletion = acceptedSolutionCompletion(completionCart || cart, session);
++  const solutionSnapshot = solutionCompletion ? snapshotSolutionCompletion(completionCart || cart, session) : null;
+   const hasUnansweredConcern = session?.openConcernPending === true;
+   const sessionComplete = (completed || Boolean(solutionCompletion)) && !hasUnansweredConcern;
+ 
+@@ -548,10 +580,11 @@ export function buildSessionInsightSnapshot(session, {
+     student_label: studentLabel || null,
+     source,
+     exported_at: timestamp,
+-    completed_at: sessionComplete ? timestamp : null,
++    completed_at: sessionComplete
++      ? (solutionSnapshot ? (solutionSnapshot.provenance?.accepted_at || null) : timestamp) : null,
+     session_complete: sessionComplete,
+     open_concern_pending: hasUnansweredConcern,
+-    ...(solutionCompletion ? { solution_completion: snapshotSolutionCompletion(completionCart || cart, session) } : {}),
++    ...(solutionCompletion ? { solution_completion: solutionSnapshot } : {}),
+     meta: {
+       locale,
+       ...(version ? { version } : {}),
+
+warning: in the working copy of 'data\development-factory\evidence\r4-33-session-insights\architecture-20260930\completion-provenance\server.js.before', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\server.js.before" "b/C:\\Users\\PC-02\\Documents\\Maistro\\server.js"
+index 45a36d2..3cdb5ec 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\server.js.before"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\server.js"
+@@ -944,6 +944,7 @@ async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
+   session.studentLabel = snapshot.student_label || session.studentLabel;
+   session.history = [];
+   session.solutionCompletion = snapshot.solution_completion || null;
++  session.solutionCompletionProvenance = snapshot.solution_completion?.provenance || null;
+   session.openConcernPending = snapshot.open_concern_pending === true;
+   if (!acceptedSolutionCompletion(cartridgeCache.get(cartridgeId), session)) session.solutionCompletion = null;
+   session.insightSnapshotStatus = isLessonComplete(cartridgeCache.get(cartridgeId), session) ? 'saved' : 'in_progress';
+
+warning: in the working copy of 'data\development-factory\evidence\r4-33-session-insights\architecture-20260930\completion-provenance\verify-solution-completion.js.before', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\verify-solution-completion.js.before" "b/C:\\Users\\PC-02\\Documents\\Maistro\\scripts\\verify-solution-completion.js"
+index f7784e0..f5a925f 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\verify-solution-completion.js.before"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\scripts\\verify-solution-completion.js"
+@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
+ import {
+   assessSolutionCompletion,
+   acceptedSolutionCompletion,
++  acceptedSolutionCompletionProvenance,
++  createSolutionCompletionProvenance,
+   isLessonComplete,
+   snapshotSolutionCompletion,
+   solutionCompletionContractError,
+@@ -174,6 +176,24 @@ check('snapshotting an accepted compact outcome remains compact and deterministi
+   assert.deepEqual(second, compactSnapshot);
+ });
+ 
++check('verified-solution provenance is content-free, immutable across snapshots, and legacy absence stays unknown', () => {
++  const provenance = createSolutionCompletionProvenance(observedReceipt, 7, '2026-09-30T18:00:00.000Z');
++  const live = { history: [], solutionCompletion: observedReceipt, solutionCompletionProvenance: provenance };
++  const snapshot = snapshotSolutionCompletion(cart, live);
++  assert.equal(snapshot.provenance.original_turn, 7);
++  assert.equal(snapshot.provenance.accepted_at, '2026-09-30T18:00:00.000Z');
++  assert.equal(acceptedSolutionCompletionProvenance(cart, { history: [], solutionCompletion: snapshot }), snapshot.provenance);
++  assert.equal(acceptedSolutionCompletionProvenance(cart, { history: [], solutionCompletion: compactSnapshot }), null,
++    'legacy snapshots do not acquire reconstructed chronology');
++  assert.equal(acceptedSolutionCompletionProvenance(cart, { history: [], solutionCompletion: null,
++    solutionCompletionProvenance: provenance }), null, 'provenance without an accepted receipt fails closed');
++  const changed = clone(snapshot);
++  changed.provenance.original_turn = 6;
++  assert.equal(acceptedSolutionCompletion(cart, { history: [], solutionCompletion: changed }), null,
++    'provenance integrity failure invalidates its compact receipt');
++  assert.ok(!JSON.stringify(snapshot).includes(t2), 'provenance snapshot contains no learner text');
++});
++
+ check('historical intermediate and current final proof may compose', () => {
+   const session = buildInitialSession(cart);
+   session.history = [
+
+warning: in the working copy of 'data\development-factory\evidence\r4-33-session-insights\architecture-20260930\completion-provenance\verify-tutor-debrief.js.before', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\verify-tutor-debrief.js.before" "b/C:\\Users\\PC-02\\Documents\\Maistro\\scripts\\verify-tutor-debrief.js"
+index f40612a..12b8a13 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\verify-tutor-debrief.js.before"
++++ "b/C:\\Users\\PC-02\\Documents\\Maistro\\scripts\\verify-tutor-debrief.js"
+@@ -1,7 +1,7 @@
+ import assert from 'node:assert/strict';
+ import { readFileSync } from 'node:fs';
+ import { buildTutorDebrief, buildSessionAnalytics, buildSessionInsightSnapshot, createSessionAnalytics, outstandingOpenConcernTurns, recordMisconceptionInsight } from '../lib/session-analytics.js';
+-import { assessSolutionCompletion, snapshotSolutionCompletion } from '../lib/solution-completion.js';
++import { assessSolutionCompletion, createSolutionCompletionProvenance, snapshotSolutionCompletion } from '../lib/solution-completion.js';
+ import { buildInitialSession, buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
+ import { prepareVisibleReply } from '../lib/session-orchestrator.js';
+ import { getNextBlockedConcept } from '../lib/session-progress.js';
+@@ -271,6 +271,24 @@ assert.deepEqual(routeDebrief.solution_completion, {
+ });
+ assert.equal(JSON.stringify(routeSession), routeBefore, 'debrief must not mutate route or graph state');
+ assert.ok(!JSON.stringify(routeDebrief).includes(q17Lesson.turns[1].submitted_message), 'debrief must not expose raw learner route text');
++const provenanceRoute = { ...routeSession, analytics: createSessionAnalytics() };
++provenanceRoute.solutionCompletionProvenance = createSolutionCompletionProvenance(
++  routeSession.solutionCompletion, 5, '2026-09-30T18:00:00.000Z');
++provenanceRoute.analytics.events = [
++  { type: 'teaching_support', turn: 3, route_id: provenanceRoute.solutionCompletionProvenance.route_id,
++    source_id: `solution_routes.${routeSession.solutionCompletion.route_id}.teaching_explanation`,
++    source_sha256: provenanceRoute.solutionCompletionProvenance.source_sha256,
++    contract_sha256: provenanceRoute.solutionCompletionProvenance.contract_sha256 },
++  { type: 'verified_solution_completion', turn: 5, route_id: provenanceRoute.solutionCompletionProvenance.route_id,
++    source_sha256: provenanceRoute.solutionCompletionProvenance.source_sha256,
++    contract_sha256: provenanceRoute.solutionCompletionProvenance.contract_sha256,
++    proof_sha256: provenanceRoute.solutionCompletionProvenance.proof_sha256 },
++];
++const provenanceDebrief = buildTutorDebrief(provenanceRoute, q17, 'en');
++assert.equal(provenanceDebrief.solution_completion.original_turn, 5);
++assert.equal(provenanceDebrief.solution_completion.accepted_at, '2026-09-30T18:00:00.000Z');
++assert.equal(provenanceDebrief.support[0].subsequent_solution_evidence_turn, 5,
++  'later route evidence is projected only when source, contract and proof identities match');
+ const noReceipt = { ...routeSession, solutionCompletion: null };
+ assert.deepEqual(buildTutorDebrief(noReceipt, q17).verified_solution_results, [], 'expected values require an accepted receipt');
+ assert.equal(buildTutorDebrief(noReceipt, q17).solution_completion, null);
+

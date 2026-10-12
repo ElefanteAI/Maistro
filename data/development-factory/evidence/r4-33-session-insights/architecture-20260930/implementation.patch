@@ -1,0 +1,692 @@
+diff --git a/lib/solution-completion.js b/lib/solution-completion.js
+index 50a94a1..ba400e7 100644
+--- a/lib/solution-completion.js
++++ b/lib/solution-completion.js
+@@ -11,6 +11,7 @@ import { numericValueMatch } from './matching.js';
+ import { numericResultAssertionStatus } from './numeric-result-evidence.js';
+ import { matchesStructuralNumericEvidence } from './evidence-validator-registry.js';
+ import { quantityAssertionText } from './quantity-claim-evidence.js';
++import { assessLearnerMathTurn } from './learner-math-assessment.js';
+ 
+ const RECEIPT_SCHEMA = 'maestro.solution-completion.v1';
+ const SNAPSHOT_SCHEMA = 'maestro.solution-completion.snapshot.v1';
+@@ -375,7 +376,20 @@ export function solutionCompletionContractError(cart) {
+ 
+ /** Describe a source-validated alternate route for teaching only. This query
+  * never writes session state, issues a completion receipt, or changes mastery. */
+-export function solutionRouteTeachingContext(cart, session, message, locale = DEFAULT_LOCALE) {
++export function assessSolutionRouteTurn(cart, message, history = [], locale = DEFAULT_LOCALE, turn = null) {
++  const declarations = (cart?.solution_routes || []).filter(route => routeKind(route) === 'algebraic')
++    .map(route => ({
++      id: route.id, route_id: route.id, source_id: `solution_routes.${route.id}.source_expression`,
++      source_expression: route.source_expression, variables: route.variables,
++      requirements: route.evidence_requirements.map((requirement, index) => ({
++        ...requirement, id: `${route.id}:requirement:${index}`,
++        source_id: `solution_routes.${route.id}.evidence_requirements.${index}`,
++      })),
++    }));
++  return assessLearnerMathTurn({ message, history, locale, turn, declarations });
++}
++
++export function solutionRouteTeachingContext(cart, session, message, locale = DEFAULT_LOCALE, mathAssessment = null) {
+   if (!cart?.solution_routes || solutionCompletionContractError(cart)) return null;
+   const history = Array.isArray(session?.history) ? session.history : [];
+   const records = history.map((entry, historyIndex) => ({ entry, historyIndex }))
+@@ -392,6 +406,8 @@ export function solutionRouteTeachingContext(cart, session, message, locale = DE
+     prior: history,
+     current: true,
+   });
++  const assessment = mathAssessment || assessSolutionRouteTurn(cart, message, history, locale,
++    Math.floor(history.length / 2) + 1);
+ 
+   const candidates = cart.solution_routes.filter(route => routeKind(route) === 'algebraic').map((route, routeIndex) => {
+     const requirements = route.evidence_requirements.map((requirement, requirementIndex) => {
+@@ -424,15 +440,28 @@ export function solutionRouteTeachingContext(cart, session, message, locale = DE
+     });
+     const prefixWitness = records.slice().reverse()
+       .map(record => routeProductPrefixWitness(route, record, locale)).find(Boolean) || null;
+-    return { route, routeIndex, requirements, prefixWitness };
++    const finalRequirementIndex = route.evidence_requirements.findIndex(item => item.required_form === 'expanded');
++    const expressionMismatchClaim = assessment.claims.find(claim => claim.assessment === 'contradicted'
++      && claim.declaration_id === route.id && claim.ownership === 'whole_result'
++      && claim.provenance === 'independent');
++    if (expressionMismatchClaim && requirements[finalRequirementIndex]) {
++      requirements[finalRequirementIndex].status = 'contradicted';
++    }
++    const expressionMismatch = expressionMismatchClaim ? {
++      ...expressionMismatchClaim, route_id: route.id,
++      requirement_index: finalRequirementIndex,
++      route_label: pick(route.label, locale).value || route.id,
++    } : null;
++    return { route, routeIndex, requirements, prefixWitness, expressionMismatch };
+   }).filter(candidate => candidate.requirements.some(requirement => (
+     requirement.required_form === 'expanded_square' && requirement.status === 'verified'
+-  )) || (candidate.prefixWitness
++  )) || candidate.expressionMismatch || (candidate.prefixWitness
+     && !candidate.requirements.some(requirement => requirement.status === 'contradicted')
+     && !hasContradictoryCurrentProductPrefix(candidate.route, message)
+     && asksToSquareRouteProduct(message, locale)))
+     .sort((left, right) => (
+-    right.requirements.filter(item => item.status === 'verified').length
++    Number(Boolean(right.expressionMismatch)) - Number(Boolean(left.expressionMismatch))
++      || right.requirements.filter(item => item.status === 'verified').length
+       - left.requirements.filter(item => item.status === 'verified').length
+       || left.routeIndex - right.routeIndex
+   ));
+@@ -452,6 +481,7 @@ export function solutionRouteTeachingContext(cart, session, message, locale = DE
+     requirements: selected.requirements,
+     next_required_form: teachingFromPrefix ? 'expanded_square' : next?.required_form || null,
+     source_expression: selected.route.source_expression,
++    ...(selected.expressionMismatch ? { expression_mismatch: selected.expressionMismatch } : {}),
+     teaching_explanation: pick(selected.route.teaching_explanation, locale).value || '',
+     teaching_prompt: teachingFromPrefix
+       ? prefixPrompt
+diff --git a/lib/authored-teaching-selection.js b/lib/authored-teaching-selection.js
+index 0455421..d23c133 100644
+--- a/lib/authored-teaching-selection.js
++++ b/lib/authored-teaching-selection.js
+@@ -202,6 +202,8 @@ function addCandidate(out, seen, candidate, context) {
+     : '';
+   const conceptDescription = concept ? localized(concept.description, context.locale) : null;
+   out.push({ id: candidate.id, text, conceptId: candidate.conceptId || null, kind: candidate.kind,
++    ...(candidate.mathAssessment ? { mathAssessment: candidate.mathAssessment } : {}),
++    ...(candidate.assessmentClaimId ? { assessmentClaimId: candidate.assessmentClaimId } : {}),
+     conceptDescription: [misconceptionFocus ? `misconception: ${misconceptionFocus}` : '', conceptDescription]
+       .filter(Boolean).join('; ') || null });
+ }
+@@ -210,7 +212,7 @@ function addCandidate(out, seen, candidate, context) {
+  * recovery. Authorship grants teaching access, never mastery credit; the same
+  * math, disclosure and repeat guards still decide if it may be delivered. */
+ export function sourceGroundedConcernCandidate({ cart, session, activeStepId, numericMismatchOwnerId = null,
+-  studentMessage = '', locale = DEFAULT_LOCALE } = {}) {
++  studentMessage = '', locale = DEFAULT_LOCALE, mathAssessment = null } = {}) {
+   const context = { cart, session, activeStepId, studentMessage, locale,
+     deliveredSourceIds: new Set((session?.analytics?.events || [])
+       .filter(event => event?.type === 'teaching_support' && event?.source_id)
+@@ -219,6 +221,26 @@ export function sourceGroundedConcernCandidate({ cart, session, activeStepId, nu
+       .map(entry => replyFingerprint(entry.content)).filter(Boolean)) };
+   const candidates = [];
+   const seen = new Set();
++  const ownedError = mathAssessment?.claims?.find(claim => mathAssessment.observed_errors?.includes(claim.id)
++    && claim.assessment === 'contradicted' && claim.ownership === 'whole_result'
++    && claim.provenance === 'independent');
++  if (ownedError) {
++    const routeContext = solutionRouteTeachingContext(cart, session, studentMessage, locale, mathAssessment);
++    const mismatch = routeContext?.expression_mismatch;
++    if (mismatch?.id === ownedError.id && routeContext.teaching_prompt) {
++      const substitution = Object.entries(ownedError.witness.variable_values || {})
++        .map(([name, value]) => `${name} = ${value}`).join(', ');
++      const text = locale === 'fr'
++        ? `Pour ${substitution}, l’expression de la méthode donne ${ownedError.witness.source_value}, tandis que le développement que tu as donné donne ${ownedError.witness.claimed_value}; ces résultats ne correspondent pas. ${routeContext.teaching_prompt}`
++        : `At ${substitution}, the route expression gives ${ownedError.witness.source_value}, while the expansion you gave gives ${ownedError.witness.claimed_value}; those results do not match. ${routeContext.teaching_prompt}`;
++      addCandidate(candidates, seen, {
++        id: `solution_routes.${mismatch.route_id}.expression_mismatch.${mismatch.requirement_index}`,
++        text, conceptId: null, kind: 'alternative_route_expression_mismatch',
++        mathAssessment, assessmentClaimId: ownedError.id,
++      }, context);
++      return candidates[0] || null;
++    }
++  }
+   // A wrong explicitly owned quantity takes priority over route opinions and
+   // generic recovery. Correct from the cartridge only after the learner's
+   // attempt; this never changes what counts as demonstrated evidence.
+@@ -328,6 +350,7 @@ export function buildAuthoredTeachingCatalog({
+   repeatContext = {},
+   focusConcern = false,
+   graphProgressedThisTurn = false,
++  mathAssessment = null,
+ } = {}) {
+   const context = { cart, activeStepId, studentMessage, locale, session, repeatContext };
+   context.deliveredSourceIds = new Set((session?.analytics?.events || [])
+@@ -339,6 +362,10 @@ export function buildAuthoredTeachingCatalog({
+   context.deliveredAuthored = deliveredAuthored;
+   const candidates = [];
+   const seen = new Set();
++  if (mathAssessment?.observed_errors?.length) {
++    const owned = sourceGroundedConcernCandidate({ cart, session, activeStepId, studentMessage, locale, mathAssessment });
++    if (owned?.kind === 'alternative_route_expression_mismatch') return [owned];
++  }
+   // A known wrong source-owned result must be corrected before teaching a
+   // downstream calculation that would use it. UNKNOWN is deliberately not an error.
+   const conflict = Object.entries(cart?.concepts || {}).find(([, node]) =>
+@@ -448,7 +475,7 @@ export function buildAuthoredTeachingCatalog({
+   }
+   // Alternative-route teaching is eligible only after the shared route
+   // verifier finds learner-owned evidence in the current message/history.
+-  const routeContext = solutionRouteTeachingContext(cart, session, studentMessage, locale);
++  const routeContext = solutionRouteTeachingContext(cart, session, studentMessage, locale, mathAssessment);
+   if (learnerAsksMethodChoice && routeContext?.teaching_explanation) {
+     addCandidate(candidates, seen, {
+       id: `solution_routes.${routeContext.route_id}.teaching_explanation`,
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 8a913f3..b2b1778 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -5,7 +5,7 @@
+ 
+ import { emitTurnBundle } from './turn-bundle.js';
+ import { appendInsightEvent, nextSessionTurn, outstandingOpenConcernTurns } from './session-analytics.js';
+-import { assessSolutionCompletion, acceptedSolutionCompletion, authoredSolutionRouteSupport, isLessonComplete, solutionRouteTeachingContext } from './solution-completion.js';
++import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, authoredSolutionRouteSupport, isLessonComplete, solutionRouteTeachingContext } from './solution-completion.js';
+ import { pick } from './i18n.js';
+ import { evaluateTutorReply, tutorReplyRequiresActiveQuestion } from './tutor-math-guard.js';
+ import { tutorTeachesListedMisconception } from './tutor-claim-guard.js';
+@@ -857,6 +857,8 @@ function createFinalizeReply(ctx) {
+         concept_id: emitOptions.authoredSupportConceptId || null,
+         source_id: emitOptions.completionConcernSupport
+           ? 'completion.concern.authored_selection' : emitOptions.authoredSourceId,
++        ...(Array.isArray(emitOptions.addressesClaimIds) && emitOptions.addressesClaimIds.length
++          ? { addresses_claim_ids: emitOptions.addressesClaimIds } : {}),
+         ...(emitOptions.completionConcernSupport ? { authored_source_id: emitOptions.authoredSourceId } : {}) });
+     }
+     // Corrective replies are assistance only once the final visible response
+@@ -960,6 +962,13 @@ export async function runChatTurn(ctx) {
+   } = ctx;
+ 
+   const finalizeReply = createFinalizeReply(ctx);
++  const mathAssessment = assessSolutionRouteTurn(cart, message, session.history || [], locale, nextSessionTurn(session));
++  for (const claim of mathAssessment.claims.filter(item => mathAssessment.observed_errors.includes(item.id))) {
++    appendInsightEvent(session, { turn: mathAssessment.turn, type: 'observed_math_error',
++      claim_id: claim.id, route_id: claim.declaration_id, source_id: claim.source_id,
++      source_sha256: claim.source_sha256, raw_start: claim.raw_start, raw_end: claim.raw_end,
++      reason: 'computed_source_mismatch', witness: claim.witness });
++  }
+   const orchFlags = deps.ensureOrchestratorFlags(session);
+   const studentMove = classifyStudentMove(message, locale);
+   orchFlags.lastMoveClass = studentMove.class;
+@@ -1170,6 +1179,18 @@ export async function runChatTurn(ctx) {
+   const progressed = applyPreLlmAdvancement();
+   const completionTurnKind = classifyCompletionTurn({ message, locale, studentMove });
+ 
++  if (mathAssessment.observed_errors.length) {
++    const correction = sourceGroundedConcernCandidate({ cart, session,
++      activeStepId: clarificationActiveId, studentMessage: message, locale, mathAssessment });
++    if (correction?.kind === 'alternative_route_expression_mismatch') {
++      return finalizeReply(correction.text, 'clarification', {
++        pedagogy_source: 'authored_selection', authoredSourceId: correction.id,
++        authoredSupportConceptId: correction.conceptId, authoredExplanationSelected: true,
++        coachedStepId: correction.conceptId, addressesClaimIds: [correction.assessmentClaimId],
++      });
++    }
++  }
++
+   // The relevant-step classifier may identify an explicitly wrong, named
+   // quantity that the strict scalar parser leaves as "missing" because the
+   // learner used an elliptical label (for example, "remaining is ... L").
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index eeecf5b..24e4db7 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -1,3 +1,4 @@
++import { createHash } from 'node:crypto';
+ import { acceptedSolutionCompletion, snapshotSolutionCompletion } from './solution-completion.js';
+ import { pick, pickArray } from './i18n.js';
+ import {
+@@ -277,6 +278,20 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+           learner_resolution_turn: concernResolution.turn } : {}),
+         subsequent_evidence_turn: subsequent?.turn ?? null };
+   });
++  const observedMathErrors = events.filter(event => event.type === 'observed_math_error').map(event => {
++    const route = cart.solution_routes?.find(item => item.id === event.route_id);
++    const currentHash = route?.source_expression
++      ? createHash('sha256').update(String(route.source_expression)).digest('hex') : null;
++    const linkedSupport = events.some(candidate => candidate.type === 'teaching_support'
++      && Number(candidate.turn) === Number(event.turn)
++      && candidate.addresses_claim_ids?.includes(event.claim_id));
++    return { claim_id: event.claim_id, route_id: event.route_id || null,
++      source_id: event.source_id || null, source_sha256: event.source_sha256 || null,
++      turn: event.turn ?? null, raw_start: event.raw_start ?? null, raw_end: event.raw_end ?? null,
++      reason: event.reason || 'unknown', witness: event.witness || null,
++      attribution_status: currentHash && currentHash === event.source_sha256
++        ? 'source_current' : 'source_changed_unconfirmed', assistance_status: linkedSupport ? 'delivered' : 'not_linked' };
++  });
+   const supportedIds = [...new Set(support.map(item => item.concept_id).filter(id => concepts[id]))];
+   const solutionResults = verifiedSolutionResults(session, cart, locale);
+   const unassessed = Object.entries(session.conceptStates || {})
+@@ -373,6 +388,7 @@ export function buildTutorDebrief(session, cart, locale = 'en') {
+     solution_completion: solutionResults.completion,
+     verified_solution_results: solutionResults.results,
+     support,
++    observed_math_errors: observedMathErrors,
+     unassessed,
+     unresolved_support: unresolvedSupport,
+     follow_up: followUpIds.map(id => ({ concept_id: id, description: label(id),
+@@ -468,6 +484,14 @@ function sanitizeInsightEvent(event = {}) {
+     'misconception_key',
+     'source_id',
+     'authored_source_id',
++    'claim_id',
++    'route_id',
++    'source_sha256',
++    'raw_start',
++    'raw_end',
++    'reason',
++    'witness',
++    'addresses_claim_ids',
+   ];
+   const safe = {};
+   for (const key of allowed) {
+diff --git a/public/index.html b/public/index.html
+index 48ef59a..cdc0883 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -5914,6 +5914,16 @@
+               status,
+             }));
+           });
++          (current.observed_math_errors || []).forEach(item => {
++            const witness = item.witness || {};
++            const values = Object.entries(witness.variable_values || {}).map(([key, value]) => `${key}=${value}`).join(', ');
++            lines.push(t('tutor_lens.debrief_observed_math_error', {
++              turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), values,
++              source: witness.source_value ?? '?', claimed: witness.claimed_value ?? '?',
++              assistance: item.assistance_status === 'delivered' ? t('tutor_lens.debrief_assistance_delivered') : t('tutor_lens.debrief_assistance_not_linked'),
++              attribution: item.attribution_status === 'source_current' ? t('tutor_lens.debrief_source_current') : t('tutor_lens.debrief_source_changed'),
++            }));
++          });
+           (current.unresolved_support || []).forEach(item => {
+             lines.push(t('tutor_lens.debrief_unresolved_item', {
+               concept: item.description,
+@@ -5950,15 +5960,22 @@
+             t(item.subsequent_evidence_turn === null ? 'tutor_lens.debrief_support_pending' : 'tutor_lens.debrief_support_followed', {
+               concept: item.description, turn: item.turn, later: item.subsequent_evidence_turn,
+             })).join('; ');
++          const observedMath = (debrief.observed_math_errors || []).slice(-1).map(item => {
++            const witness = item.witness || {};
++            const values = Object.entries(witness.variable_values || {}).map(([key, value]) => `${key}=${value}`).join(', ');
++            return t('tutor_lens.debrief_observed_math_notice', { turn: item.turn, values,
++              source: witness.source_value ?? '?', claimed: witness.claimed_value ?? '?',
++              assistance: item.assistance_status === 'delivered' ? t('tutor_lens.debrief_assistance_delivered') : t('tutor_lens.debrief_assistance_not_linked') });
++          }).join('; ');
+           const followUp = summary(debrief.follow_up || []);
+           setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
+             t('tutor_lens.debrief_evidence_title'), (evidence
+               ? t('tutor_lens.debrief_evidence_body', { concepts: evidence })
+               : t('tutor_lens.debrief_no_evidence')) + resultSummary, evidence || verifiedResults || verifiedRoute ? 'good' : '');
+           setLensDecision(els.lensMoveCard, els.lensMoveTitle, els.lensMoveCopy,
+-            t('tutor_lens.debrief_support_title'), support
++            t('tutor_lens.debrief_support_title'), [observedMath, support
+               ? t('tutor_lens.debrief_support_body', { concepts: support })
+-              : t('tutor_lens.debrief_no_support'));
++              : t('tutor_lens.debrief_no_support')].filter(Boolean).join(' '));
+           const uncertainty = debrief.interpretation_uncertainty_count > 0
+             ? ` ${t('tutor_lens.debrief_uncertainty', { count: debrief.interpretation_uncertainty_count })}` : '';
+           const systemIssue = analytics?.last_turn_flags?.desync === true || analytics?.quality?.desync_events > 0;
+diff --git a/data/i18n/ui/en.json b/data/i18n/ui/en.json
+index 7450f10..75a93cc 100644
+--- a/data/i18n/ui/en.json
++++ b/data/i18n/ui/en.json
+@@ -424,6 +424,12 @@
+     "debrief_status_after_support": "evidence after recorded help",
+     "debrief_status_independence_unassessed": "independence not assessed",
+     "debrief_unresolved_item": "Still unresolved (turn {turn}): {concept} — {reason}",
++    "debrief_observed_math_error": "Observed mathematical claim (turn {turn}, {values}): source gives {source}; learner claim gives {claimed}. Assistance: {assistance}. Source attribution: {attribution}.",
++    "debrief_observed_math_notice": "Observed claim (turn {turn}, {values}): source {source}, claim {claimed}; {assistance}.",
++    "debrief_assistance_delivered": "linked help was delivered",
++    "debrief_assistance_not_linked": "no delivered help is linked",
++    "debrief_source_current": "source unchanged",
++    "debrief_source_changed": "source changed or unavailable; attribution unconfirmed",
+     "debrief_unassessed_item": "Not assessed: {concept} — this is not an error or proof of mastery.",
+     "debrief_follow_up_item": "Follow-up: {concept} — {reason}",
+     "debrief_reason_independent_check": "check independent application after support",
+diff --git a/data/i18n/ui/fr.json b/data/i18n/ui/fr.json
+index cbaebee..f2b7f4e 100644
+--- a/data/i18n/ui/fr.json
++++ b/data/i18n/ui/fr.json
+@@ -424,6 +424,12 @@
+     "debrief_status_after_support": "preuve après un soutien consigné",
+     "debrief_status_independence_unassessed": "autonomie non évaluée",
+     "debrief_unresolved_item": "Toujours non résolu (échange {turn}) : {concept} — {reason}",
++    "debrief_observed_math_error": "Affirmation mathématique observée (échange {turn}, {values}) : la source donne {source}; l’affirmation de l’élève donne {claimed}. Soutien : {assistance}. Attribution à la source : {attribution}.",
++    "debrief_observed_math_notice": "Affirmation observée (échange {turn}, {values}) : source {source}, affirmation {claimed}; {assistance}.",
++    "debrief_assistance_delivered": "soutien lié effectivement fourni",
++    "debrief_assistance_not_linked": "aucun soutien fourni n’est lié",
++    "debrief_source_current": "source inchangée",
++    "debrief_source_changed": "source modifiée ou indisponible; attribution non confirmée",
+     "debrief_unassessed_item": "Non évalué : {concept} — ce n'est ni une erreur ni une preuve de maîtrise.",
+     "debrief_follow_up_item": "Vérification à venir : {concept} — {reason}",
+     "debrief_reason_independent_check": "vérifier l'application autonome après le soutien",
+diff --git /dev/null b/lib/learner-math-assessment.js
+index e69de29..ead933b 100644
+--- /dev/null
++++ b/lib/learner-math-assessment.js
+@@ -0,0 +1,273 @@
++import { createHash } from 'node:crypto';
++import {
++  evaluateMathExpression,
++  expressionEquivalentEvidence,
++  expressionHasRequiredFormClaim,
++} from './algebraic-equivalence.js';
++
++const SOURCE_SAMPLES = [0, 1, -1, 2, 3, -2, 5, 7];
++const SAFE_FUNCTIONS = new Set(['sqrt', 'sin', 'cos', 'tan']);
++
++function digest(value) {
++  return createHash('sha256').update(String(value)).digest('hex');
++}
++
++function normalizeMath(value) {
++  const superscripts = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9' };
++  return String(value || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu, part => `^${[...part].map(char => superscripts[char]).join('')}`)
++    .replace(/[−–—]/gu, '-').replace(/[×·]/gu, '*').replace(/÷/gu, '/');
++}
++
++function splitClauses(raw) {
++  const clauses = [];
++  const source = String(raw || '');
++  const pattern = /[^;\n.!?？]+(?:[;\n.!?？]|$)/gu;
++  for (const match of source.matchAll(pattern)) {
++    const clause = match[0].trim();
++    if (!clause) continue;
++    const leading = match[0].indexOf(clause);
++    clauses.push({ raw: clause, start: match.index + leading, end: match.index + leading + clause.length });
++  }
++  return clauses;
++}
++
++function statusForClause(clause) {
++  const text = clause.toLowerCase();
++  if (/["“”‘’]/u.test(text) || /(^|\s)'[^']*'(?=\s|$)/u.test(text)) return 'reference';
++  if (/\b(?:if|suppose|supposing|what if|would|could|might|hypothetically|si|supposons|pourrait|aurait)\b/iu.test(text)) return 'proposed';
++  if (/\b(?:not|never|pas|jamais|rather than|instead of)\b/iu.test(text)) return 'retracted';
++  return 'adopted';
++}
++
++function evalAt(expression, variables, index) {
++  const values = Object.fromEntries(variables.map((name, offset) => [name,
++    SOURCE_SAMPLES[(index + offset) % SOURCE_SAMPLES.length]]));
++  return { values, value: evaluateMathExpression(expression, values) };
++}
++
++function supported(expression, variables) {
++  const normalized = normalizeMath(expression).trim();
++  if (!normalized || normalized.length > 400) return false;
++  const unknownFunction = [...normalized.matchAll(/\b([a-z][a-z0-9_]*)\s*\(/giu)]
++    .some(match => !SAFE_FUNCTIONS.has(match[1].toLowerCase()));
++  if (unknownFunction) return false;
++  try {
++    evaluateMathExpression(normalized, Object.fromEntries(variables.map(name => [name, 2])));
++    return true;
++  } catch {
++    return false;
++  }
++}
++
++function witnessFor(claim, source, variables) {
++  if (!supported(claim, variables) || !supported(source, variables)) return null;
++  for (let index = 0; index < SOURCE_SAMPLES.length; index += 1) {
++    try {
++      const actual = evalAt(claim, variables, index);
++      const expected = evaluateMathExpression(normalizeMath(source), actual.values);
++      if (Math.abs(actual.value - expected) > 1e-8 * Math.max(1, Math.abs(expected))) {
++        return { variable_values: actual.values, claimed_value: actual.value, source_value: expected };
++      }
++    } catch {
++      return null;
++    }
++  }
++  return null;
++}
++
++function sourceEquivalent(expression, declaration) {
++  return expressionEquivalentEvidence(expression, {
++    type: 'expression_equivalence', expected: declaration.source_expression,
++    variables: declaration.variables,
++  });
++}
++
++function extractEqualitySide(raw, side, variables) {
++  const trimmed = String(raw || '').trim();
++  const leadingOffset = String(raw || '').indexOf(trimmed);
++  if (side === 'right') {
++    const suffix = trimmed.match(/[.!?？;]+$/u)?.[0].length || 0;
++    const candidate = trimmed.slice(0, trimmed.length - suffix).trimEnd();
++    return candidate ? { text: candidate, start: leadingOffset, end: leadingOffset + candidate.length } : null;
++  }
++  // The left side may have a short prose lead-in. Pick the earliest complete
++  // supported suffix; unknown function calls are rejected before suffixing.
++  if (/\b([a-z][a-z0-9_]*)\s*\(/iu.test(trimmed)
++    && [...trimmed.matchAll(/\b([a-z][a-z0-9_]*)\s*\(/giu)]
++      .some(match => !SAFE_FUNCTIONS.has(match[1].toLowerCase()))) return null;
++  for (let start = 0; start < trimmed.length; start += 1) {
++    const candidate = trimmed.slice(start).replace(/[.!?？;]+$/u, '').trim();
++    if (!candidate || !/^[\p{L}\p{N}_([{]/u.test(candidate)) continue;
++    if (supported(candidate, variables)) {
++      const localStart = leadingOffset + start;
++      return { text: candidate, start: localStart, end: localStart + candidate.length };
++    }
++  }
++  return null;
++}
++
++function claimRecord({ rawMessage, clause, span, expression, role, provenance, ownership,
++  syntax, assessment, declaration, antecedents = [], witness = null }) {
++  const rawSpan = span ? rawMessage.slice(span.start, span.end) : expression;
++  const id = digest(`${span?.start ?? -1}:${span?.end ?? -1}:${rawSpan}`);
++  return {
++    id, raw_span: rawSpan, raw_clause: clause.raw,
++    raw_start: span?.start ?? clause.start, raw_end: span?.end ?? clause.end,
++    role, provenance, ownership, syntax, assessment,
++    declaration_id: declaration?.id || null, source_id: declaration?.source_id || null,
++    source_sha256: declaration?.source_sha256 || null,
++    antecedent_claim_ids: antecedents.map(item => item.id),
++    ...(witness ? { witness } : {}),
++  };
++}
++
++function tutorSupplied(expression, history) {
++  const normalized = normalizeMath(expression).replace(/\s+/gu, '').toLowerCase();
++  return Boolean(normalized && (Array.isArray(history) ? history : []).some(entry => entry?.role === 'assistant'
++    && normalizeMath(entry.content).replace(/\s+/gu, '').toLowerCase().includes(normalized)));
++}
++
++function mathEqualityClauses(rawMessage, clauses, variables) {
++  const results = [];
++  for (const clause of clauses) {
++    const equals = [...clause.raw.matchAll(/=/gu)];
++    if (equals.length !== 1) continue;
++    const index = equals[0].index;
++    const left = extractEqualitySide(clause.raw.slice(0, index), 'left', variables);
++    const right = extractEqualitySide(clause.raw.slice(index + 1), 'right', variables);
++    if (!left || !right) continue;
++    const absoluteStart = clause.start;
++    const leftSpan = { start: absoluteStart + left.start, end: absoluteStart + left.end };
++    const rightOffset = clause.raw.indexOf('=') + 1;
++    const rightSpan = { start: absoluteStart + rightOffset + right.start, end: absoluteStart + rightOffset + right.end };
++    results.push({ clause, left: left.text, right: right.text, leftSpan, rightSpan,
++      leftSupported: supported(left.text, variables), rightSupported: supported(right.text, variables),
++      status: statusForClause(clause.raw) });
++  }
++  return results;
++}
++
++/** Pure, transcript-preserving assessment of learner-owned mathematical claims.
++ * Raw text stays in this in-memory result; persistence must retain hashes/spans only. */
++export function assessLearnerMathTurn({ message = '', history = [], locale = 'en', turn = null, declarations = [] } = {}) {
++  const rawMessage = String(message || '');
++  const clauses = splitClauses(rawMessage);
++  const results = [];
++  const normalizedDeclarations = (Array.isArray(declarations) ? declarations : []).map(item => ({
++    ...item, variables: Array.isArray(item.variables) && item.variables.length ? item.variables : ['x'],
++    source_sha256: item.source_sha256 || digest(item.source_expression || ''),
++  }));
++  for (const declaration of normalizedDeclarations) {
++    const equalities = mathEqualityClauses(rawMessage, clauses, declaration.variables);
++    const adoptedEqualities = [];
++    for (const equality of equalities) {
++      const status = equality.status;
++      const equationValid = equality.leftSupported && equality.rightSupported
++        && expressionEquivalentEvidence(equality.left, {
++          type: 'expression_equivalence', expected: equality.right, variables: declaration.variables,
++        });
++      const copy = tutorSupplied(equality.right, history);
++      const provenance = copy ? 'tutor_supplied' : status === 'adopted' ? 'independent' : 'unknown';
++      const whole = sourceEquivalent(equality.left, declaration) || sourceEquivalent(equality.right, declaration);
++      const ownership = whole ? 'whole_result' : 'intermediate';
++      const claim = claimRecord({ rawMessage, clause: equality.clause,
++        span: equality.rightSpan, expression: equality.right, role: status, provenance,
++        ownership: status === 'adopted' ? ownership : 'unbound',
++        syntax: equality.leftSupported && equality.rightSupported ? 'supported' : 'unsupported',
++        assessment: 'unknown', declaration, turn });
++      if (status === 'adopted' && equationValid) {
++        adoptedEqualities.push({ ...equality, claim });
++      }
++      results.push(claim);
++      if (!whole || status !== 'adopted' || !equationValid) continue;
++      const sides = [equality.left, equality.right];
++      const owners = sides.map(side => sourceEquivalent(side, declaration));
++      if (owners.filter(Boolean).length !== 1) continue;
++      const result = owners[0] ? equality.right : equality.left;
++      const resultSpan = owners[0] ? equality.rightSpan : equality.leftSpan;
++      if (tutorSupplied(result, history)) {
++        claim.provenance = 'tutor_supplied';
++        continue;
++      }
++      claim.provenance = 'independent';
++      claim.raw_start = resultSpan.start;
++      claim.raw_end = resultSpan.end;
++      claim.raw_span = rawMessage.slice(resultSpan.start, resultSpan.end);
++      claim.id = digest(`${claim.raw_start}:${claim.raw_end}:${claim.raw_span}`);
++      const outputSupported = supported(result, declaration.variables);
++      const form = declaration.requirements?.find(item => item.required_form === 'expanded');
++      if (!outputSupported || (form && !expressionHasRequiredFormClaim(result, form))) continue;
++      const mismatch = witnessFor(result, declaration.source_expression, declaration.variables);
++      const valid = sourceEquivalent(result, declaration);
++      claim.assessment = valid ? 'validated' : mismatch ? 'contradicted' : 'unknown';
++      claim.ownership = 'whole_result';
++      claim.declaration_id = declaration.id || null;
++      claim.source_id = declaration.source_id || null;
++      claim.source_sha256 = declaration.source_sha256;
++      if (mismatch) claim.witness = mismatch;
++    }
++
++    for (const clause of clauses) {
++      const match = clause.raw.match(/\b(?:squaring|square|expanding|expand)\s+(?:it|that|this|the\s+(?:product|trinomial|expression))\s+(?:gives|gave|produces|produced|yields|yielded|is)\s+(.+?)[.!?？;]*$/iu);
++      if (!match) continue;
++      const resultText = match[1].trim();
++      const local = clause.raw.lastIndexOf(match[1]);
++      const span = { start: clause.start + local, end: clause.start + local + match[1].trimEnd().length };
++      const prior = adoptedEqualities.filter(item => item.clause.start < clause.start);
++      const eligible = prior.filter(item => item.rightSupported
++        && sourceEquivalent(`(${item.right})^2`, declaration));
++      const uniqueOperands = [...new Set(eligible.map(item => normalizeMath(item.right).replace(/\s+/gu, '')))]
++        .filter(Boolean);
++      const syntax = supported(resultText, declaration.variables);
++      const copy = tutorSupplied(resultText, history);
++      const ownership = eligible.length === 1 && uniqueOperands.length === 1 ? 'whole_result' : 'unbound';
++      const clauseStatus = statusForClause(clause.raw);
++      const claim = claimRecord({ rawMessage, clause, span, expression: resultText, role: clauseStatus,
++        provenance: copy ? 'tutor_supplied' : clauseStatus === 'adopted' ? 'independent' : 'unknown',
++        ownership: clauseStatus === 'adopted' ? ownership : 'unbound',
++        syntax: syntax ? 'supported' : 'unsupported', assessment: 'unknown',
++        declaration, antecedents: eligible.map(item => item.claim) });
++      if (clauseStatus !== 'adopted' || copy || !syntax
++        || ownership !== 'whole_result') {
++        results.push(claim);
++        continue;
++      }
++      const form = declaration.requirements?.find(item => item.required_form === 'expanded');
++      if (form && !expressionHasRequiredFormClaim(resultText, form)) {
++        claim.ownership = 'component';
++        results.push(claim);
++        continue;
++      }
++      const valid = sourceEquivalent(resultText, declaration);
++      const mismatch = valid ? null : witnessFor(resultText, declaration.source_expression, declaration.variables);
++      claim.assessment = valid ? 'validated' : mismatch ? 'contradicted' : 'unknown';
++      if (mismatch) claim.witness = mismatch;
++      results.push(claim);
++    }
++  }
++  for (const clause of clauses) {
++    if (!/\b(?:term|coefficient|terme|coefficient)\b/iu.test(clause.raw)) continue;
++    const match = clause.raw.match(/(?:^|\s)([+-]?\s*\d+(?:\.\d+)?\s*[a-z](?:\s*\^\s*\d+)?)(?=\s+(?:for|of|term|coefficient|du|terme|coefficient)\b)/iu);
++    if (!match) continue;
++    const local = clause.raw.indexOf(match[1]);
++    const span = { start: clause.start + local, end: clause.start + local + match[1].length };
++    results.push(claimRecord({ rawMessage, clause, span, expression: match[1], role: statusForClause(clause.raw),
++      provenance: statusForClause(clause.raw) === 'adopted' ? 'independent' : 'unknown',
++      ownership: 'component', syntax: supported(match[1], normalizedDeclarations[0]?.variables || ['x'])
++        ? 'supported' : 'unknown', assessment: 'unknown', declaration: null }));
++  }
++  for (const clause of clauses) {
++    if (!/\b[a-z][a-z0-9_]*\s*\(/iu.test(clause.raw)) continue;
++    if (results.some(item => item.raw_start <= clause.start && item.raw_end >= clause.end)) continue;
++    results.push(claimRecord({ rawMessage, clause,
++      span: { start: clause.start, end: clause.end }, expression: clause.raw,
++      role: statusForClause(clause.raw), provenance: 'unknown', ownership: 'unbound',
++      syntax: 'unsupported', assessment: 'unknown', declaration: null }));
++  }
++  const errors = results.filter(item => item.assessment === 'contradicted' && item.provenance === 'independent');
++  return Object.freeze({
++    schema: 'maestro.learner-math-assessment.v1', locale, turn,
++    claims: Object.freeze(results.map(item => Object.freeze(item))),
++    observed_errors: Object.freeze(errors.map(item => item.id)),
++  });
++}
+diff --git /dev/null b/scripts/verify-learner-math-assessment.js
+index e69de29..06f6750 100644
+--- /dev/null
++++ b/scripts/verify-learner-math-assessment.js
+@@ -0,0 +1,60 @@
++import assert from 'node:assert/strict';
++import { assessLearnerMathTurn } from '../lib/learner-math-assessment.js';
++import { readFile } from 'node:fs/promises';
++
++const cartridge = JSON.parse(await readFile(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json', import.meta.url), 'utf8'));
++const route = cartridge.solution_routes.find(item => item.id === 'product_then_square');
++const declaration = { id: route.id, source_id: `solution_routes.${route.id}.source_expression`,
++  source_expression: route.source_expression, variables: route.variables,
++  requirements: route.evidence_requirements };
++const history = [{ role: 'assistant', content: 'Find (4x-1)^2(3x-2)^2.' }];
++const assess = (message, declarations = [declaration], prior = history) => assessLearnerMathTurn({
++  message, history: prior, locale: 'en', turn: 4, declarations,
++});
++const assertNoErrors = (name, result) => assert.deepEqual(result.observed_errors, [], `${name}: must remain non-error`);
++const errorClaim = result => result.claims.find(item => result.observed_errors.includes(item.id));
++
++const retained = 'The product is 12x² − 11x + 2. Squaring it gives 144x⁴ − 264x³ + 169x² + 44x + 4. Is that right?';
++const before = JSON.stringify({ retained, declaration });
++const original = assess(retained);
++const retainedError = errorClaim(original);
++assert.ok(retainedError, 'retained wrong whole result should be owned and contradicted');
++assert.equal(retainedError.ownership, 'whole_result');
++assert.deepEqual(retainedError.witness, { variable_values: { x: 1 }, claimed_value: 97, source_value: 9 });
++assert.ok(retainedError.antecedent_claim_ids.length === 1, 'must link the independently asserted product');
++assert.equal(retained.slice(retainedError.raw_start, retainedError.raw_end), retainedError.raw_span);
++assert.ok(original.claims.some(item => item.role === 'adopted' && item.assessment === 'unknown'), 'confirmation question must not erase the declarative claim');
++assert.equal(JSON.stringify({ retained, declaration }), before, 'assessment must not mutate inputs');
++
++const heldout = { ...declaration, id: 'heldout', source_id: 'heldout.source', source_expression: '(2y+3)^2*(y-4)^2', variables: ['y'] };
++const transfer = assess('The product is (2y+3)(y-4). Squaring it gives 4y^4 + 20y^3 - 23y^2 + 120y + 144.', [heldout]);
++assert.ok(errorClaim(transfer), 'different givens and variable should transfer');
++assert.deepEqual(errorClaim(transfer).witness, { variable_values: { y: 1 }, claimed_value: 265, source_value: 225 });
++
++const reverse = assess('144x^4-264x^3+169x^2+44x+4 = (4x-1)^2(3x-2)^2.');
++assert.ok(errorClaim(reverse), 'reversed equality must identify the wrong side');
++assertNoErrors('equivalent superscript notation', assess('The product is (4x−1)(3x−2). Squaring it gives 144x⁴−264x³+169x²−44x+4.'));
++assertNoErrors('valid intermediate', assess('The product is 12x^2-11x+2.'));
++assertNoErrors('component restatement', assess('The product is 12x^2-11x+2. +44x for the x term.'));
++assertNoErrors('quoted claim', assess('The product is 12x^2-11x+2. “Squaring it gives 144x^4-264x^3+169x^2+44x+4.”'));
++assertNoErrors('hypothetical', assess('If squaring it gave 144x^4-264x^3+169x^2+44x+4, what would happen?'));
++assertNoErrors('unequal exponent/other claim', assess('The product is 12x^2-11x+2. Squaring it gives 144x^4-264x^3+169x^2+44x^3+4.'));
++
++for (const text of [
++  'I claim foobar(x) + 3 = 8.',
++  'The result is 144x^4 + foobar(x) + 4.',
++  'Try mystery(x)+2.',
++  'The expression before parentheses (4x-1) looks useful.',
++]) {
++  const result = assess(text);
++  assertNoErrors(`unsupported/ambiguous syntax: ${text}`, result);
++  assert.ok(result.claims.some(item => item.syntax === 'unsupported' && item.raw_span.includes('(')), `full unsupported span must be retained: ${text}`);
++}
++assertNoErrors('ambiguous multiple antecedents', assess('The product is 12x^2-11x+2. The other product is (4x-1)(3x-2). Squaring it gives 144x^4-264x^3+169x^2+44x+4.'));
++assertNoErrors('reversed antecedent', assess('Squaring it gives 144x^4-264x^3+169x^2+44x+4. The product is 12x^2-11x+2.'));
++assertNoErrors('tutor-copied result', assess(retained, [declaration], [...history, { role: 'assistant', content: '144x^4-264x^3+169x^2+44x+4' }]));
++assert.ok(errorClaim(assess('The product is 12x^2-11x+2. Squaring it gives 144x^4-264x^3+169x^2+44x+4.')), 'copied source does not block operand binding');
++assertNoErrors('component without a whole result', assess('+44x for the x term'));
++assert.ok(original.observed_errors.length === 1, 'observation must be singular and identity-bound');
++
++console.log(JSON.stringify({ verifier: 'learner-math-assessment', cases: 19, status: 'PASS' }));
+

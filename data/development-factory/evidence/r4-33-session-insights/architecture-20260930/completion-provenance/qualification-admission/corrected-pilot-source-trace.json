@@ -1,0 +1,30 @@
+{
+  "schema": "maestro.corrected-pilot-bounded-source-trace.v1",
+  "scope": "read-only retained actual record, Tutor export and existing source",
+  "provider_calls": 0,
+  "receipt": {
+    "proof_sha256": "31ccf337e994d9c101dc1dfc1ae99df83ef8de9fd5882efbae91afb7298e2232",
+    "export": "solution_completion null; verified_solution_results empty; session_complete false",
+    "exact_rejection": "UNPROVEN: retained event/export omit complete turn-8 receipt and per-turn receipt snapshots, so the specific rejection predicate cannot be reconstructed without inventing it",
+    "source_sha256": "c9bdea3aeb1cd8bf87608c3f2700cd6dcd54df4e47093d16686bc746e927e775",
+    "route_id": "product_then_square",
+    "turn": 8,
+    "revalidation_owner": "solution-completion.js acceptedSolutionCompletion 775-886 validates receipt identity/schema/proof/provenance/requirements/history and later contradictions",
+    "observed_event": "verified_solution_completion",
+    "source_predicate": "session-orchestrator.js finalizeReply 870-882 calls acceptedSolutionCompletion and requires v1 schema, current conclusion message equal learner message, and no existing provenance before recording event",
+    "contract_sha256": "0e98d3903806522ffa19df5056db84c261bc0d341ed035e25cb9049a78df4ec2"
+  },
+  "turn11": {
+    "final_export": "open_concern_pending=true; no concern_resolution events appear in retained export",
+    "source_predicate": "session-orchestrator.js 1025-1036 defines continuingOpenConcern only when earlyCompletionKind is open_concern AND openConcernPending, and routeOpenConcern is decided from earlyCompletionKind; completionConcern is built only under if(routeOpenConcern)",
+    "observed": "captured turn kind=chat, mode=ollama, pedagogy_source=validated_llm; tutor accepted the substitution check as confirmation",
+    "conclusion": "When the captured classifier returns chat, pending concern alone does not set completionConcern, so this response bypasses source-selection delivery; attribution to the exact classifier subpredicate is unproven from retained capture."
+  },
+  "artifacts": {
+    "runtime_sha256": "9de00654902d518784a8c03957ede948542cafd5c445f35c37debfe41fe5a4c6",
+    "tutor_export_sha256": "5176a7138c08e3847facbd80ba745791c8b023f4b527c28a91a1a64a07be0cd8",
+    "review_sha256": "see corrected-pilot-independent-review.json",
+    "lesson_sha256": "1f7ecf237e333b0bcb9fa6d280bdf885ea9cb23ccca08ec26d80ceb7e71d5130"
+  },
+  "qualification": "FAIL; source trace does not change verdict"
+}

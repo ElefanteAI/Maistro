@@ -1,0 +1,70 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R5-01-hermes-route-preflight",
+    "title": "Verify a free Hermes route before the separate 96-lesson qualification",
+    "requirement_ids": ["R5"],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Release requirement: prepare the distinct 96-lesson qualification on frozen Windows-English candidate 2679bcaf35cce89d7776e19570163e4b47f336d2 and runtime d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5. Current failure: 0/96 lessons and the earlier Hermes authorization is CLOSED_AFTER_USER_STOP. Causal hypothesis: the maintained Nous upstage/solar-pro4:free route remains usable for synthetic student replies, but its effective account route and zero-cost eligibility must be verified after the user changed the development-model constraint.",
+      "Bounded scope: inspect Hermes configuration through secret-redacting helpers, the maintained student harness and public Nous model/tier information; write only data/development-factory/evidence/r5-01-hermes-route-preflight.json. Do not change candidate/runtime/harness, read or print credentials, inspect learner data, call any model/provider, reuse old authorization, alter the stale runner lock, or use local models/Qwen.",
+      "Stopping check: confirm the exact remote model identity, effective endpoint class, free eligibility, Hermes auth state without credential values, and the harness's serial/no-tool/one-attempt/14-turn limits. If account eligibility, route cost or identity is unknown or paid, mark the route blocked and make no manifest or provider call.",
+      "Resource limit: one attempt, zero provider calls, zero tokens, $0 cost, 120000 ms maximum; evidence must report measured or unknown usage accurately.",
+      "Before any 96-case provider run, an independent Astra review must accept the route/cost evidence and the new authorization constraints. A reviewer identity without a recorded, authorized review must not be represented as ledger acceptance."
+    ],
+    "baseline_paths": [
+      "scripts/hermes-config.mjs",
+      "scripts/nous-request-meter.mjs",
+      "scripts/hermes-lesson.mjs",
+      "scripts/freeze-hermes-development.mjs",
+      "docs/developer/student-simulator.md",
+      "data/benchmarks/demo-candidate.json"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r5-01-hermes-route-preflight.json"
+    ],
+    "execution": {
+      "allowed_actors": ["luna-worker"],
+      "allowed_providers": ["no-model"],
+      "data_scope": "local-Hermes-metadata-and-public-Nous-catalog-only-no-inference",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 120000,
+        "max_total_tokens": 0,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "hermes_model": "upstage/solar-pro4:free"
+    },
+    "expected_evidence": [
+      "Exact frozen candidate/runtime and model id",
+      "Local route resolver result sanitized to endpoint class only; no credential values",
+      "Hermes executable/config/auth presence and effective provider authorization state without secrets",
+      "Current official Nous free model/tier source and distinction from standard paid route",
+      "Harness call limits, disabled fallbacks/tools, one-attempt and 14-turn enforcement",
+      "Zero inference/provider calls and accurate elapsed/token/cost measurement",
+      "Exact remaining blocker and disposition: eligible for separate review or blocked"
+    ],
+    "review_policy": {
+      "criteria_version": "R5-01-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["astra-advisor"]
+    },
+    "failure_action": "Retain the route evidence and stop. Never call a paid or unidentified route, use Qwen/local development inference, retry an uncertain call, or proceed with 96 lessons without a separately bound fresh authorization.",
+    "resume_point": "One local no-model preflight. Do not make a provider call. Prepare only evidence for independent route/cost review and a future exact 96-case manifest."
+  }
+}

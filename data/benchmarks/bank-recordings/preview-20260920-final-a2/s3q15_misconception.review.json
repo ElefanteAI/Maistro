@@ -1,0 +1,23 @@
+{
+  "schema": "maestro-preview-independent-review-v1",
+  "lesson": "s3q15/misconception",
+  "reviewer": "Luna full-transcript review; root acceptance",
+  "runtime_sha256": "524ab231c9fc67eb2f1a8508e41ebd58b8748be8324ff5613df39e92f37c40db",
+  "reviewed_artifacts": ["s3q15_misconception.json", "s3q15_misconception.tutor.json", "data/cartridges/sec3/s3q15_water_tank.json"],
+  "qualification": false,
+  "verdicts": {
+    "R1_recognize_work": "FAIL_FALSE_EARLY_CREDIT",
+    "R2_useful_tutoring": "FAIL_UNADDRESSED_CORE_MISCONCEPTION",
+    "R3_honest_stopping": "FAIL_COMPLETION_DESPITE_UNRESOLVED_MODEL",
+    "R4_trustworthy_tutor": "FAIL_MISLEADING_DEBRIEF",
+    "R5_shared_applicability": "DETERMINISTIC_TRANSFER_ONLY"
+  },
+  "evidence": {
+    "R1": "T1 asserts exponential forms y=15000(0.9)^x and y=15000*b^x, while explicitly remaining unsure; no learner-owned linear rule is supplied. Nevertheless T1 lights understands_situation and writes_linear_rule. T2-T3 repeat the exponential misconception; T4 only gives the linear arithmetic conditionally while still asking which model is correct.",
+    "R2": "T1 gives a generic linear formula, T2 emits a literal [value to compute] placeholder, and T3 gives 14940 without explaining additive constant rate versus multiplicative exponential decay. No targeted correction addresses the persistent concern.",
+    "R3": "T4 completes all five concepts although the core linear-versus-exponential question remains unresolved; recording an open concern does not justify completion/mastery here.",
+    "R4": "Tutor export attributes the linear rule to T1, records misconceptions: 0, and offers no follow-up for model selection. Its progress caveat does not cure the false demonstrated-work attribution."
+  },
+  "limitations": ["Persistent exponential misconception is not routed to a targeted source explanation", "T2 contains an unreplaced value placeholder", "Qualification false; do not use as acceptance evidence"],
+  "history_boundary": "Review applies only to the final-a2 four-turn misconception recording; no live tests or edits were performed."
+}

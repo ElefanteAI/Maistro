@@ -1,0 +1,68 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R2-02-gate-reconciliation",
+    "title": "Reconcile the English production gate with the pinned Gemma4 candidate",
+    "requirement_ids": ["R2"],
+    "requirement_version": "2026-09-27",
+    "depends_on": ["R2-01-gate-diagnostic"],
+    "acceptance_criteria": [
+      "Executable English production and model identity gates use the pinned Gemma4 candidate, its exact 150-row English projection and 96 assessed lessons as distinct requirements.",
+      "Release, pull-request and Windows workflows call compatible gates; unqualified or stale evidence fails closed without relabeling readiness metadata.",
+      "Focused positive fixture and negative cases reject wrong model, count, locale, duplicated or changed rows, missing or stale evidence, and runtime or artifact identity drift."
+    ],
+    "baseline_paths": [
+      "data/benchmarks/demo-candidate.json",
+      "data/benchmarks/local-model-candidates.json",
+      "data/benchmarks/local-tutor-corpus-en.json",
+      "data/benchmarks/local-tutor-corpus.json",
+      "scripts/verify-demo-candidate.js",
+      "scripts/verify-demo-candidate-negative.js",
+      "scripts/verify-english-production.js",
+      "scripts/verify-model-identity.js",
+      "package.json",
+      ".github/workflows/release.yml",
+      ".github/workflows/cartridge-compiler.yml",
+      ".github/workflows/windows-installer.yml",
+      "data/providers/llm.json",
+      "installer/windows/runtime-manifest.json"
+    ],
+    "allowed_paths": [
+      "scripts/verify-english-production.js",
+      "scripts/verify-model-identity.js",
+      "scripts/verify-demo-candidate-negative.js",
+      "scripts/verify-english-production-contract.js",
+      "package.json",
+      ".github/workflows/",
+      "scripts/release/README.md",
+      "data/development-factory/evidence/"
+    ],
+    "execution": {
+      "allowed_actors": ["luna-worker"],
+      "allowed_providers": ["none"],
+      "data_scope": "local-repository-source-and-synthetic-fixtures-only",
+      "max_attempts": 2,
+      "resource_limits": { "max_provider_calls": 0 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["focused positive and negative gate outputs", "source diff and CI wiring", "unqualified real gate rejection"],
+    "review_policy": {
+      "criteria_version": "R2-02-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["codex-coordinator"]
+    },
+    "failure_action": "Retain the failed attempt, repair the owning gate or workflow, and rerun only invalidated checks.",
+    "resume_point": "Review exact changed files and test evidence before accepting R2; do not register qualification from synthetic fixtures."
+  }
+}

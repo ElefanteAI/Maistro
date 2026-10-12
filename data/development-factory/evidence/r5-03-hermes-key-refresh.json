@@ -1,0 +1,65 @@
+{
+  "schema": "maestro-r5-hermes-key-refresh-evidence-v1",
+  "task_id": "R5-04-hermes-key-refresh",
+  "candidate": {
+    "version": "6.12.0",
+    "commit": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5"
+  },
+  "hermes": {
+    "version": "0.21.1 (2026.9.7)",
+    "model": "upstage/solar-pro4:free",
+    "provider": "nous",
+    "selected_credential": {
+      "present": true,
+      "type": "api_key",
+      "label": "MAESTRO release qualification",
+      "priority": 0,
+      "secret_recorded": false
+    },
+    "credential_update": {
+      "status": "completed through Hermes secure prompt before this factory attempt was recorded",
+      "repeats": 0,
+      "secret_recorded": false
+    },
+    "portal_info": {
+      "auth": "logged_in",
+      "inference_api": "https://inference-api.nousresearch.com/v1",
+      "inference_provider": "nous"
+    },
+    "resolved_endpoint": {
+      "host": "inference-api.nousresearch.com",
+      "endpoint_class": "authenticated standard inference API",
+      "free_entitlement_proven": false
+    }
+  },
+  "metadata_check": {
+    "outbound_requests": 0,
+    "reason": "Official Nous API docs page at https://portal.nousresearch.com/api-docs returned Failed to load API definition / Not Found /api/openapi; no documented account-bound, non-inference endpoint could be verified. The public model catalog at https://portal.nousresearch.com/models is not account-specific and lists free and standard-priced offerings.",
+    "account_model_entitlement": "unverified",
+    "inference_authorized": false
+  },
+  "credential_status_check": {
+    "hermes_auth_list": "priority-0 Nous API-key credential with the task label is present; no secret or credential ID recorded",
+    "hermes_auth_status": "not completed; Hermes returned a local auth.lock PermissionError; no retry or lock workaround attempted"
+  },
+  "prohibitions_confirmed": {
+    "local_models_or_hooks_used": false,
+    "qwen_used": false,
+    "gemma4_used": false,
+    "inference_calls": 0,
+    "lesson_manifest_created": false,
+    "candidate_modified_by_this_task": false,
+    "fallback_or_retry": false,
+    "credential_material_recorded": false
+  },
+  "resources": {
+    "metadata_provider_calls": 0,
+    "inference_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0,
+    "elapsed_ms": "recorded by factory attempt"
+  },
+  "verdict": "BLOCKED_FREE_ENTITLEMENT_UNVERIFIED",
+  "next_action": "Independent Astra review of sanitized route evidence; do not run inference or create the 96-case manifest unless zero-cost eligibility for this exact credential and model is proven."
+}

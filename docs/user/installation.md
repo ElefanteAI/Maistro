@@ -22,8 +22,8 @@ Important facts:
 
 - New installs default to local Ollama mode.
 - Rerunning the installer preserves an existing `.env` unless you provide a valid environment override.
-- The 6.12.0 production candidate pins the local model `gemma4:e2b-it-qat`; allow about 12 GB total for Ollama and the model. It is not a downloadable production release until qualification and signed Windows validation finish.
-- The earlier 6.11.0 Expert Preview was a private evaluation package. Its setup and checksum do not identify the 6.12.0 candidate.
+- Selected candidate version, model, qualification and download availability are recorded in [current work](../development/current-work.md). Allow about 12 GB for the local runtime and model, subject to the supplied package's requirements.
+- An earlier expert-preview setup and checksum do not identify a later candidate. Use the exact package identity supplied by the maintainer.
 - The repository `.env.example` remains a historical source-install baseline; when manually setting up the current candidate, use the Gemma 4 value in this guide. The packaged Windows installer uses its pinned runtime default on a fresh install.
 - The installer verifies that Ollama and the configured local model are installed and available before it marks setup complete.
 - The Windows graphical setup is per-user and does not require an Administrator password. An unsigned private test can still show a SmartScreen warning.
@@ -193,7 +193,7 @@ The browser presentation serves its bundled KaTeX, Fraunces, and Manrope assets 
 
 ### Why does the first install take time?
 
-The current Gemma4 preview manifest specifies an approximately 4.34 GB model download; older Gemma3n packages used approximately 5.6 GB. The installer shows the current phase and a plain-language explanation throughout the download. A Roman coffee joke may appear; verification is real. Keep setup open until MAESTRO launches.
+The configured model can require a multi-gigabyte download. Its size comes from the supplied package's runtime manifest; an older package can use a different model. The installer shows the current phase and a plain-language explanation throughout the download. Keep setup open until MAESTRO launches.
 
 ### What happens if an older MAESTRO is still installed?
 

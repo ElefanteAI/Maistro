@@ -1,0 +1,95 @@
+{
+  "schema": "maestro-r4-31-completion-response-diagnostic-v1",
+  "task_id": "R4-31-confirmation-response-diagnostic",
+  "attempt_id": "7b480da7-59cf-48f9-ae7a-b7513aa7d3c6",
+  "outcome": "blocked_preflight_candidate_runtime_mismatch",
+  "candidate": {
+    "git_commit": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "package_version": "6.12.0",
+    "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+    "observed_runtime_sha256": "61e49e185187f0348c9e529c9af0dfac3920f6865d0c62a5bc1394e24c87abcb",
+    "identity_match": false
+  },
+  "intake": {
+    "preliminary_scope_revision_conflict": {
+      "reported_by_task_lead": true,
+      "exact_source_error": "factory_runner:scope_revision_conflict",
+      "source": "lib/development-factory-queue.js intakeDevelopmentFactoryTask scope equality guard",
+      "invocation_record_found": false,
+      "note": "The failed intake is not appended to the ledger. Exact code is verified from the current queue implementation; the initial altered packet/invocation was not available as a durable artifact."
+    },
+    "corrected_intake": {
+      "task_created_event_id": "3e9e7a17-f7fa-4f36-b88d-2f3aaed431f4",
+      "task_ready_event_id": "6907b20c-8c5b-4994-ab6f-409e36199495",
+      "scope_revision_id": "win-en-release-2026-09-27",
+      "packet_sha256": "772600e96f166ca6a7115d25f10aec732eeda693c2cd799d1be3b1b5c9687f80",
+      "status": "created_and_ready"
+    }
+  },
+  "diagnostic": {
+    "status": "not_run",
+    "reason": "Frozen identity precondition failed: current runtime hash does not match packet/R4-29 runtime. No classifiers or completion-close outputs were run on drifted code.",
+    "exact_turn2_from_r4_29": "For x⁴, 16×9=144. For x³, −192−72=−264. For x², 64+96+9=169; for x, −32−12=−44; plus 4. That confirms the expression I wrote and choice B.",
+    "controls_status": "not_run",
+    "dispatch_branch_status": "not_traced_due_to_identity_mismatch"
+  },
+  "input_hashes": [
+    {
+      "path": "server.js",
+      "sha256": "9f89ccf18c38af6d4ab7527aa266d1d327a8b4bd151fceb2573b87020b81089a"
+    },
+    {
+      "path": "lib/completion-close.js",
+      "sha256": "e04acf31f05eadcb1b5cedcf33a32fb0069c6644e2dc43488354e04d0e7c0e88"
+    },
+    {
+      "path": "lib/student-move-classifier.js",
+      "sha256": "62d167525feee2e376ba88aa0af531319e3e69289d585a492b23310458ca5ab8"
+    },
+    {
+      "path": "lib/session-orchestrator.js",
+      "sha256": "84e1a6a5dee89705f98c86effe5c0d59c41a439c663c11ef6cd436e61c5ccfe0"
+    },
+    {
+      "path": "lib/authored-teaching-selection.js",
+      "sha256": "1d180b195b49591e085bd56d718e5a7eb14e620bf072384c36a062b761061e63"
+    },
+    {
+      "path": "scripts/verify-completion-close.js",
+      "sha256": "e7c4fbc19d3deca97c48abac2640ecca201046466206277b8b7213d0da72f931"
+    },
+    {
+      "path": "data/development-factory/evidence/r4-29-current-s3q02-journey.json",
+      "sha256": "783f613d1adabb56204901692a32088ebbad397fa266572698919bd5862867bb"
+    },
+    {
+      "path": "data/benchmarks/demo-candidate.json",
+      "sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892"
+    },
+    {
+      "path": "data/development-factory/evidence/r4-29-current-s3q02-journey.json",
+      "sha256": "783f613d1adabb56204901692a32088ebbad397fa266572698919bd5862867bb"
+    },
+    {
+      "path": "data/development-factory/packets/r4-31-confirmation-response-diagnostic.json",
+      "sha256": "772600e96f166ca6a7115d25f10aec732eeda693c2cd799d1be3b1b5c9687f80"
+    }
+  ],
+  "resource_receipt": {
+    "provider": "no-model",
+    "provider_calls": 0,
+    "total_tokens": 0,
+    "cost_usd": 0,
+    "elapsed_ms": "factory runner records elapsed_ms on attempt.finished; see ledger attempt result",
+    "limits": {
+      "max_provider_calls": 0,
+      "max_elapsed_ms": 300000
+    }
+  },
+  "limitations": [
+    "The frozen runtime identity cannot be reproduced from the current source tree (expected d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5; observed 61e49e185187f0348c9e529c9af0dfac3920f6865d0c62a5bc1394e24c87abcb).",
+    "No source/test/manifest/accepted evidence was edited; no qualification, API/browser journey, or provider/model call was run.",
+    "Astra independent review remains required by packet and was not performed."
+  ],
+  "evidence_path": "data/development-factory/evidence/r4-31-completion-response-diagnostic.json"
+}

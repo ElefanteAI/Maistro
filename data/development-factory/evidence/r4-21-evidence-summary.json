@@ -1,0 +1,51 @@
+{
+  "task_id": "R4-21-q6-prose-sine-owner",
+  "attempt_id": "r4-21-1790539266424",
+  "baseline_sha256": "7a21808570c289cf0215d45b79a3f4e4aae529d5185b852659398cd8d56dccc1",
+  "baseline_recomputed_before_edit": true,
+  "source_sha256": {
+    "data/cartridges/sec4/s4q06_sine_law.json": "31d72f576762750495b6e64a3365a0493f0bb08c114c0b037ce37e435bed7fcf",
+    "scripts/verify-future-result-disclosure.js": "c3012f5f0cac14fa8014bc8197e646aa3143ee51dfb9d040df1f4871b8f8df44",
+    "lib/numeric-result-evidence.js": "eb5790e3592edfca94298af0094e833917279a08b47f2d97030f03ab82a65343",
+    "lib/tutor-claim-guard.js": "02286189d4b0bd01487d571ec9977a0e23c41442fc8ee6a840938b8a2c386d68"
+  },
+  "checks": [
+    {
+      "command": "node scripts/verify-future-result-disclosure.js",
+      "exit_code": 0,
+      "checks": 11,
+      "transcript": "data/development-factory/evidence/r4-21-focused-verifier.txt"
+    },
+    {
+      "command": "npm run verify:cartridges",
+      "exit_code": 0,
+      "transcript": "data/development-factory/evidence/r4-21-cartridge-compiler.txt"
+    },
+    {
+      "command": "node scripts/i18n/audit.js",
+      "exit_code": 0,
+      "transcript": "data/development-factory/evidence/r4-21-i18n-audit.txt"
+    },
+    {
+      "command": "npm run verify:runtime",
+      "exit_code": 0,
+      "elapsed_ms": 115023,
+      "transcript": "data/development-factory/evidence/r4-21-runtime-gate.txt"
+    }
+  ],
+  "transcript_sha256": {
+    "data/development-factory/evidence/r4-21-focused-verifier.txt": "28e7d4fa0b7502adbba204d4b1c72cbbe711148a8936eb9897720bc02336c412",
+    "data/development-factory/evidence/r4-21-cartridge-compiler.txt": "ea75a70fb5e98dbeca618a0709dabbf672f0ef77de1b24a191b11db59a1b10db",
+    "data/development-factory/evidence/r4-21-i18n-audit.txt": "9dd0bdfff70831d1e65e34c1035c4b6ac4a1966f944ea7f4062e1035a67bf695",
+    "data/development-factory/evidence/r4-21-runtime-gate.txt": "d8aff132c41d4fa8c75ac971523fc254290c7f1027dd5f18ccba51d5d95c6fdb"
+  },
+  "learner_evidence": {
+    "english_complete_derivation": true,
+    "french_complete_derivation_dot_decimal": true,
+    "french_complete_derivation_comma_decimal_before_r421": false,
+    "french_complete_derivation_comma_decimal_after_r421": false,
+    "copied_or_incidental_values_credit": false,
+    "limitation": "French comma-decimal learner evidence is unchanged from the cloned pre-R4-21 cartridge; retained for separate bounded triage."
+  },
+  "review_status": "not_recorded_by_worker"
+}

@@ -156,12 +156,20 @@ function publicSnapshot(stats, upstreamHost) {
 /** Start a loopback proxy which permits one exact-model inference request. */
 export async function startNousRequestMeter({
   upstreamBaseUrl,
+  apiKey,
   allowInsecureLoopbackUpstream = false,
   requestTimeoutMs = 300000,
 } = {}) {
   const upstream = validateBaseUrl(upstreamBaseUrl, {
     allowInsecureLoopback: allowInsecureLoopbackUpstream,
   });
+  if (apiKey !== undefined && (typeof apiKey !== 'string' || apiKey.length === 0
+    || apiKey.length > 4096 || /\s/.test(apiKey))) {
+    throw new Error('Nous API key must be a non-empty single-line string');
+  }
+  if (apiKey !== undefined && (upstream.protocol !== 'https:' || !ALLOWED_NOUS_HOSTS.has(upstream.hostname))) {
+    throw new Error('Nous API key may only be sent to an approved HTTPS inference host');
+  }
   const upstreamHost = upstream.hostname;
   const upstreamRoot = `${upstream.origin}${upstream.pathname.replace(/\/$/, '')}`;
   const stats = {
@@ -257,10 +265,12 @@ export async function startNousRequestMeter({
     const transport = upstream.protocol === 'https:' ? https : http;
     const path = `${upstream.pathname.replace(/\/$/, '')}${INFERENCE_PATH}`;
     const headers = {};
-    for (const name of ['authorization', 'content-type', 'accept']) {
+    for (const name of ['authorization', 'content-type', 'accept', 'user-agent']) {
       const value = request.headers[name];
       if (value != null) headers[name] = value;
     }
+    headers['user-agent'] ||= 'node';
+    if (apiKey !== undefined) headers.authorization = `Bearer ${apiKey}`;
     headers.host = upstream.host;
     headers['content-length'] = String(body.length);
 

@@ -1,0 +1,52 @@
+{
+  "schema": "maestro-factory-r4-15-selector-relevance-evidence-v1",
+  "task_id": "R4-15-selector-relevance",
+  "attempt_id": "5858f39b-3ccc-4b20-bfcc-807803a6696b",
+  "requirement_ids": ["R4"],
+  "before_fix": {
+    "learner_message": "I can expand the two squares separately, then multiply the trinomials.",
+    "fake_selection_id": "conversation_anchors.clarification_responses.sign_errors",
+    "observed_pedagogy_source": "authored_selection",
+    "observed_response": "Yes. The product −8x × (−12x) is +96x² because a negative times a negative is positive. In that distribution, the three terms are −72x³ + 96x² − 32x.",
+    "provenance": "Exploratory fake-provider probe during R4-13; retained as an open risk in data/development-factory/evidence/r4-13-route-concern-runtime.json.",
+    "cause": "The unfocused catalog included every unused clarification anchor, including sign_errors, after a valid declarative strategy turn. Exact-ID parsing accepted that ID because it was present. The math guard found the correction mathematically true, but mathematical truth did not establish relevance to the learner's work."
+  },
+  "change": "The orchestrator passes the server-owned current-turn graph-progress result into the authored catalog. For a verified declarative turn with no support request or detected misconception, the catalog omits broad unmatched clarification cards. Direct topic matches and source corrections remain available. Vague help and detected misconception turns retain the existing broad catalog policy.",
+  "after_fix": {
+    "strategy_turn": "The sign_errors ID is absent from the catalog. A fake provider that sends it anyway receives two invalid-selection responses, then runtime safely emits the strategy recovery scaffold with pedagogy_source contract_guard and mode guardrail. The off-topic sign explanation is not sent to the student.",
+    "forced_fake_selector_calls": 2,
+    "independent_valid_fake_selector_calls": 1,
+    "sign_question": "Can you check my sign? I wrote −8x × (−12x) = −96x².",
+    "sign_question_response_equals": "conversation_anchors.clarification_responses.sign_errors.en",
+    "sign_question_concept_state": "distributes_negative_term is not LIT",
+    "route_concern": "The separate S3Q02 why-expand-first turn still returns the exact product_then_square authored explanation.",
+    "private_selector_metadata_in_student_responses": false,
+    "real_model_calls": 0
+  },
+  "checks": [
+    {
+      "command": "node scripts/verify-authored-teaching-selection.js",
+      "exit_code": 0,
+      "elapsed_ms": 38579,
+      "result": "GREEN (57 checks)",
+      "output_path": "data/development-factory/evidence/r4-15-authored-output.txt",
+      "output_sha256": "68b65b8143eb52b15b0a3bc282852fd5410b995d290e6e4a45b6b99955e32a37"
+    },
+    {
+      "command": "node scripts/verify-tutor-brief-runtime.js",
+      "exit_code": 0,
+      "elapsed_ms": 2666,
+      "result": "PASS (authored route and selector runtime contract)",
+      "output_path": "data/development-factory/evidence/r4-15-runtime-output.txt",
+      "output_sha256": "19e12aa3cdec01df555a937cf1fc66d480428f951904487c063d2a1d6e04abda"
+    }
+  ],
+  "source_sha256": {
+    "lib/authored-teaching-selection.js": "1d180b195b49591e085bd56d718e5a7eb14e620bf072384c36a062b761061e63",
+    "lib/session-orchestrator.js": "5574884445b05469fe0e39b9389e6c7a556934f8acf48d48095e938191460522",
+    "scripts/verify-authored-teaching-selection.js": "c6e4f00e45c3343fe9f1ecd96473d73fba762c739ad69e6f74129fbb3bec4861",
+    "scripts/verify-tutor-brief-runtime.js": "e37980951b6b0426b9f9710ad355178b54d9748a6290b1a57d6a625c9a1e427c",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "89a61c0ee119c1a977821196248372fb9c0bf7a5ff8d336afe930437e7ebad5e"
+  },
+  "remaining_risk": "This focused source-grounded gate addresses verified declarative turns. An unverified or vague turn may still present broad authored cards to the selector, so exact-ID parsing and mathematical truth alone do not prove general semantic relevance. No live Gemma4 or full runtime acceptance is claimed."
+}

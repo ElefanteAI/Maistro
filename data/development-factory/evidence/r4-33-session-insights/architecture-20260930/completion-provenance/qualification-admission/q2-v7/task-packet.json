@@ -1,0 +1,78 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R3-R4-Q2-V7-ONE-QUESTION",
+    "title": "Separate Q2 connected reference teaching from mathematical observations and method-neutral completion",
+    "requirement_ids": [
+      "R3",
+      "R4"
+    ],
+    "requirement_version": "2026-09-30-Q2-only",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Preserve original question/choices/B and connected official worked derivation; no compulsory method ladder.",
+      "No lexical math credit or product-as-first-square relabeling; unknown syntax is unassessed, not learnererror.",
+      "Source-bound expanded result with matching choice completes without unused method mastery or mandatory restatement.",
+      "Affected positives/negatives and independent consequential review before actual Student/Tutor/restart/reopen; no claim of productqualification from source checks alone."
+    ],
+    "baseline_paths": [
+      "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      ".repair-open-concern/lib/session-orchestrator.js",
+      ".repair-open-concern/lib/session-analytics.js"
+    ],
+    "allowed_paths": [
+      ".q2-v7",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7",
+      "docs/development/current-work.md"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "sol-integration-owner",
+        "luna-bounded-worker"
+      ],
+      "allowed_providers": [
+        "none"
+      ],
+      "data_scope": "source documents and retained synthetic evidence only; no provider calls admitted in this task",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 900000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "question_id": "s3q02",
+      "locale": "en",
+      "cartridge_version": "7.0.0"
+    },
+    "expected_evidence": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/iteration.json"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-V7-source-and-evidence-20260930",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Retain exact failedcheck; no third closed repair strategy, parser/methodcatalogue/factory redesign, or bank-wide run.",
+    "resume_point": "Isolated .q2-v7 from saved4cecbfc. Root draft cartridge is written; runtime wiring in progress. Task record does not pretend to predate the draft edit."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "maestro.independent-qualification-admission-review.v1",
+  "reviewed_at": "2026-09-30T20:37:32.0872318Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "PASS_STALE_BINDING_ONLY_CONDITIONAL_ADMISSION",
+  "latest_user_constraint": "No qualification policy or evaluator change; exact clean checkout preferred.",
+  "prior_proposed_evaluator_correction": "Not adopted; superseded by latest user constraint.",
+  "batch_sha256": "0288ab3c8ac3acaeb6eff18d6930256c8136317b4e7c24f1f7b57b8357f6dd24",
+  "verifier_sha256": "c8617409afad6d04ae266c82ca17eb4ff748801aa241c91f36c1fb90869ed6f5",
+  "candidate": ".qualification-clean",
+  "head": "2381a6c448e700634342f40deb5c5ea3d94b2c0b",
+  "runtime": "b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+  "unchanged_clean_status_assertion": true,
+  "captured_admission_passed": true,
+  "full_verifier_pass": false,
+  "retained_verifier_failure": "Existing mock assertion at line 291: result.batch.cases[0].turn_count === 1",
+  "criteria_review": "Exact HEAD/runtime/model digest and harness/overlay/source authorization identities retained; 96-case matrix, 14-turn cap, one attempt, serial execution, no configured fallback and retain/no-retry controls unchanged.",
+  "current_observation": "Read-only current Git status has untracked pilot authorization and transcript outputs. Captured pre-pilot clean admission is historical; fresh clean-status gate requires empty current status with pilot artifacts preserved outside candidate.",
+  "conditions_before_full96": [
+    "Independent real pilot PASS on frozen product",
+    "Preserve pilot evidence and restore exact clean admission state without ignore exceptions or product normalization",
+    "All existing authorization and 96-case criteria continue to pass"
+  ],
+  "evidence": [
+    "clean-exact-checkout.json",
+    "final-verification.json",
+    "Current exact script source hashes",
+    "Current .qualification-clean HEAD and Git status"
+  ],
+  "acceptance_boundary": "No pilot, full-verifier, 96-lesson, R4 or release acceptance asserted by this review.",
+  "method": "Read-only artifact/source/hash/status inspection; no tests, provider calls or code modifications"
+}

@@ -13,6 +13,8 @@ Provider metadata is driven by `data/providers/llm.json`. Add OpenAI-compatible 
 
 ## Request planes and example scope
 
+Example model names and labels illustrate response shapes; they do not select the release candidate or authorise a provider/model change. Use provider metadata for configuration and [current work](../development/current-work.md) for candidate identity and qualification.
+
 The Student workspace sends `X-Maestro-Response-Plane: student` on `/api/start`, `/api/chat` and the student cartridge request. This selects response shaping; it is not authentication. Tutor-only endpoints separately require the Tutor token.
 
 - Ordinary Student turn responses include visible reply, progress, input affordances and completion/resume fields. They omit `concept_states`, `analytics`, internal routing/coherence, `mode` and detailed `usage`.

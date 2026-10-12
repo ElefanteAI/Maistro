@@ -1,0 +1,29 @@
+{
+  "schema": "maestro-factory-r4-16-route-mastery-evidence-v1",
+  "task_id": "R4-16-route-mastery-separation",
+  "attempt_id": "f969d9e2-f795-4e9f-ac4e-bf41ad90c17b",
+  "diagnosis": "The old assertion rejected every LIT delta on a completed route. The recorded Q17 learner turn contains independent concept evidence, so that blanket assertion conflicts with the architecture contract. The route receipt itself is not the source of the graph changes.",
+  "counterfactual": {
+    "method": "Replay the same first three saved learner and tutor turns on the same Q17 concept graph with only solution_routes removed from a cloned cartridge.",
+    "with_route_receipt": "source_owned_numeric_solution on turn 3",
+    "without_route_receipt": null,
+    "turn_3_graph_delta_equal": true,
+    "final_concept_states_equal": true,
+    "turn_3_lit_sources": ["downstream_implication", "pending_evidence"],
+    "conclusion": "No LIT transition was added by the route receipt. The concept validators independently produced the same states with the route declaration absent."
+  },
+  "checks": [
+    { "command": "node scripts/verify-multiline-quantity-evidence.js", "exit_code": 0, "result": "25 checks GREEN; wrong divisor, wrong angle, copied work and continuation negatives retained" },
+    { "command": "npm run verify:clarification", "exit_code": 0, "result": "prompt 13, delivery 5, future-result disclosure 6, multiline quantity 25; actual child process exit inspected" },
+    { "command": "git diff --check -- scripts/verify-multiline-quantity-evidence.js", "exit_code": 0 }
+  ],
+  "source_sha256": {
+    "lib/concept-evaluator.js": "1a1fa615e80bf52dd44216cb0c97b81f96197f0d538ecc28338ff17b6b761ba3",
+    "scripts/verify-multiline-quantity-evidence.js": "d61dfeefa5fef800e18e2f7a77534b7e4636cf8476c3a74c1930edc670264519",
+    "data/cartridges/sec4/s4q17_trapezoid_area.json": "80b10d761eada5d2b0cfba0b085a256a306ee43b6ca3ba4c8dd37889314b6865",
+    "docs/technical/architecture.md": "ff16f45d17933fd7377ef3365a18e71b52288d8e482106a53f1939f437863f70",
+    "data/development-factory/evidence/r4-16-diagnostic.mjs": "a2a96a56196b24f5ce71370358091a0887a7c4fcec548dcf2837bf0607165ddf"
+  },
+  "provider_calls": 0,
+  "scope_limit": "This proves only that the route receipt does not add concept transitions in the current deterministic replay. S4Q17 area source authority remains disputed; neither its area answer nor a production lesson is accepted."
+}

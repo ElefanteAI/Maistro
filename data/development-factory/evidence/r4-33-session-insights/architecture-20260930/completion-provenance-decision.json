@@ -1,0 +1,65 @@
+{
+  "at": "2026-09-30T17:58:41.009Z",
+  "requirement": "R4 consistent independent mathematical meaning through Tutor and actual reopen",
+  "status": "READ_ONLY_CAUSAL_DIAGNOSIS_NOT_IMPLEMENTED",
+  "product_objective_unchanged": true,
+  "observed_failures": [
+    "completion_turn2→null afteractualrestart",
+    "completed_at becomesreopen/exporttime",
+    "Routehelp says no later evidence while later verifiedroutecomplete exists"
+  ],
+  "semantic_loss": [
+    {
+      "path": "lib/solution-completion.js",
+      "line": 886,
+      "stage": "Snapshot proof/source identities excludes original accepted learnerturn/time"
+    },
+    {
+      "path": "server.js",
+      "line": 912,
+      "stage": "Restore uses mastery completionturn, deliberatelynullforalternative route"
+    },
+    {
+      "path": "lib/session-analytics.js",
+      "line": 551,
+      "stage": "completed_at recreatedfromexporttime"
+    },
+    {
+      "path": "lib/session-analytics.js",
+      "line": 268,
+      "stage": "Subsequentevidence searches onlydemonstratedconcepts, misses verifiedroute outcome"
+    }
+  ],
+  "hypothesis": "Verifiedsolution outcome has no single durable provenance owner; consumers reconstruct chronology from graph/history/exporttime and omit later route learning evidence.",
+  "correction": "One immutable content-free verifiedsolutionoutcome provenance record stamped once at accepted delivery, with originalturn/time and route/source/contract/proof identity. Validate/preserve through snapshotrestore, project matching laterroute proof as chronologywithoutcausalhelp/masteryclaims.",
+  "bounded_runtime_owners": [
+    "lib/solution-completion.js",
+    "lib/session-orchestrator.js",
+    "lib/session-analytics.js",
+    "server.js"
+  ],
+  "stopping_checks": [
+    "Original/repeated save-reopen retains original chronology/identity",
+    "Later matchingroute proof visible inTutor",
+    "Earlier/unrelated/source-changed proof negative",
+    "Copied/unsupported work rejected",
+    "Legacy missingprovenance remainsunknown",
+    "Openconcern remainsopen",
+    "Affectedcompletion/Tutor/privacy checks, no weakening/deeperfixturethirdstaginghack",
+    "One actual Student→Tutor/save-reopen"
+  ],
+  "resource_limit": {
+    "worker_elapsed_ms": 720000,
+    "application_provider_calls": 0
+  },
+  "reviewer_diagnosis": {
+    "agent": "/root/math_claim_integration",
+    "model": "gpt-6.1-sol",
+    "elapsed": "approximately2min",
+    "edits": 0,
+    "provider_calls": 0
+  },
+  "prior_failures_preserved": "Two bridge, two failed oldreader implementations, two deeperfixturestaging failures; current newboundary notresetofthose strategies.",
+  "technical_owner": "Root; no userarchitecturaldecisionrequired",
+  "working_foundation_github": "5457ee1e90aa7cd4d39f181b5cca18e7f474bd77"
+}

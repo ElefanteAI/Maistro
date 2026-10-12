@@ -187,6 +187,60 @@ try {
   assert.equal(unknownRetryExecuted, false);
   checks += 2;
 
+  const originalCwd = process.cwd();
+  const relativeLedgerDirectory = 'relative-cwd-ledger';
+  const relativeLedgerPath = join(root, relativeLedgerDirectory);
+  mkdirSync(join(root, 'nested-cwd'), { recursive: true });
+  try {
+    process.chdir(root);
+    const relativeLedger = openDevelopmentFactoryLedger({ directory: relativeLedgerDirectory, evidenceRoot: root, now: () => stamp });
+    const relativeEvent = (type, taskId, payload = {}, attemptId = null) => ({
+      type, task_id: taskId, payload, attempt_id: attemptId, occurred_at: stamp,
+    });
+    relativeLedger.append(relativeEvent('scope.revised', null, {
+      revision_id: 'relative-scope-1', previous_revision_id: null, version: '1',
+      reason: 'synthetic cwd finalization regression', approved_by: 'test-fixture',
+      added: ['REQ-CWD'], removed: [], deferred: [], reopened: [],
+    }));
+    relativeLedger.append(relativeEvent('task.created', 'relative-cwd-failure', {
+      title: 'Relative ledger cwd failure regression', requirement_ids: ['REQ-CWD'], requirement_version: 'v1',
+      scope_revision_id: 'relative-scope-1', depends_on: [], acceptance_criteria: ['failed attempt is durably recorded'],
+      baseline_paths: ['baseline.js'], allowed_paths: ['scripts/'], baseline_sha256: baseline,
+      execution: { allowed_actors: ['test-runner'], allowed_providers: ['no-model'], data_scope: 'synthetic-only', max_attempts: 1,
+        resource_limits: { max_provider_calls: 0 } },
+      identity_requirements: {}, expected_evidence: ['no-model failure'],
+      review_policy: { criteria_version: 'v1', independent_reviewer: true, allowed_reviewers: ['independent-reviewer'] },
+      failure_action: 'retain failure', resume_point: 'stop after recorded failure',
+    }));
+    relativeLedger.append(relativeEvent('task.ready', 'relative-cwd-failure'));
+
+    let callbackError;
+    try {
+      await runDevelopmentFactoryAttempt({
+        directory: relativeLedgerDirectory, evidenceRoot: root, workspaceRoot: root,
+        taskId: 'relative-cwd-failure', actor: 'test-runner', provider: 'no-model',
+        dataScope: 'synthetic-only', runtimeSha256: 'b'.repeat(64), clock, id: () => 'attempt-relative-cwd-failure',
+        execute: async () => {
+          process.chdir(join(root, 'nested-cwd'));
+          throw new Error('synthetic callback failure after cwd change');
+        },
+      });
+      assert.fail('runner should preserve the callback failure');
+    } catch (error) {
+      callbackError = error;
+    } finally {
+      process.chdir(originalCwd);
+    }
+    assert.equal(callbackError?.message, 'synthetic callback failure after cwd change');
+    const finalized = openDevelopmentFactoryLedger({ directory: relativeLedgerPath, evidenceRoot: root, now: () => stamp })
+      .snapshot().tasks.get('relative-cwd-failure');
+    assert.equal(finalized.status, 'failed');
+    assert.equal(finalized.attempts.get('attempt-relative-cwd-failure').status, 'failed');
+    checks += 3;
+  } finally {
+    process.chdir(originalCwd);
+  }
+
   const resultBytes = readFileSync(join(root, 'evidence', 'successful.json'), 'utf8');
   assert.match(resultBytes, /synthetic/); checks++;
   console.log(`DEVELOPMENT FACTORY RUNNER: GREEN (${checks} checks; synthetic callbacks only; no model calls)`);

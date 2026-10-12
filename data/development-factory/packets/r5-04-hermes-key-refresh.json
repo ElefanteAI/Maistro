@@ -1,0 +1,86 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R5-04-hermes-key-refresh",
+    "title": "Install the user-supplied Nous API key and recheck Hermes free-route admission",
+    "requirement_ids": [
+      "R5"
+    ],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Release requirement: prepare the separate 96-lesson qualification on the frozen Windows-English candidate 2679bcaf35cce89d7776e19570163e4b47f336d2 with the exact Hermes model upstage/solar-pro4:free and a verified zero-cost route. Observed failure: R5-01 found the configured Nous inference endpoint, but current account/model entitlement and free-route eligibility remain unverified. The user supplied a replacement Nous API key and explicitly requested that Hermes be upgraded with it.",
+      "Causal hypothesis: a valid new Nous credential may restore the exact Hermes account route; it does not by itself prove the selected model is free or that the account has eligibility.",
+      "Bounded scope: use Hermes's supported secure credential prompt to add the user-supplied key as the highest-priority Nous API-key credential. Never place the key in command arguments, source files, task packets, evidence, logs, or output. Do not delete unrelated Hermes credentials, change the configured student model, add fallbacks/tools/hooks, or touch the Maestro candidate.",
+      "Stopping check: use secret-redacting Hermes helpers to confirm the new Nous credential is present and the exact resolver model/provider/endpoint class. Use only documented, non-inference metadata to establish account access and zero-cost eligibility for upstage/solar-pro4:free. If the metadata cannot prove the free route, retain the credential change, mark eligibility blocked, and make no model call or 96-case manifest.",
+      "A single documented account/model metadata request may be used only if it cannot trigger inference or a charge; record its exact endpoint class and response fields after redaction. No chat completion or other model call is authorized by this task.",
+      "No local models/hooks, no Qwen, no Gemma4, no Hermes/Nous inference, no lesson manifest, no 150/96 run, no browser/API journey, no provider fallback or retry, no credential values in repository evidence, and no claim that user-supplied key presence proves free eligibility.",
+      "Resource limit: one Hermes credential update, at most one documented non-inference metadata request, zero inference calls, zero tokens, $0 cost, and at most 180000 ms. Measure elapsed time and report any metadata request separately from inference.",
+      "Independent Astra review must inspect the sanitized route/account evidence before a new 96-case authorization. Do not report an advisory review as a formal factory review event."
+    ],
+    "baseline_paths": [
+      "scripts/hermes-config.mjs",
+      "scripts/nous-request-meter.mjs",
+      "scripts/hermes-lesson.mjs",
+      "data/benchmarks/demo-candidate.json"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r5-03-hermes-key-refresh.json"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "codex-coordinator"
+      ],
+      "allowed_providers": [
+        "nous-metadata-only"
+      ],
+      "data_scope": "user-supplied-credential-through-secure-hermes-prompt-and-sanitized-account-model-metadata-only",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 1,
+        "max_elapsed_ms": 180000,
+        "max_total_tokens": 0,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "hermes_model": "upstage/solar-pro4:free"
+    },
+    "expected_evidence": [
+      "Hermes version and credential update result without any key, suffix, or secret-bearing output",
+      "Secret-redacted resolver provider/model/endpoint class and selected credential presence",
+      "Documented non-inference metadata source and sanitized model entitlement/price/quota result, or exact reason that it remains unverified",
+      "Confirmation that no local models/hooks, inference, fallback, lesson manifest, or candidate change occurred",
+      "Measured metadata requests, inference calls, tokens, cost and elapsed time",
+      "Evidence artifact hash and exact next action"
+    ],
+    "review_policy": {
+      "criteria_version": "R5-03-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "astra-advisor"
+      ]
+    },
+    "failure_action": "Retain the configured credential without exposing its value and stop. If zero-cost entitlement cannot be verified, do not make an inference call or proceed to the 96 lessons.",
+    "resume_point": "Claim one secret-safe Hermes credential refresh attempt and stop at the metadata-only free-route decision."
+  }
+}

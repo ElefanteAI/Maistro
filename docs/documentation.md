@@ -22,7 +22,7 @@ There is no active `planning/` or `agent/` documentation surface. Plans easily b
 
 ## Durable project memory
 
-Adapted from [OpenAI's long-horizon task example](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex). The roles below are a repository-specific mapping, not four additional files or a new task database.
+Adapted from [OpenAI's long-horizon task example](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex). The roles below are a repository-specific mapping, not four additional status documents or a replacement task database.
 
 | Example role | Maestro owner | Responsibility |
 |---|---|---|
@@ -30,6 +30,8 @@ Adapted from [OpenAI's long-horizon task example](https://developers.openai.com/
 | Plan.md | [current-work release milestones](development/current-work.md#release-milestone-map) and existing factory task packets | Dependencies, acceptance and next eligible task; prose shows the release map, packets carry executable details. |
 | Implement.md | [engineering execution loop](../.github/skills/maestro-v6/SKILL.md#durable-memory-execution-loop), entered through AGENTS.md | Bounded implementation, validation, review, recovery and continuation. |
 | Documentation.md | [resume checkpoint](development/current-work.md#resume-checkpoint), factory events and their linked artifacts | Current result, decisions, evidence, limits and exact next action; history stays in events/Git/archive. |
+
+The existing factory stores structured current task cards in `data/development-factory/project-control.json`. `factory:report` validates references/dependencies/evidence and renders the current-work dashboard; `--task <ID>` exposes each complete card, including original historical cards, and `--history` exposes the immutable execution journal. This data is the structured source for current-work, not a second prose authority. Old evidence retains its candidate/scope; importing it never fabricates a recorded run/review.
 
 This file remains the maintenance policy; it is not the example's live status log. The roadmap holds deferred outcomes only. Keep one active checkpoint, at most 200 lines including the rest of current-work, and use evidence links instead of copied logs.
 

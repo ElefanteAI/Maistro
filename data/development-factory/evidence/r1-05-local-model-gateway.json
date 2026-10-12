@@ -1,0 +1,17 @@
+{
+  "schema": "maestro-factory-r1-05-gateway-evidence-v1",
+  "task_id": "R1-05-local-model-gateway",
+  "attempt_id": "efc6ba87-17f7-4c28-b1a9-e57abee5bdd2",
+  "verifier": "node scripts/verify-development-factory-ollama-gateway.js",
+  "verifier_result": "PASS R1-05 Ollama gateway: forwarding, usage accounting, missing-usage uncertainty, unsupported route, pre-forward atomic reservation, over-limit denial, interrupted-call retention, loopback constraints, payload-free state.",
+  "synthetic_upstream_calls": 3,
+  "gateway_model_reservations": 3,
+  "live_provider_calls": 0,
+  "syntax_checks": ["node --check scripts/development-factory-ollama-gateway.js", "node --check scripts/verify-development-factory-ollama-gateway.js"],
+  "source_sha256": {
+    "scripts/development-factory-ollama-gateway.js": "337473ac5baa14fd1a6126b18f00ed8fc9c1427a8edaedf37e7483cebd8881b1",
+    "scripts/verify-development-factory-ollama-gateway.js": "687ab0c7445da19d7893130b98195853f2816d07a62d6ebd3ecb9e88417c09aa"
+  },
+  "scope": "loopback diagnostic gateway and fake-upstream verification only; no live teaching or host-wide metering acceptance",
+  "limitations": ["Missing or failed upstream token usage remains unknown.", "Only the configured loopback gateway path is metered; direct Ollama requests are outside its scope."]
+}

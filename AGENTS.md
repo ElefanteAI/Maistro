@@ -43,6 +43,9 @@ See [README.md](README.md) for high-level description. MAESTRO is a live cartrid
 When Hermes is explicitly used, follow the current [simulator](docs/developer/student-simulator.md) or [translation](scripts/i18n/README.md) procedure. External Hermes/Elefante skills and memories may supply referenced background; they do not replace this repository’s engineering rules, authorize provider calls or reactivate historical plans. Do not require unavailable external skills for unrelated repository work.
 
 ## Mandatory rules
+### Progress guardrail
+
+Every execution cycle must advance a measurable delivery requirement, resolve uncertainty that changes a decision, or demonstrate an external dependency. Repeating status, documentation, or review activity alone is not progress. Each new session reads `docs/development/current-work.md#resume-checkpoint` before acting. If the same blockage repeats without new evidence or a different decision, pause that execution, preserve its source and evidence, checkpoint the work, and hand it to another session or executor; do not keep prompting the blocked executor. Keep the project, frozen sources, accepted proofs, failures, and unrelated dirty changes intact. This instruction is a guardrail, not proof of executor compliance.
 
 These shared invariants apply when the affected surface changes. Use the linked repository runbook for the operation.
 

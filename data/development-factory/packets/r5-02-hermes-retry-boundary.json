@@ -1,0 +1,72 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R5-02-hermes-retry-boundary",
+    "title": "Prevent recoverable Tutor failures from being retried in the 96-lesson qualification",
+    "requirement_ids": ["R5"],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Release requirement: the separate 96-lesson qualification must bind each authorized Student-to-Tutor turn to one attempt, preserve provider/runtime failures as failures, and never count an incomplete case as qualified. Observed failure: in the exact frozen candidate's unchanged qualification harness, scripts/hermes-lesson.mjs retries /api/chat up to three additional times after a recoverable HTTP 503, while the fixed manifest only reports one Hermes student-provider request per turn and failure_action='retain; no retry'.",
+      "Causal hypothesis: the /api/chat retry loop is not conditioned on the qualification authorization, so an authorized no-retry lesson can still generate repeated Tutor attempts and does not match the declared call/failure boundary.",
+      "Bounded edit scope: make the smallest change to scripts/hermes-lesson.mjs so an authorized qualification performs one /api/chat request for each submitted Student turn and retains a recoverable 503 as a Tutor runtime_error and incomplete_with_errors. Keep any existing retry behavior for non-authorized diagnostics unchanged. Add a focused regression to scripts/verify-hermes-harness.js. Write one evidence artifact at data/development-factory/evidence/r5-02-hermes-retry-boundary.json.",
+      "Stopping check: a mocked recoverable 503 on an authorized turn causes exactly one /api/chat request, zero retries, no learner-role error reply, turn status runtime_failure, and record.completed=false with record.status=incomplete_with_errors; existing successful-turn and non-authorized retry behavior remains unchanged. Run npm run verify:hermes-harness and capture its complete output. Inspect the exact changed-file diff and bind the evidence to frozen candidate 2679bcaf35cce89d7776e19570163e4b47f336d2/runtime d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5. Stop if the authorized/no-retry boundary cannot be distinguished or another code path needs changes.",
+      "No local models/hooks, no Qwen, no Hermes/Nous inference, no provider or browser/API journey, no 150/96 qualification rerun, no candidate/runtime/cartridge/accepted-evidence edits, no retry or promotion of R5-01, and no general harness/factory redesign.",
+      "Resource limit: one attributable harness change, one focused verifier run, zero provider calls, zero tokens, $0 cost, and at most 180000 ms. Measure elapsed time; report other usage only if measured.",
+      "Independent Astra review must inspect the failure boundary, code diff, negative/error path and successful path before acceptance or any 96-lesson authorization. Do not report an advisory review as a formal ledger review event."
+    ],
+    "baseline_paths": [
+      "scripts/hermes-lesson.mjs",
+      "scripts/verify-hermes-harness.js",
+      "scripts/hermes-config.mjs",
+      "scripts/nous-request-meter.mjs",
+      "data/benchmarks/demo-candidate.json"
+    ],
+    "allowed_paths": [
+      "scripts/hermes-lesson.mjs",
+      "scripts/verify-hermes-harness.js",
+      "data/development-factory/evidence/r5-02-hermes-retry-boundary.json"
+    ],
+    "execution": {
+      "allowed_actors": ["luna-worker"],
+      "allowed_providers": ["no-model"],
+      "data_scope": "synthetic-mocked-harness-regression-only-no-inference-no-live-session",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 180000,
+        "max_total_tokens": 0,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "hermes_model": "upstage/solar-pro4:free"
+    },
+    "expected_evidence": [
+      "Exact frozen candidate/runtime identity and baseline source hashes",
+      "Observed retry-loop source path and explanation of the incorrect request bound",
+      "Minimal code and regression-test diff, preserving non-authorized retry behavior",
+      "Complete focused verifier output, including recoverable 503 negative control and successful-turn control",
+      "Recorded state proving one chat request, runtime_error, incomplete status and no learner-role provider failure",
+      "Zero inference/provider calls, zero tokens, $0 cost, measured elapsed time, and artifact hash"
+    ],
+    "review_policy": {
+      "criteria_version": "R5-02-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["astra-advisor"]
+    },
+    "failure_action": "Retain any regression failure and stop. Do not run provider inference, weaken the no-retry contract, edit candidate/runtime/evidence, or retry the patch.",
+    "resume_point": "Claim one bounded, zero-model harness repair attempt; independently review before reusing the 96-lesson route."
+  }
+}

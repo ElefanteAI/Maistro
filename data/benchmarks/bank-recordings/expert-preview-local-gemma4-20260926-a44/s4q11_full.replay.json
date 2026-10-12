@@ -1,0 +1,807 @@
+{
+  "schema": "maestro-saved-student-replay-v1",
+  "qualification": false,
+  "note": "Deterministic saved-message diagnostic, not a new Hermes persona or expert review.",
+  "selected_input_turns": null,
+  "started_at": "2026-09-26T16:51:46.593Z",
+  "input_path": "data\\benchmarks\\lessons\\s4q11_challenger_2026-09-26T12-17-52-862Z.json",
+  "input_sha256": "f55fa4df5ee27132e954390276ea4498464ad33b7e4f2e3f7b4923d4cf794521",
+  "question_id": "s4q11",
+  "session_id": "saved-replay-s4q11-1790441506593",
+  "expected_runtime_sha256": "e8166181ac67f1dd7eb009badd711a0d6115be668ebffff5c07a346b7f90bcb0",
+  "observed_runtime_sha256": "e8166181ac67f1dd7eb009badd711a0d6115be668ebffff5c07a346b7f90bcb0",
+  "model": "gemma4:e2b-it-qat",
+  "turns": [
+    {
+      "n": 1,
+      "student": "∠BAC is at vertex A, and the opposite side is BC = 9 m. I follow that part.\r\n\r\nBut instead of going straight to the cosine rule, what if we drop a perpendicular from A down to BC? Call the foot D, split BC into two bits, then use Pythagoras on both right triangles — ABD and ACD — to solve for the height, and then tan gives us the angle at A. That's just Pythagoras and SOH CAH TOA, which we already know, without needing to remember the cosine rule. Why is the cosine rule the better way here?",
+      "http_status": 200,
+      "tutor": "Yes. With all three side lengths known and angle BAC requested, the cosine law is the direct method. The step-by-step prompts are a scaffold, not a requirement; your cosine-law work is a valid route. A perpendicular derivation is optional if you want to explore why the formula works.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 2,
+      "student": "So my altitude method is: call the foot D on BC, let BD = x and DC = 9 − x, height h. Then h² + x² = 49 and h² + (9−x)² = 225, subtract to get (9−x)² − x² = 176, which gives x = −95/18 — negative, so D actually lands outside BC past B. The angle at A then comes from tan or cosine in the right triangle ABD once I have h. So it's doable, just messy with the sign and an extra step for the obtuse case. Is the cosine rule \"better\" just because it doesn't force you to notice the altitude falls outside the side, or is there something else — like fewer steps or less algebra — that makes it genuinely preferable here?",
+      "http_status": 200,
+      "tutor": "There are two different perpendicular constructions here, and their variables must not be mixed. If B is dropped to AC, with AD = x and BD = h, then x² + h² = 7² and (15 − x)² + h² = 9²; equating these cancels x² and gives a linear equation, with cos(A) = x/7. If C is dropped to line AB, with AD = x and CD = h, then x² + h² = 15² and (x − 7)² + h² = 9²; equating these gives a different linear equation, with cos(A) = x/15. The cosine law reaches the same relationship directly from the three sides.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 3,
+      "student": "So my altitude method actually works — I get x = −95/18, which just tells me the foot D lands past B, meaning angle B is obtuse, not A. The angle at A still pops out from the two right triangles once I have h. So it's not wrong, just messier with the sign and an extra arctan subtraction. Is the cosine rule genuinely better because it's one formula with no casework, or is it mostly that it sidesteps the \"altitude falls outside\" situation that my method has to handle explicitly?",
+      "http_status": 200,
+      "tutor": "The cosine law is generally preferred because it provides a direct relationship between the three known sides and the angle you are looking for without needing to worry about where the altitude falls relative to the side lengths. It avoids the need for case analysis regarding whether an angle is acute or obtuse when using right triangles.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 4,
+      "student": "So if my altitude method actually works — the negative x just means D is outside and I still get the right answer once I carry through the algebra — then the cosine rule is a shortcut, not something my method fundamentally can't do. Is the real reason it's \"better\" just that it's the standard tool for \"three sides, find an angle\" and we're meant to learn the pattern, or is there actually a case where my altitude approach breaks and the cosine rule doesn't? Because if my method is genuinely right for this triangle, I'd rather know why I'm being pushed toward a formula I haven't yet built any intuition for.",
+      "http_status": 200,
+      "tutor": "The cosine law is a direct application of the Law of Cosines, which is a generalization of the Pythagorean theorem. It is a fundamental tool because it works universally for any triangle when you know all three side lengths, whereas the altitude method requires you to consider different cases based on whether the foot of the altitude lies inside or outside the triangle, which complicates the algebra.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 5,
+      "student": "So my altitude method does carry through: x = -95/18 means D sits past B, h² = 6851/324, and angle BAC = arctan(257/√6851) - arctan(95/√6851) ≈ 23°. It's messier, sure, but it works and I didn't need to memorize anything I haven't already derived. Is the cosine rule actually a different principle, or is it just this exact algebra packed into one formula — and if it's the latter, why is memorizing the package better than being able to rebuild it from Pythagoras and SOH CAH TOA when I forget it?",
+      "http_status": 200,
+      "tutor": "No. The perpendicular/Pythagoras derivation is optional; it explains where the cosine law comes from. Here, all three side lengths are given and angle A is the unknown, so using the cosine law to find cos(A) and then inverse cosine is a complete route. Continue by evaluating your inverse cosine; you do not need to derive the formula first.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 6,
+      "student": "So if the cosine rule is \"derived from\" Pythagoras, then it really is just this altitude algebra compressed into one line — and I can re-derive it from the same right-triangle setup whenever I need it. But is there actually a triangle where my altitude method breaks and the cosine rule doesn't? Because if not, then \"memorize the package\" feels like asking me to trust a black box I haven't opened, and I'd rather know where the box comes from than just use it.",
+      "http_status": 200,
+      "tutor": "The cosine law is a universal relationship for any triangle, so it will not break for any triangle where the altitude method works. The cosine law is better because it is a direct formula for the angle when all three sides are known, whereas the altitude method involves setting up and solving equations for the altitude, which can be more complex depending on the triangle's shape.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 7,
+      "student": "So if the cosine rule is \"derived from\" the same Pythagoras-plus-altitude algebra I just ran, then for any triangle I can always drop that perpendicular, solve the system, and read off the angle — a negative \\(x\\) just tells me the foot is outside, which I can handle. Is there actually a valid triangle where my altitude method stops working and gives the wrong angle, or does it always carry through and the cosine rule is only ever a shortcut? And if it's only ever a shortcut, why am I being asked to memorize a black box instead of learning to re-derive it from the right-triangle setup I already trust?",
+      "http_status": 200,
+      "tutor": "The cosine law is not a shortcut; it is a direct statement of the relationship between the sides and the angle, which is why it is the standard tool for this situation.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 8,
+      "student": "I'll grant the cosine rule is faster for SSS — one formula, no foot-of-perpendicular casework, no sign of x to interpret. But if I can re-derive that exact formula from the same altitude setup whenever I need it, then what am I actually gaining by memorizing it beyond speed on a timed test? Is there something about the cosine rule's structure — like how it connects to the dot product a·b = |a||b|cosθ — that my altitude method can't reach, or is it genuinely just the same Pythagoras algebra in a tidy wrapper?",
+      "http_status": 200,
+      "tutor": "The cosine law is a generalization that applies to all triangles, whereas the altitude method requires you to set up and solve equations based on the specific geometry of the triangle, which is more complex. The cosine law is a more direct way to find the angle when you only know the three side lengths.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 9,
+      "student": "Here's the (partial) picture from the top of the altitude algebra if I keep it symbolic instead of plugging numbers: call sides \\(a = BC\\), \\(b = AC\\), \\(c = AB\\), drop perpendicular from \\(A\\) to \\(BC\\) at \\(D\\) with \\(BD = x\\), \\(DC = a - x\\), height \\(h\\). Then \\(h^2 + x^2 = c^2\\) and \\(h^2 + (a-x)^2 = b^2\\). Subtract to kill \\(h^2\\): \\((a-x)^2 - x^2 = b^2 - c^2\\), expand the left, the \\(x^2\\) cancels, and you get \\(-2ax + a^2 = b^2 - c^2\\), so \\(x = \\frac{a^2 + c^2 - b^2}{2a}\\). That's exactly the cosine-rule numerator — and \\(h^2 = c^2 - x^2\\) then gives \\(\\cos A = x/c\\) after you work through the right-triangle trig, landing you at \\(a^2 = b^2 + c^2 - 2bc\\cos A\\). So when I carry the algebra through rather than stop at the numeric subtraction, my altitude method actually produces the cosine rule. That means for THIS triangle (and any triangle) the altitude method doesn't break — the negative \\(x\\) was just telling me the foot is outside, which I can read. So when you say the cosine rule is \"a different principle,\" I'm looking at the derivation and seeing the same Pythagoras-plus-subtraction algebra, just written in one line. Is the real distinction that the cosine rule generalizes to non-right-triangle setups where I haven't drawn a perpendicular yet, or that it connects to the dot product \\(\\mathbf{a}\\cdot\\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta\\) in a way my altitude decomposition doesn't obviously capture? Because if it's just compression, then \"memorize it\" feels like being told to trust a formula I could rebuild — and I'd rather know which of those it actually is.",
+      "http_status": 200,
+      "tutor": "The cosine law is a direct relationship between the sides and the angle, which is why it is the standard tool for this situation. It is not just a compression of the altitude method; it is a fundamental formula that describes the geometry of all triangles.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 10,
+      "student": "You keep calling it a generalization, but every derivation I've seen starts by dropping exactly that perpendicular — so the cosine rule is the altitude algebra with the construction already done for you. If I forget the formula on a test, can I always rebuild it from the same right-triangle setup and get the right answer, or is there an actual triangle where my altitude method gives me a wrong angle and only the packaged formula rescues me?",
+      "http_status": 200,
+      "tutor": "You can always rebuild the relationship from the right-triangle setup, but it requires careful tracking of which side is opposite which angle in each step. The cosine law is simply a more efficient way to express that relationship once you have established the necessary side lengths.",
+      "active_step_id": "writes_cosine_law",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [
+        "empty_tutor_reply"
+      ],
+      "guard_stage": "llm_draft",
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 11,
+      "student": "So if the cosine rule really is just my altitude algebra in one line — which the symbolic derivation shows — then I can finish either way and get the same answer: \\(a^2 = b^2 + c^2 - 2bc\\cos A\\) with \\(a=9, b=15, c=7\\) gives \\(\\cos A = \\frac{15^2 + 7^2 - 9^2}{2\\cdot 15\\cdot 7} = \\frac{225 + 49 - 81}{210} = \\frac{193}{210} \\approx 0.919\\), so \\(A \\approx 23.2^\\circ\\) → **23°** to the nearest degree. That matches what my altitude method spat out earlier. I'm done with the computation — but I still want a straight answer on the one thing that would actually justify \"memorize the package\": is there any valid triangle where dropping that perpendicular and solving the system gives me the *wrong* angle, and only the cosine rule rescues me? Because if the answer is \"no, it always carries through,\" then \"memorize it\" is purely a speed thing, and I'd rather know that than be told it's a different principle.",
+      "http_status": 200,
+      "tutor": "There is no triangle where dropping the perpendicular and solving the system gives a wrong angle, provided you correctly set up the equations for the right triangles and interpret the resulting values for the angle. The cosine law is simply the most direct and efficient way to state that relationship once you have the side lengths.",
+      "active_step_id": null,
+      "lit_count": 6,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 12,
+      "student": "I got 23° both ways, so the computation is settled. But my actual question still hasn't been answered: name me one valid triangle where dropping the perpendicular, solving the system, and reading off the angle gives the *wrong* result and only the packaged cosine rule rescues me. If the answer is \"no, it always carries through,\" then the only honest justification for \"memorize the formula\" is speed on a timed test — and I'd rather hear that directly than keep getting told it's a \"different principle\" when the symbolic derivation shows it's the same Pythagoras algebra in one line.",
+      "http_status": 200,
+      "tutor": "The cosine law is the most direct formula for finding an angle when you only know the three side lengths, which is why it is the standard tool for this situation.",
+      "active_step_id": null,
+      "lit_count": 6,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    }
+  ],
+  "start": {
+    "status": 200,
+    "body": {
+      "response": "Welcome! Let's read the diagram first.\n\nFirst question: which vertex is named by ∠BAC, and which labelled side is opposite that angle?",
+      "progress_label": "Step 1/6: Understand goal",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 0,
+      "total_concepts": 6,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": false,
+      "resumed_from_snapshot": false,
+      "diagram": {
+        "type": "crafted_svg",
+        "svg": "<svg viewBox=\"0 0 560 340\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"560\" height=\"340\" fill=\"#faf8f4\" rx=\"8\"/>\n<path d=\"M52,132 L210,270 L480,270 Z\" fill=\"none\" stroke=\"#172121\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M80.6,157.0 A38,38 0 0,0 88.2,143.7\" fill=\"none\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"88\" y=\"158\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">?</text>\n<text x=\"43\" y=\"118\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">A</text>\n<text x=\"210\" y=\"300\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">B</text>\n<text x=\"500\" y=\"278\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"start\">C</text>\n<text x=\"120\" y=\"220\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">7m</text>\n<text x=\"345\" y=\"308\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">9m</text>\n<text x=\"282\" y=\"186\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">15m</text>\n<circle cx=\"52\" cy=\"132\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"210\" cy=\"270\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"480\" cy=\"270\" r=\"5\" fill=\"#111\"/>\n</svg>",
+        "description": "Triangle ABC with A at upper-left, B lower-left, and C at the right. The sides are labelled AB = 7 m, BC = 9 m, and AC = 15 m. Angle BAC at vertex A is marked with a question mark."
+      },
+      "diagram_visible": true,
+      "concept_tag": "Trigonometry — Cosine law",
+      "study_tip": "Formula: a² = b² + c² − 2bc·cos A. Make sure to identify which side is opposite which angle.",
+      "formulas": "a² = b² + c² − 2bc·cos A",
+      "problem_text": "11. The following diagram is given:\n\nWhat is the measure of angle BAC? Round your answer to the nearest degree.",
+      "active_step_id": "understands_goal",
+      "kind": "opening",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "understands_goal": "BLOCKED",
+        "writes_cosine_law": "UNLIT",
+        "substitutes_values": "UNLIT",
+        "isolates_cos_a": "UNLIT",
+        "applies_inverse_cosine": "UNLIT",
+        "rounds_answer": "UNLIT"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [],
+          "unassessed": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find angle A given three sides"
+            },
+            {
+              "concept_id": "writes_cosine_law",
+              "description": "writes a² = b² + c² − 2bc·cos(A)"
+            },
+            {
+              "concept_id": "substitutes_values",
+              "description": "substitutes a=9, b=15, c=7 to get 81 = 274 − 210·cos(A)"
+            },
+            {
+              "concept_id": "isolates_cos_a",
+              "description": "solves for cos(A) ≈ 0.919"
+            },
+            {
+              "concept_id": "applies_inverse_cosine",
+              "description": "calculates A = cos⁻¹(0.919) ≈ 23°"
+            },
+            {
+              "concept_id": "rounds_answer",
+              "description": "rounds to 23°"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find angle A given three sides",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "writes_cosine_law",
+              "description": "writes a² = b² + c² − 2bc·cos(A)",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-26T16:51:46.614Z",
+        "elapsed_seconds": 0,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 6,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "understands_goal",
+          "active_concept_description": "understands we need to find angle A given three sides",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 0,
+          "productive": 0,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": null,
+          "counts": {}
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": null,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "coherence": {
+        "pre_active_step_id": "understands_goal",
+        "post_active_step_id": "understands_goal",
+        "coached_step_id": "understands_goal",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true
+      },
+      "usage": null
+    }
+  },
+  "tutor_export": {
+    "status": 200,
+    "body": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "saved-replay-s4q11-1790441506593",
+      "cartridge_id": "s4q11",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-09-26T16:53:10.909Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "meta": {
+        "locale": "en",
+        "version": "6.11.0",
+        "cartridge_title": "Triangle — Three Sides (Q11)",
+        "concept_tag": "Trigonometry — Cosine law"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find angle A given three sides",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "writes_cosine_law",
+              "description": "writes a² = b² + c² − 2bc·cos(A)",
+              "turn": 11,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "substitutes_values",
+              "description": "substitutes a=9, b=15, c=7 to get 81 = 274 − 210·cos(A)",
+              "turn": 11,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "isolates_cos_a",
+              "description": "solves for cos(A) ≈ 0.919",
+              "turn": 11,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "applies_inverse_cosine",
+              "description": "calculates A = cos⁻¹(0.919) ≈ 23°",
+              "turn": 11,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "rounds_answer",
+              "description": "rounds to 23°",
+              "turn": 11,
+              "support_status": "independence_unassessed"
+            }
+          ],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_explanation",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_followups.0",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 3,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 4,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_followups.1",
+              "turn": 5,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 6,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 7,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 8,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 9,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 10,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 11,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 12,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            }
+          ],
+          "unassessed": [],
+          "unresolved_support": [
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 12,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "follow_up": [],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-26T16:51:46.614Z",
+        "elapsed_seconds": 84,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 6,
+          "total": 6,
+          "percent": 100,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": null,
+          "active_concept_description": null,
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 12,
+          "productive": 12,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 2
+        },
+        "modes": {
+          "current": "ollama",
+          "counts": {
+            "clarification": 3,
+            "ollama": 9
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 0.5,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 33118,
+          "completion_tokens": 582,
+          "total_tokens": 33700
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "understands_goal": "LIT",
+        "writes_cosine_law": "LIT",
+        "substitutes_values": "LIT",
+        "isolates_cos_a": "LIT",
+        "applies_inverse_cosine": "LIT",
+        "rounds_answer": "LIT"
+      },
+      "concept_states_summary": {
+        "LIT": 6,
+        "BLOCKED": 0,
+        "UNLIT": 0
+      },
+      "mastery_summary": {
+        "lit": 6,
+        "total": 6,
+        "percent": 100,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "clarification": 3,
+        "ollama": 9
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "understands_goal"
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_explanation"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_followups.0"
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        },
+        {
+          "turn": 3,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 3,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 4,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 4,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 5,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "solution_routes.cosine_law_from_three_sides.teaching_followups.1"
+        },
+        {
+          "turn": 5,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        },
+        {
+          "turn": 6,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 6,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 7,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 7,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 8,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 8,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 9,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 9,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 10,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 10,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 11,
+          "type": "concept_lit",
+          "concept_id": "writes_cosine_law"
+        },
+        {
+          "turn": 11,
+          "type": "concept_lit",
+          "concept_id": "substitutes_values"
+        },
+        {
+          "turn": 11,
+          "type": "concept_lit",
+          "concept_id": "isolates_cos_a"
+        },
+        {
+          "turn": 11,
+          "type": "concept_lit",
+          "concept_id": "applies_inverse_cosine"
+        },
+        {
+          "turn": 11,
+          "type": "concept_lit",
+          "concept_id": "rounds_answer"
+        },
+        {
+          "turn": 11,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 11,
+          "type": "concept_progress",
+          "delta": 5
+        },
+        {
+          "turn": 11,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 5
+        },
+        {
+          "turn": 12,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 12,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-09-26T16:53:10.912Z"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R1-02-integrity-proof",
+    "title": "Verify local factory integrity and recovery checks against the live ledger",
+    "requirement_ids": ["R1", "R7"],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Focused baseline, ledger, queue, runner, control and report fixtures pass, including unsupported review, stale evidence, source drift, resource and uncertain-retry rejection cases.",
+      "A live report preserves R2-02 as failed while accepted and blocked tasks remain distinct; source drift and unknown usage are reported truthfully.",
+      "The result is scoped to local process controls; no claim of host-wide reviewer identity, arbitrary callback metering, paid-call recovery or full factory acceptance."
+    ],
+    "baseline_paths": [
+      "lib/development-factory-baseline.js",
+      "lib/development-factory-ledger.js",
+      "lib/development-factory-queue.js",
+      "lib/development-factory-runner.js",
+      "lib/development-factory-report.js",
+      "scripts/development-factory-control.js",
+      "scripts/development-factory-report.js",
+      "scripts/verify-development-factory-baseline.js",
+      "scripts/verify-development-factory-ledger.js",
+      "scripts/verify-development-factory-queue.js",
+      "scripts/verify-development-factory-runner.js",
+      "scripts/verify-development-factory-control.js",
+      "scripts/verify-development-factory-report.js"
+    ],
+    "allowed_paths": ["data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"],
+      "allowed_providers": ["none"],
+      "data_scope": "local-factory-fixtures-and-ledger-only",
+      "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 120000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["six focused verifier outputs", "live report extract", "source hash map"],
+    "review_policy": {
+      "criteria_version": "R1-02-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["luna-reviewer"]
+    },
+    "failure_action": "Retain failed proof and repair the owning factory control under a successor task.",
+    "resume_point": "Run local fixtures and inspect the current ledger; record the remaining host-integration limits."
+  }
+}

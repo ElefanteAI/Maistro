@@ -1,0 +1,80 @@
+{
+  "schema": "maestro-r4-causal-decision-v1",
+  "causal_issue": "shared-owned-claim-to-teaching-to-tutor",
+  "repair_ordinal": 2,
+  "requirement": "R4 independently asserted mathematics carried through teaching, Tutor and reopen",
+  "retained_result_sha256": "b7834f363d436f954901e0cba6260524e3456409fe0547071d286d99f57fbf0a",
+  "prior_patch_sha256": "6e1df46d72e8c959008a8c7f8d8184e95060fee8224db361f967a2aaa79464b8",
+  "observed_failure": "Valid product and outer square coexist with wrong final +44x; generic route teaching, Tutor has no error observation.",
+  "stages": [
+    {
+      "stage": "Interpretation",
+      "input": "Complete adopted transformation and unsupported foobar(x)",
+      "output": "Math spans without original clauses; foobar(x) truncated to (x)",
+      "lost": "Completeness, adopted subject/operation, unsupported representation",
+      "owner": "lib/algebraic-equivalence.js:162-272"
+    },
+    {
+      "stage": "Route evidence",
+      "input": "Valid outer square + wrong complete expanded result",
+      "output": "expanded_square verified; expanded missing",
+      "lost": "Supported contradiction deliberately indistinguishable from unowned intermediate",
+      "owner": "lib/solution-completion.js:194-208"
+    },
+    {
+      "stage": "Teaching selection",
+      "input": "Missing route proof with generic route support",
+      "output": "Identity explanation instead of justified correction",
+      "lost": "Current owned contradiction never eligible before early return",
+      "owner": "lib/authored-teaching-selection.js:412-474"
+    },
+    {
+      "stage": "Delivered response",
+      "input": "Authored route candidate",
+      "output": "Generic explanation and delivered assistance event",
+      "lost": "No retained typed learner claim observation",
+      "owner": "lib/session-orchestrator.js:855-877,1281-1292"
+    },
+    {
+      "stage": "Tutor evidence",
+      "input": "Concept and teaching-support events",
+      "output": "0 named misconceptions; no route expression mismatch",
+      "lost": "Route-owned observed error has no projection",
+      "owner": "lib/session-analytics.js:196-382,460-476"
+    },
+    {
+      "stage": "Reopen",
+      "input": "Sanitized events snapshot",
+      "output": "Existing events restored; omitted claim cannot reappear",
+      "lost": "New typed fields need explicit allowlist; completion metadata defect is separate",
+      "owner": "server.js:899-949"
+    }
+  ],
+  "hypothesis": "The first violated invariant is complete claim ownership: parser discards full syntax/clause/operation, so route truth cannot safely distinguish whole-result contradiction from unknown/intermediate. Carry one typed, complete, source-linked claim assessment through existing consumers.",
+  "bounded_correction": "Preserve full math span and adoption/clause context; establish equality or uniquely resolved adopted operation operand→source→result linkage before evaluation; unknown/reference never learner error; reuse existing route teaching_prompt after a successfully computed contradiction witness; separate observed error from delivered assistance in Tutor event, projection and reopen.",
+  "decision_review": {
+    "reviewer": "attempt2_causal_review",
+    "model": "gpt-6.1-sol",
+    "scope": "read-only causal boundary review",
+    "verdict": "conditional support",
+    "condition": "No arbitrary polynomial-vs-final comparison; full supported syntax and explicit unambiguous source ownership required"
+  },
+  "stopping_matrix": [
+    "retained exact message",
+    "held-out different givens",
+    "equivalent notation",
+    "valid alternative/intermediate",
+    "quoted/hypothetical",
+    "unequal exponents",
+    "unsupported syntax"
+  ],
+  "resources": {
+    "implementation_elapsed_ceiling_ms": 2700000,
+    "overall_elapsed_ceiling_ms": 5400000,
+    "application_provider_calls_ceiling": 0,
+    "application_tokens_ceiling": 0,
+    "application_cost_usd_ceiling": 0,
+    "coordination_tokens": "unknown"
+  },
+  "stop": "Any failed post-repair stopping check or false causal hypothesis ends attempt2; preserve/revert attributable patch and escalate, never third repair."
+}

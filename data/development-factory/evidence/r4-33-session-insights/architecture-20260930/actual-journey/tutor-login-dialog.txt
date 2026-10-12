@@ -1,0 +1,29 @@
+- main:
+  - heading "Choose a question to begin" [level=1]
+  - paragraph
+  - button "Change activity"
+  - button "🎓 Student"
+  - button "📊 Tutor"
+  - button "Product guide"
+  - group "Language":
+    - button "EN"
+    - button "FR"
+  - generic: "Progress: 0 / 0"
+  - heading "Diagram" [level=2]
+  - heading "Tutor" [level=2]
+  - generic: Ask, explain your reasoning, or pick an option
+  - generic "Quick prompts"
+  - textbox "Type your answer or question..."
+  - button "Send"
+  - button "Restart activity"
+- dialog "Open Tutor View":
+  - banner:
+    - generic: Tutor access
+    - heading "Open Tutor View" [level=2]
+    - paragraph: Enter the tutor password to review this learner session. Student work remains unchanged.
+  - generic: Tutor password
+  - textbox "Tutor password" [active]:
+    - /placeholder: Enter password
+  - alert
+  - button "Stay in Student View"
+  - button "Continue as Tutor"

@@ -1,0 +1,32 @@
+{
+  "schema": "maestro-provider-admission-diagnostic-v1",
+  "at": "2026-09-30T21:11:06.144Z",
+  "endpoint": "https://inference-api.nousresearch.com/v1/chat/completions",
+  "credential_mode": "exact user supplied API key",
+  "model": "upstage/solar-pro4:free",
+  "tags": [
+    "user=maestro-qualification-diagnostic"
+  ],
+  "prompt_scope": "fixed nonlearner OK diagnostic; no product or learner content",
+  "http_status": 200,
+  "response_body": "{\"id\":\"gen-1790802665-uFhd9rb7LXfRwKVRhilW\",\"object\":\"chat.completion\",\"created\":1790802665,\"model\":\"upstage/solar-pro4:free\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"OK.\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":55,\"completion_tokens\":3,\"total_tokens\":58,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0},\"cost\":0,\"cost_details\":{\"source\":\"nas_model_override\",\"floor_applied\":false,\"rate_source\":\"nas_model_override\"}}}",
+  "rate_headers": {
+    "x-ratelimit-limit-requests": "10",
+    "x-ratelimit-limit-requests-1h": "420",
+    "x-ratelimit-limit-tokens": "80000",
+    "x-ratelimit-limit-tokens-1h": "3360000",
+    "x-ratelimit-remaining-requests": "9",
+    "x-ratelimit-remaining-requests-1h": "419",
+    "x-ratelimit-remaining-tokens": "499941",
+    "x-ratelimit-remaining-tokens-1h": "5999940",
+    "x-ratelimit-reset-requests": "59.999",
+    "x-ratelimit-reset-requests-1h": "3599.999",
+    "x-ratelimit-reset-tokens": "59.399",
+    "x-ratelimit-reset-tokens-1h": "2013.449"
+  },
+  "elapsed_ms": 1002,
+  "upstream_requests": 1,
+  "retries": 0,
+  "qualified_lesson": false,
+  "product_changed": false
+}

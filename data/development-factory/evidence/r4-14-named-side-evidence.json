@@ -1,0 +1,73 @@
+{
+  "schema": "maestro-factory-r4-14-implementation-evidence-v1",
+  "task_id": "R4-14-named-side-evidence",
+  "attempt_id": "3cf252f1-9120-44c2-8b47-b662d777bd39",
+  "requirement_ids": [
+    "R4"
+  ],
+  "started_at": "2026-09-27T19:02:53.000Z",
+  "finished_at": "2026-09-27T19:09:48.219Z",
+  "elapsed_ms": 415219,
+  "provider_calls": 0,
+  "diagnosis": "First missing witness: writes_cosine_law rejects the full S4Q11 mixed turn although isolated BC² = AB² + AC² − 2(AB)(AC)cos(BAC) validates. Downstream numeric equations are treated as contradictory to the symbolic owner, leaving graph at 1/6. A coefficient joined to cos(BAC) also prevents binding the 81 = 49 + 225 − 210cos(BAC) row until normalized.",
+  "baseline": {
+    "path": "data/development-factory/evidence/r4-14-baseline.txt",
+    "exit_code": 1,
+    "lit_concepts": 1,
+    "expected_lit_concepts": 6,
+    "first_missing": "writes_cosine_law"
+  },
+  "focused_verifier": {
+    "command": "node scripts/verify-solution-completion-integration.js",
+    "path": "data/development-factory/evidence/r4-14-final-verifier.txt",
+    "exit_code": 0,
+    "assertion": "S4Q11 labelled cosine learner turn lights 6/6 concepts; route remains separate"
+  },
+  "additional_checks": [
+    {
+      "command": "node scripts/verify-evidence-provenance.js",
+      "path": "data/development-factory/evidence/r4-14-provenance-regression.txt",
+      "exit_code": 0,
+      "result": "93/93"
+    },
+    {
+      "command": "node scripts/verify-algebraic-claim-scope.js",
+      "exit_code": 0,
+      "result": "22 checks GREEN"
+    },
+    {
+      "command": "node scripts/verify-solution-completion.js",
+      "exit_code": 0,
+      "result": "61/61"
+    },
+    {
+      "command": "git diff --check -- lib/concept-evidence.js lib/numeric-result-evidence.js lib/algebraic-equivalence.js scripts/verify-solution-completion-integration.js",
+      "exit_code": 0
+    }
+  ],
+  "negative_transfer": [
+    "different angle BCA rejected",
+    "different opposite side relation rejected",
+    "false downstream equality rejected",
+    "question-only symbolic law rejected",
+    "tutor-supplied symbolic law copied by learner rejected"
+  ],
+  "changed_files": [
+    "lib/concept-evidence.js",
+    "lib/numeric-result-evidence.js",
+    "scripts/verify-solution-completion-integration.js",
+    "data/development-factory/evidence/r4-14-named-side-evidence.json"
+  ],
+  "source_sha256": {
+    "lib/concept-evidence.js": "c1bde8d314e0940f20b4abc92c05d2d66788b0b0f4076e798af958b576313727",
+    "lib/numeric-result-evidence.js": "eb5790e3592edfca94298af0094e833917279a08b47f2d97030f03ab82a65343",
+    "lib/algebraic-equivalence.js": "7ae3e27bbaf0f4c5a2320564de4d2af2d9f904df37746028316cb5df4ad66722",
+    "scripts/verify-solution-completion-integration.js": "69965ed04c38acd1343bc6cd44e1a86f4384bd91981ae5442f6457c1507c696c",
+    "data/cartridges/sec4/s4q11_cosine_law.json": "676ad439df3845318fbec1c1b56819c5b3c135faeb699983a3f5e2be9a6b4fb7"
+  },
+  "status": "implementation_complete_pending_independent_review",
+  "accepted": false,
+  "limitations": [
+    "Focused deterministic integration only; no full runtime or live model quality acceptance."
+  ]
+}

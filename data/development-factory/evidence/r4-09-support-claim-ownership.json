@@ -1,0 +1,38 @@
+{
+  "schema": "maestro-factory-r4-09-support-claim-evidence-v1",
+  "task_id": "R4-09-support-claim-ownership",
+  "attempt_id": "b5790161-2283-41cc-8641-bdd7fb4ec599",
+  "hypothesis": "Whole-collection additive assertions escape a narrowed active-keyword check; a verified source-group subtotal is wrongly compared with the active whole total in the typed quantity check.",
+  "change": "Added claim-local whole-source sum ownership and excluded only verified source-bound group-result clauses from the active whole-total contradiction check.",
+  "focused": {
+    "command": "node scripts/verify-support-focus.js",
+    "exit_code": 0,
+    "tests": 39,
+    "passed": 39,
+    "failed": 0
+  },
+  "full_runtime": {
+    "command": "npm run verify:runtime",
+    "exit_code": 1,
+    "failed_child": "scripts/verify-evidence-provenance.js",
+    "child_tests": 93,
+    "child_passed": 88,
+    "child_failed": 5,
+    "failed_cases": [
+      1,
+      74,
+      75,
+      88,
+      90
+    ]
+  },
+  "checks": {
+    "diff_check_exit_code": 0,
+    "provider_calls": 0
+  },
+  "source_sha256": {
+    "lib/tutor-claim-guard.js": "02286189d4b0bd01487d571ec9977a0e23c41442fc8ee6a840938b8a2c386d68",
+    "scripts/verify-support-focus.js": "35b51065e9b1e5da41b01d68d0438ce9b31428dc32a1080e231340ed27ec2506"
+  },
+  "status": "Failed attempt: declared full runtime gate red; claim-guard acceptance withheld. No adjacent provenance component edited."
+}

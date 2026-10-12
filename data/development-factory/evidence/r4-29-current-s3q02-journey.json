@@ -1,0 +1,777 @@
+{
+  "schema": "maestro-r4-candidate-student-tutor-journey-v1",
+  "work_order": "WO-MAESTRO-6.12.0-DEMO-READINESS",
+  "candidate": {
+    "git_commit": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+    "corpus_sha256": "16e2540ee05db5aa68661f92b5fd2bf5a2f950c5fd0be7f7ba58b9773be80e29",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a4740134798c6b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "git_dirty": false
+  },
+  "started_at": "2026-09-29T11:50:14.832Z",
+  "session_id": "release-s3q02-1790682614832",
+  "journey": {
+    "start": {
+      "status": 200,
+      "elapsed_ms": 113,
+      "body": {
+        "response": "Welcome! Here is the problem we're solving today:\n\nLet's start: What is (4x − 1)² expanded?",
+        "progress_label": "Step 1/9: Understand strategy",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "resumed": false,
+        "resumed_from_snapshot": false,
+        "diagram": null,
+        "diagram_visible": false,
+        "concept_tag": "Algebraic expressions — Polynomial expansion",
+        "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+        "formulas": null,
+        "problem_text": "2. The following algebraic expression is given:\n\n$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n\nWhich of the following expressions is equivalent to the given expression?\n\nA) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\nB) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\nC) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\nD) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$"
+      }
+    },
+    "turns": [
+      {
+        "student": "(4x − 1)² = (4x − 1)(4x − 1) = 16x² − 4x − 4x + 1 = 16x² − 8x + 1. Is that right? And should I expand (3x − 2)² the same way?",
+        "response": {
+          "status": 200,
+          "elapsed_ms": 487,
+          "body": {
+            "response": "U²V² = (UV)² for any real-valued expressions U and V because both equal U·U·V·V. It works here because both complete factors have exponent 2; it does not turn U²V³ into (UV)². Expanding separately is not inherently better: the trinomial square uses three squares plus three doubled cross-products, versus nine products. Neither catches sign errors automatically. For a quick check without re-expanding, substitute x = 0 or 1 in both forms. A mismatch proves an error; one match is not proof.",
+            "progress_label": "Step 3/9: Expands second square",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 2,
+            "total_concepts": 9,
+            "all_lit": false,
+            "session_complete": false
+          }
+        }
+      },
+      {
+        "student": "So after expanding both squares I multiply (16x² − 8x + 1)(9x² − 12x + 4): 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. Combining like terms gives 144x⁴ − 264x³ + 169x² − 44x + 4, so I choose B. Did I multiply that correctly?",
+        "response": {
+          "status": 200,
+          "elapsed_ms": 34453,
+          "body": {
+            "response": "Let us examine the multiplication you performed. When you multiply the two trinomials, you need to ensure that every term in the first polynomial is multiplied by every term in the second polynomial. Can you check the multiplication of the x^4 terms and the x^3 terms to see if your results match the ones you wrote?",
+            "progress_label": "Complete",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 9,
+            "total_concepts": 9,
+            "all_lit": true,
+            "session_complete": false
+          }
+        }
+      },
+      {
+        "student": "For x⁴, 16×9=144. For x³, −192−72=−264. For x², 64+96+9=169; for x, −32−12=−44; plus 4. That confirms the expression I wrote and choice B.",
+        "response": {
+          "status": 200,
+          "elapsed_ms": 286,
+          "body": {
+            "response": "Yes — your work is correct and complete.",
+            "progress_label": "Complete",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 9,
+            "total_concepts": 9,
+            "all_lit": true,
+            "session_complete": true
+          }
+        }
+      }
+    ]
+  },
+  "tutor_export": {
+    "status": 200,
+    "elapsed_ms": 8,
+    "body": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "release-s3q02-1790682614832",
+      "cartridge_id": "s3q02",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-09-29T11:52:46.754Z",
+      "completed_at": "2026-09-29T11:52:46.754Z",
+      "session_complete": true,
+      "open_concern_pending": false,
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [
+            {
+              "concept_id": "understands_strategy",
+              "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "expands_first_square",
+              "description": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
+              "turn": 2,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "multiplies_trinomials",
+              "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²",
+              "turn": 2,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "distributes_negative_term",
+              "description": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x",
+              "turn": 2,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "distributes_constant_term",
+              "description": "distributes 1 across the second trinomial to get 9x² − 12x + 4",
+              "turn": 2,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "collects_x3_terms",
+              "description": "combines the x³ terms from the trinomial product: −192x³ − 72x³ = −264x³",
+              "turn": 2,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4",
+              "turn": 2,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4",
+              "turn": 2,
+              "support_status": "independence_unassessed"
+            }
+          ],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.product_then_square.teaching_explanation",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            }
+          ],
+          "unassessed": [],
+          "unresolved_support": [],
+          "follow_up": [],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-29T11:50:14.897Z",
+        "elapsed_seconds": 152,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 9,
+          "total": 9,
+          "percent": 100,
+          "completed": true,
+          "completion_turn": 3,
+          "active_concept_id": null,
+          "active_concept_description": null,
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 3,
+          "productive": 3,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.33
+        },
+        "modes": {
+          "current": "local-fallback",
+          "counts": {
+            "clarification": 1,
+            "ollama": 1,
+            "local-fallback": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 3,
+          "tutor_question_ratio": 0.5,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 1406,
+          "completion_tokens": 71,
+          "total_tokens": 1477
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "understands_strategy": "LIT",
+        "expands_first_square": "LIT",
+        "expands_second_square": "LIT",
+        "multiplies_trinomials": "LIT",
+        "distributes_negative_term": "LIT",
+        "distributes_constant_term": "LIT",
+        "collects_x3_terms": "LIT",
+        "collects_like_terms": "LIT",
+        "identifies_answer": "LIT"
+      },
+      "concept_states_summary": {
+        "LIT": 9,
+        "BLOCKED": 0,
+        "UNLIT": 0
+      },
+      "mastery_summary": {
+        "lit": 9,
+        "total": 9,
+        "percent": 100,
+        "completed": true,
+        "completion_turn": 3
+      },
+      "modes_summary": {
+        "clarification": 1,
+        "ollama": 1,
+        "local-fallback": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "understands_strategy"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square"
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "solution_routes.product_then_square.teaching_explanation"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 2
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 2
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "expands_second_square"
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "multiplies_trinomials"
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "distributes_negative_term"
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "distributes_constant_term"
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "collects_x3_terms"
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "collects_like_terms"
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "identifies_answer"
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 2,
+          "type": "concept_progress",
+          "delta": 7
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 7
+        },
+        {
+          "turn": 3,
+          "type": "mode",
+          "mode": "local-fallback",
+          "delta": 0
+        }
+      ]
+    }
+  },
+  "reopen": {
+    "status": 200,
+    "elapsed_ms": 62,
+    "body": {
+      "response": "Session resumed. Keep going from the active idea, then write your next step.",
+      "progress_label": "Step 3/9: Expands second square",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 2,
+      "total_concepts": 9,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": true,
+      "resumed_from_snapshot": true,
+      "diagram": null,
+      "diagram_visible": false,
+      "concept_tag": "Algebraic expressions — Polynomial expansion",
+      "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+      "formulas": null,
+      "problem_text": "2. The following algebraic expression is given:\n\n$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n\nWhich of the following expressions is equivalent to the given expression?\n\nA) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\nB) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\nC) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\nD) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$"
+    }
+  },
+  "usage": {
+    "student_turns": 3,
+    "local_model_requests": "unknown",
+    "external_provider_calls": 0,
+    "external_cost_usd": 0,
+    "tokens": "unknown",
+    "note": "Student response plane omits provider usage; no remote service used."
+  },
+  "server_restart": {
+    "completed_at": "2026-09-29T11:51:14.195Z",
+    "health": {
+      "status": 200,
+      "elapsed_ms": 103,
+      "body": {
+        "ok": true,
+        "cartridges_loaded": 47,
+        "cartridges_total": 47,
+        "cartridges_excluded": [],
+        "grok_configured": false,
+        "deepseek_configured": false,
+        "production_tutor_ready": false,
+        "cloud_configured": false,
+        "provider": "ollama",
+        "provider_label": "Ollama (gemma4:e2b-it-qat)",
+        "model": "gemma4:e2b-it-qat",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "llm_available": true,
+        "providerOllamaAvailable": true,
+        "local_endpoint_assumed_available": false,
+        "tutor_auth_required": true,
+        "runtime_contract_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+        "cartridge_behavior_sha256": {
+          "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+          "s3q02": "1a304b1b6033b65e928efc5deba3567310288dcf6997b0ff6a572d6f296bde78",
+          "s3q03": "1fb7e7afad5284b95f1ba5b5b62690f9a7a208eca059d9a029fc368c65be26b7",
+          "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+          "s3q05": "946ceb83cae805244904b1c9663172444c5b9255b497302738056162586dbcf9",
+          "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+          "s3q07": "6c3f10f4b255a766f7606375f79dec1db1c45d877bd4c3515468d4f6da50a761",
+          "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+          "s3q09": "19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c",
+          "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+          "s3q11": "5a539c2e49e2d2da1fb62c7d38f88d3199deac50d738adeca2a955e7707b6f3c",
+          "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+          "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+          "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+          "s3q15": "e338557c886f2343034c43578948002032dcf447f4a2c0ce52ae38520996df6d",
+          "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+          "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+          "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+          "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+          "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+          "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+          "s4q02": "db2b27cf15fedb3f1f9a75ce6abf3fcf9e4bf500323913c0e495026411636e8c",
+          "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+          "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+          "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+          "s4q06": "4a36729d74669bd7216ed9c0842eabe9e28d9f0728807ee0dd282e9ea45ba7ec",
+          "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+          "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+          "s4q09": "8da7f60d363851c7150ae529393373e7a863ae9c58fd3ee87f7964acad5cf400",
+          "s4q10": "29357e7e6ed5e47544287a55f903dd6f75bff6eb5e9bfc98e87e523306363020",
+          "s4q11": "b4434a2e4ba43158a69f2bca4d74d2689be82021bd787bc685b64e986122d2f5",
+          "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+          "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+          "s4q14": "c0e8cde356a96f9da7fb5ad0688bbe2c75d329e95f04729d6a86e70cb31ef772",
+          "s4q15": "247fd6c20e097130eafb6a835968d3deabeb672474ec7be216363ae3c962230d",
+          "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+          "s4q17": "2b9c49704aa80ad3abb93577b06943f22772b7c0af74ba8cb05416b6d6e5b66b",
+          "s4q18": "9840660e2dcc63143930688c7a0d85e4d2c6709e3f875592ecc8065dfcaa0406",
+          "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+          "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+          "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+          "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+          "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+          "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+          "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+          "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+          "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+        }
+      }
+    }
+  },
+  "tutor_export_after_reopen": {
+    "status": 200,
+    "elapsed_ms": 15,
+    "body": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "release-s3q02-1790682614832",
+      "cartridge_id": "s3q02",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-09-29T11:51:14.378Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [
+            {
+              "concept_id": "understands_strategy",
+              "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "expands_first_square",
+              "description": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            }
+          ],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.product_then_square.teaching_explanation",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            }
+          ],
+          "unassessed": [
+            {
+              "concept_id": "expands_second_square",
+              "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared"
+            },
+            {
+              "concept_id": "multiplies_trinomials",
+              "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²"
+            },
+            {
+              "concept_id": "distributes_negative_term",
+              "description": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x"
+            },
+            {
+              "concept_id": "distributes_constant_term",
+              "description": "distributes 1 across the second trinomial to get 9x² − 12x + 4"
+            },
+            {
+              "concept_id": "collects_x3_terms",
+              "description": "combines the x³ terms from the trinomial product: −192x³ − 72x³ = −264x³"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "solution_routes.product_then_square.teaching_explanation",
+              "turn": 1,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "follow_up": [
+            {
+              "concept_id": "expands_second_square",
+              "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "multiplies_trinomials",
+              "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-29T11:50:14.897Z",
+        "elapsed_seconds": 59,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 2,
+          "total": 9,
+          "percent": 22,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "expands_second_square",
+          "active_concept_description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 2
+        },
+        "turns": {
+          "student": 1,
+          "productive": 1,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.5
+        },
+        "modes": {
+          "current": "clarification",
+          "counts": {
+            "clarification": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 2,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "understands_strategy": "LIT",
+        "expands_first_square": "LIT",
+        "expands_second_square": "BLOCKED",
+        "multiplies_trinomials": "UNLIT",
+        "distributes_negative_term": "UNLIT",
+        "distributes_constant_term": "UNLIT",
+        "collects_x3_terms": "UNLIT",
+        "collects_like_terms": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "concept_states_summary": {
+        "LIT": 2,
+        "BLOCKED": 1,
+        "UNLIT": 6
+      },
+      "mastery_summary": {
+        "lit": 2,
+        "total": 9,
+        "percent": 22,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "clarification": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "understands_strategy"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square"
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "solution_routes.product_then_square.teaching_explanation"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 2
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 2
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-09-29T11:52:46.745Z"
+}

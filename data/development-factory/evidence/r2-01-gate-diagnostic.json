@@ -1,0 +1,25 @@
+{
+  "schema": "maestro-r2-gate-diagnostic-v1",
+  "requirement_id": "R2",
+  "candidate": {
+    "model": "gemma4:e2b-it-qat",
+    "expected_interactions": 150,
+    "profile": "english_demo",
+    "status": "IN_DEVELOPMENT"
+  },
+  "executable_gate": {
+    "model": "gemma3n:e2b",
+    "interactions": 300,
+    "production_command": "node scripts/verify-english-production.js && node scripts/i18n/audit.js --strict && node scripts/i18n/audit_ui.js && node scripts/release/bump_version.js --check",
+    "release_uses_production_command": true,
+    "cartridge_ci_uses_gate": true
+  },
+  "aligned": false,
+  "source_sha256": {
+    "data/benchmarks/demo-candidate.json": "82a3008ae209ae99fadf5feb1d36b620b6f3e1812d69ff84ce9587e152c8a274",
+    "scripts/verify-english-production.js": "21f015865bcd6348f993febae1a5dde46de56347b84fe41edbfed4c2a4f1193c",
+    "package.json": "0a3fd1d9cb483eb896b6f3dacee9559cb13dc4d277bfb746682c7d0106bdcfd3",
+    ".github/workflows/release.yml": "f18a99469be07ec5952b525daf75bdea084e661ebeefcc7425df3e5fa3b81e7b",
+    ".github/workflows/cartridge-compiler.yml": "bd407eb9a5e52d46d232b3ddb3ba486bfc7ee48b73b242265b2842ac47978397"
+  }
+}

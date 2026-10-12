@@ -1,0 +1,85 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R4-verified-solution-outcome-provenance",
+    "title": "Preserve independently verified solution provenance and truthful later learning evidence",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-09-30-user-architecture-continuation",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Original accepted solution turn/time/source/proof identity survives actual repeated reopen; graph/mastery stays separate.",
+      "Tutor shows subsequent matching verified route evidence without claiming help causation/mastery/concern resolution.",
+      "Earlier/unrelated/source-changed/copy/unsupported/legacymissing negatives; existingaffectedcompletion/Tutor/privacy checks; known failed deeperfixture remains truthfullyretained, no thirdstaginghack.",
+      "Independent strongerreview and actual Student→Tutor/save-reopen; scopedproductresult notfullR4/release acceptance."
+    ],
+    "baseline_paths": [
+      "lib/solution-completion.js",
+      "lib/session-orchestrator.js",
+      "lib/session-analytics.js",
+      "server.js",
+      "scripts/verify-solution-completion.js",
+      "scripts/verify-tutor-debrief.js"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-worker"
+      ],
+      "allowed_providers": [
+        "none"
+      ],
+      "data_scope": "synthetic-r4-verified-outcome-provenance",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 900000,
+        "max_total_tokens": 0,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/worker-result.json"
+    ],
+    "review_policy": {
+      "criteria_version": "R4-verified-outcome-provenance-20260930",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Stopfalsehypothesis/scopeconflict; after2samecausalstrategyfailuresescalate, nohistoricalcountreset.",
+    "resume_point": "12minLunaengineeringlimit; settleexecutionatworkerstopbeforestrongreview/actualUIoutsideworker phase. Rootownsallcriteria/no newdocumentation.",
+    "allowed_paths": [
+      "lib/solution-completion.js",
+      "lib/session-orchestrator.js",
+      "lib/session-analytics.js",
+      "server.js",
+      "scripts/verify-solution-completion.js",
+      "scripts/verify-tutor-debrief.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "maestro-factory-r4-live-ui-v1",
+  "task_id": "R4-19-live-s3q02-retest",
+  "attempt_id": "16b24f55-8448-4b0f-990b-54e300d934a7",
+  "surface": "current-source English Student UI, same-session authenticated Tutor UI, then browser reload",
+  "identity": {
+    "runtime_sha256": "86dd5e9475e2c8aafa8a78becd297898c1e887d7e71d8bab0760ffb6ac52dc2f",
+    "source_baseline_sha256": "dc640af8d505a5e524706748c7229544de1901ee4d184bb04a148eeb3ad1a9eb",
+    "cartridge_sha256": "89a61c0ee119c1a977821196248372fb9c0bf7a5ff8d336afe930437e7ebad5e",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest_sha256": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "locale": "en",
+    "tutor_profile": "local"
+  },
+  "student_turn": "I multiplied the two original binomials first: (4x - 1)(3x - 2) = 12x^2 - 11x + 2. Can I square that product instead of expanding each square separately?",
+  "student_reply": [
+    "Yes, you can square the product of the binomials. Remember that (4x − 1)² is the same as (4x − 1)(4x − 1), and similarly for the second factor.",
+    "Since you have the product (4x - 1)(3x - 2), squaring it means calculating [(4x - 1)(3x - 2)]² or (12x² - 11x + 2)².",
+    "What is the next step to find the final expanded form?"
+  ],
+  "teaching_assessment": "The response accepts the valid product-then-square route and uses the learner's verified intermediate product. It asks for a next step without stating the final expansion or answer letter. This repairs the specific R4-02 live rejection; it does not establish transfer or a completed lesson.",
+  "tutor_ui": {
+    "authenticated_with_configured_test_token": true,
+    "session_id": "session-1790537944699",
+    "demonstrated_concepts": ["understands_strategy", "expands_first_square"],
+    "unassessed_concepts": 7,
+    "unresolved_support_concerns": 1,
+    "turns": 1,
+    "tutor_tokens": 569,
+    "export_path": "data/development-factory/evidence/r4-19-session-export.json",
+    "export_button_clicked": true,
+    "observation": "Tutor View recognizes the valid strategy and intermediate product; independence and understanding of the reply remain unassessed. No solution completion is recorded."
+  },
+  "reopen_observation": "After a browser reload, Student View showed a resumed session with no prior chat text. Reauthentication with the configured test token restored Tutor View's two demonstrated concepts, one turn, one unresolved support concern and 569 tutor tokens. This is content-free session-state persistence on the current source, not pristine installed-artifact proof.",
+  "gateway": {
+    "usage_path": "data/development-factory/evidence/r4-19-gateway-usage.json",
+    "max_calls": 4,
+    "reserved_calls": 1,
+    "completed_calls": 1,
+    "in_flight_calls": 0,
+    "http_status": 200,
+    "prompt_tokens": 457,
+    "completion_tokens": 112,
+    "total_tokens": 569,
+    "usage_status": "reported"
+  },
+  "ui_snapshots": [
+    "data/development-factory/evidence/r4-19-student-snapshot.txt",
+    "data/development-factory/evidence/r4-19-tutor-snapshot.txt",
+    "data/development-factory/evidence/r4-19-reopen-student-snapshot.txt",
+    "data/development-factory/evidence/r4-19-reopen-tutor-snapshot.txt"
+  ],
+  "limits": "Single diagnostic Student turn. Tutor's available recovery hint still describes separately expanding the second bracket, although its current-focus description also permits the shortcut; no student-facing rejection occurred in this run. Not part of the 150-interaction or 96-lesson qualification, and no final Windows artifact was tested."
+}

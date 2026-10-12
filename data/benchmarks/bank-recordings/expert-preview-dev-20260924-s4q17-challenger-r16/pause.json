@@ -1,0 +1,12 @@
+{
+  "status": "STOPPED_AFTER_CRITICAL_FAILURE",
+  "reason": "The trace confirmed the tutor was available and the open concern was routed to tutor_llm, but it returned to the active 'Find BC and AB' prompt instead of answering the student's request for a concrete comparison of the coordinate and sine-law routes. Later it repeated the same sine-law checkpoint after the learner had already supplied the proportion and calculated the angles.",
+  "runtime_sha256": "9a895afdb281fad5db495305f8c1e52ba15eb8e7f9a1703b854468e109545b3a",
+  "transcript": "s4q17_challenger.json",
+  "transcript_sha256": "3579EAF89888B58B304E5EC73C78869B780354F2671910A6188A6403EB5E7BC7",
+  "completed_turns": 6,
+  "interrupted_turn": 7,
+  "raw_record_status": "running",
+  "note": "Trace showed tutorAvailable=true, routeOpenConcern=true, routed=true, and route=tutor_llm on the captured open-concern turns. The model nevertheless produced active-step replies and repeated a demonstrated checkpoint. This is a live prompt/response-quality failure, not an unavailable-tutor fallback. Transcript, trace in the server session output and consumed authorization are preserved; no Tutor export or qualification claim.",
+  "next": "Reduce and focus the route teaching reference so it contains only the mathematical distinctions a student needs, and keep internal guard instructions out of authored prose. Add a regression for an explicit route concern after correct coordinate work plus a negative control for ordinary step help. Then run one fresh trace-enabled S4Q17 replay; accept only if concern answers stay on-topic, concise, mathematically sound, and do not repeat already-supplied sine-law work."
+}

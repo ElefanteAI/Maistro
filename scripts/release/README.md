@@ -74,7 +74,7 @@ The selected model and English qualification scope are pinned in `data/benchmark
 
 ## Implemented gate and selected candidate
 
-The English production gate reads the selected local Gemma4 candidate and its separate 150-interaction/96-lesson qualification requirements from `data/benchmarks/demo-candidate.json`. It also requires current bank-wide L0-L2 certification and zero recorded L3/L4 failures. The candidate currently remains `IN_DEVELOPMENT`, so the real gate must fail closed. The historical Gemma3n/300 record remains preserved but is not the Windows-English release criterion. The exact current status and next action are in [current work](../../docs/development/current-work.md).
+The English production gate reads the selected model and separate interaction/lesson qualification requirements from `data/benchmarks/demo-candidate.json`. It also requires current bank-wide L0-L2 certification and zero recorded L3/L4 failures. An `IN_DEVELOPMENT` candidate fails closed. Historical qualification for another model or profile cannot satisfy the selected Windows-English gate. The exact model, denominators, candidate status and next action belong only in [current work](../../docs/development/current-work.md).
 
 ## Locale gates
 

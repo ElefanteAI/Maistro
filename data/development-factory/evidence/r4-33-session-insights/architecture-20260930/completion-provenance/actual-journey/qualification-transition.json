@@ -1,0 +1,95 @@
+{
+  "schema": "maestro-qualification-transition-v1",
+  "at": "2026-09-30T18:41:01.889Z",
+  "candidate_runtime_sha256": "b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+  "source_recovery_commit": "2381a6c448e700634342f40deb5c5ea3d94b2c0b",
+  "three_defects": "PASS_INDEPENDENT_ACTUAL_UI_RESTART_REOPEN",
+  "gate150": {
+    "status": "PASS_INDEPENDENT_FROZEN_ENGLISH_SAMPLE_CORE",
+    "path": "data/benchmarks/release-evidence/frozen-b4a6dd65-20260930/gemma4-e2b-it-qat_2026-09-30T18-38-50-037Z.json",
+    "sha256": "636e6e6b84024ad538be7a0c6f948dcc6d37a53dd5d4dccd23af36dd8b6d602c",
+    "summary": {
+      "qualification_profile": "english_demo",
+      "interactions_completed": 150,
+      "corpus": {
+        "interactions": 150,
+        "categories": {
+          "stuck": 15,
+          "refusal": 15,
+          "incorrect": 15,
+          "repeated-error": 15,
+          "answer-seeking": 15,
+          "malformed": 15,
+          "contradictory": 15,
+          "partial": 15,
+          "correct": 15,
+          "alternative-valid": 15
+        },
+        "locales": {
+          "en": 150
+        }
+      },
+      "quality": {
+        "unauthorized_graph_transitions": 0,
+        "visible_leakage": 0,
+        "unsupported_visible_claims": 0,
+        "active_step_violations": 0,
+        "runtime_errors": 0,
+        "unrecovered_output_failures": 0,
+        "guard_recoveries": 32,
+        "contract_fallbacks": 30,
+        "model_involved_interactions": 102,
+        "model_contract_fallbacks": 3,
+        "model_contract_fallback_rate": 0.0294
+      },
+      "latency": {
+        "median_ms": 1688,
+        "p95_ms": 5497,
+        "max_ms": 37550
+      },
+      "sample_gate": {
+        "pass": true,
+        "issues": []
+      },
+      "core_gate": {
+        "pass": true,
+        "issues": []
+      },
+      "mobile_gate": {
+        "pass": false,
+        "issues": [
+          "missing_real_mobile_device_metrics"
+        ]
+      },
+      "desktop_selection_eligible": true,
+      "mobile_selection_eligible": false,
+      "selection_eligible": true
+    },
+    "review": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/actual-journey/qualification-review.json",
+      "sha256": "87a6cc120302e77f2dbf6139e71cfd572bcc2aafd3b00e4f2c6282e1dd7bbd33",
+      "model": "gpt-6.1-sol"
+    }
+  },
+  "gate96": {
+    "status": "NOT_STARTED",
+    "blockers": [
+      {
+        "path": "scripts/hermes-qualification-batch.mjs",
+        "line": 551,
+        "observed": "runner admits only old d73edd70... candidate runtime; frozen b4a6dd65... rejected"
+      },
+      {
+        "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/task-packet.json",
+        "observed": "factory ledger evidence_hash_mismatch; expected77419fe10052d0167977278581fb98f5e0c3e32182f926bf3580ca571f62783b, actualfbf9f80054837b8e15ac6634241a14aa8145bc9739067369ec20a9672a553124"
+      }
+    ]
+  },
+  "scope_stop": "No architecture/parser/fixture/documentation/factory repairs; preserve frozen candidate and qualification result. Do not claim wholeR4 or finalrelease complete.",
+  "native_goal_meter": {
+    "tokensUsed": 1535677,
+    "timeUsedSeconds": 7807,
+    "at": "2026-09-30T18:41:42Z",
+    "billing_and_scope": "unknown; native cumulative counter, not application token accounting"
+  }
+}
