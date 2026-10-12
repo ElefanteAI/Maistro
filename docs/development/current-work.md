@@ -13,11 +13,11 @@
 
 ## Consolidated working branch
 
-Use [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree/integration/maestro-sec3-sec4), currently based on commit `441d522d20059be489256b2255d6b9f3695fd0fb`. It is pushed to GitHub.
+Use [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree/integration/maestro-sec3-sec4), tip `6d52b422893861c0828ff3038ed301d3a674fe8a`. It is pushed to GitHub, descends from the canonical checkout's `2679bca` and includes `main`.
 
-This branch carries the latest Q2/testing line, including the Q2-v7, Q2-usability, Windows-delivery-assessment and testing-executable ancestry, plus a focused commit of selected Q1/Q2 teaching changes. The separate `codex/q2-explicit-completed-work` branch contains a rejected divergent attempt and remains evidence-only; do not merge it wholesale.
+This is the single published integration line for selected Sec 3/Sec 4 work. It carries Q2-v7, Q2-usability, Windows-delivery-assessment, testing-executable, and the selected Q1/Q2 teaching changes. The separate `codex/q2-explicit-completed-work` line contains a rejected divergent attempt and remains evidence-only; do not merge it wholesale.
 
-The primary checkout `C:\Users\PC-02\Documents\Maistro` is a separate dirty worktree. The active integration checkout is `C:\Users\PC-02\Documents\Maistro\.q2-usability-diagnostic`. Preserve both. The integration checkout still has local factory/evidence edits and numerous untracked diagnostic artifacts not included in the branch commit. Inspect them individually before deciding what is portable; do not bulk-add or delete them.
+The checkout topology is **not yet consolidated**. Canonical `C:\Users\PC-02\Documents\Maistro` is dirty on predecessor branch `fix/teaching-evidence-recovery`. The integration checkout at `C:\Users\PC-02\Documents\Maistro\.q2-usability-diagnostic` is a worktree of a second repository under `.q2-v7`; it has 5 modified factory/evidence files and 2,954 untracked entries, including nested snapshots. A non-writing workspace audit found 7 repository copies, 55,777 files, and 2,852 byte-identical groups; these counts do not establish semantic redundancy. Preserve all dirty evidence. Do not switch, reset, bulk-add, move, or delete copies until their unique content is reconciled.
 
 ## Verified status
 
@@ -50,11 +50,9 @@ This discrepancy damages task tracking, not the product goal. Continue product w
 
 ## Branch cleanup decision
 
-- Q2-v7, Q2-usability, Windows delivery assessment, testing executable, and teaching-evidence-recovery are ancestors of the integration branch. Their history is therefore retained there.
-- The rejected explicit-work branch has divergent commits and must be preserved as evidence, not merged.
-- Several old branch refs point to commits already contained in `main`; they are candidates for branch-ref archival after confirming no open PR, release asset, or recovery link depends on them.
-- Older installer branches contain unique commits. Compare their actual changes against the integrated installer before archiving; do not infer redundancy from age or branch names.
-- No remote branch or historical evidence was deleted in this consolidation.
+- Removed 8 redundant remote branch names after verifying each tip is an ancestor of integration, then removed the merged PR #16 source ref. Their commits remain reachable from integration or the merged PR; no unique work was discarded.
+- `main` and `integration/maestro-sec3-sec4` remain. Retain the open PR #13 branch, rejected Q2 explicit-work branch, active recovery/Q2 worktree refs, the local S4Q14 qualification ref, and six older Windows/onboarding refs with unique commits until their actual changes are reviewed.
+- No local checkout, factory record, or untracked evidence was moved or deleted. Remote-branch cleanup does not resolve the duplicate local repository/worktree copies.
 
 ## Release milestone map
 
@@ -72,12 +70,12 @@ This discrepancy damages task tracking, not the product goal. Continue product w
 ## Resume checkpoint
 
 - **Task:** Continue Q1/Q2 release work on `integration/maestro-sec3-sec4`; product work is authorized even though the factory task record is inconsistent.
-- **Baseline:** Integration commit `441d522d20059be489256b2255d6b9f3695fd0fb`, pushed to origin; active checkout is `.q2-usability-diagnostic`.
+- **Baseline:** Integration commit `6d52b422893861c0828ff3038ed301d3a674fe8a`, pushed to origin; the canonical `Maistro` checkout and nested integration worktree remain separate and dirty.
 - **Evidence:** Focused math checks pass (54, 41, 15); live Q1 recovery still fails with `fetch failed`; English production gate fails because candidate status is `IN_DEVELOPMENT`.
 - **Decisions:** Keep the rejected explicit-work branch as evidence only. Do not merge rejected attempts or change immutable factory events.
 - **Blockers:** Q1 live recovery; Q2 teaching/evaluator calibration; exact-candidate qualification; signing and pristine Windows test access.
 - **Resources:** No provider calls or paid resources used for this consolidation; costs/tokens for historical work are not fully measured.
-- **Next action:** Diagnose `fetch failed` in `scripts/verify-s3q01-recovery.js`, preserve the failure, then rerun the exact Q1 live Student/Tutor/reopen path.
+- **Next action:** Reconcile the nested checkout's factory/evidence edits and snapshot copies against the canonical integration branch without overwriting them; retire only proven duplicates. Then resume the Q1 `fetch failed` diagnosis and exact Student/Tutor/reopen proof.
 - **Invalidation:** Reassess this checkpoint if the integration HEAD, candidate/model digest, Q1/Q2 source, qualification profile, or retained evidence changes.
 
 Human-only dependencies still required for final release: calibrated teaching-expert labels, code-signing access, and pristine native Windows x64/ARM64 test environments.
