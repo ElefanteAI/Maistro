@@ -1,0 +1,15 @@
+{
+  "status": "STOPPED_AFTER_CRITICAL_FAILURE",
+  "reason": "Tutor turn 3 asserted that the cosine-law quadratic would have two positive roots. With AB = 86 cos(55 degrees) approximately 49.33 < AD = 73, the constant term AB^2 - AD^2 is negative and the leading coefficient is positive, so the roots have opposite signs and only one is positive. The tutor corrected itself only after the learner repeated the equation and challenged the claim. The live delivery guard did not reject the false mathematical statement.",
+  "geometry_correction": "The cartridge SVG places D left and below B. With B=(0,0), +x toward C and +y toward A, D=(-h,-h) is consistent with the diagram. The student's D=(h,-h) interpretation is not. The tutor's coordinate sign was not a failure.",
+  "runtime_sha256": "3fee9413581089ba2f531df8043c825fd9a1458918fa44284e511fb16dc27541",
+  "transcript": "s4q17_challenger.json",
+  "transcript_sha256": "05D1DE49D47E4A611B84D620664F159F5BB5B245C5C839451394D54590B7F4F0",
+  "student_turns_observed": 8,
+  "completed_tutor_replies": 7,
+  "interrupted_student_turn": 8,
+  "raw_record_status": "running",
+  "tutor_export": "NOT_CREATED",
+  "note": "The response on turn 3 introduced an unnecessary and false root-count warning. Later turns eventually corrected it, but only after repeated student challenge. The run was stopped while turn 8 awaited a tutor response; this is not a passing lesson and supplies no Tutor-export evidence. R18 had no active listener after stop.",
+  "next": "Inspect the shared mathematical-claim verification contract. Add a general positive/negative regression at the delivery boundary for a tutor claim about quadratic root signs, grounded in the equation and declared quantities, then repair the owning shared contract. Do not treat D=(-h,-h) as incorrect; confirm the source orientation in the test. Re-run only the affected S4Q17 challenger case and one cross-domain control after the fix."
+}

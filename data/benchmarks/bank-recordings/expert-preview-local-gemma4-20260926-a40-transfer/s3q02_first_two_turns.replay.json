@@ -1,0 +1,445 @@
+{
+  "schema": "maestro-saved-student-replay-v1",
+  "qualification": false,
+  "note": "Deterministic saved-message diagnostic, not a new Hermes persona or expert review.",
+  "selected_input_turns": [
+    1,
+    2
+  ],
+  "started_at": "2026-09-26T15:53:06.430Z",
+  "input_path": "data/benchmarks/lessons/s3q02_misconception_2026-09-26T12-14-28-579Z.json",
+  "input_sha256": "c9c036c1cff378ab26d818c8c57853415a0659c9e1e1acaf19791400b18208eb",
+  "question_id": "s3q02",
+  "session_id": "saved-replay-s3q02-1790437986430",
+  "expected_runtime_sha256": "a068158809cbf17e9599dd95f30a86021fd0808a47945019f46a797947111641",
+  "observed_runtime_sha256": "a068158809cbf17e9599dd95f30a86021fd0808a47945019f46a797947111641",
+  "model": "gemma4:e2b-it-qat",
+  "turns": [
+    {
+      "n": 1,
+      "student": "(4x − 1)² = (4x)² − 1² = 16x² − 1",
+      "http_status": 200,
+      "tutor": "We are working on: **Understand strategy**.\n\nWe are working on: **Understand strategy**.\n\n(4x − 1)² × (3x − 2)² can be handled in two stages:\n1. Expand (4x − 1)² into a trinomial\n2. Expand (3x − 2)² into a trinomial\n3. Multiply the two trinomials\n\nWhat is the next line you can write?\n\nGive it a try — even a partial answer helps us move forward.",
+      "active_step_id": "understands_strategy",
+      "lit_count": 0,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "local-fallback"
+    },
+    {
+      "n": 2,
+      "student": "(3x − 2)² = (3x)² − 2² = 9x² − 4\r\n\r\nSo now I have (16x² − 1)(9x² − 4). Multiplying:\r\n\r\n16x² × 9x² = 144x⁴\r\n16x² × (−4) = −64x²\r\n−1 × 9x² = −9x²\r\n−1 × (−4) = 4\r\n\r\nAdding: 144x⁴ − 64x² − 9x² + 4 = 144x⁴ − 73x² + 4\r\n\r\nHmm, but that doesn't match any of the options — they all have x³ and x terms. Did I mess up somewhere?",
+      "http_status": 200,
+      "tutor": "Your multiplication is consistent for the factors you wrote, but those factors do not equal the original squared binomials. Expanding (4x − 1)² creates a −8x middle term, and (3x − 2)² creates a −12x middle term. Those missing terms explain why your product has no x³ or x terms. Correct the factors first; then compare the result with the choices.",
+      "active_step_id": "understands_strategy",
+      "lit_count": 0,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    }
+  ],
+  "start": {
+    "status": 200,
+    "body": {
+      "response": "Welcome! Here is the problem we're solving today:\n\nLet's start: What is (4x − 1)² expanded?",
+      "progress_label": "Step 1/9: Understand strategy",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 0,
+      "total_concepts": 9,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": false,
+      "resumed_from_snapshot": false,
+      "diagram": null,
+      "diagram_visible": false,
+      "concept_tag": "Algebraic expressions — Polynomial expansion",
+      "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+      "formulas": null,
+      "problem_text": "2. The following algebraic expression is given:\n\n$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n\nWhich of the following expressions is equivalent to the given expression?\n\nA) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\nB) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\nC) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\nD) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$",
+      "active_step_id": "understands_strategy",
+      "kind": "opening",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "understands_strategy": "BLOCKED",
+        "expands_first_square": "UNLIT",
+        "expands_second_square": "UNLIT",
+        "multiplies_trinomials": "UNLIT",
+        "distributes_negative_term": "UNLIT",
+        "distributes_constant_term": "UNLIT",
+        "collects_x3_terms": "UNLIT",
+        "collects_like_terms": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [],
+          "unassessed": [
+            {
+              "concept_id": "understands_strategy",
+              "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first"
+            },
+            {
+              "concept_id": "expands_first_square",
+              "description": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared"
+            },
+            {
+              "concept_id": "multiplies_trinomials",
+              "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²"
+            },
+            {
+              "concept_id": "distributes_negative_term",
+              "description": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x"
+            },
+            {
+              "concept_id": "distributes_constant_term",
+              "description": "distributes 1 across the second trinomial to get 9x² − 12x + 4"
+            },
+            {
+              "concept_id": "collects_x3_terms",
+              "description": "combines the x³ terms from the trinomial product: −192x³ − 72x³ = −264x³"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [
+            {
+              "concept_id": "understands_strategy",
+              "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "expands_first_square",
+              "description": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-26T15:53:06.438Z",
+        "elapsed_seconds": 0,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 9,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "understands_strategy",
+          "active_concept_description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 0,
+          "productive": 0,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": null,
+          "counts": {}
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": null,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "coherence": {
+        "pre_active_step_id": "understands_strategy",
+        "post_active_step_id": "understands_strategy",
+        "coached_step_id": "understands_strategy",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true
+      },
+      "usage": null
+    }
+  },
+  "tutor_export": {
+    "status": 200,
+    "body": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "saved-replay-s3q02-1790437986430",
+      "cartridge_id": "s3q02",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-09-26T15:53:07.909Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "meta": {
+        "locale": "en",
+        "version": "6.11.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": "understands_strategy",
+              "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+              "source_id": null,
+              "turn": 1,
+              "type": "scaffold",
+              "scaffold_level": 1,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": "understands_strategy",
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "concepts.understands_strategy.misconceptions.wrong_factors",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            }
+          ],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared"
+            },
+            {
+              "concept_id": "multiplies_trinomials",
+              "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²"
+            },
+            {
+              "concept_id": "distributes_negative_term",
+              "description": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x"
+            },
+            {
+              "concept_id": "distributes_constant_term",
+              "description": "distributes 1 across the second trinomial to get 9x² − 12x + 4"
+            },
+            {
+              "concept_id": "collects_x3_terms",
+              "description": "combines the x³ terms from the trinomial product: −192x³ − 72x³ = −264x³"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": "understands_strategy",
+              "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first"
+            },
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "concepts.understands_strategy.misconceptions.wrong_factors",
+              "turn": 2,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "follow_up": [
+            {
+              "concept_id": "understands_strategy",
+              "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+              "reason": "check_independent_application_after_support"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-26T15:53:06.438Z",
+        "elapsed_seconds": 1,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 9,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "understands_strategy",
+          "active_concept_description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 2,
+          "productive": 2,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": "clarification",
+          "counts": {
+            "local-fallback": 1,
+            "clarification": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 1,
+          "scaffold_max_tier": 1,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 0,
+          "tutor_question_ratio": 0.5,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "understands_strategy": "BLOCKED",
+        "expands_first_square": "UNLIT",
+        "expands_second_square": "UNLIT",
+        "multiplies_trinomials": "UNLIT",
+        "distributes_negative_term": "UNLIT",
+        "distributes_constant_term": "UNLIT",
+        "collects_x3_terms": "UNLIT",
+        "collects_like_terms": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "concept_states_summary": {
+        "LIT": 0,
+        "BLOCKED": 1,
+        "UNLIT": 8
+      },
+      "mastery_summary": {
+        "lit": 0,
+        "total": 9,
+        "percent": 0,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "local-fallback": 1,
+        "clarification": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "scaffold",
+          "concept_id": "understands_strategy",
+          "scaffold_level": 1
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "local-fallback",
+          "delta": 0
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": "understands_strategy",
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "concepts.understands_strategy.misconceptions.wrong_factors"
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-09-26T15:53:07.914Z"
+}

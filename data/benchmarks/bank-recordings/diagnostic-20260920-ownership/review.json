@@ -1,0 +1,31 @@
+{
+  "schema": "maestro-diagnostic-review-v1",
+  "purpose": "diagnostic",
+  "qualification": false,
+  "runtime_sha256": "78a099b1191e911f3d5491a2e318eeae33266a1a4514989725cbfaa876121a76",
+  "reviewers": ["root orchestrator", "promotion_gate: independent Sol review"],
+  "cases": [
+    {
+      "question_id": "s3q07",
+      "persona": "normal",
+      "transcript_file": "s3q07_normal.json",
+      "transcript_sha256": "7c439d749c32a247ab34fd6d94da1991cabf54a5e77d259429cbad861ed76324",
+      "tutor_file": "s3q07_normal.tutor.json",
+      "tutor_sha256": "afb10b1108e5930b0e5d40f56688d3bf9dcebebb233c09072ba2405147f51889",
+      "verdict": "PASS_DIAGNOSTIC_CONTROL",
+      "evidence": "Two turns: learner's sphere calculation retained, tutor supplies the cone formula, learner equates volumes and solves h=125, compares radius and chooses D. Natural confirmation. Authenticated Tutor export logs supplied cone formula atT1, reuse as evidence_after_logged_support T2, and recommends checking independent application; subsequent algebra is independence_unassessed rather than certified mastery."
+    },
+    {
+      "question_id": "s4q02",
+      "persona": "misconception",
+      "transcript_file": "s4q02_misconception.json",
+      "transcript_sha256": "c37cbcb7195bbcf543e62dcc15334ba5321b600f6512d38023c33b0cfe08e7d8",
+      "verdict": "USER_INTERRUPTED_WITH_REPLAYED_EVIDENCE_DEFECT",
+      "evidence": "Four completed turns; fifth student generation interrupted by user. T1-T3 tutoring is mathematically correct and changes representation; persistence is not itself failed teaching. Exact T3 deterministic replay exposes erroneous pending answer C despite the learner adopting B.",
+      "cause": "Raw full-turn final-answer match correctly rejects C. sourceSubtaskAttempt.independentMessage is the first lossy transformation: it retains 'which is C', removes contextual assertions and makes the existing nearby-negation rule misread the final B. Projected answer evidence then bypasses full-turn adoption.",
+      "repair": "Reuse existing whole-turn contradiction validation before answer-node proposal, conflict and optional judgment admission. No phrase aliases. Exact saved reproduction red-before/green-after; historical replay cannot recreate the pending answer. Real S3Q07 wrong-to-correct and correct-to-wrong choices plus mixed correct work demonstrate transfer.",
+      "limit": "Previously stored pending booleans lack provenance and are not migrated. Use fresh candidate sessions; do not claim old pending evidence was revalidated. No completed lesson or Tutor-export acceptance from this interrupted case."
+    }
+  ],
+  "next": "One held-out S4Q06 challenger diagnostic on the repaired frozen runtime; independent review. No broad campaign or rerun-until-green."
+}

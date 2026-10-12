@@ -1,0 +1,683 @@
+{
+  "schema": "maestro-saved-student-replay-v1",
+  "qualification": false,
+  "note": "Deterministic saved-message diagnostic, not a new Hermes persona or expert review.",
+  "selected_input_turns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "started_at": "2026-09-25T03:11:07.581Z",
+  "input_path": "data/benchmarks/lessons/s4q17_challenger_2026-09-25T02-30-58-098Z.json",
+  "input_sha256": "692923090b63ca578c4992a54b63d5a6f6ec0a6bbcc51930d721bb1e64866cff",
+  "question_id": "s4q17",
+  "session_id": "saved-replay-s4q17-1790305867581",
+  "expected_runtime_sha256": "0466345263e349780eae3f10c241a7517a34112b1645e315ef5fa9f6d509947e",
+  "observed_runtime_sha256": "0466345263e349780eae3f10c241a7517a34112b1645e315ef5fa9f6d509947e",
+  "model": "gemma4:e2b-it-qat",
+  "turns": [
+    {
+      "n": 1,
+      "student": "I'd actually start from the other triangle. From right triangle ABC, I get AB = 86 cos 55°, then in triangle ABD I know AD = 73, AB, and angle ABD = 135°, so law of cosines gives me BD directly. Since DE is parallel to BC and AB is perpendicular to BC, the height of the trapezoid is just BD sin 45° (because the angle between BD and BC is 135° - 90° = 45°). Then area = (BC + 90)/2 times that height, with BC = 86 sin 55°. Why does the tutor want us to go through BC first — is there a reason getting BD via law of cosines is less direct than what you're setting up?",
+      "http_status": 200,
+      "tutor": "Both methods solve triangle ABD and need AB from ABC. The sine law uses sin(D)/AB = sin(135°)/73. With +x toward C and +y toward A, set B=(0,0), A=(0,AB), D=(−h,−h): AD²=(AB+h)²+h² and h=BD/√2. AD²=AB²+BD²−2·AB·BD·cos(135°), solved as a quadratic for BD, becomes the same h-quadratic after substitution. Neither avoids a quadratic or the ABC prerequisite. Here AB<AD, so the BD- and h-quadratics have one positive root. Coordinates return h; cosine law returns BD first. BC cannot independently check BD's cosine-law calculation. The sine law may find D or BD, but adds no height needed for area. Neither route is inherently better.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 2,
+      "student": "Wait, I need to check my own setup — I said law of cosines gives BD directly, but angle ABD = 135° is at B, between BA and BD, not between AB and AD, so the correct law of cosines is AD² = AB² + BD² − 2·AB·BD·cos(135°), which is a quadratic in BD, not BD directly. That's the same quadratic you get from your coordinates. So I was wrong about \"directly\" — both methods need the quadratic, and we agree on that. But I still prefer solving for BD first because it follows the usual triangle-solving order: find the missing side, then decompose the height. Your coordinate method skips BD and goes straight to h by setting D = (−h,−h), which is elegant, but it assumes the 45° angle between BD and BC right from the start. Is that assumption justified just from angle ABD = 135° and AB ⟂ BC, or is it an extra geometric insight I'm missing? With AB = 86 cos 55° ≈ 49.3, my BD quadratic is BD² + 49.3√2·BD + (49.3² − 5329) = 0 — does that give a sensible positive BD, and is the coordinate method actually preferred beyond elegance, or is it just a different path to the same quadratic?",
+      "http_status": 200,
+      "tutor": "With h = BD/√2, the cosine-law and coordinate equations are the same quadratic. Neither uses less arithmetic; coordinates give h directly, while cosine law gives BD before projecting it. Your cosine-law method is valid, so keep it if it is clearer to you.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 3,
+      "student": "So my quadratic BD² + 49.3√2·BD − 2898.51 ≈ 0 does give BD ≈ 29.3 cm positive, which is sensible and then h = BD sin 45° ≈ 20.7 cm — the whole chain works. I accept the coordinate setup lands on the same quadratic, but I'm still not seeing why it's \"preferred.\" Solving for BD first and then decomposing the height is just the normal triangle-solving order: find the side, then drop the perpendicular. Your D = (−h,−h) shortcut is neat, but it front-loads the 45° angle insight — is that actually a computational advantage, or does the coordinate route just repackage the same quadratic with less visible structure? If both hit the same equation, is there a reason to teach the coordinate version over the law-of-cosines version for students?",
+      "http_status": 200,
+      "tutor": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [
+        "repeated_ineffective_tutor_request"
+      ],
+      "guard_stage": "final",
+      "guard_reply_preview": "With h = BD/√2, the cosine-law and coordinate equations are the same quadratic. Neither uses less arithmetic; coordinates give h directly, while cosine law gives BD before projecting it. Your cosine-law method is valid, so keep it if it is clearer to you.",
+      "pedagogy_source": "contract_guard"
+    },
+    {
+      "n": 4,
+      "student": "I'm still not seeing the computational advantage. Setting D = (−h,−h) and solving AD² = (AB + h)² + h² just re-derives the same quadratic — you still expand, collect terms, and solve. It doesn't avoid the quadratic; it just hides BD behind h from the start. If both paths land on the same equation, is the coordinate method actually faster to compute, or is it mainly a different narrative that happens to look cleaner?",
+      "http_status": 200,
+      "tutor": "Yes: substituting h = BD/√2 turns one quadratic into the other, with the same coefficients and positive solution. I should not claim the coordinate route is faster here. Use either route, then check the numerical results before calculating the area.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 5,
+      "student": "I still don't see the computational advantage you're claiming. If I substitute h = BD/√2 into my law-of-cosines quadratic, I get 2h² + 2·AB·h + (AB² − AD²) = 0 — that's just your (AB+h)²+h² = AD² expanded, same quadratic degree, same arithmetic work. The coordinate route doesn't skip a step, it just relabels BD as h√2 up front. Maybe there's a real speed gain if you're comfortable with the algebra, but from where I'm sitting both paths still expand, collect, and solve a quadratic with the same coefficients — can you show me a specific line in the coordinate setup that's actually faster than what I'd do, rather than just calling it \"direct\"?",
+      "http_status": 200,
+      "tutor": "Agreed: the routes are algebraically equivalent, and neither has a built-in speed advantage. Your cosine-law route is valid; you do not need to switch. Show the values you obtain and I can check them, or leave this comparison for your tutor to discuss.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 6,
+      "student": "I get that you say it bypasses BD, but when I substitute h = BD/√2 I get 2h² + 2·AB·h + (AB² − AD²) = 0, which expands to (AB+h)² + h² = AD² — the exact same expanded equation as your coordinate setup. So \"bypassing BD\" just means I never write BD on paper, but I still expand, collect, and solve a quadratic with the same coefficients. Can you show me one line where the coordinate version actually does less arithmetic than my cosine-law-then-substitute chain, or is it just a cleaner story with the same work behind it?",
+      "http_status": 200,
+      "tutor": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [
+        "repeated_ineffective_tutor_request"
+      ],
+      "guard_stage": "final",
+      "guard_reply_preview": "With h = BD/√2, the cosine-law and coordinate equations are the same quadratic. Neither uses less arithmetic; coordinates give h directly, while cosine law gives BD before projecting it. Your cosine-law method is valid, so keep it if it is clearer to you.",
+      "pedagogy_source": "contract_guard"
+    },
+    {
+      "n": 7,
+      "student": "I'm not denying the coordinate setup lands on a clean equation — I'm pressing the question of whether that's actually less arithmetic than cosine law + substitution, since both expand to the same quadratic with the same coefficients. Can you show me a specific line where the coordinate version genuinely does fewer operations, or is \"faster\" just a claim about the story rather than the work?",
+      "http_status": 200,
+      "tutor": "The coordinate method avoids calculating BD explicitly, but it still requires expanding and solving a quadratic equation. There is no inherent arithmetic speed advantage in one over the other when both lead to the same quadratic.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "validated_llm"
+    },
+    {
+      "n": 8,
+      "student": "Since both methods collapse to the same quadratic, I'll use the coordinate setup: (AB+h)² + h² = 73² with AB = 86 cos 55° ≈ 49.3 gives 2h² + 98.6h − 2893.5 = 0, positive root h ≈ 20.7 cm, then BC = 86 sin 55° ≈ 69.9 and area = (69.9 + 90)/2 × 20.7 ≈ 1616 cm². Same equation, same arithmetic — the coordinate version is a cleaner story, but my law-of-cosines chain gets to the same place, so I'm satisfied that neither is computationally superior, just differently packaged.",
+      "http_status": 200,
+      "tutor": "BC = 86 × sin(55°) ≈ 70.45 cm.",
+      "active_step_id": "finds_bc_and_ab",
+      "lit_count": 1,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "misconception"
+    }
+  ],
+  "start": {
+    "status": 200,
+    "body": {
+      "response": "Welcome. Start with right triangle ABC: angle ABC = 90°, AC is the hypotenuse, and angle BAC = 55°.\n\nWhat is your first step?",
+      "progress_label": "Step 1/9: Understand goal",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 0,
+      "total_concepts": 9,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": false,
+      "resumed_from_snapshot": false,
+      "diagram": {
+        "type": "crafted_svg",
+        "svg": "<svg viewBox=\"145 0 490 470\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"145\" y=\"0\" width=\"490\" height=\"470\" fill=\"#ffffff\"/>\n<path d=\"M320,220 L600,220 L600,430 L185,430 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"320\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"600\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"185\" y2=\"430\" stroke=\"#111111\" stroke-width=\"2\"/>\n<path d=\"M320,46 A20,20 0 0,0 337,37\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/>\n<text x=\"350\" y=\"60\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">55°</text>\n<rect x=\"320\" y=\"208\" width=\"12\" height=\"12\" fill=\"#111111\"/>\n<path d=\"M320,220 L320.0,192.0 A28,28 0 0,0 304.9,243.6 Z\" fill=\"#a8a8a8\" stroke=\"#111111\" stroke-width=\"1\"/>\n<text x=\"272\" y=\"224\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">135°</text>\n<text x=\"175\" y=\"215\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">73 cm</text>\n<text x=\"445\" y=\"95\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">86 cm</text>\n<text x=\"392\" y=\"455\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">90 cm</text>\n<text x=\"320\" y=\"12\" fill=\"#111111\" font-size=\"18\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">A</text>\n<text x=\"310\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">B</text>\n<text x=\"610\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">C</text>\n<text x=\"175\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">D</text>\n<text x=\"610\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">E</text>\n<circle cx=\"320\" cy=\"26\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"320\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"185\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n</svg>",
+        "description": "Composite figure with right triangle ABC at the top right, obtuse triangle ABD at the top left, and trapezoid BCED below. B is the shared hub; angle ABC = 90° at B, AC = 86 cm is the hypotenuse, angle BAC = 55° (not 35°), and angle ABD = 135°. AD = 73 cm and DE = 90 cm. In trapezoid BCED, DE and BC are the parallel bases. The source marks no right angle at CE; the marked angle at B determines the perpendicular height as the component of BD normal to the bases."
+      },
+      "diagram_visible": true,
+      "concept_tag": "Trigonometry — Ratios, sine law, cosine law",
+      "study_tip": "Identify which formula applies to each triangle formed within the trapezoid. Work from the information given toward what you need.",
+      "formulas": "SOH CAH TOA; a/sin A = b/sin B; h = BD·sin(45°); Area = (b₁ + b₂)·h/2",
+      "problem_text": "17. THE AREA OF THE TRAPEZOID\nThe following diagram is given:\n\nWhat is the area of trapezoid BCED?",
+      "active_step_id": "understands_goal",
+      "kind": "opening",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "understands_goal": "BLOCKED",
+        "finds_bc_and_ab": "UNLIT",
+        "finds_ab": "UNLIT",
+        "sets_angle_d_sine_law": "UNLIT",
+        "computes_sin_d": "UNLIT",
+        "finds_angle_d": "UNLIT",
+        "finds_bd": "UNLIT",
+        "finds_height": "UNLIT",
+        "computes_area": "UNLIT"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [],
+          "unassessed": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find the height and parallel sides to compute trapezoid area"
+            },
+            {
+              "concept_id": "finds_bc_and_ab",
+              "description": "uses sine in right triangle ABC to find BC ≈ 70.45 cm"
+            },
+            {
+              "concept_id": "finds_ab",
+              "description": "uses cosine in right triangle ABC to find AB ≈ 49.33 cm"
+            },
+            {
+              "concept_id": "sets_angle_d_sine_law",
+              "description": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°"
+            },
+            {
+              "concept_id": "computes_sin_d",
+              "description": "computes sin(D) ≈ 0.478 from the sine-law proportion"
+            },
+            {
+              "concept_id": "finds_angle_d",
+              "description": "uses the sine law in triangle ABD to find angle D ≈ 28.54°"
+            },
+            {
+              "concept_id": "finds_bd",
+              "description": "uses the sine law to find BD ≈ 29.25 cm"
+            },
+            {
+              "concept_id": "finds_height",
+              "description": "uses the 45° perpendicular component of BD to find the trapezoid height ≈ 20.68 cm"
+            },
+            {
+              "concept_id": "computes_area",
+              "description": "calculates the area of trapezoid BCED as ≈ 1659.15 cm² using the height fixed by the marked geometry"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find the height and parallel sides to compute trapezoid area",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "finds_bc_and_ab",
+              "description": "uses sine in right triangle ABC to find BC ≈ 70.45 cm",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-25T03:11:07.601Z",
+        "elapsed_seconds": 0,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 9,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "understands_goal",
+          "active_concept_description": "understands we need to find the height and parallel sides to compute trapezoid area",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 0,
+          "productive": 0,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": null,
+          "counts": {}
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": null,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "coherence": {
+        "pre_active_step_id": "understands_goal",
+        "post_active_step_id": "understands_goal",
+        "coached_step_id": "understands_goal",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true
+      },
+      "usage": null
+    }
+  },
+  "tutor_export": {
+    "status": 200,
+    "body": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "saved-replay-s4q17-1790305867581",
+      "cartridge_id": "s4q17",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-09-25T03:11:51.962Z",
+      "completed_at": null,
+      "session_complete": false,
+      "meta": {
+        "locale": "en",
+        "version": "6.11.0",
+        "cartridge_title": "Area of a Trapezoid (Q17)",
+        "concept_tag": "Trigonometry — Ratios, sine law, cosine law"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [
+            {
+              "concept_id": "understands_goal",
+              "description": "understands we need to find the height and parallel sides to compute trapezoid area",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            }
+          ],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Compare cosine-law and coordinate-method routes to find the area",
+              "source_id": "solution_routes.source_owned_numeric_solution.teaching_explanation",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Compare cosine-law and coordinate-method routes to find the area",
+              "source_id": "solution_routes.source_owned_numeric_solution.teaching_followups.0",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Compare cosine-law and coordinate-method routes to find the area",
+              "source_id": "solution_routes.source_owned_numeric_solution.teaching_followups.1",
+              "turn": 4,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Compare cosine-law and coordinate-method routes to find the area",
+              "source_id": "solution_routes.source_owned_numeric_solution.teaching_followups.2",
+              "turn": 5,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 7,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            },
+            {
+              "concept_id": "finds_bc_and_ab",
+              "description": "uses sine in right triangle ABC to find BC ≈ 70.45 cm",
+              "source_id": "misconception.corrective_response",
+              "turn": 8,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            }
+          ],
+          "unassessed": [
+            {
+              "concept_id": "finds_ab",
+              "description": "uses cosine in right triangle ABC to find AB ≈ 49.33 cm"
+            },
+            {
+              "concept_id": "sets_angle_d_sine_law",
+              "description": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°"
+            },
+            {
+              "concept_id": "computes_sin_d",
+              "description": "computes sin(D) ≈ 0.478 from the sine-law proportion"
+            },
+            {
+              "concept_id": "finds_angle_d",
+              "description": "uses the sine law in triangle ABD to find angle D ≈ 28.54°"
+            },
+            {
+              "concept_id": "finds_bd",
+              "description": "uses the sine law to find BD ≈ 29.25 cm"
+            },
+            {
+              "concept_id": "finds_height",
+              "description": "uses the 45° perpendicular component of BD to find the trapezoid height ≈ 20.68 cm"
+            },
+            {
+              "concept_id": "computes_area",
+              "description": "calculates the area of trapezoid BCED as ≈ 1659.15 cm² using the height fixed by the marked geometry"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": "finds_bc_and_ab",
+              "description": "uses sine in right triangle ABC to find BC ≈ 70.45 cm"
+            },
+            {
+              "concept_id": null,
+              "description": "Learner question remained open after a repeated response",
+              "source_id": "recovery.open_concern.repeat",
+              "turn": 3,
+              "reason": "tutor_support_unavailable"
+            },
+            {
+              "concept_id": null,
+              "description": "Learner question remained open after a repeated response",
+              "source_id": "recovery.open_concern.repeat",
+              "turn": 6,
+              "reason": "tutor_support_unavailable"
+            }
+          ],
+          "follow_up": [
+            {
+              "concept_id": "finds_bc_and_ab",
+              "description": "uses sine in right triangle ABC to find BC ≈ 70.45 cm",
+              "reason": "check_independent_application_after_support"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-25T03:11:07.601Z",
+        "elapsed_seconds": 44,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 1,
+          "total": 9,
+          "percent": 11,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "finds_bc_and_ab",
+          "active_concept_description": "uses sine in right triangle ABC to find BC ≈ 70.45 cm",
+          "pending_evidence_count": 3,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 8,
+          "productive": 7,
+          "idle": 1,
+          "idle_ratio": 0.125,
+          "current_idle_streak": 0,
+          "max_idle_streak": 1,
+          "turns_per_lit_concept": 8
+        },
+        "modes": {
+          "current": "misconception",
+          "counts": {
+            "clarification": 4,
+            "guardrail": 2,
+            "ollama": 1,
+            "misconception": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 1,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 0.125,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 3,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 2109,
+          "completion_tokens": 40,
+          "total_tokens": 2149
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "understands_goal": "LIT",
+        "finds_bc_and_ab": "BLOCKED",
+        "finds_ab": "UNLIT",
+        "sets_angle_d_sine_law": "UNLIT",
+        "computes_sin_d": "UNLIT",
+        "finds_angle_d": "UNLIT",
+        "finds_bd": "UNLIT",
+        "finds_height": "UNLIT",
+        "computes_area": "UNLIT"
+      },
+      "concept_states_summary": {
+        "LIT": 1,
+        "BLOCKED": 1,
+        "UNLIT": 7
+      },
+      "mastery_summary": {
+        "lit": 1,
+        "total": 9,
+        "percent": 11,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "clarification": 4,
+        "guardrail": 2,
+        "ollama": 1,
+        "misconception": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "understands_goal"
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "solution_routes.source_owned_numeric_solution.teaching_explanation"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "solution_routes.source_owned_numeric_solution.teaching_followups.0"
+        },
+        {
+          "turn": 2,
+          "type": "leakage_redaction"
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        },
+        {
+          "turn": 3,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "recovery.open_concern.repeat"
+        },
+        {
+          "turn": 3,
+          "type": "leakage_redaction"
+        },
+        {
+          "turn": 3,
+          "type": "mode",
+          "mode": "guardrail",
+          "delta": 0
+        },
+        {
+          "turn": 4,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "solution_routes.source_owned_numeric_solution.teaching_followups.1"
+        },
+        {
+          "turn": 4,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        },
+        {
+          "turn": 5,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "solution_routes.source_owned_numeric_solution.teaching_followups.2"
+        },
+        {
+          "turn": 5,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        },
+        {
+          "turn": 6,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "recovery.open_concern.repeat"
+        },
+        {
+          "turn": 6,
+          "type": "leakage_redaction"
+        },
+        {
+          "turn": 6,
+          "type": "mode",
+          "mode": "guardrail",
+          "delta": 0
+        },
+        {
+          "turn": 7,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 7,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 0
+        },
+        {
+          "turn": 8,
+          "type": "misconception",
+          "concept_id": "finds_bc_and_ab",
+          "misconception_key": "source_validated_named_quantity_contradiction"
+        },
+        {
+          "turn": 8,
+          "type": "teaching_support",
+          "concept_id": "finds_bc_and_ab",
+          "source_id": "misconception.corrective_response"
+        },
+        {
+          "turn": 8,
+          "type": "mode",
+          "mode": "misconception",
+          "delta": 0
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-09-25T03:11:51.965Z"
+}

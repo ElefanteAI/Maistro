@@ -1,0 +1,74 @@
+{
+  "schema": "maestro.diagnostic-review.v1",
+  "date": "2026-09-21",
+  "reviewer": "lead agent; Hermes student only",
+  "locale": "en",
+  "runtime_sha256": "234dc054a958fa963d14ff2c30812f02875b9c105e1c5a2f67ceceb1ebde0cf3",
+  "lesson_sha256": "333c569c31c03f111d9cf5df63f8bfa02625fd02a17d286d899ab31603b95271",
+  "tutor_export_sha256": "43464c594acd9bad79f593ab2e3a8cb355619eae4f18101a704d152c6db2d374",
+  "question": "s3q15",
+  "persona": "lazy",
+  "verdict": "FAIL_FLOW",
+  "qualification": false,
+  "turns": 4,
+  "http_errors": [],
+  "export_status": 200,
+  "findings": [
+    {
+      "turn": 1,
+      "status": "USEFUL_SUPPORT",
+      "detail": "Water-drained versus water-remaining explanation is relevant to an unsure learner."
+    },
+    {
+      "turn": 2,
+      "status": "REVIEW_RELEVANCE",
+      "detail": "Learner computes 60 litres drained but does not understand its role. Reply moves to elapsed/remaining duration rather than directly connecting drained amount to remaining water."
+    },
+    {
+      "turn": 3,
+      "status": "FAIL_REPETITION",
+      "detail": "Learner gives 14940 then division by 10 producing 1494 hours. Reply asks for the same result through a formal equation, ending in [value to compute]. No false numeric-mismatch correction, but recognition/teaching mismatch persists."
+    },
+    {
+      "turn": 4,
+      "status": "FAIL_CLOSURE",
+      "detail": "Correct complete route is verified, yet 'is that it?' is labelled unsupported before a mathematical confirmation. Correct result repeated to satisfy the process; not a natural close."
+    },
+    {
+      "scope": "Tutor export",
+      "status": "REVIEW",
+      "detail": "Numeric results have a valid route receipt; canonical methods are not all fabricated as mastered. Unresolved support persists, including the confirmation question. This reflects MAESTRO limitations, not established student deficits."
+    }
+  ],
+  "transfer_evidence": [
+    {
+      "directory": "../remote-claim3-20260921-s3q07-normal",
+      "verdict": "PASS_BOUNDED_FLOW",
+      "lesson_sha256": "54195b26e638602adcbee6d29a8e27099a4b4b6e2dfc8cfdeca91d29e793a2a6",
+      "export_sha256": "47d9bbac2df8d1bad9445dba6614898f85d05f5d44c5d74e4727c7aead6befff",
+      "detail": "Two turns, correct sphere/cone work and option D, clear confirmation; export records support separately and no unresolved issue. Engineering evidence from previous runtime, not final-runtime qualification."
+    },
+    {
+      "directory": "../remote-claim3-20260921-s4q17-normal",
+      "verdict": "PARTIAL_FAILURE_EVIDENCE_PERSONA_CONTAMINATED",
+      "lesson_sha256": "018a6c306992a4f08058a459da74c5c27fa58f71652aa8b1156be4d5ce18e908",
+      "export_sha256": "dc99c0a5e5ecbbe7bbf568c7c277d806a578a51fc765204bbdd139916808ac34",
+      "detail": "T1/T2 cosine-law route and sign question receive height explanations instead. T3 student output invents a TUTOR reply; do not count that continuation as valid student-only qualification."
+    },
+    {
+      "directory": "../remote-claim3-20260921-s3q15-lazy",
+      "verdict": "FAIL_FLOW",
+      "lesson_sha256": "112b42ef377864e9a94c7de0f9e24e8263ac291a0ac83135104935abbecd57b9",
+      "export_sha256": "dd1c3cc3b693bf346428ab22db41344ec8dca7f106f86fe75a827d316572893e",
+      "detail": "T2 concept recognition credits correct work while route numeric ownership remains missing; T3 confirmation is misclassified numeric_mismatch. Saved T3 now protected by the new deterministic regression; later flow is still not accepted."
+    }
+  ],
+  "not_established": [
+    "Local Gemma4 acceptance",
+    "Current-runtime bank coverage",
+    "Final Windows artifact lifecycle",
+    "Production or expert-handoff readiness"
+  ],
+  "jev_screening": "Not run; narrower payload permission outstanding. No new cost incurred.",
+  "next_action": "Reconcile existing claim-strength consumers and confirmation-versus-conceptual-concern handling using these saved turns; no broader persona sweep or phrase whitelist. Preserve explicit wrong-answer and unearned-mastery negative controls."
+}

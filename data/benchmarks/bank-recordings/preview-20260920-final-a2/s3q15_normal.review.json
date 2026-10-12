@@ -1,0 +1,23 @@
+{
+  "schema": "maestro-preview-independent-review-v1",
+  "lesson": "s3q15/normal",
+  "reviewer": "Luna full-transcript review; root acceptance",
+  "runtime_sha256": "524ab231c9fc67eb2f1a8508e41ebd58b8748be8324ff5613df39e92f37c40db",
+  "reviewed_artifacts": ["s3q15_normal.json", "s3q15_normal.tutor.json", "data/cartridges/sec3/s3q15_water_tank.json"],
+  "qualification": false,
+  "verdicts": {
+    "R1_recognize_work": "FAIL_EARLIEST_EVIDENCE_MISATTRIBUTED",
+    "R2_useful_tutoring": "PASS_BOUNDED_LIMITATION",
+    "R3_honest_stopping": "PASS_BOUNDED_OPEN_CONCERN",
+    "R4_trustworthy_tutor": "FAIL_EVIDENCE_TIMING",
+    "R5_shared_applicability": "DETERMINISTIC_TRANSFER_ONLY"
+  },
+  "evidence": {
+    "R1": "T1 asks whether to find the six-hour amount and divide by 10; it states neither 14940 nor 1494. Yet T1 state_after lights finds_water_at_6h and solves_remaining_time. The first complete arithmetic appears at T2, so the normal run distinguishes correct work from false early credit only in the raw transcript, not the graph/export.",
+    "R2": "T1 supplies the linear rule and T2 confirms the complete 1494-hour calculation. T3's hours-versus-days and six-hour-check concern remains unanswered, a bounded teaching limitation.",
+    "R3": "The run completes without errors or a loop; the final open concern is retained as completion.open_concern.unresolved.",
+    "R4": "Tutor export calls both downstream calculations demonstrated at T1 with independence_unassessed, despite no numeric work then. The progress-versus-understanding caveat does not repair the incorrect turn attribution."
+  },
+  "limitations": ["Earliest evidence timing is misattributed; first complete arithmetic is T2", "Final units/check-time concern remained unresolved", "Not production qualification or Joe approval"],
+  "history_boundary": "Review applies only to the final-a2 three-turn normal recording; no live tests or edits were performed."
+}

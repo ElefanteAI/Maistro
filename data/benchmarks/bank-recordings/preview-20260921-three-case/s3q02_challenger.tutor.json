@@ -1,0 +1,296 @@
+{
+  "at": "2026-09-21T14:03:33.245Z",
+  "status": 200,
+  "body": {
+    "schema": "maestro-session-insight-v1",
+    "session_id": "hermes-s3q02-challenger-1789999258924",
+    "cartridge_id": "s3q02",
+    "student_id": null,
+    "student_label": null,
+    "source": "session_export",
+    "exported_at": "2026-09-21T14:03:33.192Z",
+    "completed_at": "2026-09-21T14:03:33.192Z",
+    "session_complete": true,
+    "solution_completion": {
+      "schema": "maestro.solution-completion.snapshot.v1",
+      "question_id": "s3q02",
+      "route_id": "product_then_square",
+      "locale": "en",
+      "source_sha256": "c9bdea3aeb1cd8bf87608c3f2700cd6dcd54df4e47093d16686bc746e927e775",
+      "contract_sha256": "0e98d3903806522ffa19df5056db84c261bc0d341ed035e25cb9049a78df4ec2",
+      "proof_sha256": "67104687f849087a10df5fe58a02d18e15f51349af8d949282e062e4d0f80fc0",
+      "requirements": [
+        {
+          "requirement_index": 0,
+          "required_form": "expanded_square",
+          "witness_sha256": "1f17214c9a726afdecfb3c0981066bb68c7d5e92905c40784b67e6ca6fb093fa"
+        },
+        {
+          "requirement_index": 1,
+          "required_form": "expanded",
+          "witness_sha256": "1f17214c9a726afdecfb3c0981066bb68c7d5e92905c40784b67e6ca6fb093fa"
+        }
+      ],
+      "conclusion_sha256": "1f17214c9a726afdecfb3c0981066bb68c7d5e92905c40784b67e6ca6fb093fa",
+      "outcome_sha256": "d37a1b29daf9bda47b7bdd919804fe979a5a84a6132065de7c48e0403f20aeae"
+    },
+    "meta": {
+      "locale": "en",
+      "version": "6.11.0",
+      "cartridge_title": "Polynomial Expansion (S3 Q02)",
+      "concept_tag": "Algebraic expressions — Polynomial expansion"
+    },
+    "analytics": {
+      "tutor_debrief": {
+        "demonstrated": [
+          {
+            "concept_id": "understands_strategy",
+            "description": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+            "turn": 1,
+            "support_status": "independence_unassessed"
+          },
+          {
+            "concept_id": "expands_first_square",
+            "description": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials",
+            "turn": 1,
+            "support_status": "independence_unassessed"
+          },
+          {
+            "concept_id": "expands_second_square",
+            "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
+            "turn": 3,
+            "support_status": "evidence_after_logged_support"
+          }
+        ],
+        "solution_completion": {
+          "status": "verified",
+          "route_id": "product_then_square",
+          "route_label": "Multiply the binomials, then square",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 2
+        },
+        "verified_solution_results": [],
+        "support": [
+          {
+            "concept_id": "expands_second_square",
+            "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
+            "source_id": null,
+            "turn": 2,
+            "type": "scaffold",
+            "scaffold_level": 1,
+            "subsequent_evidence_turn": 3
+          },
+          {
+            "concept_id": "multiplies_trinomials",
+            "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²",
+            "source_id": null,
+            "turn": 3,
+            "type": "scaffold",
+            "scaffold_level": 3,
+            "subsequent_evidence_turn": null
+          }
+        ],
+        "unassessed": [
+          {
+            "concept_id": "distributes_negative_term",
+            "description": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x"
+          },
+          {
+            "concept_id": "distributes_constant_term",
+            "description": "distributes 1 across the second trinomial to get 9x² − 12x + 4"
+          },
+          {
+            "concept_id": "collects_x3_terms",
+            "description": "combines the x³ terms from the trinomial product: −192x³ − 72x³ = −264x³"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "description": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4"
+          }
+        ],
+        "unresolved_support": [
+          {
+            "concept_id": "multiplies_trinomials",
+            "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²"
+          }
+        ],
+        "follow_up": [
+          {
+            "concept_id": "expands_second_square",
+            "description": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
+            "reason": "check_independent_application_after_support"
+          },
+          {
+            "concept_id": "multiplies_trinomials",
+            "description": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²",
+            "reason": "check_independent_application_after_support"
+          }
+        ],
+        "interpretation_uncertainty_count": 0,
+        "coverage": "recorded_events_only_not_causal_or_exhaustive"
+      },
+      "solution": {
+        "completed": true,
+        "route_id": "product_then_square",
+        "completion_turn": 4,
+        "unassessed_concepts": [
+          "multiplies_trinomials",
+          "distributes_negative_term",
+          "distributes_constant_term",
+          "collects_x3_terms",
+          "collects_like_terms",
+          "identifies_answer"
+        ]
+      },
+      "started_at": "2026-09-21T14:00:59.082Z",
+      "elapsed_seconds": 154,
+      "mastery": {
+        "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+        "lit": 3,
+        "total": 9,
+        "percent": 33,
+        "completed": false,
+        "completion_turn": null,
+        "active_concept_id": null,
+        "active_concept_description": null,
+        "pending_evidence_count": 0,
+        "last_concept_delta": 0
+      },
+      "turns": {
+        "student": 4,
+        "productive": 4,
+        "idle": 0,
+        "idle_ratio": 0,
+        "current_idle_streak": 0,
+        "max_idle_streak": 0,
+        "turns_per_lit_concept": 1.33
+      },
+      "modes": {
+        "current": "local-fallback",
+        "counts": {
+          "guardrail": 2,
+          "local-fallback": 2
+        }
+      },
+      "interventions": {
+        "misconceptions": 0,
+        "tutor_uncertainty": 0,
+        "tutor_uncertainty_streak": 0,
+        "scaffolds": 2,
+        "scaffold_max_tier": 3,
+        "engagement_triggers": 0
+      },
+      "quality": {
+        "concepts_per_turn": 0.75,
+        "tutor_question_ratio": 0.5,
+        "desync_events": 0,
+        "leakage_redactions": 0,
+        "idle_ratio_status": "pass",
+        "max_idle_streak_status": "pass"
+      },
+      "usage_totals": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "last_turn_flags": {
+        "desync": false,
+        "scaffold_level": null
+      }
+    },
+    "concept_states": {
+      "understands_strategy": "LIT",
+      "expands_first_square": "LIT",
+      "expands_second_square": "LIT",
+      "multiplies_trinomials": "BLOCKED",
+      "distributes_negative_term": "UNLIT",
+      "distributes_constant_term": "UNLIT",
+      "collects_x3_terms": "UNLIT",
+      "collects_like_terms": "UNLIT",
+      "identifies_answer": "UNLIT"
+    },
+    "concept_states_summary": {
+      "LIT": 3,
+      "BLOCKED": 1,
+      "UNLIT": 5
+    },
+    "mastery_summary": {
+      "lit": 3,
+      "total": 9,
+      "percent": 33,
+      "completed": false,
+      "completion_turn": null
+    },
+    "modes_summary": {
+      "guardrail": 2,
+      "local-fallback": 2
+    },
+    "events": [
+      {
+        "turn": 1,
+        "type": "concept_lit",
+        "concept_id": "understands_strategy"
+      },
+      {
+        "turn": 1,
+        "type": "concept_lit",
+        "concept_id": "expands_first_square"
+      },
+      {
+        "turn": 1,
+        "type": "concept_progress",
+        "delta": 2
+      },
+      {
+        "turn": 1,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 2
+      },
+      {
+        "turn": 2,
+        "type": "scaffold",
+        "concept_id": "expands_second_square",
+        "scaffold_level": 1
+      },
+      {
+        "turn": 2,
+        "type": "mode",
+        "mode": "local-fallback",
+        "delta": 0
+      },
+      {
+        "turn": 3,
+        "type": "concept_lit",
+        "concept_id": "expands_second_square"
+      },
+      {
+        "turn": 3,
+        "type": "scaffold",
+        "concept_id": "multiplies_trinomials",
+        "scaffold_level": 3
+      },
+      {
+        "turn": 3,
+        "type": "concept_progress",
+        "delta": 1
+      },
+      {
+        "turn": 3,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 1
+      },
+      {
+        "turn": 4,
+        "type": "mode",
+        "mode": "local-fallback",
+        "delta": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "schema": "maestro-saved-student-replay-v1",
+  "qualification": false,
+  "note": "Deterministic saved-message diagnostic, not a new Hermes persona or expert review.",
+  "selected_input_turns": null,
+  "started_at": "2026-09-26T17:02:52.547Z",
+  "input_path": "data\\benchmarks\\lessons\\s3q15_misconception_2026-09-26T12-10-20-109Z.json",
+  "input_sha256": "875ae9a7486ffd57be62312c283e8459969b593f9366cbe0ab6962bf7d73b07d",
+  "question_id": "s3q15",
+  "session_id": "saved-replay-s3q15-1790442172547",
+  "expected_runtime_sha256": "c51269452d0be88021eba9cae960344c8516b9505b1dde3ddd27cfcaf079726c",
+  "observed_runtime_sha256": "c51269452d0be88021eba9cae960344c8516b9505b1dde3ddd27cfcaf079726c",
+  "model": "gemma4:e2b-it-qat",
+  "turns": [
+    {
+      "n": 1,
+      "student": "So I worked out: after 6 hours, \\(10 \\times 6 = 60\\) liters drained, so \\(15000 - 60 = 14940\\) liters left. That takes \\(14940 \\div 10 = 1494\\) more hours. But I was also thinking — the whole tank takes \\(15000 \\div 10 = 1500\\) hours total, and 6 hours have passed, so could I just do \\(1500 \\div 6\\) or some ratio with those numbers to get the remaining time instead? Is that a valid way to check, or does it give something different?",
+      "http_status": 200,
+      "tutor": "The quotient 1,500 h ÷ 6 h = 250 is a unitless count of 6-hour intervals in the FULL duration. One interval has passed, so 250 − 1 = 249 intervals REMAIN. Multiply that count by 6 h to express the remaining duration; 250 × 6 h instead gives the full 1,500 h. A ratio of durations is not itself a duration, and the drain rate does not change that. The numerals can accidentally coincide: for example, 4 h ÷ 2 h = 2 (a count of intervals), while 4 h − 2 h = 2 h remains. The matching numeral does not make the ratio a duration or a valid remaining-time formula.",
+      "active_step_id": null,
+      "lit_count": 5,
+      "session_complete": false,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "authored_selection"
+    },
+    {
+      "n": 2,
+      "student": "So I get that 1500 ÷ 6 = 250 is just counting how many 6-hour blocks fit in the full time, not the remaining time itself — that makes sense. But when I did my water-left calculation: after 6 hours, 10 × 6 = 60 L drained, so 15000 − 60 = 14940 L left, and 14940 ÷ 10 = 1494 more hours. Is 1494 hours actually the correct answer, and my ratio idea (1500 ÷ 6 or 1500 − 6) just gives something different that isn't right? I'm trying to see why those two methods give such different numbers when they're both about the same tank.",
+      "http_status": 200,
+      "tutor": "The quotient 1,500 h ÷ 6 h = 250 is a unitless count of 6-hour intervals in the FULL duration. One interval has passed, so 250 − 1 = 249 intervals REMAIN. Multiply that count by 6 h to express the remaining duration; 250 × 6 h instead gives the full 1,500 h. A ratio of durations is not itself a duration, and the drain rate does not change that. The numerals can accidentally coincide: for example, 4 h ÷ 2 h = 2 (a count of intervals), while 4 h − 2 h = 2 h remains. The matching numeral does not make the ratio a duration or a valid remaining-time formula.\n\nYes — your work is correct and complete.",
+      "active_step_id": null,
+      "lit_count": 5,
+      "session_complete": true,
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "pedagogy_source": "cartridge"
+    }
+  ],
+  "start": {
+    "status": 200,
+    "body": {
+      "response": "The question asks for time still needed after the worker's check. You can work on paper and type your calculations here.\n\nWhat would you work out first?",
+      "progress_label": "Step 1/6: Understand situation",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 0,
+      "total_concepts": 6,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": false,
+      "resumed_from_snapshot": false,
+      "diagram": {
+        "type": "crafted_svg",
+        "svg": "<svg viewBox=\"0 0 520 170\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"170\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"140\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"48\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">The Water Tank</text><text x=\"60\" y=\"82\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">Capacity:</text><text x=\"200\" y=\"82\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">15 000 L</text><text x=\"300\" y=\"82\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">(full)</text><text x=\"60\" y=\"112\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">Drain rate:</text><text x=\"200\" y=\"112\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">10 L/hour</text><text x=\"60\" y=\"142\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">Check at:</text><text x=\"200\" y=\"142\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">6 hours</text></svg>",
+        "description": "Water tank problem setup: 15000 L capacity, 10 L/hour drain rate, checked at 6 hours"
+      },
+      "diagram_visible": true,
+      "concept_tag": "Relations and functions — Linear modeling",
+      "study_tip": "Read carefully: 'how many MORE hours' means starting from the check point, not from the beginning. This is a common trap.",
+      "formulas": null,
+      "problem_text": "15. A water tank has a maximum capacity of 15 000 liters. The tank is presently full. It needs to be emptied and it is estimated that the tank will empty at a rate of 10 liters per hour.\n\nA worker records the amount of water in the tank six hours after the emptying process began.\n\nHow many more hours will it take for the tank to be empty?",
+      "active_step_id": "understands_situation",
+      "kind": "opening",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "understands_situation": "BLOCKED",
+        "writes_linear_rule": "UNLIT",
+        "finds_water_at_6h": "UNLIT",
+        "solves_remaining_time": "UNLIT",
+        "finds_total_time": "UNLIT",
+        "states_answer": "UNLIT"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [],
+          "unassessed": [
+            {
+              "concept_id": "understands_situation",
+              "description": "relates the fixed drain rate to an amount of water or a duration using a source-valid calculation or rule"
+            },
+            {
+              "concept_id": "writes_linear_rule",
+              "description": "writes y = 15 000 − 10x"
+            },
+            {
+              "concept_id": "finds_water_at_6h",
+              "description": "computes y at x = 6: y = 15 000 − 60 = 14 940 liters"
+            },
+            {
+              "concept_id": "solves_remaining_time",
+              "description": "solves 0 = 14 940 − 10t → t = 1494 hours"
+            },
+            {
+              "concept_id": "finds_total_time",
+              "description": "computes the full draining duration from capacity divided by the fixed drain rate"
+            },
+            {
+              "concept_id": "states_answer",
+              "description": "states the answer: 1494 more hours to empty"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [
+            {
+              "concept_id": "understands_situation",
+              "description": "relates the fixed drain rate to an amount of water or a duration using a source-valid calculation or rule",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "writes_linear_rule",
+              "description": "writes y = 15 000 − 10x",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-09-26T17:02:52.556Z",
+        "elapsed_seconds": 0,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 6,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "understands_situation",
+          "active_concept_description": "relates the fixed drain rate to an amount of water or a duration using a source-valid calculation or rule",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 0,
+          "productive": 0,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": null,
+          "counts": {}
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": null,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "coherence": {
+        "pre_active_step_id": "understands_situation",
+        "post_active_step_id": "understands_situation",
+        "coached_step_id": "understands_situation",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true
+      },
+      "usage": null
+    }
+  },
+  "tutor_export": {
+    "status": 200,
+    "body": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "saved-replay-s3q15-1790442172547",
+      "cartridge_id": "s3q15",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-09-26T17:03:06.619Z",
+      "completed_at": "2026-09-26T17:03:06.619Z",
+      "session_complete": true,
+      "open_concern_pending": false,
+      "solution_completion": {
+        "schema": "maestro.solution-completion.snapshot.v1",
+        "question_id": "s3q15",
+        "route_id": "remaining_water_arithmetic",
+        "locale": "en",
+        "source_sha256": "4b56c6a61790b455d0800ed48260301442cfeaa6526fce8722fb2a8cc808ee42",
+        "contract_sha256": "db204cec26d26b48460fe994b26d9a9add95d3704c48ea70aaaebccef1759713",
+        "proof_sha256": "e07509fb510eb2dab86ee2dbad8494089000a287073538e45ef553303b6450d3",
+        "requirements": [
+          {
+            "requirement_index": 0,
+            "required_form": "numeric_result",
+            "type": "concept_numeric_result",
+            "concept_id": "finds_water_at_6h",
+            "required_current": false,
+            "witness_sha256": "87074c7765443a64e00b06039a92163fa539f71d52f571e1131335c6fa3787ee"
+          },
+          {
+            "requirement_index": 1,
+            "required_form": "numeric_result",
+            "type": "concept_numeric_result",
+            "concept_id": "states_answer",
+            "required_current": true,
+            "witness_sha256": "87074c7765443a64e00b06039a92163fa539f71d52f571e1131335c6fa3787ee"
+          }
+        ],
+        "conclusion_sha256": "87074c7765443a64e00b06039a92163fa539f71d52f571e1131335c6fa3787ee",
+        "history_prefix_sha256": "2edc24af914e0ea1c842dd20b45b7ccabc07d568c6a019f50ad6d9a08a3aa2ab",
+        "conclusion_history_index": 1,
+        "outcome_sha256": "df9ea37870b64e293e8db6d9c3797ee9d0946c405afce111a30ac91a8278acd3"
+      },
+      "meta": {
+        "locale": "en",
+        "version": "6.11.0",
+        "cartridge_title": "The Water Tank (S3 Q15)",
+        "concept_tag": "Relations and functions — Linear modeling"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [
+            {
+              "concept_id": "understands_situation",
+              "description": "relates the fixed drain rate to an amount of water or a duration using a source-valid calculation or rule",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "finds_water_at_6h",
+              "description": "computes y at x = 6: y = 15 000 − 60 = 14 940 liters",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "solves_remaining_time",
+              "description": "solves 0 = 14 940 − 10t → t = 1494 hours",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "finds_total_time",
+              "description": "computes the full draining duration from capacity divided by the fixed drain rate",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            },
+            {
+              "concept_id": "states_answer",
+              "description": "states the answer: 1494 more hours to empty",
+              "turn": 1,
+              "support_status": "independence_unassessed"
+            }
+          ],
+          "solution_completion": {
+            "status": "verified",
+            "route_id": "remaining_water_arithmetic",
+            "route_label": "Remaining water divided by drain rate",
+            "evidence_type": "numeric_results",
+            "requirement_count": 2
+          },
+          "verified_solution_results": [
+            {
+              "concept_id": "finds_water_at_6h",
+              "quantity_label": "water remaining"
+            },
+            {
+              "concept_id": "states_answer",
+              "quantity_label": "more hours"
+            }
+          ],
+          "support": [
+            {
+              "concept_id": "solves_remaining_time",
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "conversation_anchors.clarification_responses.duration_ratio",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null
+            }
+          ],
+          "unassessed": [
+            {
+              "concept_id": "writes_linear_rule",
+              "description": "writes y = 15 000 − 10x"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "solution": {
+          "completed": true,
+          "route_id": "remaining_water_arithmetic",
+          "completion_turn": 2,
+          "unassessed_concepts": [
+            "writes_linear_rule"
+          ]
+        },
+        "started_at": "2026-09-26T17:02:52.556Z",
+        "elapsed_seconds": 14,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 5,
+          "total": 6,
+          "percent": 83,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": null,
+          "active_concept_description": null,
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 2,
+          "productive": 2,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.4
+        },
+        "modes": {
+          "current": "local-fallback",
+          "counts": {
+            "clarification": 1,
+            "local-fallback": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 2.5,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "understands_situation": "LIT",
+        "writes_linear_rule": "BLOCKED",
+        "finds_water_at_6h": "LIT",
+        "solves_remaining_time": "LIT",
+        "finds_total_time": "LIT",
+        "states_answer": "LIT"
+      },
+      "concept_states_summary": {
+        "LIT": 5,
+        "BLOCKED": 1,
+        "UNLIT": 0
+      },
+      "mastery_summary": {
+        "lit": 5,
+        "total": 6,
+        "percent": 83,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "clarification": 1,
+        "local-fallback": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "understands_situation"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "finds_water_at_6h"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "finds_total_time"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "solves_remaining_time"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "states_answer"
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": "solves_remaining_time",
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "conversation_anchors.clarification_responses.duration_ratio"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 5
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 5
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "local-fallback",
+          "delta": 0
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-09-26T17:03:07.139Z"
+}

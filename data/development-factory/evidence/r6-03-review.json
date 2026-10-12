@@ -1,0 +1,19 @@
+{
+  "task_id": "R6-03-local-delivery-shell-preflight",
+  "attempt_id": "0912f785-65c6-49d7-9a9c-f1b3906b2432",
+  "reviewer": "luna-reviewer",
+  "criteria_version": "R6-03-v1",
+  "verdict": "accepted",
+  "evidence_sha256": [
+    "31b53cb6ea7d450540ce67598434bc01523c9fd49426e016d8abcfb5167bef76",
+    "2d84cef30b97cfaae6abd0a7154e62ba37529b7b654f05face92ab5079d09708",
+    "19e67491f298c691181a85ceb7c0d052f8b56c3fa343f4f803e5cbcb966ef70c",
+    "0c8694094f7594c14cbff226817421c7b59d28faf25f377b550b61b619c9dc7a",
+    "b586a05d921cdca082b44f98ea20027edc681de65bdd617636ea67f47f168fbe"
+  ],
+  "findings": [
+    "Independent reviewer verified the six-path source baseline and current runtime hash and reran the current installer source-contract verifier with exit zero. The preflight ran after a durable claim with no local Maestro server listener and zero provider calls.",
+    "Both local setup EXEs are older x64 files with matching SHA-256 hashes and Authenticode status NotSigned. Their adjacent historical self-test reports match their recorded hashes and declare successful x64 install, launch and stop, but report integrity does not establish current CI provenance or current-build execution.",
+    "R6-01 and R6-02 remain failed after nested PowerShell signature-probe errors. Acceptance covers local source and artifact inventory only. Exact signed native x64 and ARM64 artifacts, pristine-machine lifecycle, signing-secret availability, remote CI and distribution are unverified; this is not Windows release acceptance."
+  ]
+}

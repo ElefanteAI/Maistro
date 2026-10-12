@@ -1,0 +1,2049 @@
+{
+  "schema": "maestro-hermes-lesson-v2",
+  "evidence_class": "remote_development_diagnostic",
+  "qualification": false,
+  "question_id": "s3q01",
+  "cartridge_id": "s3q01",
+  "persona": "normal",
+  "persona_requested": "normal",
+  "persona_legacy_alias": "steady",
+  "locale": "en",
+  "status": "completed",
+  "started_at": "2026-09-25T12:55:53.234Z",
+  "updated_at": "2026-09-25T12:58:04.805Z",
+  "finished_at": "2026-09-25T12:58:04.805Z",
+  "duration_ms": 131575,
+  "output_file": "data/benchmarks/bank-recordings/hermes-dev-fullbank-20260925/recordings-v2/s3q01_normal_1790340953069.json",
+  "runtime_sha256": "aac7e84e97022aa8a628b6127d5a00260871af308a24382ac66bfec4ffd8f1ca",
+  "maestro": {
+    "base_url": "http://127.0.0.1:3124",
+    "provider": "hermes_dev",
+    "model": "upstage/solar-pro4:free",
+    "model_digest": null,
+    "reasoning_effort": "provider_default",
+    "tutor_profile": "development",
+    "auth": {
+      "supplied": true,
+      "source": "environment",
+      "persisted": false
+    }
+  },
+  "runtime": {
+    "expected_sha256": "aac7e84e97022aa8a628b6127d5a00260871af308a24382ac66bfec4ffd8f1ca",
+    "observed_sha256": "aac7e84e97022aa8a628b6127d5a00260871af308a24382ac66bfec4ffd8f1ca",
+    "matches": true
+  },
+  "model_identity": {
+    "expected": {
+      "provider": "hermes_dev",
+      "model": "upstage/solar-pro4:free",
+      "model_digest": "",
+      "reasoning_effort": "provider_default",
+      "runtime_sha256": "aac7e84e97022aa8a628b6127d5a00260871af308a24382ac66bfec4ffd8f1ca",
+      "tutor_profile": "development"
+    },
+    "observed": {
+      "provider": "hermes_dev",
+      "model": "upstage/solar-pro4:free",
+      "model_digest": null,
+      "reasoning_effort": "provider_default",
+      "tutor_profile": "development",
+      "runtime_sha256": "aac7e84e97022aa8a628b6127d5a00260871af308a24382ac66bfec4ffd8f1ca",
+      "llm_available": true,
+      "ollama_available": false,
+      "cartridge_behavior_sha256": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+      "ollama_model_metadata": null
+    },
+    "mismatches": [],
+    "unknown_fields": [],
+    "identity_matches": true,
+    "configuration_attested": true,
+    "attested": true,
+    "attestation_level": "full_configuration"
+  },
+  "learner_generator": {
+    "engine": "hermes",
+    "provider": "nous",
+    "model": "upstage/solar-pro4:free",
+    "saw_solution": false,
+    "scripted_replies": false,
+    "diagram_input": "public_accessibility_description_only; rendered_visual_interpretation_not_tested",
+    "scenario": null,
+    "isolated_session_per_turn": true
+  },
+  "candidate_pin": {
+    "source_path": "data\\benchmarks\\bank-recordings\\hermes-dev-fullbank-20260925\\tutor-pin.json",
+    "source_sha256": "a1253b27230e1d1fa8ef32ac99001c3429b4ffc30aea9927c8d657f59f040849",
+    "model": "upstage/solar-pro4:free",
+    "model_digest": null,
+    "reasoning_effort": "provider_default",
+    "tutor_profile": "development"
+  },
+  "run_authorization": {
+    "manifest_path": "data/benchmarks/bank-recordings/hermes-dev-fullbank-20260925/authorization.json",
+    "manifest_sha256": "33b84247df7b386ce0b08804a3be86fc713ecda79d38b4a5bb528254c17856d0",
+    "approved_by": "user request 2026-09-25 full bank all personas",
+    "decision": "Full English 47-question x four-persona end-to-end diagnostic. Hermes is both isolated development tutor inside the real MAESTRO pipeline and student-only simulator; Jev judges saved synthetic transcript plus authenticated Tutor export. S4Q17 conversations are flow diagnostics only because source and answer key conflict; no math/content correctness claim. No Gemma use and no production qualification.",
+    "expires_at": "2026-10-02T12:48:57.530Z",
+    "claim": {
+      "id": "s3q01/normal/2026-09-25T12:55:53.232Z/3816",
+      "question": "s3q01",
+      "persona": "normal",
+      "attempt": 1,
+      "max_attempts": 1,
+      "claimed_at": "2026-09-25T12:55:53.232Z",
+      "output_file": "data/benchmarks/bank-recordings/hermes-dev-fullbank-20260925/recordings-v2/s3q01_normal_1790340953069.json",
+      "process_id": 3816
+    }
+  },
+  "runner": {
+    "files_sha256": {
+      "scripts/hermes-lesson.mjs": "1091ef75eca9740e02043063d3462f32c8f76780a73715d6b87e764fa01a046c",
+      "scripts/hermes-config.mjs": "157a9f4bb38b221fb737c501b7153ce540c9f650d5e4fe47b8d8ef7050f7f309"
+    },
+    "max_turns": 12,
+    "recoverable_503_retries": 3,
+    "serial_lesson": true
+  },
+  "cartridge": {
+    "path": "data/cartridges/sec3/s3q01_statistics_distribution.json",
+    "sha256": "a7ceffbd38cf790a78e0c38f144a5c6a3ea0f469223b193a2983c9c0ecad692e",
+    "cartridge_version": "6.8.0",
+    "concept_count": 7,
+    "observed_behavior_sha256": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce"
+  },
+  "preflight": {
+    "passed": true,
+    "calls": [
+      {
+        "name": "maestro_health",
+        "result": {
+          "started_at": "2026-09-25T12:55:53.239Z",
+          "finished_at": "2026-09-25T12:55:53.289Z",
+          "duration_ms": 50,
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:3124/api/health",
+            "body": null
+          },
+          "http_status": 200,
+          "raw_body": "{\"ok\":true,\"cartridges_loaded\":47,\"cartridges_total\":47,\"cartridges_excluded\":[],\"grok_configured\":false,\"deepseek_configured\":false,\"production_tutor_ready\":false,\"cloud_configured\":false,\"provider\":\"ollama\",\"provider_label\":\"Ollama (gemma4:e2b-it-qat)\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_configuration\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"tutor_profile\":\"development\",\"reasoning_effort\":\"provider_default\",\"remote_service\":\"nous\",\"synthetic_only\":true},\"llm_available\":true,\"providerOllamaAvailable\":false,\"local_endpoint_assumed_available\":false,\"tutor_auth_required\":true,\"runtime_contract_sha256\":\"aac7e84e97022aa8a628b6127d5a00260871af308a24382ac66bfec4ffd8f1ca\",\"cartridge_behavior_sha256\":{\"s3q01\":\"ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce\",\"s3q02\":\"1a304b1b6033b65e928efc5deba3567310288dcf6997b0ff6a572d6f296bde78\",\"s3q03\":\"f8985793b35975753ec95b5141a77829a979c450635927d88b3a4468a998f50a\",\"s3q04\":\"a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5\",\"s3q05\":\"6255c6452f1cf4f6c210f3cf109a0460bf946e436449107b05ab7fc48b2bc041\",\"s3q06\":\"7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee\",\"s3q07\":\"8a2e358b99dfbdcc200831a7cb5f8113ac84e04a7be266734b09770a62c380c3\",\"s3q08\":\"9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5\",\"s3q09\":\"19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c\",\"s3q10\":\"0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089\",\"s3q11\":\"ea2a7d581c1f6e645521e56b0f15a5ae5932a7a140798517149ccf6b6423452c\",\"s3q12\":\"de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d\",\"s3q13\":\"d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6\",\"s3q14\":\"a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb\",\"s3q15\":\"05900f3035d272863196bcaf1ef94f139d0d56375828f6de7647162b2dbf4532\",\"s3q16\":\"341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27\",\"s3q17\":\"a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86\",\"s3q18\":\"44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c\",\"s3q19\":\"62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a\",\"s3q20\":\"76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0\",\"s4q01\":\"03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e\",\"s4q02\":\"db2b27cf15fedb3f1f9a75ce6abf3fcf9e4bf500323913c0e495026411636e8c\",\"s4q03\":\"e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c\",\"s4q04\":\"40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc\",\"s4q05\":\"83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619\",\"s4q06\":\"f1be92414b30e9758cf3926fcfc6c694a825243941d9569e6fb83ca309da854a\",\"s4q07\":\"fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8\",\"s4q08\":\"4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646\",\"s4q09\":\"3c9df5a39b0c08c188c0542f46a93eacba9702b5a2d73146eb34bce77f3650b9\",\"s4q10\":\"69cc67a6b1c48d3ff2a36cd20838ff15416fe3fb52145376d999fdf4a02b3f76\",\"s4q11\":\"40d6e23423040a1874a01c4a7913925d1d41b62699cef7474301ab2f4c7f1929\",\"s4q12\":\"1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1\",\"s4q13\":\"be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f\",\"s4q14\":\"a00a5efc17986951d0a271b1df8fcff743cfb64cd1cba86cc64d6432388353f1\",\"s4q15\":\"0a51bab335bbcded178590c42bc9aa39b42631c99651da1c1ff6b2d3c35a2422\",\"s4q16\":\"852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a\",\"s4q17\":\"e01e7b2b04f36b83e6c0d7ef18e9c14c0b2f50dfe6426815be99234325e1bc6f\",\"s4q18\":\"250965122f9b27edbe3cb271b18c4424acdbf6bbcf3be41a5492f83b141ffb68\",\"s4q19\":\"8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff\",\"s4q20\":\"bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1\",\"s4q21\":\"f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631\",\"s4q22\":\"06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5\",\"s4q23\":\"985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58\",\"s4q24\":\"9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa\",\"s4q25\":\"5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505\",\"s4q26\":\"4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11\",\"s4q27\":\"fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d\"}}",
+          "json": {
+            "ok": true,
+            "cartridges_loaded": 47,
+            "cartridges_total": 47,
+            "cartridges_excluded": [],
+            "grok_configured": false,
+            "deepseek_configured": false,
+            "production_tutor_ready": false,
+            "cloud_configured": false,
+            "provider": "ollama",
+            "provider_label": "Ollama (gemma4:e2b-it-qat)",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_configuration": {
+              "provider": "hermes_dev",
+              "model": "upstage/solar-pro4:free",
+              "tutor_profile": "development",
+              "reasoning_effort": "provider_default",
+              "remote_service": "nous",
+              "synthetic_only": true
+            },
+            "llm_available": true,
+            "providerOllamaAvailable": false,
+            "local_endpoint_assumed_available": false,
+            "tutor_auth_required": true,
+            "runtime_contract_sha256": "aac7e84e97022aa8a628b6127d5a00260871af308a24382ac66bfec4ffd8f1ca",
+            "cartridge_behavior_sha256": {
+              "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+              "s3q02": "1a304b1b6033b65e928efc5deba3567310288dcf6997b0ff6a572d6f296bde78",
+              "s3q03": "f8985793b35975753ec95b5141a77829a979c450635927d88b3a4468a998f50a",
+              "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+              "s3q05": "6255c6452f1cf4f6c210f3cf109a0460bf946e436449107b05ab7fc48b2bc041",
+              "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+              "s3q07": "8a2e358b99dfbdcc200831a7cb5f8113ac84e04a7be266734b09770a62c380c3",
+              "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+              "s3q09": "19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c",
+              "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+              "s3q11": "ea2a7d581c1f6e645521e56b0f15a5ae5932a7a140798517149ccf6b6423452c",
+              "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+              "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+              "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+              "s3q15": "05900f3035d272863196bcaf1ef94f139d0d56375828f6de7647162b2dbf4532",
+              "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+              "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+              "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+              "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+              "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+              "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+              "s4q02": "db2b27cf15fedb3f1f9a75ce6abf3fcf9e4bf500323913c0e495026411636e8c",
+              "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+              "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+              "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+              "s4q06": "f1be92414b30e9758cf3926fcfc6c694a825243941d9569e6fb83ca309da854a",
+              "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+              "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+              "s4q09": "3c9df5a39b0c08c188c0542f46a93eacba9702b5a2d73146eb34bce77f3650b9",
+              "s4q10": "69cc67a6b1c48d3ff2a36cd20838ff15416fe3fb52145376d999fdf4a02b3f76",
+              "s4q11": "40d6e23423040a1874a01c4a7913925d1d41b62699cef7474301ab2f4c7f1929",
+              "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+              "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+              "s4q14": "a00a5efc17986951d0a271b1df8fcff743cfb64cd1cba86cc64d6432388353f1",
+              "s4q15": "0a51bab335bbcded178590c42bc9aa39b42631c99651da1c1ff6b2d3c35a2422",
+              "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+              "s4q17": "e01e7b2b04f36b83e6c0d7ef18e9c14c0b2f50dfe6426815be99234325e1bc6f",
+              "s4q18": "250965122f9b27edbe3cb271b18c4424acdbf6bbcf3be41a5492f83b141ffb68",
+              "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+              "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+              "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+              "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+              "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+              "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+              "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+              "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+              "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+            }
+          },
+          "parse_error": null,
+          "network_error": null
+        }
+      }
+    ],
+    "failure_reasons": [],
+    "attestation_level": "full_configuration"
+  },
+  "start": {
+    "attempt": {
+      "started_at": "2026-09-25T12:55:53.293Z",
+      "finished_at": "2026-09-25T12:55:53.468Z",
+      "duration_ms": 175,
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3124/api/start",
+        "body": {
+          "cartridge_id": "s3q01",
+          "session_id": "hermes-s3q01-normal-1790340953235",
+          "resume": false
+        }
+      },
+      "http_status": 200,
+      "raw_body": "{\"response\":\"Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\\n\\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?\",\"progress_label\":\"Step 1/7: Understand goal\",\"input_affordances\":[{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":0,\"total_concepts\":7,\"all_lit\":false,\"session_complete\":false,\"resumed\":false,\"resumed_from_snapshot\":false,\"diagram\":{\"type\":\"crafted_svg\",\"svg\":\"<svg viewBox=\\\"0 0 520 120\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\"><rect width=\\\"520\\\" height=\\\"120\\\" fill=\\\"#faf8f4\\\" rx=\\\"8\\\"/><rect x=\\\"20\\\" y=\\\"15\\\" width=\\\"480\\\" height=\\\"90\\\" fill=\\\"none\\\" stroke=\\\"#d4cfc6\\\" stroke-width=\\\"1\\\" rx=\\\"12\\\"/><text x=\\\"260\\\" y=\\\"50\\\" fill=\\\"#b64828\\\" font-size=\\\"18\\\" font-family=\\\"'Georgia', serif\\\" text-anchor=\\\"middle\\\" font-weight=\\\"bold\\\">Statistical Distribution</text><text x=\\\"260\\\" y=\\\"85\\\" fill=\\\"#172121\\\" font-size=\\\"17\\\" font-family=\\\"'Courier New', monospace\\\" text-anchor=\\\"middle\\\">10  12  14  14  14  15  15  15  15  16  18  18  19  19  20</text></svg>\",\"description\":\"Ordered data set of 15 values displayed in monospace\"},\"diagram_visible\":true,\"concept_tag\":\"Statistics — Central tendency and dispersion\",\"study_tip\":\"The mode is the data value that repeats the most. The median splits the distribution into two equal groups. The interquartile range is the difference between Q3 and Q1. The range is the difference between the maximum and minimum.\",\"formulas\":null,\"problem_text\":\"1. The following statistical distribution is given:\\n\\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\\n\\nWhich of the following statements is true about the given distribution?\\n\\nA) The mode is 14.\\nB) The mean and the median are the same.\\nC) The interquartile range is 10.\\nD) The range is 10.\",\"active_step_id\":\"understands_goal\",\"kind\":\"opening\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"development\",\"tutor_provider\":\"hermes_dev\",\"tutor_provider_required\":\"hermes_dev\",\"tutor_configuration\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"tutor_profile\":\"development\",\"reasoning_effort\":\"provider_default\",\"remote_service\":\"nous\",\"synthetic_only\":true},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"understands_goal\":\"BLOCKED\",\"checks_mode\":\"UNLIT\",\"computes_mean_sum\":\"UNLIT\",\"checks_mean_median\":\"UNLIT\",\"checks_iqr\":\"UNLIT\",\"checks_range\":\"UNLIT\",\"identifies_answer\":\"UNLIT\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[],\"solution_completion\":null,\"verified_solution_results\":[],\"support\":[],\"unassessed\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we need to verify each statement by computing the relevant statistic\"},{\"concept_id\":\"checks_mode\",\"description\":\"finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\"},{\"concept_id\":\"computes_mean_sum\",\"description\":\"adds the 15 data values, often in chunks, to get the total sum 234\"},{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\"},{\"concept_id\":\"checks_iqr\",\"description\":\"finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false\"},{\"concept_id\":\"checks_range\",\"description\":\"computes range = 20 − 10 = 10 — statement D is true\"},{\"concept_id\":\"identifies_answer\",\"description\":\"selects answer D: The range is 10\"}],\"unresolved_support\":[],\"follow_up\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we need to verify each statement by computing the relevant statistic\",\"reason\":\"not_assessed_in_this_lesson\"},{\"concept_id\":\"checks_mode\",\"description\":\"finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\",\"reason\":\"not_assessed_in_this_lesson\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-09-25T12:55:53.442Z\",\"elapsed_seconds\":0,\"mastery\":{\"evidence_scope\":\"recorded_progress_not_verified_conceptual_understanding\",\"lit\":0,\"total\":7,\"percent\":0,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":\"understands_goal\",\"active_concept_description\":\"understands we need to verify each statement by computing the relevant statistic\",\"pending_evidence_count\":0,\"last_concept_delta\":0},\"turns\":{\"student\":0,\"productive\":0,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":null},\"modes\":{\"current\":null,\"counts\":{}},\"interventions\":{\"misconceptions\":0,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":0,\"scaffold_max_tier\":0,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":null,\"tutor_question_ratio\":null,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":null}},\"coherence\":{\"pre_active_step_id\":\"understands_goal\",\"post_active_step_id\":\"understands_goal\",\"coached_step_id\":\"understands_goal\",\"progress_reply_aligned\":true,\"reply_step_aligned\":true},\"usage\":null}",
+      "json": {
+        "response": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?",
+        "progress_label": "Step 1/7: Understand goal",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "resumed": false,
+        "resumed_from_snapshot": false,
+        "diagram": {
+          "type": "crafted_svg",
+          "svg": "<svg viewBox=\"0 0 520 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"90\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"50\" fill=\"#b64828\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Statistical Distribution</text><text x=\"260\" y=\"85\" fill=\"#172121\" font-size=\"17\" font-family=\"'Courier New', monospace\" text-anchor=\"middle\">10  12  14  14  14  15  15  15  15  16  18  18  19  19  20</text></svg>",
+          "description": "Ordered data set of 15 values displayed in monospace"
+        },
+        "diagram_visible": true,
+        "concept_tag": "Statistics — Central tendency and dispersion",
+        "study_tip": "The mode is the data value that repeats the most. The median splits the distribution into two equal groups. The interquartile range is the difference between Q3 and Q1. The range is the difference between the maximum and minimum.",
+        "formulas": null,
+        "problem_text": "1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.",
+        "active_step_id": "understands_goal",
+        "kind": "opening",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "development",
+          "tutor_provider": "hermes_dev",
+          "tutor_provider_required": "hermes_dev",
+          "tutor_configuration": {
+            "provider": "hermes_dev",
+            "model": "upstage/solar-pro4:free",
+            "tutor_profile": "development",
+            "reasoning_effort": "provider_default",
+            "remote_service": "nous",
+            "synthetic_only": true
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "BLOCKED",
+          "checks_mode": "UNLIT",
+          "computes_mean_sum": "UNLIT",
+          "checks_mean_median": "UNLIT",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [],
+            "unassessed": [
+              {
+                "concept_id": "understands_goal",
+                "description": "understands we need to verify each statement by computing the relevant statistic"
+              },
+              {
+                "concept_id": "checks_mode",
+                "description": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false"
+              },
+              {
+                "concept_id": "computes_mean_sum",
+                "description": "adds the 15 data values, often in chunks, to get the total sum 234"
+              },
+              {
+                "concept_id": "checks_mean_median",
+                "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false"
+              },
+              {
+                "concept_id": "checks_iqr",
+                "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false"
+              },
+              {
+                "concept_id": "checks_range",
+                "description": "computes range = 20 − 10 = 10 — statement D is true"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "selects answer D: The range is 10"
+              }
+            ],
+            "unresolved_support": [],
+            "follow_up": [
+              {
+                "concept_id": "understands_goal",
+                "description": "understands we need to verify each statement by computing the relevant statistic",
+                "reason": "not_assessed_in_this_lesson"
+              },
+              {
+                "concept_id": "checks_mode",
+                "description": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-09-25T12:55:53.442Z",
+          "elapsed_seconds": 0,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 0,
+            "total": 7,
+            "percent": 0,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "understands_goal",
+            "active_concept_description": "understands we need to verify each statement by computing the relevant statistic",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 0,
+            "productive": 0,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": null
+          },
+          "modes": {
+            "current": null,
+            "counts": {}
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": null,
+            "tutor_question_ratio": null,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "coherence": {
+          "pre_active_step_id": "understands_goal",
+          "post_active_step_id": "understands_goal",
+          "coached_step_id": "understands_goal",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true
+        },
+        "usage": null
+      },
+      "parse_error": null,
+      "network_error": null
+    },
+    "public_view": {
+      "problem_text": "1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.",
+      "diagram": {
+        "type": "crafted_svg",
+        "svg": "<svg viewBox=\"0 0 520 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"90\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"50\" fill=\"#b64828\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Statistical Distribution</text><text x=\"260\" y=\"85\" fill=\"#172121\" font-size=\"17\" font-family=\"'Courier New', monospace\" text-anchor=\"middle\">10  12  14  14  14  15  15  15  15  16  18  18  19  19  20</text></svg>",
+        "description": "Ordered data set of 15 values displayed in monospace"
+      },
+      "diagram_visible": true,
+      "formulas": null,
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ]
+    }
+  },
+  "session_id": "hermes-s3q01-normal-1790340953235",
+  "state": {
+    "lit_count": 7,
+    "total_concepts": 7,
+    "all_lit": true,
+    "session_complete": false,
+    "concept_states": {
+      "understands_goal": "LIT",
+      "checks_mode": "LIT",
+      "computes_mean_sum": "LIT",
+      "checks_mean_median": "LIT",
+      "checks_iqr": "LIT",
+      "checks_range": "LIT",
+      "identifies_answer": "LIT"
+    },
+    "active_step_id": null
+  },
+  "messages": [
+    {
+      "sequence": 1,
+      "role": "tutor",
+      "kind": "opening",
+      "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?",
+      "source": "/api/start",
+      "at": "2026-09-25T12:55:53.468Z"
+    },
+    {
+      "sequence": 2,
+      "role": "learner",
+      "kind": "message",
+      "content": "Looking at the data, I counted how many times each number appears: 10 (once), 12 (once), 14 (three times), 15 (four times), 16 (once), 18 (twice), 19 (twice), 20 (once). So the mode is 15, which means A is false.\r\n\r\nFor the mean: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, and 234 ÷ 15 = 15.6. The median is the 8th value, which is 15. So mean (15.6) ≠ median (15), so B is false too.\r\n\r\nThe range is 20 − 10 = 10, so D seems true. But for the IQR, I'm a bit unsure — do I take Q1 as the median of the first 7 values (14) and Q3 as the median of the last 7 values (18), giving IQR = 4? That would make C false. Am I right that D is the correct answer, or did I mess up the quartiles?",
+      "source": "hermes",
+      "at": "2026-09-25T12:56:19.004Z"
+    },
+    {
+      "sequence": 3,
+      "role": "tutor",
+      "kind": "response",
+      "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "source": "/api/chat",
+      "at": "2026-09-25T12:56:33.655Z",
+      "http_status": 200,
+      "turn": 1
+    },
+    {
+      "sequence": 4,
+      "role": "learner",
+      "kind": "message",
+      "content": "So I think I did get the quartiles right — Q1 is the median of the lower half (the first 7 values: 10, 12, 14, 14, 14, 15, 15), which is 14, and Q3 is the median of the upper half (the last 7 values: 15, 16, 18, 18, 19, 19, 20), which is 18. That gives IQR = 18 − 14 = 4, so C is false. That makes D the correct answer since the range is 20 − 10 = 10. Did I handle the quartiles the way we're supposed to in class, or is there another method I should check?",
+      "source": "hermes",
+      "at": "2026-09-25T12:56:55.167Z"
+    },
+    {
+      "sequence": 5,
+      "role": "tutor",
+      "kind": "response",
+      "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "source": "/api/chat",
+      "at": "2026-09-25T12:57:14.604Z",
+      "http_status": 200,
+      "turn": 2
+    },
+    {
+      "sequence": 6,
+      "role": "learner",
+      "kind": "message",
+      "content": "So just to confirm before I finalize: my method for the quartiles was to split the 15 values into the lower 7 and upper 7, then take the median of each half (Q1 = 14, Q3 = 18), giving IQR = 4. Is that the method we're supposed to use in class, or is there a different way to find Q1 and Q3 that I should double-check?",
+      "source": "hermes",
+      "at": "2026-09-25T12:57:31.262Z"
+    },
+    {
+      "sequence": 7,
+      "role": "tutor",
+      "kind": "response",
+      "content": "After dividing 234 by 15, what are the mean and median, and are they equal?",
+      "source": "/api/chat",
+      "at": "2026-09-25T12:57:39.171Z",
+      "http_status": 200,
+      "turn": 3
+    },
+    {
+      "sequence": 8,
+      "role": "learner",
+      "kind": "message",
+      "content": "I recalculated: 10+12 = 22, plus three 14s (42) = 64, plus four 15s (60) = 124, plus 16 = 140, plus two 18s (36) = 176, plus two 19s (38) = 214, plus 20 = 234. Then 234 ÷ 15 = 15.6, so the mean is 15.6. The median is the 8th value in the ordered list, which is 15. So mean (15.6) ≠ median (15). Did I make an arithmetic error somewhere, because it seems to me they're still not equal?",
+      "source": "hermes",
+      "at": "2026-09-25T12:58:01.292Z"
+    },
+    {
+      "sequence": 9,
+      "role": "tutor",
+      "kind": "response",
+      "content": "The total of all 15 values is 234.",
+      "source": "/api/chat",
+      "at": "2026-09-25T12:58:04.795Z",
+      "http_status": 200,
+      "turn": 4
+    }
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "status": "complete",
+      "started_at": "2026-09-25T12:55:53.474Z",
+      "finished_at": "2026-09-25T12:56:33.655Z",
+      "duration_ms": 40185,
+      "learner_prompt_sha256": "c115958548976f4cedc125e0252cc794d3d450df6648f13128bc4daaca0e6881",
+      "learner_generation": {
+        "ok": true,
+        "command": {
+          "executable": "C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe",
+          "args": [
+            "-z",
+            "[PROMPT_REDACTED_FROM_COMMAND]",
+            "-m",
+            "upstage/solar-pro4:free",
+            "--ignore-rules",
+            "--cli",
+            "chat"
+          ]
+        },
+        "started_at": "2026-09-25T12:55:53.477Z",
+        "finished_at": "2026-09-25T12:56:19.004Z",
+        "duration_ms": 25527,
+        "exit_status": 0,
+        "signal": null,
+        "raw_stdout": "Looking at the data, I counted how many times each number appears: 10 (once), 12 (once), 14 (three times), 15 (four times), 16 (once), 18 (twice), 19 (twice), 20 (once). So the mode is 15, which means A is false.\r\n\r\nFor the mean: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, and 234 ÷ 15 = 15.6. The median is the 8th value, which is 15. So mean (15.6) ≠ median (15), so B is false too.\r\n\r\nThe range is 20 − 10 = 10, so D seems true. But for the IQR, I'm a bit unsure — do I take Q1 as the median of the first 7 values (14) and Q3 as the median of the last 7 values (18), giving IQR = 4? That would make C false. Am I right that D is the correct answer, or did I mess up the quartiles?\r\n",
+        "raw_stderr": "",
+        "text": "Looking at the data, I counted how many times each number appears: 10 (once), 12 (once), 14 (three times), 15 (four times), 16 (once), 18 (twice), 19 (twice), 20 (once). So the mode is 15, which means A is false.\r\n\r\nFor the mean: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, and 234 ÷ 15 = 15.6. The median is the 8th value, which is 15. So mean (15.6) ≠ median (15), so B is false too.\r\n\r\nThe range is 20 − 10 = 10, so D seems true. But for the IQR, I'm a bit unsure — do I take Q1 as the median of the first 7 values (14) and Q3 as the median of the last 7 values (18), giving IQR = 4? That would make C false. Am I right that D is the correct answer, or did I mess up the quartiles?",
+        "error": null
+      },
+      "submitted_message": "Looking at the data, I counted how many times each number appears: 10 (once), 12 (once), 14 (three times), 15 (four times), 16 (once), 18 (twice), 19 (twice), 20 (once). So the mode is 15, which means A is false.\r\n\r\nFor the mean: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, and 234 ÷ 15 = 15.6. The median is the 8th value, which is 15. So mean (15.6) ≠ median (15), so B is false too.\r\n\r\nThe range is 20 − 10 = 10, so D seems true. But for the IQR, I'm a bit unsure — do I take Q1 as the median of the first 7 values (14) and Q3 as the median of the last 7 values (18), giving IQR = 4? That would make C false. Am I right that D is the correct answer, or did I mess up the quartiles?",
+      "chat_attempts": [
+        {
+          "attempt": 1,
+          "status": "finished",
+          "started_at": "2026-09-25T12:56:19.013Z",
+          "finished_at": "2026-09-25T12:56:33.655Z",
+          "duration_ms": 14642,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3124/api/chat",
+            "body": {
+              "cartridge_id": "s3q01",
+              "session_id": "hermes-s3q01-normal-1790340953235",
+              "message": "Looking at the data, I counted how many times each number appears: 10 (once), 12 (once), 14 (three times), 15 (four times), 16 (once), 18 (twice), 19 (twice), 20 (once). So the mode is 15, which means A is false.\r\n\r\nFor the mean: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, and 234 ÷ 15 = 15.6. The median is the 8th value, which is 15. So mean (15.6) ≠ median (15), so B is false too.\r\n\r\nThe range is 20 − 10 = 10, so D seems true. But for the IQR, I'm a bit unsure — do I take Q1 as the median of the first 7 values (14) and Q3 as the median of the last 7 values (18), giving IQR = 4? That would make C false. Am I right that D is the correct answer, or did I mess up the quartiles?",
+              "locale": "en"
+            }
+          },
+          "http_status": 200,
+          "raw_body": "{\"response\":\"Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.\",\"progress_label\":\"Step 4/7: Check mean median\",\"input_affordances\":[{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":3,\"total_concepts\":7,\"all_lit\":false,\"session_complete\":false,\"active_step_id\":\"checks_mean_median\",\"move_class\":\"productive\",\"pedagogy_source\":\"contract_guard\",\"kind\":\"completion_concern_unresolved\",\"mode\":\"guardrail\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"development\",\"tutor_provider\":\"hermes_dev\",\"tutor_provider_required\":\"hermes_dev\",\"tutor_configuration\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"tutor_profile\":\"development\",\"reasoning_effort\":\"provider_default\",\"remote_service\":\"nous\",\"synthetic_only\":true},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"understands_goal\":\"LIT\",\"checks_mode\":\"LIT\",\"computes_mean_sum\":\"LIT\",\"checks_mean_median\":\"BLOCKED\",\"checks_iqr\":\"UNLIT\",\"checks_range\":\"UNLIT\",\"identifies_answer\":\"UNLIT\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we need to verify each statement by computing the relevant statistic\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"checks_mode\",\"description\":\"finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"computes_mean_sum\",\"description\":\"adds the 15 data values, often in chunks, to get the total sum 234\",\"turn\":1,\"support_status\":\"independence_unassessed\"}],\"solution_completion\":null,\"verified_solution_results\":[],\"support\":[],\"unassessed\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\"},{\"concept_id\":\"checks_iqr\",\"description\":\"finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false\"},{\"concept_id\":\"checks_range\",\"description\":\"computes range = 20 − 10 = 10 — statement D is true\"},{\"concept_id\":\"identifies_answer\",\"description\":\"selects answer D: The range is 10\"}],\"unresolved_support\":[{\"concept_id\":null,\"description\":\"Learner question unresolved at completion\",\"source_id\":\"completion.open_concern.unresolved\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"The tutor answer to the learner question did not pass validation; the question remains for review\",\"source_id\":\"recovery.open_concern.guard_rejected\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"}],\"follow_up\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"reason\":\"not_assessed_in_this_lesson\"},{\"concept_id\":\"checks_iqr\",\"description\":\"finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false\",\"reason\":\"not_assessed_in_this_lesson\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-09-25T12:55:53.442Z\",\"elapsed_seconds\":40,\"mastery\":{\"evidence_scope\":\"recorded_progress_not_verified_conceptual_understanding\",\"lit\":3,\"total\":7,\"percent\":43,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":\"checks_mean_median\",\"active_concept_description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"pending_evidence_count\":2,\"last_concept_delta\":3},\"turns\":{\"student\":1,\"productive\":1,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":0.33},\"modes\":{\"current\":\"guardrail\",\"counts\":{\"guardrail\":1}},\"interventions\":{\"misconceptions\":0,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":0,\"scaffold_max_tier\":0,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":3,\"tutor_question_ratio\":0,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":1735,\"completion_tokens\":280,\"total_tokens\":2015},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":null}},\"graph_delta\":[{\"concept_id\":\"understands_goal\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"keyword\"},{\"concept_id\":\"checks_mode\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"computes_mean_sum\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_range\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"identifies_answer\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_mode\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"},{\"concept_id\":\"computes_mean_sum\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"}],\"guard_failures\":[\"blocked_future_step_answer_reveal\",\"unverified_source_selection\",\"premature_downstream_prompt\",\"unfocused_active_step_prompt\"],\"guard_stage\":\"llm_draft+llm_repair+llm_final+draft+final\",\"guard_reply_preview\":\"Your counts and mean are correct, and your mode and median reasoning is sound. Your range is also correct. For the quartiles, you split the 15 ordered values into a lower half of the first 7 and an upper half of the last 7, excluding the 8th value (the median). The median of the first 7 is the 4th value, which is 14, and the median of the last 7 is the 12th \",\"guard_reply_previews\":[\"Your counts and mean are correct, and your mode and median reasoning is sound. Your range is also correct. For the quartiles, you split the 15 ordered values into a lower half of the first 7 and an upper half of the last 7, excluding the 8th value (the median). The median of the first 7 is the 4th value, which is 14, and the median of the last 7 is the 12th \",\"Your mode, mean, median, and range are all correct. For the quartiles, with 15 ordered values, the median is the 8th value. The lower half is the first 7 values, and the upper half is the last 7 values. Q1 is the median of the first 7, which is the 4th value (14). Q3 is the median of the last 7, which is the 12th value (18). So IQR = 18 − 14 = 4, making C fa\",\"Your counts and mean are correct, and your mode and median reasoning is sound. Your range is also correct. For the quartiles, you split the 15 ordered values into a lower half of the first 7 and an upper half of the last 7, excluding the 8th value (the median). The median of the first 7 is the 4th value, which is 14, and the median of the last 7 is the 12th \",\"Your question is still open: \\\"Am I right that D is the correct answer, or did I mess up the quartiles?\\\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.\",\"Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.\"],\"coherence\":{\"pre_active_step_id\":\"understands_goal\",\"post_active_step_id\":\"checks_mean_median\",\"coached_step_id\":\"understands_goal\",\"progress_reply_aligned\":true,\"reply_step_aligned\":false,\"cognitive_progress\":true,\"acknowledgement_supported\":true,\"attempt_level\":\"none\",\"attempt_kind\":null},\"usage\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"source\":\"maestro_tutor_chat\"}}",
+          "json": {
+            "response": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+            "progress_label": "Step 4/7: Check mean median",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 3,
+            "total_concepts": 7,
+            "all_lit": false,
+            "session_complete": false,
+            "active_step_id": "checks_mean_median",
+            "move_class": "productive",
+            "pedagogy_source": "contract_guard",
+            "kind": "completion_concern_unresolved",
+            "mode": "guardrail",
+            "meta": {
+              "locale": "en",
+              "tutor_profile": "development",
+              "tutor_provider": "hermes_dev",
+              "tutor_provider_required": "hermes_dev",
+              "tutor_configuration": {
+                "provider": "hermes_dev",
+                "model": "upstage/solar-pro4:free",
+                "tutor_profile": "development",
+                "reasoning_effort": "provider_default",
+                "remote_service": "nous",
+                "synthetic_only": true
+              },
+              "degraded": false,
+              "orchestrator": "phase"
+            },
+            "concept_states": {
+              "understands_goal": "LIT",
+              "checks_mode": "LIT",
+              "computes_mean_sum": "LIT",
+              "checks_mean_median": "BLOCKED",
+              "checks_iqr": "UNLIT",
+              "checks_range": "UNLIT",
+              "identifies_answer": "UNLIT"
+            },
+            "analytics": {
+              "tutor_debrief": {
+                "demonstrated": [
+                  {
+                    "concept_id": "understands_goal",
+                    "description": "understands we need to verify each statement by computing the relevant statistic",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "checks_mode",
+                    "description": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "computes_mean_sum",
+                    "description": "adds the 15 data values, often in chunks, to get the total sum 234",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  }
+                ],
+                "solution_completion": null,
+                "verified_solution_results": [],
+                "support": [],
+                "unassessed": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false"
+                  },
+                  {
+                    "concept_id": "checks_iqr",
+                    "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false"
+                  },
+                  {
+                    "concept_id": "checks_range",
+                    "description": "computes range = 20 − 10 = 10 — statement D is true"
+                  },
+                  {
+                    "concept_id": "identifies_answer",
+                    "description": "selects answer D: The range is 10"
+                  }
+                ],
+                "unresolved_support": [
+                  {
+                    "concept_id": null,
+                    "description": "Learner question unresolved at completion",
+                    "source_id": "completion.open_concern.unresolved",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+                    "source_id": "recovery.open_concern.guard_rejected",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  }
+                ],
+                "follow_up": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                    "reason": "not_assessed_in_this_lesson"
+                  },
+                  {
+                    "concept_id": "checks_iqr",
+                    "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false",
+                    "reason": "not_assessed_in_this_lesson"
+                  }
+                ],
+                "interpretation_uncertainty_count": 0,
+                "coverage": "recorded_events_only_not_causal_or_exhaustive"
+              },
+              "started_at": "2026-09-25T12:55:53.442Z",
+              "elapsed_seconds": 40,
+              "mastery": {
+                "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+                "lit": 3,
+                "total": 7,
+                "percent": 43,
+                "completed": false,
+                "completion_turn": null,
+                "active_concept_id": "checks_mean_median",
+                "active_concept_description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                "pending_evidence_count": 2,
+                "last_concept_delta": 3
+              },
+              "turns": {
+                "student": 1,
+                "productive": 1,
+                "idle": 0,
+                "idle_ratio": 0,
+                "current_idle_streak": 0,
+                "max_idle_streak": 0,
+                "turns_per_lit_concept": 0.33
+              },
+              "modes": {
+                "current": "guardrail",
+                "counts": {
+                  "guardrail": 1
+                }
+              },
+              "interventions": {
+                "misconceptions": 0,
+                "tutor_uncertainty": 0,
+                "tutor_uncertainty_streak": 0,
+                "scaffolds": 0,
+                "scaffold_max_tier": 0,
+                "engagement_triggers": 0
+              },
+              "quality": {
+                "concepts_per_turn": 3,
+                "tutor_question_ratio": 0,
+                "desync_events": 0,
+                "leakage_redactions": 0,
+                "idle_ratio_status": "pass",
+                "max_idle_streak_status": "pass"
+              },
+              "usage_totals": {
+                "prompt_tokens": 1735,
+                "completion_tokens": 280,
+                "total_tokens": 2015
+              },
+              "last_turn_flags": {
+                "desync": false,
+                "scaffold_level": null
+              }
+            },
+            "graph_delta": [
+              {
+                "concept_id": "understands_goal",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "keyword"
+              },
+              {
+                "concept_id": "checks_mode",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "computes_mean_sum",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_range",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_mode",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              },
+              {
+                "concept_id": "computes_mean_sum",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              }
+            ],
+            "guard_failures": [
+              "blocked_future_step_answer_reveal",
+              "unverified_source_selection",
+              "premature_downstream_prompt",
+              "unfocused_active_step_prompt"
+            ],
+            "guard_stage": "llm_draft+llm_repair+llm_final+draft+final",
+            "guard_reply_preview": "Your counts and mean are correct, and your mode and median reasoning is sound. Your range is also correct. For the quartiles, you split the 15 ordered values into a lower half of the first 7 and an upper half of the last 7, excluding the 8th value (the median). The median of the first 7 is the 4th value, which is 14, and the median of the last 7 is the 12th ",
+            "guard_reply_previews": [
+              "Your counts and mean are correct, and your mode and median reasoning is sound. Your range is also correct. For the quartiles, you split the 15 ordered values into a lower half of the first 7 and an upper half of the last 7, excluding the 8th value (the median). The median of the first 7 is the 4th value, which is 14, and the median of the last 7 is the 12th ",
+              "Your mode, mean, median, and range are all correct. For the quartiles, with 15 ordered values, the median is the 8th value. The lower half is the first 7 values, and the upper half is the last 7 values. Q1 is the median of the first 7, which is the 4th value (14). Q3 is the median of the last 7, which is the 12th value (18). So IQR = 18 − 14 = 4, making C fa",
+              "Your counts and mean are correct, and your mode and median reasoning is sound. Your range is also correct. For the quartiles, you split the 15 ordered values into a lower half of the first 7 and an upper half of the last 7, excluding the 8th value (the median). The median of the first 7 is the 4th value, which is 14, and the median of the last 7 is the 12th ",
+              "Your question is still open: \"Am I right that D is the correct answer, or did I mess up the quartiles?\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.",
+              "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+            ],
+            "coherence": {
+              "pre_active_step_id": "understands_goal",
+              "post_active_step_id": "checks_mean_median",
+              "coached_step_id": "understands_goal",
+              "progress_reply_aligned": true,
+              "reply_step_aligned": false,
+              "cognitive_progress": true,
+              "acknowledgement_supported": true,
+              "attempt_level": "none",
+              "attempt_kind": null
+            },
+            "usage": {
+              "provider": "hermes_dev",
+              "model": "upstage/solar-pro4:free",
+              "source": "maestro_tutor_chat"
+            }
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": false
+        }
+      ],
+      "state_before": {
+        "lit_count": 0,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "BLOCKED",
+          "checks_mode": "UNLIT",
+          "computes_mean_sum": "UNLIT",
+          "checks_mean_median": "UNLIT",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "active_step_id": "understands_goal"
+      },
+      "state_after": {
+        "lit_count": 3,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "checks_mode": "LIT",
+          "computes_mean_sum": "LIT",
+          "checks_mean_median": "BLOCKED",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "active_step_id": "checks_mean_median"
+      },
+      "tutor_response": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "retries_after_recoverable_503": 0,
+      "http_status": 200,
+      "graph_advanced": true,
+      "active_step_id": "checks_mean_median",
+      "progress_label": "Step 4/7: Check mean median",
+      "move_class": "productive",
+      "mode": "guardrail",
+      "pedagogy_source": "contract_guard",
+      "guard_failures": [
+        "blocked_future_step_answer_reveal",
+        "unverified_source_selection",
+        "premature_downstream_prompt",
+        "unfocused_active_step_prompt"
+      ],
+      "guard_stage": "llm_draft+llm_repair+llm_final+draft+final",
+      "guard_reply_preview": "Your counts and mean are correct, and your mode and median reasoning is sound. Your range is also correct. For the quartiles, you split the 15 ordered values into a lower half of the first 7 and an upper half of the last 7, excluding the 8th value (the median). The median of the first 7 is the 4th value, which is 14, and the median of the last 7 is the 12th ",
+      "usage": {
+        "provider": "hermes_dev",
+        "model": "upstage/solar-pro4:free",
+        "source": "maestro_tutor_chat"
+      }
+    },
+    {
+      "n": 2,
+      "status": "complete",
+      "started_at": "2026-09-25T12:56:33.662Z",
+      "finished_at": "2026-09-25T12:57:14.604Z",
+      "duration_ms": 40945,
+      "learner_prompt_sha256": "2c7bb870867710270474b1d20b73ca4f705617e21b4ef0518fd0bcd28fcc9adb",
+      "learner_generation": {
+        "ok": true,
+        "command": {
+          "executable": "C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe",
+          "args": [
+            "-z",
+            "[PROMPT_REDACTED_FROM_COMMAND]",
+            "-m",
+            "upstage/solar-pro4:free",
+            "--ignore-rules",
+            "--cli",
+            "chat"
+          ]
+        },
+        "started_at": "2026-09-25T12:56:33.666Z",
+        "finished_at": "2026-09-25T12:56:55.167Z",
+        "duration_ms": 21501,
+        "exit_status": 0,
+        "signal": null,
+        "raw_stdout": "So I think I did get the quartiles right — Q1 is the median of the lower half (the first 7 values: 10, 12, 14, 14, 14, 15, 15), which is 14, and Q3 is the median of the upper half (the last 7 values: 15, 16, 18, 18, 19, 19, 20), which is 18. That gives IQR = 18 − 14 = 4, so C is false. That makes D the correct answer since the range is 20 − 10 = 10. Did I handle the quartiles the way we're supposed to in class, or is there another method I should check?\r\n",
+        "raw_stderr": "",
+        "text": "So I think I did get the quartiles right — Q1 is the median of the lower half (the first 7 values: 10, 12, 14, 14, 14, 15, 15), which is 14, and Q3 is the median of the upper half (the last 7 values: 15, 16, 18, 18, 19, 19, 20), which is 18. That gives IQR = 18 − 14 = 4, so C is false. That makes D the correct answer since the range is 20 − 10 = 10. Did I handle the quartiles the way we're supposed to in class, or is there another method I should check?",
+        "error": null
+      },
+      "submitted_message": "So I think I did get the quartiles right — Q1 is the median of the lower half (the first 7 values: 10, 12, 14, 14, 14, 15, 15), which is 14, and Q3 is the median of the upper half (the last 7 values: 15, 16, 18, 18, 19, 19, 20), which is 18. That gives IQR = 18 − 14 = 4, so C is false. That makes D the correct answer since the range is 20 − 10 = 10. Did I handle the quartiles the way we're supposed to in class, or is there another method I should check?",
+      "chat_attempts": [
+        {
+          "attempt": 1,
+          "status": "finished",
+          "started_at": "2026-09-25T12:56:55.176Z",
+          "finished_at": "2026-09-25T12:57:14.604Z",
+          "duration_ms": 19428,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3124/api/chat",
+            "body": {
+              "cartridge_id": "s3q01",
+              "session_id": "hermes-s3q01-normal-1790340953235",
+              "message": "So I think I did get the quartiles right — Q1 is the median of the lower half (the first 7 values: 10, 12, 14, 14, 14, 15, 15), which is 14, and Q3 is the median of the upper half (the last 7 values: 15, 16, 18, 18, 19, 19, 20), which is 18. That gives IQR = 18 − 14 = 4, so C is false. That makes D the correct answer since the range is 20 − 10 = 10. Did I handle the quartiles the way we're supposed to in class, or is there another method I should check?",
+              "locale": "en"
+            }
+          },
+          "http_status": 200,
+          "raw_body": "{\"response\":\"Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.\",\"progress_label\":\"Step 4/7: Check mean median\",\"input_affordances\":[{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":3,\"total_concepts\":7,\"all_lit\":false,\"session_complete\":false,\"active_step_id\":\"checks_mean_median\",\"move_class\":\"productive\",\"pedagogy_source\":\"contract_guard\",\"kind\":\"completion_concern_unresolved\",\"mode\":\"guardrail\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"development\",\"tutor_provider\":\"hermes_dev\",\"tutor_provider_required\":\"hermes_dev\",\"tutor_configuration\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"tutor_profile\":\"development\",\"reasoning_effort\":\"provider_default\",\"remote_service\":\"nous\",\"synthetic_only\":true},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"understands_goal\":\"LIT\",\"checks_mode\":\"LIT\",\"computes_mean_sum\":\"LIT\",\"checks_mean_median\":\"BLOCKED\",\"checks_iqr\":\"UNLIT\",\"checks_range\":\"UNLIT\",\"identifies_answer\":\"UNLIT\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we need to verify each statement by computing the relevant statistic\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"checks_mode\",\"description\":\"finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"computes_mean_sum\",\"description\":\"adds the 15 data values, often in chunks, to get the total sum 234\",\"turn\":1,\"support_status\":\"independence_unassessed\"}],\"solution_completion\":null,\"verified_solution_results\":[],\"support\":[],\"unassessed\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\"},{\"concept_id\":\"checks_iqr\",\"description\":\"finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false\"},{\"concept_id\":\"checks_range\",\"description\":\"computes range = 20 − 10 = 10 — statement D is true\"},{\"concept_id\":\"identifies_answer\",\"description\":\"selects answer D: The range is 10\"}],\"unresolved_support\":[{\"concept_id\":null,\"description\":\"Learner question unresolved at completion\",\"source_id\":\"completion.open_concern.unresolved\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"The tutor answer to the learner question did not pass validation; the question remains for review\",\"source_id\":\"recovery.open_concern.guard_rejected\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"Learner question unresolved at completion\",\"source_id\":\"completion.open_concern.unresolved\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"The tutor answer to the learner question did not pass validation; the question remains for review\",\"source_id\":\"recovery.open_concern.guard_rejected\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"Learner question remained open after a repeated response\",\"source_id\":\"recovery.open_concern.repeat\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"}],\"follow_up\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"reason\":\"not_assessed_in_this_lesson\"},{\"concept_id\":\"checks_iqr\",\"description\":\"finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false\",\"reason\":\"not_assessed_in_this_lesson\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-09-25T12:55:53.442Z\",\"elapsed_seconds\":81,\"mastery\":{\"evidence_scope\":\"recorded_progress_not_verified_conceptual_understanding\",\"lit\":3,\"total\":7,\"percent\":43,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":\"checks_mean_median\",\"active_concept_description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"pending_evidence_count\":3,\"last_concept_delta\":0},\"turns\":{\"student\":2,\"productive\":2,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":0.67},\"modes\":{\"current\":\"guardrail\",\"counts\":{\"guardrail\":2}},\"interventions\":{\"misconceptions\":0,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":0,\"scaffold_max_tier\":0,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":1.5,\"tutor_question_ratio\":0,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":5499,\"completion_tokens\":728,\"total_tokens\":6227},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":null}},\"graph_delta\":[{\"concept_id\":\"checks_range\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"identifies_answer\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_iqr\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_range\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"}],\"guard_failures\":[\"premature_numeric_affirmation\",\"blocked_future_step_answer_reveal\",\"unfocused_active_step_prompt\",\"repeated_ineffective_tutor_request\"],\"guard_stage\":\"llm_draft+llm_repair+llm_final+draft+final\",\"guard_reply_preview\":\"Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is \",\"guard_reply_previews\":[\"Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is \",\"Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is \",\"Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is \",\"Your question is still open: \\\"Did I handle the quartiles the way we're supposed to in class, or is there another method I should check?\\\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.\",\"Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.\"],\"coherence\":{\"pre_active_step_id\":\"checks_mean_median\",\"post_active_step_id\":\"checks_mean_median\",\"coached_step_id\":\"checks_mean_median\",\"progress_reply_aligned\":true,\"reply_step_aligned\":true,\"cognitive_progress\":true,\"acknowledgement_supported\":false,\"attempt_level\":\"none\",\"attempt_kind\":null},\"usage\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"source\":\"maestro_tutor_chat\"}}",
+          "json": {
+            "response": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+            "progress_label": "Step 4/7: Check mean median",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 3,
+            "total_concepts": 7,
+            "all_lit": false,
+            "session_complete": false,
+            "active_step_id": "checks_mean_median",
+            "move_class": "productive",
+            "pedagogy_source": "contract_guard",
+            "kind": "completion_concern_unresolved",
+            "mode": "guardrail",
+            "meta": {
+              "locale": "en",
+              "tutor_profile": "development",
+              "tutor_provider": "hermes_dev",
+              "tutor_provider_required": "hermes_dev",
+              "tutor_configuration": {
+                "provider": "hermes_dev",
+                "model": "upstage/solar-pro4:free",
+                "tutor_profile": "development",
+                "reasoning_effort": "provider_default",
+                "remote_service": "nous",
+                "synthetic_only": true
+              },
+              "degraded": false,
+              "orchestrator": "phase"
+            },
+            "concept_states": {
+              "understands_goal": "LIT",
+              "checks_mode": "LIT",
+              "computes_mean_sum": "LIT",
+              "checks_mean_median": "BLOCKED",
+              "checks_iqr": "UNLIT",
+              "checks_range": "UNLIT",
+              "identifies_answer": "UNLIT"
+            },
+            "analytics": {
+              "tutor_debrief": {
+                "demonstrated": [
+                  {
+                    "concept_id": "understands_goal",
+                    "description": "understands we need to verify each statement by computing the relevant statistic",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "checks_mode",
+                    "description": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "computes_mean_sum",
+                    "description": "adds the 15 data values, often in chunks, to get the total sum 234",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  }
+                ],
+                "solution_completion": null,
+                "verified_solution_results": [],
+                "support": [],
+                "unassessed": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false"
+                  },
+                  {
+                    "concept_id": "checks_iqr",
+                    "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false"
+                  },
+                  {
+                    "concept_id": "checks_range",
+                    "description": "computes range = 20 − 10 = 10 — statement D is true"
+                  },
+                  {
+                    "concept_id": "identifies_answer",
+                    "description": "selects answer D: The range is 10"
+                  }
+                ],
+                "unresolved_support": [
+                  {
+                    "concept_id": null,
+                    "description": "Learner question unresolved at completion",
+                    "source_id": "completion.open_concern.unresolved",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+                    "source_id": "recovery.open_concern.guard_rejected",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "Learner question unresolved at completion",
+                    "source_id": "completion.open_concern.unresolved",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+                    "source_id": "recovery.open_concern.guard_rejected",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "Learner question remained open after a repeated response",
+                    "source_id": "recovery.open_concern.repeat",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  }
+                ],
+                "follow_up": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                    "reason": "not_assessed_in_this_lesson"
+                  },
+                  {
+                    "concept_id": "checks_iqr",
+                    "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false",
+                    "reason": "not_assessed_in_this_lesson"
+                  }
+                ],
+                "interpretation_uncertainty_count": 0,
+                "coverage": "recorded_events_only_not_causal_or_exhaustive"
+              },
+              "started_at": "2026-09-25T12:55:53.442Z",
+              "elapsed_seconds": 81,
+              "mastery": {
+                "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+                "lit": 3,
+                "total": 7,
+                "percent": 43,
+                "completed": false,
+                "completion_turn": null,
+                "active_concept_id": "checks_mean_median",
+                "active_concept_description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                "pending_evidence_count": 3,
+                "last_concept_delta": 0
+              },
+              "turns": {
+                "student": 2,
+                "productive": 2,
+                "idle": 0,
+                "idle_ratio": 0,
+                "current_idle_streak": 0,
+                "max_idle_streak": 0,
+                "turns_per_lit_concept": 0.67
+              },
+              "modes": {
+                "current": "guardrail",
+                "counts": {
+                  "guardrail": 2
+                }
+              },
+              "interventions": {
+                "misconceptions": 0,
+                "tutor_uncertainty": 0,
+                "tutor_uncertainty_streak": 0,
+                "scaffolds": 0,
+                "scaffold_max_tier": 0,
+                "engagement_triggers": 0
+              },
+              "quality": {
+                "concepts_per_turn": 1.5,
+                "tutor_question_ratio": 0,
+                "desync_events": 0,
+                "leakage_redactions": 0,
+                "idle_ratio_status": "pass",
+                "max_idle_streak_status": "pass"
+              },
+              "usage_totals": {
+                "prompt_tokens": 5499,
+                "completion_tokens": 728,
+                "total_tokens": 6227
+              },
+              "last_turn_flags": {
+                "desync": false,
+                "scaffold_level": null
+              }
+            },
+            "graph_delta": [
+              {
+                "concept_id": "checks_range",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_iqr",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_range",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              }
+            ],
+            "guard_failures": [
+              "premature_numeric_affirmation",
+              "blocked_future_step_answer_reveal",
+              "unfocused_active_step_prompt",
+              "repeated_ineffective_tutor_request"
+            ],
+            "guard_stage": "llm_draft+llm_repair+llm_final+draft+final",
+            "guard_reply_preview": "Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is ",
+            "guard_reply_previews": [
+              "Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is ",
+              "Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is ",
+              "Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is ",
+              "Your question is still open: \"Did I handle the quartiles the way we're supposed to in class, or is there another method I should check?\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.",
+              "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+            ],
+            "coherence": {
+              "pre_active_step_id": "checks_mean_median",
+              "post_active_step_id": "checks_mean_median",
+              "coached_step_id": "checks_mean_median",
+              "progress_reply_aligned": true,
+              "reply_step_aligned": true,
+              "cognitive_progress": true,
+              "acknowledgement_supported": false,
+              "attempt_level": "none",
+              "attempt_kind": null
+            },
+            "usage": {
+              "provider": "hermes_dev",
+              "model": "upstage/solar-pro4:free",
+              "source": "maestro_tutor_chat"
+            }
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": false
+        }
+      ],
+      "state_before": {
+        "lit_count": 3,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "checks_mode": "LIT",
+          "computes_mean_sum": "LIT",
+          "checks_mean_median": "BLOCKED",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "active_step_id": "checks_mean_median"
+      },
+      "state_after": {
+        "lit_count": 3,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "checks_mode": "LIT",
+          "computes_mean_sum": "LIT",
+          "checks_mean_median": "BLOCKED",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "active_step_id": "checks_mean_median"
+      },
+      "tutor_response": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "retries_after_recoverable_503": 0,
+      "http_status": 200,
+      "graph_advanced": false,
+      "active_step_id": "checks_mean_median",
+      "progress_label": "Step 4/7: Check mean median",
+      "move_class": "productive",
+      "mode": "guardrail",
+      "pedagogy_source": "contract_guard",
+      "guard_failures": [
+        "premature_numeric_affirmation",
+        "blocked_future_step_answer_reveal",
+        "unfocused_active_step_prompt",
+        "repeated_ineffective_tutor_request"
+      ],
+      "guard_stage": "llm_draft+llm_repair+llm_final+draft+final",
+      "guard_reply_preview": "Your quartile split is exactly right for the method where the median itself is left out of both halves. With 15 values, the 8th value (15) is the median, so the lower half is the first 7 values and the upper half is the last 7 values. The median of each half gives Q1 = 14 and Q3 = 18, so IQR = 18 − 14 = 4. That makes C false, and D (range = 20 − 10 = 10) is ",
+      "usage": {
+        "provider": "hermes_dev",
+        "model": "upstage/solar-pro4:free",
+        "source": "maestro_tutor_chat"
+      }
+    },
+    {
+      "n": 3,
+      "status": "complete",
+      "started_at": "2026-09-25T12:57:14.610Z",
+      "finished_at": "2026-09-25T12:57:39.171Z",
+      "duration_ms": 24565,
+      "learner_prompt_sha256": "d4d1196768b44f676bc5f8349024d48bcb78cc59923142cd5c2e6227e4deffa3",
+      "learner_generation": {
+        "ok": true,
+        "command": {
+          "executable": "C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe",
+          "args": [
+            "-z",
+            "[PROMPT_REDACTED_FROM_COMMAND]",
+            "-m",
+            "upstage/solar-pro4:free",
+            "--ignore-rules",
+            "--cli",
+            "chat"
+          ]
+        },
+        "started_at": "2026-09-25T12:57:14.614Z",
+        "finished_at": "2026-09-25T12:57:31.262Z",
+        "duration_ms": 16648,
+        "exit_status": 0,
+        "signal": null,
+        "raw_stdout": "So just to confirm before I finalize: my method for the quartiles was to split the 15 values into the lower 7 and upper 7, then take the median of each half (Q1 = 14, Q3 = 18), giving IQR = 4. Is that the method we're supposed to use in class, or is there a different way to find Q1 and Q3 that I should double-check?\r\n",
+        "raw_stderr": "",
+        "text": "So just to confirm before I finalize: my method for the quartiles was to split the 15 values into the lower 7 and upper 7, then take the median of each half (Q1 = 14, Q3 = 18), giving IQR = 4. Is that the method we're supposed to use in class, or is there a different way to find Q1 and Q3 that I should double-check?",
+        "error": null
+      },
+      "submitted_message": "So just to confirm before I finalize: my method for the quartiles was to split the 15 values into the lower 7 and upper 7, then take the median of each half (Q1 = 14, Q3 = 18), giving IQR = 4. Is that the method we're supposed to use in class, or is there a different way to find Q1 and Q3 that I should double-check?",
+      "chat_attempts": [
+        {
+          "attempt": 1,
+          "status": "finished",
+          "started_at": "2026-09-25T12:57:31.272Z",
+          "finished_at": "2026-09-25T12:57:39.171Z",
+          "duration_ms": 7899,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3124/api/chat",
+            "body": {
+              "cartridge_id": "s3q01",
+              "session_id": "hermes-s3q01-normal-1790340953235",
+              "message": "So just to confirm before I finalize: my method for the quartiles was to split the 15 values into the lower 7 and upper 7, then take the median of each half (Q1 = 14, Q3 = 18), giving IQR = 4. Is that the method we're supposed to use in class, or is there a different way to find Q1 and Q3 that I should double-check?",
+              "locale": "en"
+            }
+          },
+          "http_status": 200,
+          "raw_body": "{\"response\":\"After dividing 234 by 15, what are the mean and median, and are they equal?\",\"progress_label\":\"Step 4/7: Check mean median\",\"input_affordances\":[{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":3,\"total_concepts\":7,\"all_lit\":false,\"session_complete\":false,\"active_step_id\":\"checks_mean_median\",\"move_class\":\"productive\",\"pedagogy_source\":\"contract_guard\",\"kind\":\"chat\",\"mode\":\"guardrail\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"development\",\"tutor_provider\":\"hermes_dev\",\"tutor_provider_required\":\"hermes_dev\",\"tutor_configuration\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"tutor_profile\":\"development\",\"reasoning_effort\":\"provider_default\",\"remote_service\":\"nous\",\"synthetic_only\":true},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"understands_goal\":\"LIT\",\"checks_mode\":\"LIT\",\"computes_mean_sum\":\"LIT\",\"checks_mean_median\":\"BLOCKED\",\"checks_iqr\":\"UNLIT\",\"checks_range\":\"UNLIT\",\"identifies_answer\":\"UNLIT\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we need to verify each statement by computing the relevant statistic\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"checks_mode\",\"description\":\"finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"computes_mean_sum\",\"description\":\"adds the 15 data values, often in chunks, to get the total sum 234\",\"turn\":1,\"support_status\":\"independence_unassessed\"}],\"solution_completion\":null,\"verified_solution_results\":[],\"support\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"source_id\":null,\"turn\":3,\"type\":\"scaffold\",\"scaffold_level\":3,\"subsequent_evidence_turn\":null}],\"unassessed\":[{\"concept_id\":\"checks_iqr\",\"description\":\"finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false\"},{\"concept_id\":\"checks_range\",\"description\":\"computes range = 20 − 10 = 10 — statement D is true\"},{\"concept_id\":\"identifies_answer\",\"description\":\"selects answer D: The range is 10\"}],\"unresolved_support\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\"},{\"concept_id\":null,\"description\":\"Learner question unresolved at completion\",\"source_id\":\"completion.open_concern.unresolved\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"The tutor answer to the learner question did not pass validation; the question remains for review\",\"source_id\":\"recovery.open_concern.guard_rejected\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"Learner question unresolved at completion\",\"source_id\":\"completion.open_concern.unresolved\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"The tutor answer to the learner question did not pass validation; the question remains for review\",\"source_id\":\"recovery.open_concern.guard_rejected\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"Learner question remained open after a repeated response\",\"source_id\":\"recovery.open_concern.repeat\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"}],\"follow_up\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"reason\":\"check_independent_application_after_support\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-09-25T12:55:53.442Z\",\"elapsed_seconds\":106,\"mastery\":{\"evidence_scope\":\"recorded_progress_not_verified_conceptual_understanding\",\"lit\":3,\"total\":7,\"percent\":43,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":\"checks_mean_median\",\"active_concept_description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"pending_evidence_count\":3,\"last_concept_delta\":0},\"turns\":{\"student\":3,\"productive\":3,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":1},\"modes\":{\"current\":\"guardrail\",\"counts\":{\"guardrail\":3}},\"interventions\":{\"misconceptions\":0,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":1,\"scaffold_max_tier\":3,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":1,\"tutor_question_ratio\":0.333,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":7622,\"completion_tokens\":798,\"total_tokens\":8420},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":3}},\"graph_delta\":[{\"concept_id\":\"checks_range\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"identifies_answer\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_iqr\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_range\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"}],\"guard_failures\":[],\"guard_stage\":null,\"guard_reply_preview\":null,\"guard_reply_previews\":[],\"coherence\":{\"pre_active_step_id\":\"checks_mean_median\",\"post_active_step_id\":\"checks_mean_median\",\"coached_step_id\":\"checks_mean_median\",\"progress_reply_aligned\":true,\"reply_step_aligned\":true,\"cognitive_progress\":true,\"acknowledgement_supported\":false,\"attempt_level\":\"none\",\"attempt_kind\":\"unverified_task\"},\"usage\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"source\":\"maestro_tutor_chat\"}}",
+          "json": {
+            "response": "After dividing 234 by 15, what are the mean and median, and are they equal?",
+            "progress_label": "Step 4/7: Check mean median",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 3,
+            "total_concepts": 7,
+            "all_lit": false,
+            "session_complete": false,
+            "active_step_id": "checks_mean_median",
+            "move_class": "productive",
+            "pedagogy_source": "contract_guard",
+            "kind": "chat",
+            "mode": "guardrail",
+            "meta": {
+              "locale": "en",
+              "tutor_profile": "development",
+              "tutor_provider": "hermes_dev",
+              "tutor_provider_required": "hermes_dev",
+              "tutor_configuration": {
+                "provider": "hermes_dev",
+                "model": "upstage/solar-pro4:free",
+                "tutor_profile": "development",
+                "reasoning_effort": "provider_default",
+                "remote_service": "nous",
+                "synthetic_only": true
+              },
+              "degraded": false,
+              "orchestrator": "phase"
+            },
+            "concept_states": {
+              "understands_goal": "LIT",
+              "checks_mode": "LIT",
+              "computes_mean_sum": "LIT",
+              "checks_mean_median": "BLOCKED",
+              "checks_iqr": "UNLIT",
+              "checks_range": "UNLIT",
+              "identifies_answer": "UNLIT"
+            },
+            "analytics": {
+              "tutor_debrief": {
+                "demonstrated": [
+                  {
+                    "concept_id": "understands_goal",
+                    "description": "understands we need to verify each statement by computing the relevant statistic",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "checks_mode",
+                    "description": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "computes_mean_sum",
+                    "description": "adds the 15 data values, often in chunks, to get the total sum 234",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  }
+                ],
+                "solution_completion": null,
+                "verified_solution_results": [],
+                "support": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                    "source_id": null,
+                    "turn": 3,
+                    "type": "scaffold",
+                    "scaffold_level": 3,
+                    "subsequent_evidence_turn": null
+                  }
+                ],
+                "unassessed": [
+                  {
+                    "concept_id": "checks_iqr",
+                    "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false"
+                  },
+                  {
+                    "concept_id": "checks_range",
+                    "description": "computes range = 20 − 10 = 10 — statement D is true"
+                  },
+                  {
+                    "concept_id": "identifies_answer",
+                    "description": "selects answer D: The range is 10"
+                  }
+                ],
+                "unresolved_support": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "Learner question unresolved at completion",
+                    "source_id": "completion.open_concern.unresolved",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+                    "source_id": "recovery.open_concern.guard_rejected",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "Learner question unresolved at completion",
+                    "source_id": "completion.open_concern.unresolved",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+                    "source_id": "recovery.open_concern.guard_rejected",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "Learner question remained open after a repeated response",
+                    "source_id": "recovery.open_concern.repeat",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  }
+                ],
+                "follow_up": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                    "reason": "check_independent_application_after_support"
+                  }
+                ],
+                "interpretation_uncertainty_count": 0,
+                "coverage": "recorded_events_only_not_causal_or_exhaustive"
+              },
+              "started_at": "2026-09-25T12:55:53.442Z",
+              "elapsed_seconds": 106,
+              "mastery": {
+                "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+                "lit": 3,
+                "total": 7,
+                "percent": 43,
+                "completed": false,
+                "completion_turn": null,
+                "active_concept_id": "checks_mean_median",
+                "active_concept_description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                "pending_evidence_count": 3,
+                "last_concept_delta": 0
+              },
+              "turns": {
+                "student": 3,
+                "productive": 3,
+                "idle": 0,
+                "idle_ratio": 0,
+                "current_idle_streak": 0,
+                "max_idle_streak": 0,
+                "turns_per_lit_concept": 1
+              },
+              "modes": {
+                "current": "guardrail",
+                "counts": {
+                  "guardrail": 3
+                }
+              },
+              "interventions": {
+                "misconceptions": 0,
+                "tutor_uncertainty": 0,
+                "tutor_uncertainty_streak": 0,
+                "scaffolds": 1,
+                "scaffold_max_tier": 3,
+                "engagement_triggers": 0
+              },
+              "quality": {
+                "concepts_per_turn": 1,
+                "tutor_question_ratio": 0.333,
+                "desync_events": 0,
+                "leakage_redactions": 0,
+                "idle_ratio_status": "pass",
+                "max_idle_streak_status": "pass"
+              },
+              "usage_totals": {
+                "prompt_tokens": 7622,
+                "completion_tokens": 798,
+                "total_tokens": 8420
+              },
+              "last_turn_flags": {
+                "desync": false,
+                "scaffold_level": 3
+              }
+            },
+            "graph_delta": [
+              {
+                "concept_id": "checks_range",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_iqr",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_range",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              }
+            ],
+            "guard_failures": [],
+            "guard_stage": null,
+            "guard_reply_preview": null,
+            "guard_reply_previews": [],
+            "coherence": {
+              "pre_active_step_id": "checks_mean_median",
+              "post_active_step_id": "checks_mean_median",
+              "coached_step_id": "checks_mean_median",
+              "progress_reply_aligned": true,
+              "reply_step_aligned": true,
+              "cognitive_progress": true,
+              "acknowledgement_supported": false,
+              "attempt_level": "none",
+              "attempt_kind": "unverified_task"
+            },
+            "usage": {
+              "provider": "hermes_dev",
+              "model": "upstage/solar-pro4:free",
+              "source": "maestro_tutor_chat"
+            }
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": false
+        }
+      ],
+      "state_before": {
+        "lit_count": 3,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "checks_mode": "LIT",
+          "computes_mean_sum": "LIT",
+          "checks_mean_median": "BLOCKED",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "active_step_id": "checks_mean_median"
+      },
+      "state_after": {
+        "lit_count": 3,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "checks_mode": "LIT",
+          "computes_mean_sum": "LIT",
+          "checks_mean_median": "BLOCKED",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "active_step_id": "checks_mean_median"
+      },
+      "tutor_response": "After dividing 234 by 15, what are the mean and median, and are they equal?",
+      "retries_after_recoverable_503": 0,
+      "http_status": 200,
+      "graph_advanced": false,
+      "active_step_id": "checks_mean_median",
+      "progress_label": "Step 4/7: Check mean median",
+      "move_class": "productive",
+      "mode": "guardrail",
+      "pedagogy_source": "contract_guard",
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "usage": {
+        "provider": "hermes_dev",
+        "model": "upstage/solar-pro4:free",
+        "source": "maestro_tutor_chat"
+      }
+    },
+    {
+      "n": 4,
+      "status": "complete",
+      "started_at": "2026-09-25T12:57:39.179Z",
+      "finished_at": "2026-09-25T12:58:04.795Z",
+      "duration_ms": 25621,
+      "learner_prompt_sha256": "5c1e022e3914f3252c90e2586fadd01805423be27aaea64a478678175ece3e9b",
+      "learner_generation": {
+        "ok": true,
+        "command": {
+          "executable": "C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe",
+          "args": [
+            "-z",
+            "[PROMPT_REDACTED_FROM_COMMAND]",
+            "-m",
+            "upstage/solar-pro4:free",
+            "--ignore-rules",
+            "--cli",
+            "chat"
+          ]
+        },
+        "started_at": "2026-09-25T12:57:39.183Z",
+        "finished_at": "2026-09-25T12:58:01.292Z",
+        "duration_ms": 22109,
+        "exit_status": 0,
+        "signal": null,
+        "raw_stdout": "I recalculated: 10+12 = 22, plus three 14s (42) = 64, plus four 15s (60) = 124, plus 16 = 140, plus two 18s (36) = 176, plus two 19s (38) = 214, plus 20 = 234. Then 234 ÷ 15 = 15.6, so the mean is 15.6. The median is the 8th value in the ordered list, which is 15. So mean (15.6) ≠ median (15). Did I make an arithmetic error somewhere, because it seems to me they're still not equal?\r\n",
+        "raw_stderr": "",
+        "text": "I recalculated: 10+12 = 22, plus three 14s (42) = 64, plus four 15s (60) = 124, plus 16 = 140, plus two 18s (36) = 176, plus two 19s (38) = 214, plus 20 = 234. Then 234 ÷ 15 = 15.6, so the mean is 15.6. The median is the 8th value in the ordered list, which is 15. So mean (15.6) ≠ median (15). Did I make an arithmetic error somewhere, because it seems to me they're still not equal?",
+        "error": null
+      },
+      "submitted_message": "I recalculated: 10+12 = 22, plus three 14s (42) = 64, plus four 15s (60) = 124, plus 16 = 140, plus two 18s (36) = 176, plus two 19s (38) = 214, plus 20 = 234. Then 234 ÷ 15 = 15.6, so the mean is 15.6. The median is the 8th value in the ordered list, which is 15. So mean (15.6) ≠ median (15). Did I make an arithmetic error somewhere, because it seems to me they're still not equal?",
+      "chat_attempts": [
+        {
+          "attempt": 1,
+          "status": "finished",
+          "started_at": "2026-09-25T12:58:01.304Z",
+          "finished_at": "2026-09-25T12:58:04.795Z",
+          "duration_ms": 3491,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3124/api/chat",
+            "body": {
+              "cartridge_id": "s3q01",
+              "session_id": "hermes-s3q01-normal-1790340953235",
+              "message": "I recalculated: 10+12 = 22, plus three 14s (42) = 64, plus four 15s (60) = 124, plus 16 = 140, plus two 18s (36) = 176, plus two 19s (38) = 214, plus 20 = 234. Then 234 ÷ 15 = 15.6, so the mean is 15.6. The median is the 8th value in the ordered list, which is 15. So mean (15.6) ≠ median (15). Did I make an arithmetic error somewhere, because it seems to me they're still not equal?",
+              "locale": "en"
+            }
+          },
+          "http_status": 200,
+          "raw_body": "{\"response\":\"The total of all 15 values is 234.\",\"progress_label\":\"Complete\",\"input_affordances\":[{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":7,\"total_concepts\":7,\"all_lit\":true,\"session_complete\":false,\"active_step_id\":null,\"move_class\":\"productive\",\"pedagogy_source\":\"authored_selection\",\"kind\":\"chat\",\"mode\":\"clarification\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"development\",\"tutor_provider\":\"hermes_dev\",\"tutor_provider_required\":\"hermes_dev\",\"tutor_configuration\":{\"provider\":\"hermes_dev\",\"model\":\"upstage/solar-pro4:free\",\"tutor_profile\":\"development\",\"reasoning_effort\":\"provider_default\",\"remote_service\":\"nous\",\"synthetic_only\":true},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"understands_goal\":\"LIT\",\"checks_mode\":\"LIT\",\"computes_mean_sum\":\"LIT\",\"checks_mean_median\":\"LIT\",\"checks_iqr\":\"LIT\",\"checks_range\":\"LIT\",\"identifies_answer\":\"LIT\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we need to verify each statement by computing the relevant statistic\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"checks_mode\",\"description\":\"finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"computes_mean_sum\",\"description\":\"adds the 15 data values, often in chunks, to get the total sum 234\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"turn\":4,\"support_status\":\"evidence_after_logged_support\"},{\"concept_id\":\"checks_iqr\",\"description\":\"finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false\",\"turn\":4,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"checks_range\",\"description\":\"computes range = 20 − 10 = 10 — statement D is true\",\"turn\":4,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"identifies_answer\",\"description\":\"selects answer D: The range is 10\",\"turn\":4,\"support_status\":\"independence_unassessed\"}],\"solution_completion\":null,\"verified_solution_results\":[],\"support\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"source_id\":null,\"turn\":3,\"type\":\"scaffold\",\"scaffold_level\":3,\"subsequent_evidence_turn\":4},{\"concept_id\":\"computes_mean_sum\",\"description\":\"adds the 15 data values, often in chunks, to get the total sum 234\",\"source_id\":\"concepts.computes_mean_sum.numeric_validation.feedback_if_wrong\",\"turn\":4,\"type\":\"teaching_support\",\"scaffold_level\":null,\"subsequent_evidence_turn\":null}],\"unassessed\":[],\"unresolved_support\":[{\"concept_id\":null,\"description\":\"Learner question unresolved at completion\",\"source_id\":\"completion.open_concern.unresolved\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"The tutor answer to the learner question did not pass validation; the question remains for review\",\"source_id\":\"recovery.open_concern.guard_rejected\",\"turn\":1,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"Learner question unresolved at completion\",\"source_id\":\"completion.open_concern.unresolved\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"The tutor answer to the learner question did not pass validation; the question remains for review\",\"source_id\":\"recovery.open_concern.guard_rejected\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"},{\"concept_id\":null,\"description\":\"Learner question remained open after a repeated response\",\"source_id\":\"recovery.open_concern.repeat\",\"turn\":2,\"reason\":\"tutor_support_unavailable\"}],\"follow_up\":[{\"concept_id\":\"checks_mean_median\",\"description\":\"computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false\",\"reason\":\"check_independent_application_after_support\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-09-25T12:55:53.442Z\",\"elapsed_seconds\":131,\"mastery\":{\"evidence_scope\":\"recorded_progress_not_verified_conceptual_understanding\",\"lit\":7,\"total\":7,\"percent\":100,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":null,\"active_concept_description\":null,\"pending_evidence_count\":0,\"last_concept_delta\":4},\"turns\":{\"student\":4,\"productive\":4,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":0.57},\"modes\":{\"current\":\"clarification\",\"counts\":{\"guardrail\":3,\"clarification\":1}},\"interventions\":{\"misconceptions\":1,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":1,\"scaffold_max_tier\":3,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":1.75,\"tutor_question_ratio\":0.25,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":7622,\"completion_tokens\":798,\"total_tokens\":8420},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":null}},\"graph_delta\":[{\"concept_id\":\"checks_range\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"identifies_answer\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_iqr\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_range\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"checks_mean_median\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"keyword\"},{\"concept_id\":\"checks_iqr\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"},{\"concept_id\":\"checks_range\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"},{\"concept_id\":\"identifies_answer\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"}],\"guard_failures\":[],\"guard_stage\":null,\"guard_reply_preview\":null,\"guard_reply_previews\":[],\"coherence\":{\"pre_active_step_id\":\"checks_mean_median\",\"post_active_step_id\":null,\"coached_step_id\":\"computes_mean_sum\",\"progress_reply_aligned\":true,\"reply_step_aligned\":false,\"cognitive_progress\":true,\"acknowledgement_supported\":true,\"attempt_level\":\"none\",\"attempt_kind\":null},\"usage\":null}",
+          "json": {
+            "response": "The total of all 15 values is 234.",
+            "progress_label": "Complete",
+            "input_affordances": [
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 7,
+            "total_concepts": 7,
+            "all_lit": true,
+            "session_complete": false,
+            "active_step_id": null,
+            "move_class": "productive",
+            "pedagogy_source": "authored_selection",
+            "kind": "chat",
+            "mode": "clarification",
+            "meta": {
+              "locale": "en",
+              "tutor_profile": "development",
+              "tutor_provider": "hermes_dev",
+              "tutor_provider_required": "hermes_dev",
+              "tutor_configuration": {
+                "provider": "hermes_dev",
+                "model": "upstage/solar-pro4:free",
+                "tutor_profile": "development",
+                "reasoning_effort": "provider_default",
+                "remote_service": "nous",
+                "synthetic_only": true
+              },
+              "degraded": false,
+              "orchestrator": "phase"
+            },
+            "concept_states": {
+              "understands_goal": "LIT",
+              "checks_mode": "LIT",
+              "computes_mean_sum": "LIT",
+              "checks_mean_median": "LIT",
+              "checks_iqr": "LIT",
+              "checks_range": "LIT",
+              "identifies_answer": "LIT"
+            },
+            "analytics": {
+              "tutor_debrief": {
+                "demonstrated": [
+                  {
+                    "concept_id": "understands_goal",
+                    "description": "understands we need to verify each statement by computing the relevant statistic",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "checks_mode",
+                    "description": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "computes_mean_sum",
+                    "description": "adds the 15 data values, often in chunks, to get the total sum 234",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                    "turn": 4,
+                    "support_status": "evidence_after_logged_support"
+                  },
+                  {
+                    "concept_id": "checks_iqr",
+                    "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false",
+                    "turn": 4,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "checks_range",
+                    "description": "computes range = 20 − 10 = 10 — statement D is true",
+                    "turn": 4,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "identifies_answer",
+                    "description": "selects answer D: The range is 10",
+                    "turn": 4,
+                    "support_status": "independence_unassessed"
+                  }
+                ],
+                "solution_completion": null,
+                "verified_solution_results": [],
+                "support": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                    "source_id": null,
+                    "turn": 3,
+                    "type": "scaffold",
+                    "scaffold_level": 3,
+                    "subsequent_evidence_turn": 4
+                  },
+                  {
+                    "concept_id": "computes_mean_sum",
+                    "description": "adds the 15 data values, often in chunks, to get the total sum 234",
+                    "source_id": "concepts.computes_mean_sum.numeric_validation.feedback_if_wrong",
+                    "turn": 4,
+                    "type": "teaching_support",
+                    "scaffold_level": null,
+                    "subsequent_evidence_turn": null
+                  }
+                ],
+                "unassessed": [],
+                "unresolved_support": [
+                  {
+                    "concept_id": null,
+                    "description": "Learner question unresolved at completion",
+                    "source_id": "completion.open_concern.unresolved",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+                    "source_id": "recovery.open_concern.guard_rejected",
+                    "turn": 1,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "Learner question unresolved at completion",
+                    "source_id": "completion.open_concern.unresolved",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "The tutor answer to the learner question did not pass validation; the question remains for review",
+                    "source_id": "recovery.open_concern.guard_rejected",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  },
+                  {
+                    "concept_id": null,
+                    "description": "Learner question remained open after a repeated response",
+                    "source_id": "recovery.open_concern.repeat",
+                    "turn": 2,
+                    "reason": "tutor_support_unavailable"
+                  }
+                ],
+                "follow_up": [
+                  {
+                    "concept_id": "checks_mean_median",
+                    "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+                    "reason": "check_independent_application_after_support"
+                  }
+                ],
+                "interpretation_uncertainty_count": 0,
+                "coverage": "recorded_events_only_not_causal_or_exhaustive"
+              },
+              "started_at": "2026-09-25T12:55:53.442Z",
+              "elapsed_seconds": 131,
+              "mastery": {
+                "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+                "lit": 7,
+                "total": 7,
+                "percent": 100,
+                "completed": false,
+                "completion_turn": null,
+                "active_concept_id": null,
+                "active_concept_description": null,
+                "pending_evidence_count": 0,
+                "last_concept_delta": 4
+              },
+              "turns": {
+                "student": 4,
+                "productive": 4,
+                "idle": 0,
+                "idle_ratio": 0,
+                "current_idle_streak": 0,
+                "max_idle_streak": 0,
+                "turns_per_lit_concept": 0.57
+              },
+              "modes": {
+                "current": "clarification",
+                "counts": {
+                  "guardrail": 3,
+                  "clarification": 1
+                }
+              },
+              "interventions": {
+                "misconceptions": 1,
+                "tutor_uncertainty": 0,
+                "tutor_uncertainty_streak": 0,
+                "scaffolds": 1,
+                "scaffold_max_tier": 3,
+                "engagement_triggers": 0
+              },
+              "quality": {
+                "concepts_per_turn": 1.75,
+                "tutor_question_ratio": 0.25,
+                "desync_events": 0,
+                "leakage_redactions": 0,
+                "idle_ratio_status": "pass",
+                "max_idle_streak_status": "pass"
+              },
+              "usage_totals": {
+                "prompt_tokens": 7622,
+                "completion_tokens": 798,
+                "total_tokens": 8420
+              },
+              "last_turn_flags": {
+                "desync": false,
+                "scaffold_level": null
+              }
+            },
+            "graph_delta": [
+              {
+                "concept_id": "checks_range",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_iqr",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_range",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "checks_mean_median",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "keyword"
+              },
+              {
+                "concept_id": "checks_iqr",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              },
+              {
+                "concept_id": "checks_range",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              }
+            ],
+            "guard_failures": [],
+            "guard_stage": null,
+            "guard_reply_preview": null,
+            "guard_reply_previews": [],
+            "coherence": {
+              "pre_active_step_id": "checks_mean_median",
+              "post_active_step_id": null,
+              "coached_step_id": "computes_mean_sum",
+              "progress_reply_aligned": true,
+              "reply_step_aligned": false,
+              "cognitive_progress": true,
+              "acknowledgement_supported": true,
+              "attempt_level": "none",
+              "attempt_kind": null
+            },
+            "usage": null
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": false
+        }
+      ],
+      "state_before": {
+        "lit_count": 3,
+        "total_concepts": 7,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "checks_mode": "LIT",
+          "computes_mean_sum": "LIT",
+          "checks_mean_median": "BLOCKED",
+          "checks_iqr": "UNLIT",
+          "checks_range": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "active_step_id": "checks_mean_median"
+      },
+      "state_after": {
+        "lit_count": 7,
+        "total_concepts": 7,
+        "all_lit": true,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "checks_mode": "LIT",
+          "computes_mean_sum": "LIT",
+          "checks_mean_median": "LIT",
+          "checks_iqr": "LIT",
+          "checks_range": "LIT",
+          "identifies_answer": "LIT"
+        },
+        "active_step_id": null
+      },
+      "tutor_response": "The total of all 15 values is 234.",
+      "retries_after_recoverable_503": 0,
+      "http_status": 200,
+      "graph_advanced": true,
+      "active_step_id": null,
+      "progress_label": "Complete",
+      "move_class": "productive",
+      "mode": "clarification",
+      "pedagogy_source": "authored_selection",
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "usage": null
+    }
+  ],
+  "errors": [],
+  "checkpoint": {
+    "sequence": 31,
+    "stage": "finished:completed",
+    "at": "2026-09-25T12:58:04.805Z"
+  },
+  "active_external_call": null,
+  "turn_count": 4,
+  "concepts_lit": 7,
+  "completed": true
+}

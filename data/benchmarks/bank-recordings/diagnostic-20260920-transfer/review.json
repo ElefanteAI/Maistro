@@ -1,0 +1,43 @@
+{
+  "schema": "maestro-diagnostic-review-v1",
+  "purpose": "documentation_audit",
+  "qualification": false,
+  "reviewed_on": "2026-09-20",
+  "runtime_sha256": "c80855ed5a42a735b46d6d442cfbd6412ec630e50722fb09ab0df7f1cb77925a",
+  "reviewers": [
+    "root orchestrator; full saved transcript and authenticated export",
+    "promotion_gate: independent Sol findings reviewed and corrected against decisive evidence"
+  ],
+  "cases": [
+    {
+      "question_id": "s4q06",
+      "persona": "challenger",
+      "transcript_file": "s4q06_challenger.json",
+      "transcript_sha256": "0ecbae9336a00917d6e38517efbb9e9b225bbd30ca3605b48ea3c25f8b81932b",
+      "tutor_file": "s4q06_challenger.tutor.json",
+      "tutor_sha256": "0234283aac7840139e2e1c66b981d85af486362687e95da0763aea97792e3b39",
+      "verdict": "DIAGNOSTIC_REPORTING_DEFECT; NOT_ACCEPTED_FOR_RELEASE",
+      "findings": [
+        {
+          "status": "confirmed",
+          "owner": "completion event / Tutor analytics",
+          "evidence": "T2 says the naming-vertices concern cannot be explained from available source support. Export labels completion.open_concern.unresolved as Explanation supplied at turn 1, while also recording unresolved_support. Audit source meaning and turn ownership; do not hide the concern."
+        },
+        {
+          "status": "confirmed_noncritical_unless_persistent",
+          "evidence": "T1 retains five concepts including inverse sine, but the visible reply re-asks inverse sine and uses 'what order' in this triangle lesson. T2 then closes. One recovered redundant follow-up is not evidence of a persistent loop; it is not exemplary teaching either."
+        },
+        {
+          "status": "retracted_diagnosis",
+          "evidence": "The proposed affirmedMcOptionLetters shortcut matches A in 'so A ≈49', not the final choice phrase; it also matches A≈20 without a selected option. Do not award final-answer credit from this symbol hit or add phrase aliases."
+        },
+        {
+          "status": "coverage_limit",
+          "evidence": "Both responses record mode local-fallback, with null per-turn usage and export totals of zero. The pinned model identity is attested, but this lesson does not establish model-generated teaching quality. It exercises the integrated source-selected route."
+        }
+      ],
+      "limits": "Two-turn diagnostic, not a 96-case acceptance claim. No new live test or product change in this audit."
+    }
+  ],
+  "next": "Follow docs/development/current-work.md: repair truthful event/report projection first; preserve exact regression and actual assistance negative controls; assess remaining flow by impact, then frozen student-only Hermes testing with independent review."
+}

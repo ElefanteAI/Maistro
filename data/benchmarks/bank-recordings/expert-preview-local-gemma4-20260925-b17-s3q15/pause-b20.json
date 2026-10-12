@@ -1,0 +1,14 @@
+{
+  "schema": "maestro-hermes-run-pause-v1",
+  "authorization": "authorization-b20.json",
+  "status": "INTERRUPTED_NOT_ACCEPTED",
+  "lesson": "data/benchmarks/lessons/s3q15_misconception_2026-09-25T21-09-20-596Z.json",
+  "tutor_export": "data/benchmarks/lessons/s3q15_misconception_2026-09-25T21-09-20-596Z.tutor.json",
+  "reason": "Stopped after repeated guardrail replies; no further learner turns were useful. The run reached only a pending Hermes call at turn 8. It is not a teaching pass and its one authorized attempt is consumed.",
+  "observed_failure_classes": [
+    "The selector admitted irrelevant answer-step material, including an authored template with a value hidden as [value to compute].",
+    "The student had already supplied a correct 1494-hour result, but answer-leakage handling treated it as unearned because the mastery graph remained unlit despite a separately verified complete solution.",
+    "A rejected concern reply fell back to the same generic 'recorded for your tutor' message across repeated turns, so recovery did not advance teaching."
+  ],
+  "decision": "Do not repeat this persona until the shared candidate-admission and verified-work/evidence handoff is corrected."
+}

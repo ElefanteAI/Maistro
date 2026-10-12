@@ -1,0 +1,13 @@
+{
+  "task_id": "R1-02-integrity-proof",
+  "attempt_id": "bb041905-fc61-419d-b5c9-d24c0386bd79",
+  "reviewer": "luna-reviewer",
+  "criteria_version": "R1-02-v1",
+  "verdict": "accepted",
+  "evidence_sha256": ["92fd106eae3ea25e63e4a43a879eeed059c204866d8bce528864719e75262fb0"],
+  "findings": [
+    "All six focused baseline, ledger, queue, runner, control and report verifiers pass; these checks cover the stated local rejection cases and use no provider calls.",
+    "The captured live report retains R2-02 as failed and keeps accepted and blocked tasks distinct. It reports source baseline drift per task and marks unmeasured or in-flight usage unknown; the current report likewise shows provider calls observed on 6/6 attempts, tokens on 0/6, with unmeasured usage unknown.",
+    "Accepted only for local process controls. The evidence explicitly does not establish host-wide reviewer identity, arbitrary callback metering, paid-call recovery, or full factory acceptance. The local credential mapping is not a production identity provider."
+  ]
+}

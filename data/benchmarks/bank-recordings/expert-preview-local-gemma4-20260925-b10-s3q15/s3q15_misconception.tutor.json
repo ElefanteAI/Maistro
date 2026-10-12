@@ -1,0 +1,369 @@
+{
+  "at": "2026-09-25T18:45:43.194Z",
+  "status": 200,
+  "body": {
+    "schema": "maestro-session-insight-v1",
+    "session_id": "hermes-s3q15-misconception-1790361677419",
+    "cartridge_id": "s3q15",
+    "student_id": null,
+    "student_label": null,
+    "source": "session_export",
+    "exported_at": "2026-09-25T18:45:42.230Z",
+    "completed_at": "2026-09-25T18:45:42.230Z",
+    "session_complete": true,
+    "solution_completion": {
+      "schema": "maestro.solution-completion.snapshot.v1",
+      "question_id": "s3q15",
+      "route_id": "remaining_water_arithmetic",
+      "locale": "en",
+      "source_sha256": "4b56c6a61790b455d0800ed48260301442cfeaa6526fce8722fb2a8cc808ee42",
+      "contract_sha256": "db204cec26d26b48460fe994b26d9a9add95d3704c48ea70aaaebccef1759713",
+      "proof_sha256": "af8bcf3697615745ca3b4c8c79353a63bdd65086cd4bf2cf695b84c6cd9f303f",
+      "requirements": [
+        {
+          "requirement_index": 0,
+          "required_form": "numeric_result",
+          "type": "concept_numeric_result",
+          "concept_id": "finds_water_at_6h",
+          "required_current": false,
+          "witness_sha256": "93a5501c1076c45f52e1f108dcca1057da728919fbae2a395d34b38140ea5414"
+        },
+        {
+          "requirement_index": 1,
+          "required_form": "numeric_result",
+          "type": "concept_numeric_result",
+          "concept_id": "states_answer",
+          "required_current": true,
+          "witness_sha256": "798663612fd37a059ea3be40a814cf8a103bdbded3626226d9d0e42d9146abee"
+        }
+      ],
+      "conclusion_sha256": "798663612fd37a059ea3be40a814cf8a103bdbded3626226d9d0e42d9146abee",
+      "history_prefix_sha256": "8b1faede7ad4226ecf0f99648ac674077ce06fc69a913f934ffa06a10609836f",
+      "conclusion_history_index": 3,
+      "outcome_sha256": "26363bc146414431c17bd6ef2f102dccb104381d013ba9f456341b8bb42c692e"
+    },
+    "meta": {
+      "locale": "en",
+      "version": "6.11.0",
+      "cartridge_title": "The Water Tank (S3 Q15)",
+      "concept_tag": "Relations and functions — Linear modeling"
+    },
+    "analytics": {
+      "tutor_debrief": {
+        "demonstrated": [
+          {
+            "concept_id": "understands_situation",
+            "description": "relates the fixed drain rate to an amount of water or a duration using a source-valid calculation or rule",
+            "turn": 1,
+            "support_status": "independence_unassessed"
+          },
+          {
+            "concept_id": "finds_water_at_6h",
+            "description": "computes y at x = 6: y = 15 000 − 60 = 14 940 liters",
+            "turn": 1,
+            "support_status": "independence_unassessed"
+          }
+        ],
+        "solution_completion": {
+          "status": "verified",
+          "route_id": "remaining_water_arithmetic",
+          "route_label": "Remaining water divided by drain rate",
+          "evidence_type": "numeric_results",
+          "requirement_count": 2
+        },
+        "verified_solution_results": [
+          {
+            "concept_id": "finds_water_at_6h",
+            "quantity_label": "water remaining"
+          },
+          {
+            "concept_id": "states_answer",
+            "quantity_label": "more hours"
+          }
+        ],
+        "support": [
+          {
+            "concept_id": "solves_remaining_time",
+            "description": "solves 0 = 14 940 − 10t → t = 1494 hours",
+            "source_id": "concepts.solves_remaining_time.formula_explanation",
+            "turn": 1,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "solution_routes.remaining_water_arithmetic.completion_concern_tutor",
+            "turn": 2,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 3,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null
+          },
+          {
+            "concept_id": "finds_water_at_6h",
+            "description": "computes y at x = 6: y = 15 000 − 60 = 14 940 liters",
+            "source_id": "concepts.finds_water_at_6h.formula_explanation",
+            "turn": 4,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null
+          },
+          {
+            "concept_id": "finds_water_at_6h",
+            "description": "computes y at x = 6: y = 15 000 − 60 = 14 940 liters",
+            "source_id": "concepts.finds_water_at_6h.numeric_validation.feedback_if_wrong",
+            "turn": 5,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 6,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null
+          }
+        ],
+        "unassessed": [
+          {
+            "concept_id": "writes_linear_rule",
+            "description": "writes y = 15 000 − 10x"
+          },
+          {
+            "concept_id": "finds_total_time",
+            "description": "computes the full draining duration from capacity divided by the fixed drain rate"
+          },
+          {
+            "concept_id": "states_answer",
+            "description": "states the answer: 1494 more hours to empty"
+          }
+        ],
+        "unresolved_support": [
+          {
+            "concept_id": "solves_remaining_time",
+            "description": "solves 0 = 14 940 − 10t → t = 1494 hours"
+          }
+        ],
+        "follow_up": [
+          {
+            "concept_id": "solves_remaining_time",
+            "description": "solves 0 = 14 940 − 10t → t = 1494 hours",
+            "reason": "check_independent_application_after_support"
+          }
+        ],
+        "interpretation_uncertainty_count": 0,
+        "coverage": "recorded_events_only_not_causal_or_exhaustive"
+      },
+      "solution": {
+        "completed": true,
+        "route_id": "remaining_water_arithmetic",
+        "completion_turn": 7,
+        "unassessed_concepts": [
+          "writes_linear_rule",
+          "solves_remaining_time",
+          "finds_total_time",
+          "states_answer"
+        ]
+      },
+      "started_at": "2026-09-25T18:41:17.537Z",
+      "elapsed_seconds": 265,
+      "mastery": {
+        "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+        "lit": 2,
+        "total": 6,
+        "percent": 33,
+        "completed": false,
+        "completion_turn": null,
+        "active_concept_id": null,
+        "active_concept_description": null,
+        "pending_evidence_count": 0,
+        "last_concept_delta": 0
+      },
+      "turns": {
+        "student": 7,
+        "productive": 7,
+        "idle": 0,
+        "idle_ratio": 0,
+        "current_idle_streak": 0,
+        "max_idle_streak": 0,
+        "turns_per_lit_concept": 3.5
+      },
+      "modes": {
+        "current": "local-fallback",
+        "counts": {
+          "ollama": 4,
+          "clarification": 2,
+          "local-fallback": 1
+        }
+      },
+      "interventions": {
+        "misconceptions": 1,
+        "tutor_uncertainty": 0,
+        "tutor_uncertainty_streak": 0,
+        "scaffolds": 0,
+        "scaffold_max_tier": 0,
+        "engagement_triggers": 0
+      },
+      "quality": {
+        "concepts_per_turn": 0.286,
+        "tutor_question_ratio": 0,
+        "desync_events": 0,
+        "leakage_redactions": 1,
+        "idle_ratio_status": "pass",
+        "max_idle_streak_status": "pass"
+      },
+      "usage_totals": {
+        "prompt_tokens": 5282,
+        "completion_tokens": 239,
+        "total_tokens": 5521
+      },
+      "last_turn_flags": {
+        "desync": false,
+        "scaffold_level": null
+      }
+    },
+    "concept_states": {
+      "understands_situation": "LIT",
+      "writes_linear_rule": "BLOCKED",
+      "finds_water_at_6h": "LIT",
+      "solves_remaining_time": "BLOCKED",
+      "finds_total_time": "BLOCKED",
+      "states_answer": "UNLIT"
+    },
+    "concept_states_summary": {
+      "LIT": 2,
+      "BLOCKED": 3,
+      "UNLIT": 1
+    },
+    "mastery_summary": {
+      "lit": 2,
+      "total": 6,
+      "percent": 33,
+      "completed": false,
+      "completion_turn": null
+    },
+    "modes_summary": {
+      "ollama": 4,
+      "clarification": 2,
+      "local-fallback": 1
+    },
+    "events": [
+      {
+        "turn": 1,
+        "type": "concept_lit",
+        "concept_id": "understands_situation"
+      },
+      {
+        "turn": 1,
+        "type": "concept_lit",
+        "concept_id": "finds_water_at_6h"
+      },
+      {
+        "turn": 1,
+        "type": "teaching_support",
+        "concept_id": "solves_remaining_time",
+        "source_id": "concepts.solves_remaining_time.formula_explanation"
+      },
+      {
+        "turn": 1,
+        "type": "concept_progress",
+        "delta": 2
+      },
+      {
+        "turn": 1,
+        "type": "leakage_redaction"
+      },
+      {
+        "turn": 1,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 2
+      },
+      {
+        "turn": 2,
+        "type": "teaching_support",
+        "concept_id": null,
+        "source_id": "solution_routes.remaining_water_arithmetic.completion_concern_tutor"
+      },
+      {
+        "turn": 2,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 3,
+        "type": "teaching_support",
+        "concept_id": null,
+        "source_id": "completion.open_concern.tutor"
+      },
+      {
+        "turn": 3,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 4,
+        "type": "teaching_support",
+        "concept_id": "finds_water_at_6h",
+        "source_id": "concepts.finds_water_at_6h.formula_explanation"
+      },
+      {
+        "turn": 4,
+        "type": "mode",
+        "mode": "clarification",
+        "delta": 0
+      },
+      {
+        "turn": 5,
+        "type": "teaching_support",
+        "concept_id": "finds_water_at_6h",
+        "source_id": "concepts.finds_water_at_6h.numeric_validation.feedback_if_wrong"
+      },
+      {
+        "turn": 5,
+        "type": "misconception",
+        "concept_id": "solves_remaining_time",
+        "misconception_key": "source_validated_named_quantity_contradiction"
+      },
+      {
+        "turn": 5,
+        "type": "mode",
+        "mode": "clarification",
+        "delta": 0
+      },
+      {
+        "turn": 6,
+        "type": "teaching_support",
+        "concept_id": null,
+        "source_id": "completion.open_concern.tutor"
+      },
+      {
+        "turn": 6,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 7,
+        "type": "mode",
+        "mode": "local-fallback",
+        "delta": 0
+      }
+    ]
+  }
+}

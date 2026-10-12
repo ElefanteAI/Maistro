@@ -1,0 +1,24 @@
+{
+  "status": "STOPPED_AFTER_CRITICAL_FAILURE",
+  "reason": "Tutor reply 1 first claimed that triangle ABC was not needed to find BD, then immediately said that ABD had two unknowns without AB and that triangle ABC supplies AB. This is a direct contradiction in route prerequisites and is mathematically misleading even though the rest of the reply explains the dependency. The delivery guard accepted the reply as validated_llm with no guard failures. The next reply correctly explained that a perpendicular must span the parallel bases and that the component of BD gives the height, but did not resolve the route-choice question.",
+  "root_cause_class": "source-grounded method-prerequisite claim is present in teaching context but natural-language contradiction is not checked by the shared delivery validator",
+  "runtime_sha256": "3fee9413581089ba2f531df8043c825fd9a1458918fa44284e511fb16dc27541",
+  "tutor_identity": {
+    "provider": "hermes_dev",
+    "remote_service": "nous",
+    "model": "upstage/solar-pro4:free",
+    "profile": "development"
+  },
+  "authorization": "authorization.json",
+  "authorization_attempt": 1,
+  "transcript": "s4q17_challenger_2026-09-24T07-22-49-783Z.json",
+  "transcript_sha256": "1D227DB2476F5E45B07FB0399ED8DDD839D5289D137FD0064BB7E3375D7543D8",
+  "student_turns_observed": 2,
+  "completed_tutor_replies": 3,
+  "interrupted_at": "turn:3:hermes",
+  "raw_record_status": "running",
+  "tutor_export": "NOT_CREATED",
+  "qualification": false,
+  "note": "R20 is a failed diagnostic lesson, not a passing lesson or a release artifact. It was stopped on the first material contradiction. No more student/provider turns were generated after the stop. The remote server was stopped and port 59071 verified free; the stale lesson lock was removed only after its owner PID was verified dead.",
+  "next": "Add a shared, data-driven validation contract for claims about route prerequisites. It must use explicit cartridge-declared inputs/relationships rather than a question-ID branch or phrase whitelist; reject a denial that contradicts a declared prerequisite, preserve valid alternatives when the input is already known, and have positive, negative and held-out transfer controls. Only then authorize one fresh bounded S4Q17 replay."
+}

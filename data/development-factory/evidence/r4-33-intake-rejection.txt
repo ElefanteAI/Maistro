@@ -1,0 +1,8 @@
+MAESTRO factory pre-task intake rejection
+
+Task intent: R4-33-candidate-browser-save-reopen
+Initial packet SHA-256: 487c67efb1d4dc3b966485e24a0b1dcaaa72e4673a09e9b493b8e400ef1e2779
+Command: node scripts/development-factory-control.js intake data/development-factory/packets/r4-33-candidate-browser-save-reopen.json
+Observed output: factory_queue:scope_revision_conflict
+
+The packet reused revision ID win-en-release-2026-09-27 but changed its recorded reason. The factory rejected intake before creating a task or attempt. No candidate process, browser journey, provider call, or model call was started. Corrective action: restore the exact reason and other metadata from the existing approved scope revision; then validate and intake the corrected packet once.

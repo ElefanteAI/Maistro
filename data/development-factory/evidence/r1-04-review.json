@@ -1,0 +1,14 @@
+{
+  "task_id": "R1-04-station-locale-verification",
+  "attempt_id": "97cdf044-40a5-443b-9f31-7e2c8b065dd4",
+  "reviewer": "luna-reviewer",
+  "criteria_version": "R1-04-v1",
+  "verdict": "accepted",
+  "evidence_sha256": ["b912220aa5300d364f807fc0d1d6c5da9bfd038e7be2d43ddbd9cdd1015cc25f"],
+  "findings": [
+    "Accepted for the current localization contract only. The nine factory_status keys are paired across the English and French catalogs; applyLocaleToStaticChrome sets the panel labels and open prompt from those keys, loadLocaleCatalog invokes that renderer, and setLocale reloads the selected catalog.",
+    "The current UI audit passes with 390 paired catalog leaves and no hardcoded visible copy; the focused station verifier passes 7 checks and stops its temporary local server. Source hashes in the evidence match current files, and provider_calls is 0.",
+    "R1-03 failure event e156e30a-0a13-43f6-adc4-a2e99f856b4c is retained as failed for resource_elapsed_exceeded at 140147 ms; this verification does not erase or reclassify it.",
+    "The locale switch path was inspected in source but an actual locale-click UI interaction was not browser-tested. This is not a visual interaction acceptance claim. The local reviewer credential mapping is not a production identity provider."
+  ]
+}
