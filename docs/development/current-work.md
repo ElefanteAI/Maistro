@@ -13,7 +13,7 @@
 
 ## Consolidated working branch
 
-Use [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree/integration/maestro-sec3-sec4), tip `09666fd`. It is pushed to GitHub, descends from the canonical checkout's `2679bca` and includes `main`.
+Use the published [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree/integration/maestro-sec3-sec4) branch. It descends from the canonical checkout's `2679bca` and includes `main`; Git history records its current tip.
 
 This is the single published integration line for selected Sec 3/Sec 4 work. It carries Q2-v7, Q2-usability, Windows-delivery-assessment, testing-executable, and the selected Q1/Q2 teaching changes. The separate `codex/q2-explicit-completed-work` line contains a rejected divergent attempt and remains evidence-only; do not merge it wholesale.
 
@@ -70,7 +70,7 @@ This discrepancy damages task tracking, not the product goal. Continue product w
 ## Resume checkpoint
 
 - **Task:** Continue Q1/Q2 release work on `integration/maestro-sec3-sec4`; product work is authorized even though the factory task record is inconsistent.
-- **Baseline:** Integration commit `09666fd`, pushed to origin; the canonical `Maistro` checkout and nested integration worktree remain separate and dirty.
+- **Baseline:** Published integration branch; the canonical `Maistro` checkout and nested integration worktree remain separate and dirty.
 - **Evidence:** Focused math checks pass (54, 41, 15); live Q1 recovery still fails with `fetch failed`; English production gate fails because candidate status is `IN_DEVELOPMENT`.
 - **Decisions:** Keep the rejected explicit-work branch as evidence only. Do not merge rejected attempts or change immutable factory events.
 - **Blockers:** Q1 live recovery; Q2 teaching/evaluator calibration; exact-candidate qualification; signing and pristine Windows test access.
