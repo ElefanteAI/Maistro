@@ -45,6 +45,7 @@ Every file below is historical evidence only. The title identifies the historica
 | [Live Student Incident Registry (2026-06-25)](incidents/live-student-incident-registry-2026-06-25.md) | [docs/development/current-work.md](../development/current-work.md) |
 | [Delivery checkpoints, entrypoint and pre-memory snapshot through 2026-09-27](incidents/maestro-delivery-checkpoints-through-2026-09-26.md) | [docs/development/current-work.md](../development/current-work.md) |
 | [MAESTRO recovery record through 2026-09-20 — frozen history](incidents/maestro-recovery-record-through-2026-09-20.md) | [docs/development/current-work.md](../development/current-work.md) |
+| [SEC3 Q1 ConcernCase local verification — 2026-10-13](incidents/sec3-q1-concerncase-2026-10-13.md) | [docs/development/current-work.md](../development/current-work.md) |
 | [MAESTRO Massive Pilot Audit](incidents/massive-pilot-audit-2026-06-24T18-14-28Z.md) | [docs/development/current-work.md](../development/current-work.md) |
 | [S3Q05 Live Session — UX Postmortem (user-reported chat)](incidents/s3q05-live-ux-postmortem-2026-06-24.md) | [docs/development/current-work.md](../development/current-work.md) |
 | [S3Q05 Live Session — Swarm Analysis (Psychology · Socratic · Math · Quebec · Adoption)](incidents/s3q05-swarm-analysis-2026-06-24.md) | [docs/development/current-work.md](../development/current-work.md) |

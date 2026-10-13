@@ -3,7 +3,7 @@
 > **Question answered:** What is the current delivery objective, verified status, unresolved blocker and next action?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-12.
+> **Updated:** 2026-10-13.
 
 ## Delivery contract
 
@@ -11,20 +11,29 @@
 **Done when:** One frozen Windows-English candidate passes source-faithful teaching, truthful Student-to-authenticated-Tutor evidence through save/restart/reopen, exact-candidate 150-interaction and 96-lesson qualification, signed x64/ARM64 installers on pristine native Windows, and verified delivery instructions/checksums.
 **Non-goals:** French pedagogical qualification, mobile release, replacement factory, unrelated architecture work, paid inference or added credits. Preserve bilingual shape and accepted evidence.
 
-## Consolidated working branch
+## Active checkout and remote identity
 
-Use [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree/integration/maestro-sec3-sec4) as the single integration line. Imported merge tip `acfc72576d1580beec57901cfa25686fbb81c148` includes `main` and the reviewed recovery, Q2-v7/usability, explicit-work, S4Q14, Windows, installer, payload, verification, and onboarding histories. Closeout checkpoint `93d99786f4f59f02b77e6166b5adf5fd52cf5c85` was pushed and its remote SHA matched. `git branch -a --no-merged HEAD` returned no branch tips. No refs or worktrees were deleted during this consolidation.
+- **Local workspace:** `C:\Users\PC-02\Documents\M`; `git rev-parse --show-toplevel` confirmed this root. Current HEAD is detached at `4addcf2`; the worktree is dirty. Preserve all unrelated modifications and untracked evidence.
+- **Remote:** configured `origin` is `https://github.com/ElefanteAI/Maistro.git`. `Maistro` is the remote repository slug, not the local checkout name. Keep valid GitHub URLs unchanged; local workspace links and instructions point to `M`.
+- **Integration history:** [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree/integration/maestro-sec3-sec4) and the merge/closeout SHAs below describe prior upstream history. This detached checkout is not asserted to be that branch or tip; no push target is implied.
+
+## SEC3 Q1 local checkpoint — 2026-10-13
+
+- **Verified locally:** the relevant-attempt, Hermes ConcernCase replay, ConcernCase lifecycle, authored teaching, completion-close, and clarification-prompt scripts pass on this worktree. The relevant-attempt contract now passes 28 checks, including the cross-step false-positive and explicit-wrong-sum cases.
+- **Not verified:** no live tutor lesson, full lesson completion, or lesson save/read-back through Elefante was performed. Scripted replay is local evidence only.
+- **Separate broader release gate:** the Windows-English release contract below remains the project goal; its inherited qualification records have not been re-run against `M@4addcf2`.
+- **Next action:** use only an approved authenticated live-tutor route and correctly project-bound session to verify the actual lesson and persistence. Do not substitute a model or call local replay live acceptance.
 
 ### GitHub recovery boundary
 
 - The pre-closeout remote tip was `e028b78ee783b2bda0c7c209ea82763eb9e8df49`; the merged line was 63 commits ahead and none behind. Those commits and the closeout checkpoint are now published on the integration branch.
-- The separate canonical `C:\Users\PC-02\Documents\Maistro` checkout and other diagnostic worktrees remain distinct. Their dirty/private contents were not copied by this merge and must not be bulk-added.
-- The integration worktree has 717 untracked entries: 493 under `build/`, 132 root-level scratch/diagnostic entries, 91 under `data/`, and one under `scripts/`. The data entries include session/evidence material and have not passed a privacy/credential review. None were staged, moved, or deleted.
+- Other diagnostic worktrees and their private contents remain distinct; do not bulk-add them to this checkout.
+- The historical integration audit recorded 717 untracked entries (including private/session evidence). Those counts describe that worktree at that time, not this `M` checkout. Do not bulk-import or stage them.
 - The 12 Gemma4-named files in `data/benchmarks/release-evidence/` remain hash-bound historical records. S4Q14 runs reporting 150/150 are not current-runtime qualification.
 
-## Verified status
+## Inherited integration-branch status (not revalidated on M@4addcf2)
 
-| Measure | Current evidence |
+| Measure | Recorded integration-branch evidence |
 |---|---|
 | Bank | `47` cartridges, `308` concepts |
 | Source/L0 | `47/47` cleared: `40` verified, `7` adjudicated |
@@ -55,7 +64,7 @@ L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale
 
 ## Factory record discrepancy
 
-The default factory route follows `data/development-factory/active-workspace.json` into a second `.q2-usability-diagnostic` directory that does not exist in this nested checkout. With explicit workspace/data paths, the report reaches the intended ledger and fails closed on `factory_ledger:evidence_hash_mismatch`. Do not edit immutable events or present the factory as accepting the work.
+`data/development-factory/active-workspace.json` names `.q2-usability-diagnostic`, a separate workspace, not this `M` checkout. Historical factory records may contain absolute paths to other worktrees. Preserve those paths as evidence; do not treat them as the active local workspace or edit immutable events.
 
 ## Release milestone map
 
@@ -72,14 +81,14 @@ The default factory route follows `data/development-factory/active-workspace.jso
 
 ## Resume checkpoint
 
-- **Task:** Resume product qualification from the consolidated `integration/maestro-sec3-sec4` branch; consolidation itself is complete and is not product release approval.
-- **Baseline:** Imported merge tip `acfc72576d1580beec57901cfa25686fbb81c148`; all branch tips are reachable. Closeout checkpoint `93d99786f4f59f02b77e6166b5adf5fd52cf5c85` was confirmed equal to the remote branch head.
-- **Evidence:** Branch audit found no unmerged refs. The graph-stall, tutoring-runtime, completion-close, UI-i18n, documentation policy, Windows installer contract, locale-shape, and regenerated capability checks pass. Learner-math, tutor-claim, solution-completion, and tutor-debrief checks fail as described above. The exact-candidate verifier fails on the artifact-count mismatch; the factory ledger fails closed on an evidence hash mismatch. No LLM inference was run for this consolidation.
-- **Decisions:** Keep all reviewed merge histories and refs; do not stage the 717 untracked entries, change candidate qualification, rewrite factory history, or delete worktrees.
-- **Blockers:** Four focused tutoring verifiers need diagnosis; exact-candidate evidence and factory ledger need reconciliation; Windows signing and pristine x64/ARM64 access are unavailable.
-- **Resources:** Deterministic/local checks only; no provider requests or new model usage.
-- **Next action:** On the published SHA, reproduce the tutor-claim guard failures and trace the undefined `shouldPreferComputeNudge` reference before changing behavior. Keep the acceptance contract intact and use deterministic checks only; then diagnose the other listed verifier failures one at a time. Keep untracked data private until its contents are classified.
-- **Invalidation:** Reassess if integration HEAD, remote tip, candidate/runtime/corpus hashes, factory evidence, or local-worktree inventory changes.
+- **Task:** Continue the local SEC3 Q1 ConcernCase validation in this checkout; do not conflate it with Windows release qualification.
+- **Baseline:** `C:\Users\PC-02\Documents\M`, detached HEAD `4addcf2`, dirty worktree. The ConcernCase evaluator and regression test are uncommitted; other dirty work is unrelated unless independently verified.
+- **Evidence:** Six focused local scripts passed after the evaluator change, including the SEC3 Q1 scripted replay. No live provider request or full lesson was run.
+- **Decisions:** `M` is the active local checkout; `Maistro` remains only the configured remote repository slug. Preserve older archive and evidence paths as provenance.
+- **Blockers:** Approved live model access and live session persistence remain unverified. Inherited release metrics above are not acceptance evidence for this checkout.
+- **Resources:** Deterministic local Node checks only; no provider credentials or requests used.
+- **Next action:** Run an approved, authenticated SEC3 Q1 lesson and verify exact concern delivery, learner-confirmed resolution, mastery-based completion, and project-bound save/read-back; otherwise keep live acceptance UNKNOWN.
+- **Invalidation:** Reconcile if the checkout HEAD, remote target, active-workspace configuration, or recorded live evidence changes.
 
 Human-only dependencies still required for final release: calibrated teaching-expert labels, code-signing access, and pristine native Windows x64/ARM64 test environments.
 

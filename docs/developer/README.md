@@ -30,7 +30,7 @@ That file is the sole agent execution protocol. Retired prompts and historical r
 
 ### Source, installation and evidence are different things
 
-The canonical development checkout is `Maistro`. The supported Windows installation is `%LOCALAPPDATA%/Programs/Maestro`: a legitimate deployed snapshot, not an unwanted typo folder. Verify repository identity, package manifest and runtime before comparing similarly named directories. Never infer that a folder is disposable from its name or that source edits updated the installed app.
+The canonical development checkout is `C:\Users\PC-02\Documents\M`. The supported Windows installation is `%LOCALAPPDATA%/Programs/Maestro`: a legitimate deployed snapshot, not an unwanted typo folder. Verify repository identity, package manifest and runtime before comparing similarly named directories. Never infer that a folder is disposable from its name or that source edits updated the installed app.
 
 User configuration, installation logs and model ownership are private operational state. Bundled Node and dependencies are runtime assets. Ollama models may live outside either project directory; only the installer ownership record can establish which download the installation owns. The [installation guide](../user/installation.md) owns lifecycle behavior.
 

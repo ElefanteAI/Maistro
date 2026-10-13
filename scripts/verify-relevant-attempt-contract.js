@@ -12,6 +12,7 @@ import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
 import { conceptHasEvidence, findNumericMismatchFeedback } from '../lib/concept-evidence.js';
 import { numericResultAssertionStatus } from '../lib/numeric-result-evidence.js';
+import { requiredNumericContextMatches } from '../lib/numeric-mismatch-policy.js';
 import { hasFalseNumericEquality } from '../lib/algebraic-equivalence.js';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
 
@@ -19,6 +20,7 @@ const load = file => JSON.parse(readFileSync(file, 'utf8'));
 const tank = load('data/cartridges/sec3/s3q15_water_tank.json');
 const geometry = load('data/cartridges/sec4/s4q17_trapezoid_area.json');
 const algebra = load('data/cartridges/sec3/s3q02_polynomial_expansion.json');
+const statistics = load('data/cartridges/sec3/s3q01_statistics_distribution.json');
 let checks = 0;
 const check = (name, fn) => { fn(); checks += 1; console.log(`  ok  ${name}`); };
 
@@ -97,6 +99,43 @@ check('wrong work cannot light the active concept or close the lesson', () => {
   assert.equal(session.openConcernPending, true);
   assert.equal(session.conceptStates.understands_situation, 'BLOCKED');
   assert.equal(result.graphDelta.length, 0);
+});
+check('correct prior-step work cannot leave a false next-step concern pending', () => {
+  const session = buildInitialSession(statistics);
+  const message = 'The mode tells us to count how many times each value appears and pick the most frequent value. Here 14 appears 3 times, but 15 appears 4 times, so A is false.';
+  const attempt = findRelevantStepAttempt(statistics, session, message, 'en', 'checks_mode');
+  assert.equal(attempt.conceptId, 'computes_mean_sum',
+    'the generic attempt classifier may inspect the newly active concept');
+  assert.equal(conceptHasEvidence(statistics.concepts.checks_mode, message, 'en', {
+    cart: statistics, conceptId: 'checks_mode',
+  }), true, 'the submitted work does demonstrate the original step');
+  applyOrchestratorAdvancement({
+    cart: statistics, session, message, locale: 'en',
+    studentMove: classifyStudentMove(message, 'en'),
+    flags: session.orchestratorFlags, activeStepId: 'checks_mode',
+  });
+  assert.equal(session.conceptStates.checks_mode, 'LIT');
+  assert.equal(Boolean(session.openConcernPending), false,
+    'a mismatch owned by a different post-advancement concept is not a learner dialogue concern');
+});
+
+check('correct active-step evidence cannot hide an explicitly wrong downstream numeric claim', () => {
+  const session = buildInitialSession(statistics);
+  const message = 'The mode tells us to count how many times each value appears and pick the most frequent value. Here 14 appears 3 times, but 15 appears 4 times, so A is false. The total sum is 999.';
+  const attempt = findRelevantStepAttempt(statistics, session, message, 'en', 'checks_mode');
+  assert.equal(attempt.conceptId, 'computes_mean_sum');
+  assert.equal(attempt.attempt.kind, 'numeric_mismatch');
+  assert.equal(requiredNumericContextMatches(attempt.node, message), true,
+    'the wrong claim names the source-declared sum quantity');
+  applyOrchestratorAdvancement({
+    cart: statistics, session, message, locale: 'en',
+    studentMove: classifyStudentMove(message, 'en'),
+    flags: session.orchestratorFlags, activeStepId: 'checks_mode',
+  });
+  assert.equal(session.conceptStates.checks_mode, 'LIT');
+  assert.equal(session.conceptStates.computes_mean_sum, 'BLOCKED');
+  assert.equal(Boolean(session.openConcernPending), true,
+    'correct mode evidence must not suppress a separate, explicitly wrong sum claim');
 });
 
 check('the same owner transfer works on an independent geometry cartridge', () => {
