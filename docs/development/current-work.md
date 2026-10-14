@@ -3,7 +3,7 @@
 > **Question answered:** What is the current delivery objective, verified status, unresolved blocker and next action?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-13.
+> **Updated:** 2026-10-14.
 
 ## Delivery contract
 
@@ -13,19 +13,22 @@
 
 ## Active checkout and remote identity
 
-- **Local workspace:** `C:\Users\PC-02\Documents\M`; `git rev-parse --show-toplevel` confirmed this root. Current HEAD is detached at `efc2a0a`; the worktree has additional user changes. Preserve all other modifications and untracked evidence.
-- **Remote:** configured `origin` is `https://github.com/ElefanteAI/Maistro.git`. `Maistro` is the remote repository slug, not the local checkout name. Keep valid GitHub URLs unchanged; local workspace links and instructions point to `M`.
+- **Local workspace:** `C:\Users\PC-02\Documents\M`; `git rev-parse --show-toplevel` confirmed this root. Q1 live and regression evidence was produced against detached baseline `9d34e28`. Existing user changes remain in the worktree; preserve all unrelated modifications and untracked evidence.
+- **Remote:** configured `origin` is `https://github.com/ElefanteAI/Maistro.git`. `Maistro` is the remote repository slug, not the local checkout name. Keep valid GitHub URLs unchanged; current local workspace links and instructions point to `M`. Archived incident records retain earlier `...\Documents\Maistro` paths as historical provenance, not active checkout directions.
 - **Integration history:** [`integration/maestro-sec3-sec4`](https://github.com/ElefanteAI/Maistro/tree/integration/maestro-sec3-sec4) is the branch receiving the focused commits. Its earlier merge/closeout SHAs below describe prior history; this detached checkout is not a local branch checkout.
 
-## SEC3 Q1 local checkpoint — 2026-10-13
+## SEC3 Q1 local checkpoint — 2026-10-14
 
-- **Local app-route end-to-end:** `node scripts/verify-hermes-concern-case.js` passed. Its Q1 replay uses the real local server/orchestrator route with a fixture provider; it binds the authored grouping answer to the exact ConcernCase and resolves it only after learner confirmation. It is not live-model evidence.
-- **Local regressions:** relevant-attempt 28, ConcernCase lifecycle, authored teaching 58, completion-close 37, clarification prompt 14, Hermes harness 221/221, and documentation policy (23 active Markdown files) passed at `efc2a0a`.
+- **Fixture replay:** `node scripts/verify-hermes-concern-case.js` passed. It exercises the local server/orchestrator route with a fixture provider; it binds the authored grouping answer to the exact ConcernCase and resolves it only after learner confirmation. It is not live-model evidence.
+- **Live SEC3 Q1 end-to-end:** verified on 2026-10-14 through MAESTRO's localhost app routes using the local Ollama profile and `gemma4:e2b-it-qat` (one real model call; no cloud inference). Session `maestro-live-q1-finalcheck-20261013`, cartridge `s3q01`. The ConcernCase `learner.open_concern:2` was delivered from `conversation_anchors.clarification_responses.sum_grouping`, remained pending until the learner's explicit confirmation on turn 3, then became `RESOLVED`. Server export at turn 8 reported 6/6 concepts `LIT`, `session_complete=true`, and `open_concern_pending=false`. The persisted `session_complete` report was read back and matched those completion fields.
+- **Live proof:** local proof bundle `C:\Users\PC-02\AppData\Local\Temp\maestro-q1-live-finalcheck-ba4e2544b8014c00a0c872d4e9dc742b\q1-live-e2e-proof.json`. This temporary file is evidence for this run, not a repository artifact.
+- **Focused regressions:** rerun at `9d34e28` from the repository root; all six passed: relevant-attempt contract (28), Hermes ConcernCase replay, ConcernCase state machine, authored teaching selection (58), completion-close (37), and clarification prompt (14). The Hermes replay is fixture-backed; the separate live run above is the model-backed acceptance evidence.
 - **Prior live attempts (not acceptance):** `hermes-concerncase-s3q01-live-20261013c` stopped after 30 turns with 6/6 concepts lit but `session_complete=false`; `...live-20261013d` stopped after 30 turns with 3/6 lit. Both ended at `max_turns_reached`; neither Tutor export contains a ConcernCase.
-- **Still unverified:** live-model ConcernCase resolution, completed live lesson, and project-bound Elefante save/read-back. No new external inference was made in this validation.
-- **Live-run gate:** the pinned student model is `deepseek-v4.1-flash:cloud`; the one-case authorization has no finite cost cap, and its no-cost status is unknown. Do not make another remote inference call until no-cost access is verified or the user authorizes a cost boundary.
-- **Separate broader release gate:** the Windows-English release contract remains the project goal; its inherited qualification records have not been re-run against `M@efc2a0a`.
-- **Next action:** verify a no-cost authorized route (or obtain an explicit budget) before one scoped live SEC3 Q1 run; then check ConcernCase delivery/resolution, lesson completion, and project-bound persistence. Do not substitute models or count local replay as live acceptance.
+- **Elefante persistence:** the stale Q1 memory was bound to the exact `M` workspace, but its guarded content replacement failed scoped Recall verification and was automatically rolled back. The old `FIXED-UNVERIFIED` text remains; the app report read-back above is not Elefante persistence.
+- **Run boundary:** this was a local-model Q1 acceptance run, not cloud-provider, production, authenticated Tutor, restart/reopen, or Windows-release qualification. Those remain separate gates.
+- **Evidence caveat:** the proof bundle confirms the completion/report fields for this run. The previously observed `resume_state.history` versus transcript-free session-report documentation discrepancy has not been audited or resolved here; make no transcript-free claim.
+- **Separate broader release gate:** the Windows-English release contract remains the project goal; its inherited qualification records have not been re-run against `M@9d34e28`.
+- **Next action:** diagnose the scoped Recall postcondition failure before attempting another Elefante write; update the existing Q1 root-cause memory only when scoped Recall can verify delivery.
 
 ### GitHub recovery boundary
 
@@ -34,7 +37,7 @@
 - The historical integration audit recorded 717 untracked entries (including private/session evidence). Those counts describe that worktree at that time, not this `M` checkout. Do not bulk-import or stage them.
 - The 12 Gemma4-named files in `data/benchmarks/release-evidence/` remain hash-bound historical records. S4Q14 runs reporting 150/150 are not current-runtime qualification.
 
-## Inherited integration-branch status (not revalidated on M@4addcf2)
+## Inherited integration-branch status (not revalidated on M@9d34e28)
 
 | Measure | Recorded integration-branch evidence |
 |---|---|
@@ -76,7 +79,7 @@ L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale
 | Branch-history consolidation | PASS; published integration checkpoint SHA verified |
 | Operating development factory | FAIL CLOSED; evidence hash mismatch |
 | Approved qualification contract | PASS |
-| Effective teaching and truthful Tutor/reopen | FAIL / UNVERIFIED |
+| Effective teaching and truthful Tutor/reopen | SEC3 Q1 local-model flow PASS; broader authenticated Tutor/restart/reopen gate UNVERIFIED |
 | 150-interaction qualification | UNVERIFIED |
 | 96-lesson qualification | UNVERIFIED |
 | Signed pristine x64/ARM64 artifacts | BLOCKED |
@@ -84,13 +87,13 @@ L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale
 
 ## Resume checkpoint
 
-- **Task:** Continue the local SEC3 Q1 ConcernCase validation in this checkout; do not conflate it with Windows release qualification.
-- **Baseline:** `C:\Users\PC-02\Documents\M`, detached HEAD `efc2a0a`; the focused evaluator fix and regression test are committed. Other user changes remain in the worktree.
-- **Evidence:** Local server-route Q1 ConcernCase replay and related regression checks pass as listed above. Prior live attempts are incomplete and do not prove ConcernCase resolution.
-- **Decisions:** `M` is the active local checkout; `Maistro` remains only the configured remote repository slug. Preserve older archive and evidence paths as provenance.
-- **Blockers:** No-cost access for the pinned cloud student model, live ConcernCase resolution, and project-bound live persistence remain unverified.
-- **Resources:** Local Node checks used fixture providers; no new external inference request was made.
-- **Next action:** Verify no-cost authorization before a single scoped live run; otherwise keep live acceptance UNKNOWN.
+- **Task:** Complete the Elefante persistence update/read-back for the verified SEC3 Q1 live run; do not conflate it with Windows release qualification.
+- **Baseline:** `C:\Users\PC-02\Documents\M`, detached code baseline `9d34e28`; six focused regressions pass. This checkpoint is documentation-only; other user changes remain in the worktree.
+- **Evidence:** Live local-model run `maestro-live-q1-finalcheck-20261013`; proof bundle path recorded above. Exact grouping ConcernCase resolved only after explicit learner confirmation; 6/6 concepts lit and server completion report read back.
+- **Decisions:** `M` is the active local checkout; `Maistro` remains only the configured GitHub remote slug. Preserve dated archive and evidence paths as historical provenance, not current workspace links.
+- **Blockers:** Elefante content correction remains unverified after a rollback on `RECALL_POSTCONDITION_FAILED`; broader release qualification remains unverified.
+- **Resources:** One real local Ollama call; no cloud inference. Six focused regression scripts rerun from `M` and passed.
+- **Next action:** Diagnose why Elefante scoped Recall did not deliver the corrected Q1 memory; do not retry the write until the retrieval path is understood.
 - **Invalidation:** Reconcile if the checkout HEAD, remote target, active-workspace configuration, or recorded live evidence changes.
 
 Human-only dependencies still required for final release: calibrated teaching-expert labels, code-signing access, and pristine native Windows x64/ARM64 test environments.
