@@ -24,11 +24,11 @@
 - **Live proof:** local proof bundle `C:\Users\PC-02\AppData\Local\Temp\maestro-q1-live-finalcheck-ba4e2544b8014c00a0c872d4e9dc742b\q1-live-e2e-proof.json`. This temporary file is evidence for this run, not a repository artifact.
 - **Focused regressions:** rerun at `9d34e28` from the repository root; all six passed: relevant-attempt contract (28), Hermes ConcernCase replay, ConcernCase state machine, authored teaching selection (58), completion-close (37), and clarification prompt (14). The Hermes replay is fixture-backed; the separate live run above is the model-backed acceptance evidence.
 - **Prior live attempts (not acceptance):** `hermes-concerncase-s3q01-live-20261013c` stopped after 30 turns with 6/6 concepts lit but `session_complete=false`; `...live-20261013d` stopped after 30 turns with 3/6 lit. Both ended at `max_turns_reached`; neither Tutor export contains a ConcernCase.
-- **Elefante persistence:** the stale Q1 memory was bound to the exact `M` workspace, but its guarded content replacement failed scoped Recall verification and was automatically rolled back. The old `FIXED-UNVERIFIED` text remains; the app report read-back above is not Elefante persistence.
+- **Elefante persistence:** the stale Q1 memory's scope metadata is set to the exact `M` workspace, but its guarded content replacement failed scoped Recall verification and was automatically rolled back. The old `FIXED-UNVERIFIED` text remains; the app report read-back above is not Elefante persistence. The user chose to leave the memory content unchanged for now.
 - **Run boundary:** this was a local-model Q1 acceptance run, not cloud-provider, production, authenticated Tutor, restart/reopen, or Windows-release qualification. Those remain separate gates.
 - **Evidence caveat:** the proof bundle confirms the completion/report fields for this run. The previously observed `resume_state.history` versus transcript-free session-report documentation discrepancy has not been audited or resolved here; make no transcript-free claim.
 - **Separate broader release gate:** the Windows-English release contract remains the project goal; its inherited qualification records have not been re-run against `M@9d34e28`.
-- **Next action:** diagnose the scoped Recall postcondition failure before attempting another Elefante write; update the existing Q1 root-cause memory only when scoped Recall can verify delivery.
+- **Next action:** do not retry the Elefante write. Resume only if the user provides the registered project ID or authorizes another retrieval path.
 
 ### GitHub recovery boundary
 
@@ -87,13 +87,13 @@ L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale
 
 ## Resume checkpoint
 
-- **Task:** Complete the Elefante persistence update/read-back for the verified SEC3 Q1 live run; do not conflate it with Windows release qualification.
+- **Task:** Preserve the verified SEC3 Q1 live evidence; leave Elefante memory content unchanged per the user's choice. Do not conflate this with Windows release qualification.
 - **Baseline:** `C:\Users\PC-02\Documents\M`, detached code baseline `9d34e28`; six focused regressions pass. This checkpoint is documentation-only; other user changes remain in the worktree.
 - **Evidence:** Live local-model run `maestro-live-q1-finalcheck-20261013`; proof bundle path recorded above. Exact grouping ConcernCase resolved only after explicit learner confirmation; 6/6 concepts lit and server completion report read back.
 - **Decisions:** `M` is the active local checkout; `Maistro` remains only the configured GitHub remote slug. Preserve dated archive and evidence paths as historical provenance, not current workspace links.
-- **Blockers:** Elefante content correction remains unverified after a rollback on `RECALL_POSTCONDITION_FAILED`; broader release qualification remains unverified.
+- **Blockers:** Elefante content correction remains unverified after a rollback on `RECALL_POSTCONDITION_FAILED`; the user chose not to retry. Broader release qualification remains unverified.
 - **Resources:** One real local Ollama call; no cloud inference. Six focused regression scripts rerun from `M` and passed.
-- **Next action:** Diagnose why Elefante scoped Recall did not deliver the corrected Q1 memory; do not retry the write until the retrieval path is understood.
+- **Next action:** Leave the Elefante memory content unchanged unless the user provides a registered project ID or authorizes another retrieval path.
 - **Invalidation:** Reconcile if the checkout HEAD, remote target, active-workspace configuration, or recorded live evidence changes.
 
 Human-only dependencies still required for final release: calibrated teaching-expert labels, code-signing access, and pristine native Windows x64/ARM64 test environments.
